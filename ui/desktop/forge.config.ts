@@ -1,16 +1,17 @@
-// Modified for Local AI Desktop: repair packaging configuration syntax.
+// Modified for Atria: repair packaging configuration syntax.
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 const { resolve } = require('path');
 
-// Modified for Local AI Desktop: include only the verified local graph model, never the whole cache.
+// Modified for Atria: include only the verified local graph model, never the whole cache.
 const graphModel = resolve(__dirname, '../../.local-work/embeddings/Qwen3-Embedding-0.6B-Q8_0.gguf');
 const isLinuxVulkanBuild = process.env.GOOSE_DESKTOP_LINUX_VARIANT === 'vulkan';
 const isWindowsConnectClientBuild = process.env.ELECTRON_PLATFORM === 'win32';
 
 let cfg = {
   asar: true,
-  executableName: process.env.LOCAL_AI_DESKTOP_DEV_BUILD === '1' ? 'Local AI Desktop' : 'local-ai-desktop',
+  appBundleId: 'io.github.Kushch-Yaroslav.local-ai-desktop',
+  executableName: 'local-ai-desktop',
   // Allow offline packaging from a verified local Electron ZIP when supplied.
   electronZipDir: process.env.ELECTRON_PACKAGER_ELECTRON_ZIP_DIR || undefined,
   extraResource: [
@@ -41,7 +42,7 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'Local AI Desktop Protocol',
+      name: 'Atria Protocol',
       schemes: ['local-ai-desktop'],
     },
   ],
@@ -58,9 +59,9 @@ let cfg = {
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
     NSMicrophoneUsageDescription:
-      'Local AI Desktop needs access to your microphone for voice dictation.',
+      'Atria needs access to your microphone for voice dictation.',
     NSAppleEventsUsageDescription:
-      'Local AI Desktop needs access to send Apple Events to control other apps on your behalf.',
+      'Atria needs access to send Apple Events to control other apps on your behalf.',
   },
 };
 
@@ -109,8 +110,8 @@ module.exports = {
       config: {
         name: 'local-ai-desktop',
         bin: 'local-ai-desktop',
-        maintainer: 'Local AI Desktop contributors',
-        homepage: 'https://github.com/Kushch-Yaroslav/local-ai-desktop',
+        maintainer: 'Atria contributors',
+        homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
         categories: ['Development'],
         desktopTemplate: './forge.deb.desktop',
         options: {
@@ -125,8 +126,8 @@ module.exports = {
       config: {
         name: 'local-ai-desktop',
         bin: 'local-ai-desktop',
-        maintainer: 'Local AI Desktop contributors',
-        homepage: 'https://github.com/Kushch-Yaroslav/local-ai-desktop',
+        maintainer: 'Atria contributors',
+        homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
         categories: ['Development'],
         desktopTemplate: './forge.rpm.desktop',
         options: {
@@ -147,7 +148,7 @@ module.exports = {
             scalable: 'src/images/icon.svg',
             '512x512': 'src/images/icon-512.png',
           },
-          homepage: 'https://github.com/Kushch-Yaroslav/local-ai-desktop',
+          homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
           runtimeVersion: '25.08',
           baseVersion: '25.08',
           bin: 'local-ai-desktop',

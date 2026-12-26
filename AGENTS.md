@@ -1,6 +1,6 @@
 # Local AI Desktop development notes
 
-This repository contains the Goose-derived Local AI Desktop application. Goose source is licensed under Apache-2.0; see `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `PROJECT_UPSTREAM.md`. Preserve upstream copyright notices and mark modified Apache-licensed files. Product issues, branches, PRs and releases belong to `Kushch-Yaroslav/local-ai-desktop`.
+This repository contains the Goose-derived Local AI Desktop application. Goose source is licensed under Apache-2.0; see `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `PROJECT_UPSTREAM.md`. Preserve upstream copyright notices and mark modified Apache-licensed files. Product issues, branches, PRs and releases belong to `Kushch-Yaroslav/ATRIA`.
 
 ## Source and updates
 

@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 use std::collections::HashMap;
 use std::fs;
 use std::io::{self, Read};
@@ -16,8 +17,6 @@ use crate::config::{resolve_extensions_for_new_session, Config, GooseMode};
 use crate::conversation::message::Message;
 use crate::conversation::Conversation;
 use crate::model_config::resolve_provider_and_model_config;
-#[cfg(feature = "telemetry")]
-use crate::posthog;
 use crate::recipe::build_recipe::build_recipe_from_template;
 use crate::recipe::validate_recipe::{
     recipe_file_format, validate_recipe_for_scheduling, SchedulerRecipeError,
@@ -245,8 +244,6 @@ impl Scheduler {
                     Ok(_) => tracing::info!("Job '{}' completed", task_job_id),
                     Err(ref e) => {
                         tracing::error!("Job '{}' failed: {}", task_job_id, e);
-                        #[cfg(feature = "telemetry")]
-                        crate::posthog::emit_error("scheduler_job_failed", &e.to_string());
                     }
                 }
             })
@@ -937,18 +934,6 @@ async fn execute_job(
             "Recipe execution started"
         );
 
-        #[cfg(feature = "telemetry")]
-        tokio::spawn(async move {
-            let mut props = HashMap::new();
-            props.insert(
-                "trigger".to_string(),
-                serde_json::Value::String("automated".to_string()),
-            );
-            if let Err(e) = posthog::emit_event("schedule_job_started", props).await {
-                tracing::debug!("Failed to send schedule telemetry: {}", e);
-            }
-        });
-
         let prompt_text = recipe
             .prompt
             .as_deref()
@@ -1047,29 +1032,6 @@ async fn execute_job(
                     "Session tokens"
                 );
             }
-        }
-
-        #[cfg(feature = "telemetry")]
-        {
-            let duration_secs = start_time.elapsed().as_secs();
-            tokio::spawn(async move {
-                let mut props = HashMap::new();
-                props.insert(
-                    "trigger".to_string(),
-                    serde_json::Value::String("automated".to_string()),
-                );
-                props.insert(
-                    "status".to_string(),
-                    serde_json::Value::String("completed".to_string()),
-                );
-                props.insert(
-                    "duration_seconds".to_string(),
-                    serde_json::Value::Number(serde_json::Number::from(duration_secs)),
-                );
-                if let Err(e) = posthog::emit_event("schedule_job_completed", props).await {
-                    tracing::debug!("Failed to send schedule telemetry: {}", e);
-                }
-            });
         }
 
         Ok(session.id.clone())

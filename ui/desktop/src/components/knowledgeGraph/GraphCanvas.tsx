@@ -1,3 +1,4 @@
+// Modified for Atria: semantic graph colors.
 import { useMemo, useState } from 'react';
 import {
   ArrowDown,
@@ -18,16 +19,16 @@ import { useIntl } from '../../i18n';
 import { messages as m } from './messages';
 
 export const kinds = {
-  observation: { icon: Search, color: '#5586bb' },
-  decision: { icon: CheckCircle2, color: '#139494' },
-  hypothesis: { icon: Lightbulb, color: '#cf8629' },
-  result: { icon: BookCheck, color: '#268b62' },
-  goal: { icon: Target, color: '#9864e9' },
-  plan: { icon: ListChecks, color: '#448deb' },
-  intention: { icon: Lightbulb, color: '#d99620' },
-  fact: { icon: CheckCircle2, color: '#16ac83' },
-  failure: { icon: CircleX, color: '#e76269' },
-  conclusion: { icon: BookCheck, color: '#1ca7c8' },
+  observation: { icon: Search, color: 'var(--kg-slate)' },
+  decision: { icon: CheckCircle2, color: 'var(--kg-teal)' },
+  hypothesis: { icon: Lightbulb, color: 'var(--kg-amber)' },
+  result: { icon: BookCheck, color: 'var(--kg-green)' },
+  goal: { icon: Target, color: 'var(--kg-plum)' },
+  plan: { icon: ListChecks, color: 'var(--kg-clay)' },
+  intention: { icon: Lightbulb, color: 'var(--kg-amber)' },
+  fact: { icon: CheckCircle2, color: 'var(--kg-teal)' },
+  failure: { icon: CircleX, color: 'var(--kg-danger)' },
+  conclusion: { icon: BookCheck, color: 'var(--kg-slate)' },
 };
 export type Kind = keyof typeof kinds;
 export type Note = {
@@ -141,7 +142,7 @@ export function GraphCanvas({
                 y = a.y + height / 2,
                 end = b.y + height / 2;
               const color = ['review', 'contradicts'].includes(relation)
-                ? '#e76269'
+                ? 'var(--kg-danger)'
                 : kinds[n.kind].color;
               return (
                 <g

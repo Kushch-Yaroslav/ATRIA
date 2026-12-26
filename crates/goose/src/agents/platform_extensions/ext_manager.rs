@@ -1,3 +1,4 @@
+// Modified for Atria: remove legacy branding from model-facing context.
 use crate::agents::extension::ExtensionConfig;
 use crate::agents::extension::PlatformExtensionContext;
 use crate::agents::extension_manager::{is_hidden_extension, ExtensionMutation};
@@ -163,7 +164,7 @@ impl ExtensionManagerClient {
                 if name_to_key(&extension_name) == "extensionmanager" {
                     return Err(ErrorData::new(
                         ErrorCode::INVALID_REQUEST,
-                        "The Extension Manager cannot disable itself. Ask the user to disable it from goose settings instead.".to_string(),
+                        "The Extension Manager cannot disable itself. Ask the user to disable it from application settings instead.".to_string(),
                         None,
                     ));
                 }
@@ -178,7 +179,10 @@ impl ExtensionManagerClient {
                 )
             }
             ManageExtensionAction::Enable => {
-                if get_extension_by_name(&extension_name).is_none() {
+                // The user controls browser access, including session-specific opt-outs.
+                if name_to_key(&extension_name) == crate::agents::browser_vision::EXTENSION
+                    || get_extension_by_name(&extension_name).is_none()
+                {
                     return Err(ErrorData::new(
                         ErrorCode::RESOURCE_NOT_FOUND,
                         format!(
@@ -266,7 +270,7 @@ impl ExtensionManagerClient {
             tools.push(
                 Tool::new(
                     MANAGE_EXTENSIONS_TOOL_NAME.to_string(),
-                    "Tool to manage extensions and tools in goose context.
+                    "Tool to manage extensions and tools in the current session.
             Enable or disable extensions to help complete tasks.
             Enable or disable an extension by providing the extension name.
             "
@@ -457,7 +461,11 @@ impl McpClientTrait for ExtensionManagerClient {
 fn search_available_extensions(enabled: &[String]) -> String {
     let disabled: Vec<String> = get_all_extensions()
         .into_iter()
-        .filter(|extension| !extension.enabled && !is_hidden_extension(&extension.config.name()))
+        .filter(|extension| {
+            !extension.enabled
+                && extension.config.key() != crate::agents::browser_vision::EXTENSION
+                && !is_hidden_extension(&extension.config.name())
+        })
         .map(|extension| {
             let description = match &extension.config {
                 ExtensionConfig::Builtin {

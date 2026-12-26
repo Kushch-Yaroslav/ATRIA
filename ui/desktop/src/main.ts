@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 // Local AI Desktop: select the maintenance process before loading normal app modules.
 import { app, dialog } from 'electron';
 import fs from 'node:fs';
@@ -6,6 +7,14 @@ import path from 'node:path';
 import { recoverInterruptedStorage, verifyCommittedStorageSync } from './storageService';
 import { readStorageConfiguration } from './storagePaths';
 import { readWorkerRequest, requestIsActive } from './storageWorkerProtocol';
+// Keep Electron's pre-rebrand profile, including cookies and encrypted provider settings.
+if (!process.env.LOCAL_AI_DESKTOP_DEV_ROOT && !app.commandLine.hasSwitch('user-data-dir')) {
+  app.setPath('userData', path.join(app.getPath('appData'), 'Local AI Desktop'));
+}
+if (process.platform === 'linux') {
+  app.setDesktopName('local-ai-desktop.desktop');
+  app.commandLine.appendSwitch('class', 'local-ai-desktop');
+}
 if (process.env.LOCAL_AI_DESKTOP_DEV_ROOT) {
   // Test/development roots must be selected before reading the user's storage
   // configuration, otherwise an existing storage migration could redirect the
@@ -62,7 +71,7 @@ if (worker) {
       void import('./desktopMain').catch(async (error) => {
         console.error('Desktop startup failed', error);
         await app.whenReady();
-        dialog.showErrorBox('Local AI Desktop startup failed', String(error));
+        dialog.showErrorBox('Atria startup failed', String(error));
         app.exit(1);
       });
     } catch (error) {

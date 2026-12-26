@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: verify transient recovery and compacted planning state.
 // Modified for Local AI Desktop: enforce absence of tool schemas in Chat Only.
 use std::sync::Arc;
 
@@ -674,5 +675,104 @@ async fn a_pinned_provider_running_its_own_tool_loop_keeps_mcp_servers_out_of_go
 
     assert!(leased.contains(&"calculator".to_string()));
     assert!(!leased.contains(&"remote".to_string()));
+    Ok(())
+}
+
+#[tokio::test]
+async fn failed_retry_feedback_is_transient_and_does_not_block_tools() -> Result<()> {
+    let (p, api) = test_pipeline().await?;
+    api.on("run calculation").call(DIVIDE, value(0));
+    api.on("Repeated tool failure").call(ADD, value(9));
+    api.on("result: 9").reply("done");
+    let run = p.with_max_turns(5);
+    let result = run.run(["run calculation"]).await?;
+    result.assert_message(-1, Agent, "done");
+    let calls = api.calls();
+    assert_eq!(calls.len(), 4);
+    assert!(calls[2].input_contains("Repeated tool failure"));
+    assert!(!calls[3].input_contains("Repeated tool failure"));
+    assert!(calls.iter().all(|c| c.answers_every_tool_call_next()));
+    assert_eq!(run.calculator_total(), 9);
+    assert!(!result
+        .conversation()
+        .iter()
+        .any(|m| m.as_concat_text().contains("Repeated tool failure")));
+    Ok(())
+}
+
+#[tokio::test]
+async fn small_window_plan_survives_compaction_without_persisting_extra_messages() -> Result<()> {
+    use crate::session::TodoState;
+    let (p, api) = test_pipeline().await?;
+    let p = p
+        .with_model_config(
+            goose_providers::model::ModelConfig::new("gpt-4o").with_context_limit(Some(16384)),
+        )
+        .await;
+    p.session_manager
+        .set_extension_state(&p.session_id, &TodoState::new("Deliver BLUE97".into()))
+        .await?;
+    p.seed([
+        Message::user().with_text("Old request"),
+        Message::assistant().with_text("Ready"),
+    ])
+    .await?;
+    p.set_total_tokens(14000).await;
+    api.on("Please summarize the conversation history")
+        .reply("summary");
+    api.on("Your context was compacted").reply("continued");
+    let result = p.run(["finish task"]).await?;
+    assert_eq!(result.history_replacements(), 1);
+    let last = api.calls().pop().unwrap();
+    assert!(last.input_contains("finish task"));
+    assert_eq!(last.input_occurrences("BLUE97"), 1);
+    assert!(!last.system_contains("# Turn Context"));
+    assert!(!result
+        .conversation()
+        .iter()
+        .any(|m| m.as_concat_text().contains("BLUE97")));
+    p.remove_extension("todo").await?;
+    api.on("other task").reply("done");
+    p.run(["other task"]).await?;
+    assert!(!api.calls().last().unwrap().input_contains("BLUE97"));
+    Ok(())
+}
+
+#[tokio::test]
+async fn hidden_turn_context_is_filtered_before_user_message_merge() -> Result<()> {
+    use crate::conversation::message::MessageMetadata;
+    for native in [true, false] {
+        let (p, api) = test_pipeline().await?;
+        let p = p
+            .with_model_config(
+                goose_providers::model::ModelConfig::new("gpt-4o")
+                    .with_context_limit(Some(if native { 64000 } else { 8192 })),
+            )
+            .await;
+        if native {
+            p.session_manager
+                .update(&p.session_id)
+                .session_type(crate::session::SessionType::User)
+                .apply()
+                .await?;
+            p.session_manager
+                .set_extension_value(&p.session_id, "native_mode", "v1", json!(true))
+                .await?;
+        }
+        assert_eq!(p.session().await?.native_mode(), native);
+        p.seed([
+            Message::user().with_text("original message"),
+            Message::user()
+                .with_text("OLD_CONTEXT_55")
+                .with_metadata(MessageMetadata::agent_only().with_turn_context()),
+            Message::assistant().with_text("ok"),
+        ])
+        .await?;
+        api.on("new message").reply("done");
+        p.run(["new message"]).await?;
+        let call = api.calls().pop().unwrap();
+        assert!(call.input_contains("original message"));
+        assert!(!call.input_contains("OLD_CONTEXT_55"));
+    }
     Ok(())
 }

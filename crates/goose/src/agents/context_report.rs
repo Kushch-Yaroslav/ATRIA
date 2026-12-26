@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: count the same context-aware system prompt as inference.
 // Modified for Local AI Desktop: session inference settings.
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
@@ -131,6 +132,7 @@ impl StateMachineServices {
                 false
             }
         };
+        let todo_enabled = lease.is_enabled("todo");
         let extension_lease = Arc::new(std::sync::Mutex::new(Some(Arc::new(lease))));
 
         let mut next_messages = session
@@ -169,7 +171,7 @@ impl StateMachineServices {
         } else {
             crate::agents::reply_parts::prepare_inference_tools(input.tools, code_execution_active)
         };
-        let prompt = PromptManager::new().build_system_prompt_parts(
+        let prompt = PromptManager::for_context(context_limit).build_system_prompt_parts(
             &session,
             input.prompt_parts,
             session.goose_mode,
@@ -188,12 +190,26 @@ impl StateMachineServices {
         }
 
         let mut messages = next_request_messages(&persisted);
+        if session.native_mode() || crate::agents::moim::should_skip_moim(Some(context_limit)) {
+            messages.retain(|m| !m.is_turn_context());
+        }
         // The prompt that will follow is unknown, but the turn-context event
         // appended after it is not.
         if !session.native_mode() {
             messages.extend(turn_context);
+            if let Some(plan) = crate::agents::moim::small_window_plan(
+                &session,
+                persisted.messages(),
+                context_limit,
+                todo_enabled,
+            ) {
+                messages.push(Message::user().with_text(plan).with_visibility(false, true));
+            }
         }
-        messages = enrich_unclaimed_tool_errors(&messages, &tools);
+        messages = match enrich_unclaimed_tool_errors(&messages, &tools) {
+            std::borrow::Cow::Owned(enriched) => enriched,
+            std::borrow::Cow::Borrowed(_) => messages,
+        };
         let messages = Conversation::new_unvalidated(messages);
         let request_messages = merge_consecutive_messages_for_request(messages.messages().clone());
         let (request_tools, request_messages, counted_messages) = if toolshim {

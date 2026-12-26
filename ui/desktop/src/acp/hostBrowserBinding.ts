@@ -1,3 +1,4 @@
+// Modified for Atria: respect a concurrent browser opt-out.
 // Local AI Desktop: refresh the app-owned browser binding before session init.
 import type { GooseExtension } from '@aaif/goose-acp-client';
 import type { McpServer } from '@agentclientprotocol/sdk';
@@ -20,7 +21,7 @@ async function currentBinding() {
     if (!entry?.enabled || entry.type !== 'streamable_http' || !managedUri(entry.uri)) return;
     const runtime = await window.electron.liveBrowserStart();
     if (!runtime.ok || !runtime.endpoint) return;
-    await ensureLiveBrowserExtension(runtime.endpoint);
+    if ((await ensureLiveBrowserExtension(runtime.endpoint)) === false) return;
     return {
       ...entry,
       uri: runtime.endpoint.url.replace(/\/+$/, '') + '/mcp',

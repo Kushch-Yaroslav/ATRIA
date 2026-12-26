@@ -1,8 +1,12 @@
+import { SessionToolbar } from './SessionToolbar';
+// Modified for Atria: shared editorial interface.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { IpcRendererEvent } from 'electron';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
-import { PanelLeft } from 'lucide-react';
+import MemoryMonitor from '../settings/localInference/MemoryMonitor';
+import { AtriaMark } from '../AtriaMark';
+import { PanelLeft, FolderOpen } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { Button } from '../ui/button';
 import ChatSessionsContainer from '../ChatSessionsContainer';
@@ -37,9 +41,14 @@ interface AppLayoutContentProps {
 const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liveVoice }) => {
   const intl = useIntl();
   const location = useLocation();
+  const navigate = useNavigate();
+  const [toolbar, setToolbar] = useState<HTMLDivElement | null>(null);
+  const ru = intl.locale.startsWith('ru');
   const safeIsMacOS = (window?.electron?.platform || 'darwin') === 'darwin';
   const chatContext = useChatContext();
   const isOnPairRoute = location.pathname === '/pair';
+  const isOnHub = location.pathname === '/';
+  const showChatToolbar = isOnHub || isOnPairRoute;
   const isOnSettingsRoute = location.pathname === '/settings';
 
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -99,60 +108,51 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
 
   const { setChat } = chatContext;
 
-  if (isOnSettingsRoute) {
-    return (
-      <div className="relative flex h-full w-full flex-1 bg-background-secondary">
-        <Outlet />
-        <div className="hidden">
-          <ChatSessionsContainer
-            setChat={setChat}
-            activeSessions={activeSessions}
-            liveVoice={liveVoice}
-          />
-        </div>
-      </div>
-    );
-  }
-
+  // Keep a single sessions subtree mounted while visiting Settings.
   const needsTrafficLightInset = safeIsMacOS && !isFullScreen;
   const headerPadding = needsTrafficLightInset ? 'pl-[96px]' : 'pl-4';
-  const headerTop = needsTrafficLightInset ? 'top-[14px]' : 'top-[11px]';
+
   const navToggleTitle = intl.formatMessage(
     isNavExpanded ? i18n.collapseNavigation : i18n.openNavigation
   );
 
   return (
-    <div className="flex flex-1 w-full h-full relative animate-fade-in bg-background-primary flex-row">
+    <div className="flex flex-1 w-full h-full relative animate-fade-in bg-background-primary flex-col">
       <div
-        style={{ zIndex: Z_INDEX.HEADER }}
-        className={cn('absolute flex items-center gap-1', headerPadding, headerTop, 'ml-1.5')}
+        style={{ zIndex: Z_INDEX.HEADER, display: isOnSettingsRoute ? 'none' : undefined }}
+        className={cn('atria-masthead', headerPadding)}
       >
+        <button className="atria-brand no-drag" onClick={() => navigate('/')}>
+          <AtriaMark className="size-7" />
+          Atria
+        </button>
         <Button
-          onClick={() => setIsNavExpanded(!isNavExpanded)}
-          className="no-drag hover:!bg-background-tertiary"
           variant="ghost"
-          size="xs"
+          size="sm"
+          className="no-drag"
           title={navToggleTitle}
           aria-label={navToggleTitle}
+          aria-expanded={isNavExpanded}
+          onClick={() => setIsNavExpanded(!isNavExpanded)}
         >
-          <PanelLeft className="w-5 h-5" />
+          {isNavExpanded ? <PanelLeft /> : <FolderOpen />}
+          <span>{ru ? 'Проекты' : 'Projects'}</span>
         </Button>
+        <div className="atria-resources no-drag">{showChatToolbar && <MemoryMonitor />}</div>
+        {showChatToolbar && <div ref={setToolbar} className="atria-session-tools no-drag" />}
       </div>
-
-      {/* Main content with navigation. Shared white canvas; the sidebar is a
-          rounded outlined card floating on it with breathing room. */}
       <div className="flex flex-1 w-full h-full min-h-0 flex-row">
         <motion.div
           key="nav"
           initial={false}
-          animate={{ width: isNavExpanded ? navWidth : 0 }}
+          animate={{ width: isNavExpanded ? navWidth : 54 }}
           transition={
             isDragging ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 40 }
           }
-          style={{ height: '100%' }}
-          className="relative flex-shrink-0 overflow-hidden h-full p-2"
+          style={{ height: '100%', display: isOnSettingsRoute ? 'none' : undefined }}
+          className="relative flex-shrink-0 overflow-hidden h-full"
         >
-          <div className="w-full h-full overflow-hidden rounded-xl border border-border-primary">
+          <div className="w-full h-full overflow-hidden border-r border-border-primary">
             <Navigation activeLiveVoiceSessionId={liveVoice.activeSessionId} />
           </div>
           {isNavExpanded && (
@@ -164,16 +164,20 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
         </motion.div>
 
         {/* Main content — no border / no card; just flows on the canvas. */}
-        <div className="flex-1 overflow-hidden min-h-0">
-          <Outlet />
+        <div className="flex-1 overflow-hidden min-h-0 min-w-0">
+          <SessionToolbar.Provider value={isOnHub ? toolbar : null}>
+            <Outlet />
+          </SessionToolbar.Provider>
           {/* Always render ChatSessionsContainer to keep SSE connections alive.
               When navigating away from /pair, hide it with CSS */}
           <div className={isOnPairRoute ? 'contents' : 'hidden'}>
-            <ChatSessionsContainer
-              setChat={setChat}
-              activeSessions={activeSessions}
-              liveVoice={liveVoice}
-            />
+            <SessionToolbar.Provider value={isOnPairRoute ? toolbar : null}>
+              <ChatSessionsContainer
+                setChat={setChat}
+                activeSessions={activeSessions}
+                liveVoice={liveVoice}
+              />
+            </SessionToolbar.Provider>
           </div>
         </div>
       </div>

@@ -1,24 +1,13 @@
+// Modified for Atria: remove legacy branding from model-facing context.
 // Local AI Desktop: durable typed visual attachments, separate from user prose.
 use super::*;
 use serde::{Deserialize, Serialize};
 
 pub(super) const CARD_PREFIX: &str = "lad-browser-attachment:v1:";
 const KEY: &str = "live_browser.v1";
-/// The MCP extension that provides the browser_* tools. The context block
-/// injected by `prepare` references those tools, so it must only be emitted
-/// while the extension is part of the agent's effective selection.
-pub(super) const LIVE_BROWSER_EXTENSION: &str = "local-ai-live-browser";
-
-/// Mirror of the agent's effective extension selection: the session's stored
-/// state when present, otherwise the globally configured extensions. When the
-/// Live Browser extension is disabled (config toggle or per-session removal),
-/// the browser_* tools disappear and the context block would only point the
-/// model at tools it cannot call.
-fn live_browser_enabled(session: &Session) -> bool {
-    EnabledExtensionsState::extensions_or_default(Some(&session.extension_data), Config::global())
-        .iter()
-        .any(|extension| extension.name() == LIVE_BROWSER_EXTENSION)
-}
+use crate::agents::browser_vision::enabled as live_browser_enabled;
+#[cfg(test)]
+use crate::agents::browser_vision::EXTENSION as LIVE_BROWSER_EXTENSION;
 // Serialize bounded registry read/merge/write, including concurrent steer requests.
 static REGISTRY_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 #[derive(Serialize, Deserialize)]
@@ -287,11 +276,22 @@ pub(super) async fn prepare(
     }
     let projects=roots.iter().enumerate().map(|(index,root)|serde_json::json!({"root":root,"role":if index==0 {"primary"} else {"secondary"},"active":index==0})).collect::<Vec<_>>();
     let project = serde_json::json!({"projectId": session.project_id, "roots": roots, "projects":projects, "selectionSource": selected.map(|scope|scope.source),
-        "scopeNote":"Configured project roots only. This metadata does not grant filesystem permissions; obey Goose tool approvals."});
+        "scopeNote":"Configured project roots only. This metadata does not grant filesystem permissions; obey tool approvals."});
     // Only point the model at browser_* tools while the Live Browser
     // extension is actually part of this session's effective selection.
     if live_browser_enabled(&session) {
-        message = message.with_content(MessageContent::Text(RmcpTextContent::new(format!("Live Browser conversation_id: {session_id}. Always pass this ID to browser_* tools, independently of UI focus. Project scope: {project}. When a project root is selected, use the permitted Goose tools to investigate its source files using the supplied DOM anchors, CSS, URL and geometry. For a sufficiently clear fix request, make the change inside that project and inspect the same browser Page. Do not ask for a path already provided here. Missing or ambiguous defect intent may still require clarification; evidence is not proof of source mapping.")).with_annotations(audience())));
+        // Routing is required even when a background chat owns the browser.
+        // Native turns carry metadata only, never a product persona or a task.
+        let mut context = format!("Live Browser conversation_id: {session_id}");
+        if !session.native_mode() || !references.is_empty() {
+            context.push_str(&format!(". Project scope: {project}"));
+        }
+        if !session.native_mode() {
+            context.push_str(". Pass this ID to browser_* tools regardless of UI focus. For a clear fix request, use permitted project tools and DOM evidence to locate the source, make the change and verify it on the same page. Ask only for missing details.");
+        }
+        message = message.with_content(MessageContent::Text(
+            RmcpTextContent::new(context).with_annotations(audience()),
+        ));
     }
     for id in references {
         let value = stored.get(&id).ok_or_else(|| {
@@ -436,6 +436,26 @@ mod tests {
         let message = prepare(&manager, &enabled.id, &prompt, None).await.unwrap();
         assert!(format!("{:?}", message.agent_visible_content())
             .contains("Live Browser conversation_id"));
+        assert!(!format!("{:?}", message.agent_visible_content())
+            .to_lowercase()
+            .contains("goose"));
+        manager
+            .set_extension_value(&enabled.id, "native_mode", "v1", serde_json::json!(true))
+            .await
+            .unwrap();
+        let native = prepare(&manager, &enabled.id, &prompt, None).await.unwrap();
+        let visible = format!("{:?}", native.agent_visible_content());
+        assert!(visible.contains(&format!("Live Browser conversation_id: {}", enabled.id)));
+        assert!(!visible.to_lowercase().contains("goose"));
+        assert!(!visible.contains("Project scope"));
+        assert!(!visible.contains("browser_*"));
+        let mut replay = vec![
+            native.agent_visible_content(),
+            Message::user().with_text("Live Browser conversation_id: my own example"),
+        ];
+        crate::agents::browser_vision::filter_history(&mut replay, false, true);
+        assert_eq!(replay[0].as_concat_text(), "Analyze");
+        assert!(replay[1].as_concat_text().contains("my own example"));
         let message = prepare(&manager, &disabled.id, &prompt, None)
             .await
             .unwrap();

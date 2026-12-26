@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: exercise an unadvertised delegate in Chat Only.
 use anyhow::Result;
 use serde_json::json;
 
@@ -14,7 +15,6 @@ use crate::agents::extension::ExtensionConfig;
 use crate::agents::final_output_tool::{FINAL_OUTPUT_CONTINUATION_MESSAGE, FINAL_OUTPUT_TOOL_NAME};
 #[cfg(feature = "scheduler")]
 use crate::agents::platform_extensions::scheduler::MANAGE_SCHEDULE_TOOL_NAME_COMPLETE;
-use crate::agents::tool_execution::CHAT_MODE_TOOL_SKIPPED_RESPONSE;
 use crate::agents::types::{RetryConfig, SuccessCheck};
 use crate::config::GooseMode;
 use crate::conversation::message::Message;
@@ -180,12 +180,17 @@ async fn recipe_delegation_respects_mode_and_child_turn_limit() -> Result<()> {
         .expect("valid recipe");
     pipeline.set_recipe(recipe).await?;
     api.on("Try to delegate")
-        .call("delegate", json!({ "instructions": "Do the work" }));
-    api.on(CHAT_MODE_TOOL_SKIPPED_RESPONSE)
+        .unadvertised_call("delegate", json!({ "instructions": "Do the work" }));
+    api.on("is not available")
         .reply("delegation stayed in chat");
 
     let result = pipeline.run(["Try to delegate"]).await?;
-    result.assert_message(-2, ToolResponse, CHAT_MODE_TOOL_SKIPPED_RESPONSE);
+    assert_eq!(api.call_count(), 2);
+    assert!(api
+        .calls()
+        .iter()
+        .all(|call| !call.advertises_tool("delegate")));
+    result.assert_message(-2, ToolResponse, "is not available");
     result.assert_message(-1, Agent, "delegation stayed in chat");
 
     let (pipeline, api) = test_pipeline().await?;

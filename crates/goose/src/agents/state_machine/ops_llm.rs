@@ -1,6 +1,8 @@
+// Modified for Local AI Desktop: resolve aliases only on a tool-name miss.
 // Modified for Local AI Desktop: session inference settings.
 //! Goose integration for the reusable inference operation.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -53,10 +55,22 @@ impl InferenceEffect for GooseEffect {
     }
 }
 
-pub(crate) fn enrich_unclaimed_tool_errors(
-    messages: &[Message],
+pub(crate) fn enrich_unclaimed_tool_errors<'a>(
+    messages: &'a [Message],
     tools: &[rmcp::model::Tool],
-) -> Vec<Message> {
+) -> Cow<'a, [Message]> {
+    if !messages
+        .iter()
+        .flat_map(|m| &m.content)
+        .filter_map(|c| c.as_tool_response())
+        .any(|r| {
+            r.metadata.as_ref().is_some_and(|m| {
+                m.contains_key(super::ops_remaining_tool_calls::UNCLAIMED_TOOL_ERROR)
+            })
+        })
+    {
+        return Cow::Borrowed(messages);
+    }
     let mut available_tools = tools
         .iter()
         .map(|tool| tool.name.as_ref())
@@ -89,15 +103,10 @@ pub(crate) fn enrich_unclaimed_tool_errors(
             )));
         }
     }
-    messages
+    Cow::Owned(messages)
 }
 
 fn prepare_tool_requests(message: &mut Message, advertised_tools: &[rmcp::model::Tool]) {
-    let tool_owners = advertised_tools
-        .iter()
-        .map(|tool| (tool.name.as_ref(), get_tool_owner(tool)))
-        .collect::<Vec<_>>();
-
     for content in &mut message.content {
         let goose_providers::conversation::message::MessageContent::ToolRequest(request) = content
         else {
@@ -110,6 +119,11 @@ fn prepare_tool_requests(message: &mut Message, advertised_tools: &[rmcp::model:
             .iter()
             .any(|tool| tool.name == tool_call.name)
         {
+            let tool_owners = advertised_tools
+                .iter()
+                .map(|tool| (tool.name.as_ref(), get_tool_owner(tool)))
+                .collect::<Vec<_>>();
+
             if let Some(recovered) = recover_mangled_tool_name(
                 &tool_call.name,
                 tool_owners
@@ -128,7 +142,7 @@ fn prepare_tool_requests(message: &mut Message, advertised_tools: &[rmcp::model:
         };
         let schema = serde_json::Value::Object(tool.input_schema.as_ref().clone());
         tool_call.arguments =
-            crate::agents::reply_parts::coerce_tool_arguments(tool_call.arguments.clone(), &schema);
+            crate::agents::reply_parts::coerce_tool_arguments(tool_call.arguments.take(), &schema);
 
         let Some(meta) = &tool.meta else {
             continue;
@@ -170,9 +184,11 @@ impl Provider for GooseInferenceProvider {
         tools: &[rmcp::model::Tool],
     ) -> Result<MessageStream, ProviderError> {
         let mut messages = enrich_unclaimed_tool_errors(messages, tools);
-        if self.generation.native {
+        if self.generation.native && messages.iter().any(Message::is_turn_context) {
             // A fork from an ordinary chat may contain saved turn-context events.
-            messages.retain(|message| !message.is_turn_context());
+            messages
+                .to_mut()
+                .retain(|message| !message.is_turn_context());
         }
         let (tools, toolshim_tools, system_prompt) =
             crate::agents::reply_parts::prepare_tools_for_provider(

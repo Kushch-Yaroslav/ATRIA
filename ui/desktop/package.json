@@ -1,9 +1,9 @@
 {
   "name": "local-ai-desktop-app",
-  "productName": "Local AI Desktop",
+  "productName": "ATRIA",
   "desktopName": "local-ai-desktop.desktop",
-  "version": "0.4.5",
-  "description": "Local AI Desktop — independent desktop AI agent",
+  "version": "1.0.0",
+  "description": "Atria — independent desktop AI agent",
   "engines": {
     "node": "^24.10.0",
     "pnpm": ">=10.30.0"
@@ -22,9 +22,9 @@
     "package": "pnpm run build-goose-acp-client && pnpm run i18n:compile && LIVE_BROWSER_NO_SOURCEMAP=1 pnpm run build:live-browser && electron-forge package",
     "make": "pnpm run build-goose-acp-client && pnpm run i18n:compile && LIVE_BROWSER_NO_SOURCEMAP=1 pnpm run build:live-browser && electron-forge make",
     "make:win32-installer": "electron-builder --win --config electron-builder.nsis.yml --publish never --prepackaged",
-    "bundle:default": "node scripts/prepare-platform-binaries.js && pnpm run make && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-Local AI Desktop}\" && APP_DIR=\"out/${BUNDLE_NAME}-darwin-arm64\" && APP_BUNDLE=\"${APP_DIR}/${BUNDLE_NAME}.app\" && (cd \"$APP_DIR\" && ditto -c -k --sequesterRsrc --keepParent \"${BUNDLE_NAME}.app\" \"${BUNDLE_NAME}.zip\")",
-    "bundle:intel": "node scripts/prepare-platform-binaries.js && pnpm run make --arch=x64 && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-Local AI Desktop}\" && APP_DIR=\"out/${BUNDLE_NAME}-darwin-x64\" && APP_BUNDLE=\"${APP_DIR}/${BUNDLE_NAME}.app\" && (cd \"$APP_DIR\" && ditto -c -k --sequesterRsrc --keepParent \"${BUNDLE_NAME}.app\" \"${BUNDLE_NAME}_intel_mac.zip\")",
-    "debug": "echo 'run --remote-debugging-port=8315' && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-Local AI Desktop}\" && lldb \"out/${BUNDLE_NAME}-darwin-arm64/${BUNDLE_NAME}.app\"",
+    "bundle:default": "node scripts/prepare-platform-binaries.js && pnpm run make && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-ATRIA}\" && APP_DIR=\"out/${BUNDLE_NAME}-darwin-arm64\" && APP_BUNDLE=\"${APP_DIR}/${BUNDLE_NAME}.app\" && (cd \"$APP_DIR\" && ditto -c -k --sequesterRsrc --keepParent \"${BUNDLE_NAME}.app\" \"${BUNDLE_NAME}.zip\")",
+    "bundle:intel": "node scripts/prepare-platform-binaries.js && pnpm run make --arch=x64 && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-ATRIA}\" && APP_DIR=\"out/${BUNDLE_NAME}-darwin-x64\" && APP_BUNDLE=\"${APP_DIR}/${BUNDLE_NAME}.app\" && (cd \"$APP_DIR\" && ditto -c -k --sequesterRsrc --keepParent \"${BUNDLE_NAME}.app\" \"${BUNDLE_NAME}_intel_mac.zip\")",
+    "debug": "echo 'run --remote-debugging-port=8315' && BUNDLE_NAME=\"${GOOSE_BUNDLE_NAME:-ATRIA}\" && lldb \"out/${BUNDLE_NAME}-darwin-arm64/${BUNDLE_NAME}.app\"",
     "test-e2e": "playwright test",
     "test-e2e:dev": "playwright test --reporter=list --retries=0 --max-failures=1",
     "test-e2e:ui": "playwright test --ui",
@@ -169,9 +169,9 @@
   },
   "keywords": [],
   "license": "Apache-2.0",
-  "homepage": "https://github.com/Kushch-Yaroslav/local-ai-desktop",
+  "homepage": "https://github.com/Kushch-Yaroslav/ATRIA",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kushch-Yaroslav/local-ai-desktop.git"
+    "url": "git+https://github.com/Kushch-Yaroslav/ATRIA.git"
   }
 }

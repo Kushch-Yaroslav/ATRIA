@@ -1,3 +1,4 @@
+// Modified for Atria: title participates in the session toolbar layout.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import {
@@ -540,7 +541,7 @@ export default function SessionActionsHeader({
     <>
       <div
         className={cn(
-          'no-drag absolute top-[14px] left-1/2 max-w-[min(36rem,calc(100vw-13rem))] -translate-x-1/2',
+          'no-drag min-w-0 flex-1',
           isDialogOpen ? 'z-30' : 'z-50',
           className
         )}

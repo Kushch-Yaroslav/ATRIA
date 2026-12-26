@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import { applyThemeTokens, buildMcpHostStyles, themes } from '../theme/theme-tokens';
 import type { ThemeId, ThemeVariant } from '../theme/theme-tokens';
@@ -55,7 +56,13 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
           window.electron.getSetting('theme'),
         ]);
 
-        const preference: ThemePreference = useSystemTheme ? 'system' : savedTheme;
+        const preference: ThemePreference = useSystemTheme
+          ? 'system'
+          : savedTheme === 'aura'
+            ? 'dark'
+            : savedTheme === 'dark'
+              ? 'dark'
+              : 'light';
 
         setUserThemePreferenceState(preference);
         setResolvedThemeId(resolveThemeId(preference));
@@ -115,7 +122,9 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       const themeData = args[0] as { useSystemTheme: boolean; theme: ThemeId };
       const newPreference: ThemePreference = themeData.useSystemTheme
         ? 'system'
-        : themeData.theme;
+        : themeData.theme === 'aura'
+          ? 'dark'
+          : themeData.theme;
 
       setUserThemePreferenceState(newPreference);
       setResolvedThemeId(resolveThemeId(newPreference));

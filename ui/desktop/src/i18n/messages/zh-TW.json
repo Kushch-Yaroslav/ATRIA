@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 goose 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
+    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 Atria 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
   },
   "appsView.errorLoading": {
     "defaultMessage": "載入應用程式時發生錯誤：{error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "正在載入應用程式…"
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "開啟聊天並向 goose 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
+    "defaultMessage": "開啟聊天並向 Atria 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "沒有可用的應用程式"
@@ -96,7 +96,7 @@
     "defaultMessage": "憑證已刪除"
   },
   "authSettings.description": {
-    "defaultMessage": "管理 goose 在本機儲存的供應商憑證。"
+    "defaultMessage": "管理 Atria 在本機儲存的供應商憑證。"
   },
   "authSettings.empty": {
     "defaultMessage": "找不到本機儲存的供應商憑證。"
@@ -183,10 +183,10 @@
     "defaultMessage": "啟動"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "按一下這裡讓 Goose 重新回到焦點。"
+    "defaultMessage": "按一下這裡讓 Atria 重新回到焦點。"
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose 已完成工作。"
+    "defaultMessage": "Atria 已完成工作。"
   },
   "chatInput.dictationError": {
     "defaultMessage": "聽寫錯誤"
@@ -234,13 +234,13 @@
     "defaultMessage": "正在等待影像儲存…"
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "選擇 Goose 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
+    "defaultMessage": "選擇 Atria 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "預設模式"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "選擇 Goose 設定回應格式與樣式的方式"
+    "defaultMessage": "選擇 Atria 設定回應格式與樣式的方式"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "回應樣式"
@@ -261,10 +261,10 @@
     "defaultMessage": "設定編輯器"
   },
   "configSettings.description": {
-    "defaultMessage": "編輯您的 goose 設定"
+    "defaultMessage": "編輯您的 Atria 設定"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "編輯您的 goose 設定（{provider} 的目前設定）"
+    "defaultMessage": "編輯您的 Atria 設定（{provider} 的目前設定）"
   },
   "configSettings.done": {
     "defaultMessage": "完成"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · {limit} token 上下文視窗"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} 自行保存對話歷史，只從 goose 接收最新的提示，因此沒有可拆解的請求。"
+    "defaultMessage": "{provider} 自行保存對話歷史，只從 Atria 接收最新的提示，因此沒有可拆解的請求。"
   },
   "contextXray.refresh": {
     "defaultMessage": "重新整理"
@@ -393,7 +393,7 @@
     "defaultMessage": "最大回合數"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Goose 要求使用者輸入前的最大代理回合數"
+    "defaultMessage": "Atria 要求使用者輸入前的最大代理回合數"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} 無可用的費用資料（輸入 {inputTokens} 個詞元，輸出 {outputTokens} 個詞元）"
@@ -849,7 +849,7 @@
     "defaultMessage": "編輯 {name} 設定"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "開始使用 goose！"
+    "defaultMessage": "開始使用 Atria！"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API 主機"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "資訊要求已取消。"
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Goose 需要您提供一些資訊。"
+    "defaultMessage": "Atria 需要您提供一些資訊。"
   },
   "elicitationRequest.expired": {
     "defaultMessage": "此要求已過期。擴充功能需要重新詢問。"
@@ -1062,7 +1062,7 @@
     "defaultMessage": "發生錯誤。"
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Goose v{version} 發生錯誤。"
+    "defaultMessage": "Atria v{version} 發生錯誤。"
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk！"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "在此啟用的擴充功能會作為新聊天的預設值。您也可以在聊天期間切換使用中的擴充功能。"
   },
   "extensionsView.description": {
-    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 Goose 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
+    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 Atria 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
   },
   "extensionsView.heading": {
     "defaultMessage": "擴充功能"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:… 或 sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "goose 預設會為您啟動伺服器，使用此選項以連線至外部 goose 伺服器"
+    "defaultMessage": "Atria 預設會為您啟動伺服器，使用此選項以連線至外部 Atria 伺服器"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "變更需要重新啟動 Goose 才會生效。新的聊天視窗將連線至外部伺服器。"
+    "defaultMessage": "變更需要重新啟動 Atria 才會生效。新的聊天視窗將連線至外部伺服器。"
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "密鑰"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "在 Goose 伺服器上設定的密鑰 (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "在 Atria 伺服器上設定的密鑰 (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "輸入伺服器的密鑰"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "伺服器 URL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Goose 伺服器"
+    "defaultMessage": "Atria 伺服器"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "使用外部伺服器"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "連線至在其他位置執行的 goose 伺服器（需要重新啟動應用程式）"
+    "defaultMessage": "連線至在其他位置執行的 Atria 伺服器（需要重新啟動應用程式）"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "遠端工作目錄（選用）"
@@ -1318,6 +1318,189 @@
   },
   "externalBackendSection.workingDirPlaceholder": {
     "defaultMessage": "/home/goose/workspace"
+  },
+  "generation.advanced": {
+    "defaultMessage": "進階設定"
+  },
+  "generation.agentic": {
+    "defaultMessage": "代理程式"
+  },
+  "generation.antiLoop": {
+    "defaultMessage": "防循環"
+  },
+  "generation.applied": {
+    "defaultMessage": "已套用"
+  },
+  "generation.apply": {
+    "defaultMessage": "套用"
+  },
+  "generation.balanced": {
+    "defaultMessage": "平衡"
+  },
+  "generation.busy": {
+    "defaultMessage": "生成設定已儲存，目前的生成不受影響。新設定將套用於下次請求。"
+  },
+  "generation.creative": {
+    "defaultMessage": "創意"
+  },
+  "generation.custom": {
+    "defaultMessage": "自訂"
+  },
+  "generation.default": {
+    "defaultMessage": "模型預設"
+  },
+  "generation.description": {
+    "defaultMessage": "不加入應用程式角色與額外環境資訊。僅適用於新工作階段。"
+  },
+  "generation.dry_allowed_length": {
+    "defaultMessage": "不受懲罰的重複長度。"
+  },
+  "generation.dry_base": {
+    "defaultMessage": "底數越大，對長重複序列的懲罰越強。"
+  },
+  "generation.dry_multiplier": {
+    "defaultMessage": "抑制重複序列的強度。設為零可關閉 DRY。"
+  },
+  "generation.dry_penalty_last_n": {
+    "defaultMessage": "檢查最近多少個權杖中的重複序列。"
+  },
+  "generation.duplicate": {
+    "defaultMessage": "複製"
+  },
+  "generation.exportJson": {
+    "defaultMessage": "匯出 JSON"
+  },
+  "generation.failure": {
+    "defaultMessage": "無法載入或儲存設定。"
+  },
+  "generation.frequency_penalty": {
+    "defaultMessage": "每次出現時增加懲罰。"
+  },
+  "generation.hint": {
+    "defaultMessage": "僅顯示支援的參數。留空使用模型預設值。"
+  },
+  "generation.importJson": {
+    "defaultMessage": "匯入 JSON"
+  },
+  "generation.invalid": {
+    "defaultMessage": "請檢查參數並使用不重複的名稱。"
+  },
+  "generation.label_dry_allowed_length": {
+    "defaultMessage": "DRY 允許長度"
+  },
+  "generation.label_dry_base": {
+    "defaultMessage": "DRY 底數"
+  },
+  "generation.label_dry_multiplier": {
+    "defaultMessage": "DRY 倍率"
+  },
+  "generation.label_dry_penalty_last_n": {
+    "defaultMessage": "DRY 檢查範圍"
+  },
+  "generation.label_frequency_penalty": {
+    "defaultMessage": "頻率懲罰"
+  },
+  "generation.label_max_tokens": {
+    "defaultMessage": "輸出權杖上限"
+  },
+  "generation.label_min_p": {
+    "defaultMessage": "Min P"
+  },
+  "generation.label_presence_penalty": {
+    "defaultMessage": "存在懲罰"
+  },
+  "generation.label_repeat_last_n": {
+    "defaultMessage": "重複檢查範圍"
+  },
+  "generation.label_repeat_penalty": {
+    "defaultMessage": "重複懲罰"
+  },
+  "generation.label_seed": {
+    "defaultMessage": "隨機種子"
+  },
+  "generation.label_temperature": {
+    "defaultMessage": "溫度"
+  },
+  "generation.label_top_k": {
+    "defaultMessage": "Top K"
+  },
+  "generation.label_top_p": {
+    "defaultMessage": "Top P"
+  },
+  "generation.max_tokens": {
+    "defaultMessage": "限制回答長度，不超過剩餘上下文。"
+  },
+  "generation.min_p": {
+    "defaultMessage": "相對於最高機率的門檻。"
+  },
+  "generation.name": {
+    "defaultMessage": "預設名稱"
+  },
+  "generation.native": {
+    "defaultMessage": "模型原生模式"
+  },
+  "generation.precise": {
+    "defaultMessage": "精確"
+  },
+  "generation.presence_penalty": {
+    "defaultMessage": "懲罰已出現的權杖。"
+  },
+  "generation.preset": {
+    "defaultMessage": "預設組合"
+  },
+  "generation.presets": {
+    "defaultMessage": "我的預設組合"
+  },
+  "generation.remove": {
+    "defaultMessage": "刪除"
+  },
+  "generation.repeat_last_n": {
+    "defaultMessage": "檢查最近多少個權杖是否重複。"
+  },
+  "generation.repeat_penalty": {
+    "defaultMessage": "大於 1 時減少重複。"
+  },
+  "generation.reset": {
+    "defaultMessage": "重設"
+  },
+  "generation.save": {
+    "defaultMessage": "儲存"
+  },
+  "generation.saved": {
+    "defaultMessage": "生成設定已儲存，將套用於下次請求。"
+  },
+  "generation.seed": {
+    "defaultMessage": "設定初始隨機值以便重現取樣。"
+  },
+  "generation.temperature": {
+    "defaultMessage": "值越大，隨機性越高。"
+  },
+  "generation.title": {
+    "defaultMessage": "生成設定"
+  },
+  "generation.top_k": {
+    "defaultMessage": "保留機率最高的 K 個權杖。"
+  },
+  "generation.top_p": {
+    "defaultMessage": "限制候選權杖的累積機率。"
+  },
+  "generation.unsupported": {
+    "defaultMessage": "供應商不支援"
+  },
+  "generation.update": {
+    "defaultMessage": "更新"
+  },
+  "gguf.effectiveContext": {
+    "defaultMessage": "Effective request context: {context} tokens"
+  },
+  "gguf.inferenceQueue": {
+    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
+  },
+  "gguf.lastRuntimeFailure": {
+    "defaultMessage": "Last runtime failure: {kind} {status}"
+  },
+  "gguf.slotStatus": {
+    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
   },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "無法切換至 {branch}"
@@ -1338,7 +1521,7 @@
     "defaultMessage": "開發者"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "提供有關您專案的額外內容，以改善與 Goose 的溝通"
+    "defaultMessage": "提供有關您專案的額外內容，以改善與 Atria 的溝通"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "設定專案提示 (.goosehints)"
@@ -1359,7 +1542,7 @@
     "defaultMessage": "在此處找到 .goosehints 檔案：{filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 Goose 的溝通。"
+    "defaultMessage": ".goosehints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 Atria 的溝通。"
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "請確認擴充功能頁面中已啟用 {bold} 擴充功能。使用 .goosehints 需要此擴充功能。您需要重新啟動工作階段，.goosehints 的更新才會生效。"
@@ -1386,13 +1569,13 @@
     "defaultMessage": "設定"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "設定您專案的 .goosehints 檔案，為 Goose 提供額外內容"
+    "defaultMessage": "設定您專案的 .goosehints 檔案，為 Atria 提供額外內容"
   },
   "goosehintsSection.title": {
     "defaultMessage": "專案提示 (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "詢問 goose"
+    "defaultMessage": "詢問 Atria"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "收合詳細資料"
@@ -1512,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose 圖片"
+    "defaultMessage": "Atria 圖片"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "按一下以收合"
@@ -1560,7 +1743,7 @@
     "defaultMessage": "食譜檔案"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "在將食譜檔案加入您的 goose 介面之前，請務必檢閱其內容。"
+    "defaultMessage": "在將食譜檔案加入您的 Atria 介面之前，請務必檢閱其內容。"
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "您的 YAML 或 JSON 檔案應遵循此結構。必填欄位為：title、description，以及 instructions 或 prompt 其中之一。"
@@ -1671,13 +1854,13 @@
     "defaultMessage": "應用程式快速鍵"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "這些快速鍵在 Goose 為使用中的應用程式時生效"
+    "defaultMessage": "這些快速鍵在 Atria 為使用中的應用程式時生效"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "全域快速鍵"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 Goose 並非焦點視窗"
+    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 Atria 並非焦點視窗"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "搜尋快速鍵"
@@ -1719,10 +1902,10 @@
     "defaultMessage": "尋找上一個"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "從任何位置將 Goose 視窗帶到前景"
+    "defaultMessage": "從任何位置將 Atria 視窗帶到前景"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "聚焦 Goose 視窗"
+    "defaultMessage": "聚焦 Atria 視窗"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "載入中…"
@@ -1734,7 +1917,7 @@
     "defaultMessage": "新對話"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "開啟新的 Goose 視窗"
+    "defaultMessage": "開啟新的 Atria 視窗"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "新對話視窗"
@@ -1773,7 +1956,7 @@
     "defaultMessage": "重設為預設值"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 Goose 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
+    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 Atria 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "需要重新啟動"
@@ -1803,7 +1986,7 @@
     "defaultMessage": "切換導覽"
   },
   "launcher.placeholder": {
-    "defaultMessage": "向 goose 詢問任何問題…"
+    "defaultMessage": "向 Atria 詢問任何問題…"
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "代理動作：{detail}"
@@ -1817,14 +2000,35 @@
   "liveBrowser.areaDescription": {
     "defaultMessage": "任務 / 描述"
   },
+  "liveBrowser.areaDescriptionExample": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.areaDescriptionHint": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.areaDescriptionLabel": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
   "liveBrowser.areaName": {
     "defaultMessage": "名稱"
+  },
+  "liveBrowser.attachmentHasDescription": {
+    "defaultMessage": "Has description"
+  },
+  "liveBrowser.attachmentRegionsCount": {
+    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
   },
   "liveBrowser.auto": {
     "defaultMessage": "自動"
   },
   "liveBrowser.back": {
     "defaultMessage": "返回"
+  },
+  "liveBrowser.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.cannotUndo": {
+    "defaultMessage": "This cannot be undone."
   },
   "liveBrowser.captureFailed": {
     "defaultMessage": "無法擷取區域：{error}"
@@ -1844,6 +2048,24 @@
   "liveBrowser.createdLabel": {
     "defaultMessage": "建立時間"
   },
+  "liveBrowser.defaultAreaName": {
+    "defaultMessage": "Area {number}"
+  },
+  "liveBrowser.deleteAll": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.deleteAllAreas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.deleteAllAreasConfirm": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.deleteAllAreasHistory": {
+    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
+  },
+  "liveBrowser.deleteAllAreasScope": {
+    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
+  },
   "liveBrowser.deselectAll": {
     "defaultMessage": "取消全部"
   },
@@ -1852,6 +2074,36 @@
   },
   "liveBrowser.dprLabel": {
     "defaultMessage": "DPR"
+  },
+  "liveBrowser.elementNotFound": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.emptyAreas": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.evidenceRecheck": {
+    "defaultMessage": "Recheck"
+  },
+  "liveBrowser.evidenceReselection": {
+    "defaultMessage": "Reselection"
+  },
+  "liveBrowser.evidenceSelection": {
+    "defaultMessage": "Selection"
+  },
+  "liveBrowser.findingElementOverlap": {
+    "defaultMessage": "Element overlap"
+  },
+  "liveBrowser.findingHorizontalOverflow": {
+    "defaultMessage": "Horizontal overflow"
+  },
+  "liveBrowser.findingOutdated": {
+    "defaultMessage": "No longer detected · recheck"
+  },
+  "liveBrowser.findingTextClipping": {
+    "defaultMessage": "Text clipping"
+  },
+  "liveBrowser.findingVerticalOverflow": {
+    "defaultMessage": "Vertical overflow"
   },
   "liveBrowser.fit": {
     "defaultMessage": "適應"
@@ -1862,6 +2114,9 @@
   "liveBrowser.groundFailed": {
     "defaultMessage": "無法儲存選取：{error}"
   },
+  "liveBrowser.hideRegionMarkers": {
+    "defaultMessage": "Hide region markers"
+  },
   "liveBrowser.historyLabel": {
     "defaultMessage": "歷史"
   },
@@ -1870,6 +2125,291 @@
   },
   "liveBrowser.includeInNext": {
     "defaultMessage": "包含在下一則訊息中"
+  },
+  "liveBrowser.inline.4k": {
+    "defaultMessage": "4K"
+  },
+  "liveBrowser.inline.active-task": {
+    "defaultMessage": "Active task"
+  },
+  "liveBrowser.inline.add-region": {
+    "defaultMessage": "Add region"
+  },
+  "liveBrowser.inline.agent-is-controlling-the-page": {
+    "defaultMessage": "Agent is controlling the page"
+  },
+  "liveBrowser.inline.apply-viewport": {
+    "defaultMessage": "Apply viewport"
+  },
+  "liveBrowser.inline.area": {
+    "defaultMessage": "Area"
+  },
+  "liveBrowser.inline.area-name": {
+    "defaultMessage": "Area name"
+  },
+  "liveBrowser.inline.area-status": {
+    "defaultMessage": "Area status"
+  },
+  "liveBrowser.inline.areas": {
+    "defaultMessage": "Areas"
+  },
+  "liveBrowser.inline.attach-to-message": {
+    "defaultMessage": "Attach to message"
+  },
+  "liveBrowser.inline.auto": {
+    "defaultMessage": "Auto"
+  },
+  "liveBrowser.inline.back": {
+    "defaultMessage": "Back"
+  },
+  "liveBrowser.inline.bottom-inspector": {
+    "defaultMessage": "Bottom inspector"
+  },
+  "liveBrowser.inline.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.inline.close-areas": {
+    "defaultMessage": "Close areas"
+  },
+  "liveBrowser.inline.complete-task": {
+    "defaultMessage": "Complete task"
+  },
+  "liveBrowser.inline.completion-does-not-certify-a-fix": {
+    "defaultMessage": "Completion does not certify a fix"
+  },
+  "liveBrowser.inline.connected": {
+    "defaultMessage": "Connected"
+  },
+  "liveBrowser.inline.connecting": {
+    "defaultMessage": "Connecting"
+  },
+  "liveBrowser.inline.delete-all": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.inline.delete-all-areas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.inline.delete-all-areas-2": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.inline.desktop": {
+    "defaultMessage": "Desktop"
+  },
+  "liveBrowser.inline.dispute-result": {
+    "defaultMessage": "Dispute result"
+  },
+  "liveBrowser.inline.drag-to-pan": {
+    "defaultMessage": "Drag to pan"
+  },
+  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
+    "defaultMessage": "Drag to select • Esc to cancel"
+  },
+  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.inline.evidence-history": {
+    "defaultMessage": "Evidence & history"
+  },
+  "liveBrowser.inline.expand": {
+    "defaultMessage": "Expand"
+  },
+  "liveBrowser.inline.find-area": {
+    "defaultMessage": "Find area"
+  },
+  "liveBrowser.inline.find-area-2": {
+    "defaultMessage": "Find area…"
+  },
+  "liveBrowser.inline.find-layout-candidates": {
+    "defaultMessage": "Find layout candidates"
+  },
+  "liveBrowser.inline.fit": {
+    "defaultMessage": "Fit"
+  },
+  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.inline.forward": {
+    "defaultMessage": "Forward"
+  },
+  "liveBrowser.inline.full-hd": {
+    "defaultMessage": "Full HD"
+  },
+  "liveBrowser.inline.hide-browser": {
+    "defaultMessage": "Hide browser"
+  },
+  "liveBrowser.inline.hide-region-markers": {
+    "defaultMessage": "Hide region markers"
+  },
+  "liveBrowser.inline.historical-evidence-not-current-page-state": {
+    "defaultMessage": "Historical evidence, not current page state"
+  },
+  "liveBrowser.inline.historical-selection-not-current-page": {
+    "defaultMessage": "Historical selection, not current page"
+  },
+  "liveBrowser.inline.include-current-crop": {
+    "defaultMessage": "Include current crop"
+  },
+  "liveBrowser.inline.inspector-position": {
+    "defaultMessage": "Inspector position"
+  },
+  "liveBrowser.inline.interact-with-page": {
+    "defaultMessage": "Interact with page"
+  },
+  "liveBrowser.inline.interaction-mode": {
+    "defaultMessage": "Interaction mode"
+  },
+  "liveBrowser.inline.legacy-claim-unverified": {
+    "defaultMessage": "Legacy claim • unverified"
+  },
+  "liveBrowser.inline.mobile": {
+    "defaultMessage": "Mobile"
+  },
+  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.inline.no-matching-areas": {
+    "defaultMessage": "No matching areas."
+  },
+  "liveBrowser.inline.no-potential-overflow-candidates-found": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.inline.no-project": {
+    "defaultMessage": "No project"
+  },
+  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
+    "defaultMessage": "No project bound. Choose a project in session settings."
+  },
+  "liveBrowser.inline.open-a-page-to-select": {
+    "defaultMessage": "Open a page to select"
+  },
+  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
+    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
+  },
+  "liveBrowser.inline.open-page": {
+    "defaultMessage": "Open page"
+  },
+  "liveBrowser.inline.open-saved-page": {
+    "defaultMessage": "Open saved page"
+  },
+  "liveBrowser.inline.page-address": {
+    "defaultMessage": "Page address"
+  },
+  "liveBrowser.inline.page-interaction": {
+    "defaultMessage": "Page interaction"
+  },
+  "liveBrowser.inline.page-zoom": {
+    "defaultMessage": "Page zoom"
+  },
+  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
+    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
+  },
+  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
+    "defaultMessage": "Pan preview • middle drag also works"
+  },
+  "liveBrowser.inline.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.inline.potential-findings": {
+    "defaultMessage": "Potential findings"
+  },
+  "liveBrowser.inline.potential-issue": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.inline.preview": {
+    "defaultMessage": "Preview"
+  },
+  "liveBrowser.inline.preview-scale": {
+    "defaultMessage": "Preview scale"
+  },
+  "liveBrowser.inline.problem-description-what-should-be-fixed": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
+  "liveBrowser.inline.recheck-text-fitting": {
+    "defaultMessage": "Recheck text fitting"
+  },
+  "liveBrowser.inline.reconnect": {
+    "defaultMessage": "Reconnect"
+  },
+  "liveBrowser.inline.reload": {
+    "defaultMessage": "Reload"
+  },
+  "liveBrowser.inline.remove-area": {
+    "defaultMessage": "Remove area"
+  },
+  "liveBrowser.inline.remove-region": {
+    "defaultMessage": "Remove region"
+  },
+  "liveBrowser.inline.reselect": {
+    "defaultMessage": "Reselect"
+  },
+  "liveBrowser.inline.reset-preview": {
+    "defaultMessage": "Reset preview"
+  },
+  "liveBrowser.inline.resize-areas": {
+    "defaultMessage": "Resize areas"
+  },
+  "liveBrowser.inline.resize-browser": {
+    "defaultMessage": "Resize browser"
+  },
+  "liveBrowser.inline.reveal": {
+    "defaultMessage": "Reveal"
+  },
+  "liveBrowser.inline.select-a-region-for-ai": {
+    "defaultMessage": "Select a region for AI"
+  },
+  "liveBrowser.inline.select-area": {
+    "defaultMessage": "Select area"
+  },
+  "liveBrowser.inline.show-on-page": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.inline.show-region-markers": {
+    "defaultMessage": "Show region markers"
+  },
+  "liveBrowser.inline.show-this-element-on-the-page": {
+    "defaultMessage": "Show this element on the page"
+  },
+  "liveBrowser.inline.side-inspector": {
+    "defaultMessage": "Side inspector"
+  },
+  "liveBrowser.inline.split": {
+    "defaultMessage": "Split"
+  },
+  "liveBrowser.inline.tablet": {
+    "defaultMessage": "Tablet"
+  },
+  "liveBrowser.inline.task-workflow": {
+    "defaultMessage": "Task workflow"
+  },
+  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
+    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
+  },
+  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.inline.use-as-area": {
+    "defaultMessage": "Use as area"
+  },
+  "liveBrowser.inline.view-saved-crop": {
+    "defaultMessage": "View saved crop"
+  },
+  "liveBrowser.inline.viewport": {
+    "defaultMessage": "Viewport"
+  },
+  "liveBrowser.inline.viewport-height": {
+    "defaultMessage": "Viewport height"
+  },
+  "liveBrowser.inline.viewport-preset": {
+    "defaultMessage": "Viewport preset"
+  },
+  "liveBrowser.inline.viewport-width": {
+    "defaultMessage": "Viewport width"
+  },
+  "liveBrowser.inline.your-browser-workspace": {
+    "defaultMessage": "Your browser workspace"
   },
   "liveBrowser.lastCheckLabel": {
     "defaultMessage": "最近檢查"
@@ -1898,14 +2438,26 @@
   "liveBrowser.newArea": {
     "defaultMessage": "新區域"
   },
+  "liveBrowser.noMatchingAreas": {
+    "defaultMessage": "No matching areas."
+  },
   "liveBrowser.noPage": {
     "defaultMessage": "尚未開啟頁面 — 在上方輸入 URL。"
+  },
+  "liveBrowser.noPotentialCandidates": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.noProjectBound": {
+    "defaultMessage": "No project linked to this chat"
   },
   "liveBrowser.notInElectron": {
     "defaultMessage": "Live Browser 可在桌面應用程式中使用。"
   },
   "liveBrowser.open": {
     "defaultMessage": "開啟"
+  },
+  "liveBrowser.openPageToSelect": {
+    "defaultMessage": "Open a page to select"
   },
   "liveBrowser.ownershipAgent": {
     "defaultMessage": "代理控制"
@@ -1922,8 +2474,23 @@
   "liveBrowser.pendingNote": {
     "defaultMessage": "{names} 將包含在下一則寄給代理的訊息中"
   },
+  "liveBrowser.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.potentialAreaName": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.potentialCandidateNotice": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.potentialFindings": {
+    "defaultMessage": "Potential findings"
+  },
   "liveBrowser.previewScale": {
     "defaultMessage": "預覽縮放"
+  },
+  "liveBrowser.projectLinked": {
+    "defaultMessage": "Project linked to this chat"
   },
   "liveBrowser.regionAdded": {
     "defaultMessage": "區域已儲存"
@@ -1936,6 +2503,9 @@
   },
   "liveBrowser.removeArea": {
     "defaultMessage": "移除區域"
+  },
+  "liveBrowser.removeAttachment": {
+    "defaultMessage": "Remove {name}"
   },
   "liveBrowser.removeRegion": {
     "defaultMessage": "移除選取"
@@ -1952,6 +2522,9 @@
   "liveBrowser.selectAll": {
     "defaultMessage": "全部"
   },
+  "liveBrowser.selectArea": {
+    "defaultMessage": "Select area"
+  },
   "liveBrowser.selectHint": {
     "defaultMessage": "在頁面上拖曳一個長方形以選擇區域"
   },
@@ -1961,11 +2534,44 @@
   "liveBrowser.sessionClosed": {
     "defaultMessage": "瀏覽器工作階段已關閉"
   },
+  "liveBrowser.showOnPage": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.showRegionMarkers": {
+    "defaultMessage": "Show region markers"
+  },
   "liveBrowser.staleBinding": {
     "defaultMessage": "綁定已失效 — 原始選取資料已保留"
   },
   "liveBrowser.status": {
     "defaultMessage": "狀態"
+  },
+  "liveBrowser.statusActive": {
+    "defaultMessage": "Active"
+  },
+  "liveBrowser.statusCompleted": {
+    "defaultMessage": "Completed"
+  },
+  "liveBrowser.statusConfirmed": {
+    "defaultMessage": "Confirmed"
+  },
+  "liveBrowser.statusDetected": {
+    "defaultMessage": "Detected"
+  },
+  "liveBrowser.statusDisputed": {
+    "defaultMessage": "Disputed"
+  },
+  "liveBrowser.statusFixed": {
+    "defaultMessage": "Fixed"
+  },
+  "liveBrowser.statusInProgress": {
+    "defaultMessage": "In progress"
+  },
+  "liveBrowser.statusUnresolved": {
+    "defaultMessage": "Unresolved"
+  },
+  "liveBrowser.statusVerified": {
+    "defaultMessage": "Verified"
   },
   "liveBrowser.technicalData": {
     "defaultMessage": "技術資料"
@@ -1979,11 +2585,23 @@
   "liveBrowser.urlPlaceholder": {
     "defaultMessage": "https://example.com"
   },
+  "liveBrowser.useAsArea": {
+    "defaultMessage": "Use as area"
+  },
   "liveBrowser.viewportLabel": {
     "defaultMessage": "視窗"
   },
+  "liveBrowser.visionLabel": {
+    "defaultMessage": "Vision"
+  },
+  "liveBrowser.visionOff": {
+    "defaultMessage": "Off"
+  },
   "liveBrowser.visionOffNote": {
     "defaultMessage": "視覺辨識關閉：模型接收文字上下文（DOM、幾何資訊、CSS、URL），而非圖片。"
+  },
+  "liveBrowser.visionOn": {
+    "defaultMessage": "On"
   },
   "liveBrowser.visionOnNote": {
     "defaultMessage": "視覺辨識開啟：模型將同時接收區域截圖。"
@@ -2016,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "與 Goose 進行即時語音對話"
+    "defaultMessage": "與 Atria 進行即時語音對話"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "即時語音"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose 正在壓縮對話…"
+    "defaultMessage": "Atria 正在壓縮對話…"
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose 正在處理…"
+    "defaultMessage": "Atria 正在處理…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "正在載入對話…"
@@ -2034,13 +2652,13 @@
     "defaultMessage": "正在重新啟動工作階段…"
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose 正在處理…"
+    "defaultMessage": "Atria 正在處理…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose 正在思考…"
+    "defaultMessage": "Atria 正在思考…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose 正在等待…"
+    "defaultMessage": "Atria 正在等待…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "要刪除此模型嗎？您之後可以重新下載。"
@@ -2654,8 +3272,50 @@
   "navigation.itemSkills": {
     "defaultMessage": "技能"
   },
+  "navigationPanel.cancel": {
+    "defaultMessage": "Cancel"
+  },
   "navigationPanel.chats": {
     "defaultMessage": "交談"
+  },
+  "navigationPanel.deleteBusy": {
+    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
+  },
+  "navigationPanel.deleteChatAction": {
+    "defaultMessage": "Delete chat"
+  },
+  "navigationPanel.deleteChatMessage": {
+    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
+  },
+  "navigationPanel.deleteChatSuccess": {
+    "defaultMessage": "Chat and subagent histories deleted."
+  },
+  "navigationPanel.deleteChatTitle": {
+    "defaultMessage": "Delete chat?"
+  },
+  "navigationPanel.deleteConfirm": {
+    "defaultMessage": "Delete"
+  },
+  "navigationPanel.deleteFailure": {
+    "defaultMessage": "Could not delete chat: {error}"
+  },
+  "navigationPanel.deletePartialFailure": {
+    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
+  },
+  "navigationPanel.deleteProjectAction": {
+    "defaultMessage": "Delete catalog and chats"
+  },
+  "navigationPanel.deleteProjectMessage": {
+    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
+  },
+  "navigationPanel.deleteProjectSuccess": {
+    "defaultMessage": "Deleted {count} chats and their subagent histories."
+  },
+  "navigationPanel.deleteProjectTitle": {
+    "defaultMessage": "Delete catalog and chats?"
+  },
+  "navigationPanel.deleteStale": {
+    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
   },
   "navigationPanel.loadingChats": {
     "defaultMessage": "正在載入聊天…"
@@ -2675,6 +3335,12 @@
   "navigationPanel.metaUpdated": {
     "defaultMessage": "更新時間"
   },
+  "navigationPanel.moreChatActions": {
+    "defaultMessage": "More chat actions"
+  },
+  "navigationPanel.moreProjectActions": {
+    "defaultMessage": "More catalog actions"
+  },
   "navigationPanel.noChats": {
     "defaultMessage": "沒有最近的交談"
   },
@@ -2690,6 +3356,9 @@
   "navigationPanel.statusUnread": {
     "defaultMessage": "未讀活動"
   },
+  "navigationPanel.unknownProject": {
+    "defaultMessage": "Unknown directory"
+  },
   "navigationPanel.untitledSession": {
     "defaultMessage": "未命名工作階段"
   },
@@ -2697,7 +3366,7 @@
     "defaultMessage": "伺服器可能正在啟動或暫時無法使用。"
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "無法連線到 Goose 伺服器"
+    "defaultMessage": "無法連線到 Atria 伺服器"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "重試"
@@ -2706,10 +3375,10 @@
     "defaultMessage": "您的本機 AI 代理。連線 AI 模型供應商即可開始使用。"
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "歡迎使用 goose"
+    "defaultMessage": "歡迎使用 Atria"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "一切就緒，您可以開始使用 goose 了。"
+    "defaultMessage": "一切就緒，您可以開始使用 Atria 了。"
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "已連線到 {providerName}"
@@ -2724,7 +3393,7 @@
     "defaultMessage": "本機模型已就緒"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "匿名使用資料有助於改善 goose。我們絕不會收集您的對話、程式碼或個人資料。"
+    "defaultMessage": "匿名使用資料有助於改善 Atria。我們絕不會收集您的對話、程式碼或個人資料。"
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "隱私權"
@@ -2876,36 +3545,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "將傳遞給提供者的隱藏指示，用於引導並為您的回應補充背景資訊。"
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "錯誤類型（例如「rate_limit」、「auth」－不含詳細資料）"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "擴充功能與工具使用次數（僅名稱）"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "作業系統、版本與架構"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "所使用的提供者與模型"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "工作階段指標（持續時間、互動次數、詞元用量）"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose 版本與安裝方式"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "匿名使用資料有助於我們瞭解 goose 的使用情況並找出可改善的方面。"
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "我們絕不會收集您的對話、程式碼、工具引數、錯誤訊息或任何個人資料。您隨時可以在「設定」中變更此設定。"
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "隱私權詳細資料"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "我們收集的內容："
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "所有提示已重設為預設值"
   },
@@ -2955,7 +3594,7 @@
     "defaultMessage": "無法儲存提示"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "自訂在不同情境中定義 goose 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
+    "defaultMessage": "自訂在不同情境中定義 Atria 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "提示編輯"
@@ -3057,7 +3696,7 @@
     "defaultMessage": "正在登入..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "新增此提供者的 API 金鑰以整合至 goose"
+    "defaultMessage": "新增此提供者的 API 金鑰以整合至 Atria"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "將開啟瀏覽器視窗供您完成登入。"
@@ -3105,7 +3744,7 @@
     "defaultMessage": "錯誤"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "此提供者是在 goose 之外設定的。請依照下列步驟操作："
+    "defaultMessage": "此提供者是在 Atria 之外設定的。請依照下列步驟操作："
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "返回"
@@ -3189,7 +3828,7 @@
     "defaultMessage": "正在載入提供者..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "選取一個 AI 模型提供者以開始使用 goose。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
+    "defaultMessage": "選取一個 AI 模型提供者以開始使用 Atria。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "其他提供者"
@@ -4088,6 +4727,9 @@
   "sessionIndicators.streaming": {
     "defaultMessage": "串流中"
   },
+  "sessionSettings.minimal": {
+    "defaultMessage": "最小"
+  },
   "sessions.acpBadge": {
     "defaultMessage": "ACP"
   },
@@ -4119,7 +4761,7 @@
     "defaultMessage": "聊天記錄"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "檢視並搜尋您與 Goose 過去的對話。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視並搜尋您與 Atria 過去的對話。{shortcut} 即可搜尋。"
   },
   "sessions.close": {
     "defaultMessage": "關閉"
@@ -4302,7 +4944,7 @@
     "defaultMessage": "代理程式迴圈"
   },
   "settings.appearance.description": {
-    "defaultMessage": "設定 goose 在您系統上的顯示方式"
+    "defaultMessage": "設定 Atria 在您系統上的顯示方式"
   },
   "settings.appearance.title": {
     "defaultMessage": "外觀"
@@ -4317,13 +4959,13 @@
     "defaultMessage": "費用追蹤"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "在 Dock 中顯示 goose"
+    "defaultMessage": "在 Dock 中顯示 Atria"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock 圖示"
   },
   "settings.help.description": {
-    "defaultMessage": "回報問題或申請新功能，協助我們改善 goose"
+    "defaultMessage": "回報問題或申請新功能，協助我們改善 Atria"
   },
   "settings.help.reportBug": {
     "defaultMessage": "回報錯誤"
@@ -4335,7 +4977,7 @@
     "defaultMessage": "說明與意見回饋"
   },
   "settings.language.description": {
-    "defaultMessage": "選擇 goose 的顯示語言"
+    "defaultMessage": "選擇 Atria 的顯示語言"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -4392,7 +5034,7 @@
     "defaultMessage": "中文（繁體）"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "在選單列中顯示 goose"
+    "defaultMessage": "在選單列中顯示 Atria"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "選單列圖示"
@@ -4413,7 +5055,7 @@
     "defaultMessage": "點選「通知」"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 goose"
+    "defaultMessage": "在應用程式清單中找到並選取 Atria"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "啟用通知並依需求調整設定"
@@ -4431,7 +5073,7 @@
     "defaultMessage": "前往「系統」>「通知」"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 goose"
+    "defaultMessage": "在應用程式清單中找到並選取 Atria"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "開啟通知並依需求調整設定"
@@ -4440,7 +5082,7 @@
     "defaultMessage": "開啟設定"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "當視窗在背景執行時，Goose 完成工作後發出通知"
+    "defaultMessage": "當視窗在背景執行時，Atria 完成工作後發出通知"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "工作完成通知"
@@ -4449,19 +5091,19 @@
     "defaultMessage": "通知"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "在 goose 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
+    "defaultMessage": "在 Atria 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "防止睡眠"
   },
   "settings.theme.description": {
-    "defaultMessage": "自訂 goose 的外觀與風格"
+    "defaultMessage": "自訂 Atria 的外觀與風格"
   },
   "settings.theme.title": {
     "defaultMessage": "佈景主題"
   },
   "settings.updates.description": {
-    "defaultMessage": "檢查並安裝更新，讓 goose 保持最佳運作狀態"
+    "defaultMessage": "檢查並安裝更新，讓 Atria 保持最佳運作狀態"
   },
   "settings.updates.title": {
     "defaultMessage": "更新"
@@ -4551,7 +5193,7 @@
     "defaultMessage": "搜尋技能..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "檢視可擴充 Goose 功能的已安裝技能。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視可擴充 Atria 功能的已安裝技能。{shortcut} 即可搜尋。"
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "技能"
@@ -4808,6 +5450,48 @@
   "subRecipeModal.subtitle": {
     "defaultMessage": "設定可在配方執行期間作為工具呼叫的子配方"
   },
+  "subagentMonitor.cancelled": {
+    "defaultMessage": "Cancelled"
+  },
+  "subagentMonitor.compacted": {
+    "defaultMessage": "Last compaction: {time}"
+  },
+  "subagentMonitor.compacting": {
+    "defaultMessage": "Compacting"
+  },
+  "subagentMonitor.completed": {
+    "defaultMessage": "Completed"
+  },
+  "subagentMonitor.failed": {
+    "defaultMessage": "Failed"
+  },
+  "subagentMonitor.free": {
+    "defaultMessage": "{tokens} free"
+  },
+  "subagentMonitor.logical": {
+    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
+  },
+  "subagentMonitor.main": {
+    "defaultMessage": "Main agent"
+  },
+  "subagentMonitor.numbered": {
+    "defaultMessage": "Subagent {number}"
+  },
+  "subagentMonitor.running": {
+    "defaultMessage": "Running"
+  },
+  "subagentMonitor.session": {
+    "defaultMessage": "Agent session"
+  },
+  "subagentMonitor.summary": {
+    "defaultMessage": "Subagents · {active} active"
+  },
+  "subagentMonitor.unknown": {
+    "defaultMessage": "Saved history"
+  },
+  "subagentMonitor.waiting": {
+    "defaultMessage": "Waiting"
+  },
   "subagentSessionNotice.loadLatestProgress": {
     "defaultMessage": "載入最新進度"
   },
@@ -4937,45 +5621,6 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "使用其他提供者"
   },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "您願意分享匿名使用資料以協助改善 goose 嗎？我們絕不會收集您的對話、程式碼或個人資料。"
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "協助改善 goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "瞭解詳情"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "好的，分享匿名使用資料"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "不用了，謝謝"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "設定錯誤"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "控制您的資料使用方式"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "瞭解詳情"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "無法載入遙測設定。"
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "隱私"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "分享匿名使用統計資料以協助改善 goose。"
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "匿名使用資料"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "無法更新遙測設定。"
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -5049,10 +5694,10 @@
     "defaultMessage": "允許 {toolName}？"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose 想要呼叫 {toolName}。要允許嗎？"
+    "defaultMessage": "Atria 想要呼叫 {toolName}。要允許嗎？"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Goose 會在背景下載更新，並於您下次結束或重新啟動時安裝。"
+    "defaultMessage": "Atria 會在背景下載更新，並於您下次結束或重新啟動時安裝。"
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "已透過 GOOSE_DISABLE_AUTO_DOWNLOAD 環境變數停用自動下載。"
@@ -5073,7 +5718,7 @@
     "defaultMessage": "停用自動下載更新"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "啟用後，Goose 會通知您有新版本，但不會自動下載。"
+    "defaultMessage": "啟用後，Atria 會通知您有新版本，但不會自動下載。"
   },
   "updateSection.downloadNow": {
     "defaultMessage": "立即下載"
@@ -5158,719 +5803,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "從訊息中移除圖片"
-  },
-  "liveBrowser.areaDescriptionExample": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.areaDescriptionHint": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.areaDescriptionLabel": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.attachmentHasDescription": {
-    "defaultMessage": "Has description"
-  },
-  "liveBrowser.attachmentRegionsCount": {
-    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
-  },
-  "liveBrowser.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.cannotUndo": {
-    "defaultMessage": "This cannot be undone."
-  },
-  "liveBrowser.defaultAreaName": {
-    "defaultMessage": "Area {number}"
-  },
-  "liveBrowser.deleteAll": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.deleteAllAreas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.deleteAllAreasConfirm": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.deleteAllAreasHistory": {
-    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
-  },
-  "liveBrowser.deleteAllAreasScope": {
-    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
-  },
-  "liveBrowser.elementNotFound": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.emptyAreas": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.evidenceRecheck": {
-    "defaultMessage": "Recheck"
-  },
-  "liveBrowser.evidenceReselection": {
-    "defaultMessage": "Reselection"
-  },
-  "liveBrowser.evidenceSelection": {
-    "defaultMessage": "Selection"
-  },
-  "liveBrowser.findingElementOverlap": {
-    "defaultMessage": "Element overlap"
-  },
-  "liveBrowser.findingHorizontalOverflow": {
-    "defaultMessage": "Horizontal overflow"
-  },
-  "liveBrowser.findingOutdated": {
-    "defaultMessage": "No longer detected · recheck"
-  },
-  "liveBrowser.findingTextClipping": {
-    "defaultMessage": "Text clipping"
-  },
-  "liveBrowser.findingVerticalOverflow": {
-    "defaultMessage": "Vertical overflow"
-  },
-  "liveBrowser.hideRegionMarkers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.4k": {
-    "defaultMessage": "4K"
-  },
-  "liveBrowser.inline.active-task": {
-    "defaultMessage": "Active task"
-  },
-  "liveBrowser.inline.add-region": {
-    "defaultMessage": "Add region"
-  },
-  "liveBrowser.inline.agent-is-controlling-the-page": {
-    "defaultMessage": "Agent is controlling the page"
-  },
-  "liveBrowser.inline.apply-viewport": {
-    "defaultMessage": "Apply viewport"
-  },
-  "liveBrowser.inline.area": {
-    "defaultMessage": "Area"
-  },
-  "liveBrowser.inline.area-name": {
-    "defaultMessage": "Area name"
-  },
-  "liveBrowser.inline.area-status": {
-    "defaultMessage": "Area status"
-  },
-  "liveBrowser.inline.areas": {
-    "defaultMessage": "Areas"
-  },
-  "liveBrowser.inline.attach-to-message": {
-    "defaultMessage": "Attach to message"
-  },
-  "liveBrowser.inline.auto": {
-    "defaultMessage": "Auto"
-  },
-  "liveBrowser.inline.back": {
-    "defaultMessage": "Back"
-  },
-  "liveBrowser.inline.bottom-inspector": {
-    "defaultMessage": "Bottom inspector"
-  },
-  "liveBrowser.inline.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.inline.close-areas": {
-    "defaultMessage": "Close areas"
-  },
-  "liveBrowser.inline.complete-task": {
-    "defaultMessage": "Complete task"
-  },
-  "liveBrowser.inline.completion-does-not-certify-a-fix": {
-    "defaultMessage": "Completion does not certify a fix"
-  },
-  "liveBrowser.inline.connected": {
-    "defaultMessage": "Connected"
-  },
-  "liveBrowser.inline.connecting": {
-    "defaultMessage": "Connecting"
-  },
-  "liveBrowser.inline.delete-all": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.inline.delete-all-areas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.inline.delete-all-areas-2": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.inline.desktop": {
-    "defaultMessage": "Desktop"
-  },
-  "liveBrowser.inline.dispute-result": {
-    "defaultMessage": "Dispute result"
-  },
-  "liveBrowser.inline.drag-to-pan": {
-    "defaultMessage": "Drag to pan"
-  },
-  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
-    "defaultMessage": "Drag to select • Esc to cancel"
-  },
-  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.inline.evidence-history": {
-    "defaultMessage": "Evidence & history"
-  },
-  "liveBrowser.inline.expand": {
-    "defaultMessage": "Expand"
-  },
-  "liveBrowser.inline.find-area": {
-    "defaultMessage": "Find area"
-  },
-  "liveBrowser.inline.find-area-2": {
-    "defaultMessage": "Find area…"
-  },
-  "liveBrowser.inline.find-layout-candidates": {
-    "defaultMessage": "Find layout candidates"
-  },
-  "liveBrowser.inline.fit": {
-    "defaultMessage": "Fit"
-  },
-  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.inline.forward": {
-    "defaultMessage": "Forward"
-  },
-  "liveBrowser.inline.full-hd": {
-    "defaultMessage": "Full HD"
-  },
-  "liveBrowser.inline.hide-browser": {
-    "defaultMessage": "Hide browser"
-  },
-  "liveBrowser.inline.hide-region-markers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.historical-evidence-not-current-page-state": {
-    "defaultMessage": "Historical evidence, not current page state"
-  },
-  "liveBrowser.inline.historical-selection-not-current-page": {
-    "defaultMessage": "Historical selection, not current page"
-  },
-  "liveBrowser.inline.include-current-crop": {
-    "defaultMessage": "Include current crop"
-  },
-  "liveBrowser.inline.inspector-position": {
-    "defaultMessage": "Inspector position"
-  },
-  "liveBrowser.inline.interact-with-page": {
-    "defaultMessage": "Interact with page"
-  },
-  "liveBrowser.inline.interaction-mode": {
-    "defaultMessage": "Interaction mode"
-  },
-  "liveBrowser.inline.legacy-claim-unverified": {
-    "defaultMessage": "Legacy claim • unverified"
-  },
-  "liveBrowser.inline.mobile": {
-    "defaultMessage": "Mobile"
-  },
-  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.inline.no-matching-areas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.inline.no-potential-overflow-candidates-found": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.inline.no-project": {
-    "defaultMessage": "No project"
-  },
-  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
-    "defaultMessage": "No project bound. Choose a project in session settings."
-  },
-  "liveBrowser.inline.open-a-page-to-select": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
-    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
-  },
-  "liveBrowser.inline.open-page": {
-    "defaultMessage": "Open page"
-  },
-  "liveBrowser.inline.open-saved-page": {
-    "defaultMessage": "Open saved page"
-  },
-  "liveBrowser.inline.page-address": {
-    "defaultMessage": "Page address"
-  },
-  "liveBrowser.inline.page-interaction": {
-    "defaultMessage": "Page interaction"
-  },
-  "liveBrowser.inline.page-zoom": {
-    "defaultMessage": "Page zoom"
-  },
-  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
-    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
-  },
-  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
-    "defaultMessage": "Pan preview • middle drag also works"
-  },
-  "liveBrowser.inline.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.inline.potential-findings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.inline.potential-issue": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.inline.preview": {
-    "defaultMessage": "Preview"
-  },
-  "liveBrowser.inline.preview-scale": {
-    "defaultMessage": "Preview scale"
-  },
-  "liveBrowser.inline.problem-description-what-should-be-fixed": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.inline.recheck-text-fitting": {
-    "defaultMessage": "Recheck text fitting"
-  },
-  "liveBrowser.inline.reconnect": {
-    "defaultMessage": "Reconnect"
-  },
-  "liveBrowser.inline.reload": {
-    "defaultMessage": "Reload"
-  },
-  "liveBrowser.inline.remove-area": {
-    "defaultMessage": "Remove area"
-  },
-  "liveBrowser.inline.remove-region": {
-    "defaultMessage": "Remove region"
-  },
-  "liveBrowser.inline.reselect": {
-    "defaultMessage": "Reselect"
-  },
-  "liveBrowser.inline.reset-preview": {
-    "defaultMessage": "Reset preview"
-  },
-  "liveBrowser.inline.resize-areas": {
-    "defaultMessage": "Resize areas"
-  },
-  "liveBrowser.inline.resize-browser": {
-    "defaultMessage": "Resize browser"
-  },
-  "liveBrowser.inline.reveal": {
-    "defaultMessage": "Reveal"
-  },
-  "liveBrowser.inline.select-a-region-for-ai": {
-    "defaultMessage": "Select a region for AI"
-  },
-  "liveBrowser.inline.select-area": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.inline.show-on-page": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.inline.show-region-markers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.inline.show-this-element-on-the-page": {
-    "defaultMessage": "Show this element on the page"
-  },
-  "liveBrowser.inline.side-inspector": {
-    "defaultMessage": "Side inspector"
-  },
-  "liveBrowser.inline.split": {
-    "defaultMessage": "Split"
-  },
-  "liveBrowser.inline.tablet": {
-    "defaultMessage": "Tablet"
-  },
-  "liveBrowser.inline.task-workflow": {
-    "defaultMessage": "Task workflow"
-  },
-  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
-    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
-  },
-  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.inline.use-as-area": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.inline.view-saved-crop": {
-    "defaultMessage": "View saved crop"
-  },
-  "liveBrowser.inline.viewport": {
-    "defaultMessage": "Viewport"
-  },
-  "liveBrowser.inline.viewport-height": {
-    "defaultMessage": "Viewport height"
-  },
-  "liveBrowser.inline.viewport-preset": {
-    "defaultMessage": "Viewport preset"
-  },
-  "liveBrowser.inline.viewport-width": {
-    "defaultMessage": "Viewport width"
-  },
-  "liveBrowser.inline.your-browser-workspace": {
-    "defaultMessage": "Your browser workspace"
-  },
-  "liveBrowser.noMatchingAreas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.noPotentialCandidates": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.noProjectBound": {
-    "defaultMessage": "No project linked to this chat"
-  },
-  "liveBrowser.openPageToSelect": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.potentialAreaName": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.potentialCandidateNotice": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.potentialFindings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.projectLinked": {
-    "defaultMessage": "Project linked to this chat"
-  },
-  "liveBrowser.removeAttachment": {
-    "defaultMessage": "Remove {name}"
-  },
-  "liveBrowser.selectArea": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.showOnPage": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.showRegionMarkers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.statusActive": {
-    "defaultMessage": "Active"
-  },
-  "liveBrowser.statusCompleted": {
-    "defaultMessage": "Completed"
-  },
-  "liveBrowser.statusConfirmed": {
-    "defaultMessage": "Confirmed"
-  },
-  "liveBrowser.statusDetected": {
-    "defaultMessage": "Detected"
-  },
-  "liveBrowser.statusDisputed": {
-    "defaultMessage": "Disputed"
-  },
-  "liveBrowser.statusFixed": {
-    "defaultMessage": "Fixed"
-  },
-  "liveBrowser.statusInProgress": {
-    "defaultMessage": "In progress"
-  },
-  "liveBrowser.statusUnresolved": {
-    "defaultMessage": "Unresolved"
-  },
-  "liveBrowser.statusVerified": {
-    "defaultMessage": "Verified"
-  },
-  "liveBrowser.useAsArea": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.visionLabel": {
-    "defaultMessage": "Vision"
-  },
-  "liveBrowser.visionOff": {
-    "defaultMessage": "Off"
-  },
-  "liveBrowser.visionOn": {
-    "defaultMessage": "On"
-  },
-  "gguf.effectiveContext": {
-    "defaultMessage": "Effective request context: {context} tokens"
-  },
-  "gguf.inferenceQueue": {
-    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
-  },
-  "gguf.lastRuntimeFailure": {
-    "defaultMessage": "Last runtime failure: {kind} {status}"
-  },
-  "gguf.slotStatus": {
-    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
-  },
-  "navigationPanel.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "navigationPanel.deleteBusy": {
-    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
-  },
-  "navigationPanel.deleteChatAction": {
-    "defaultMessage": "Delete chat"
-  },
-  "navigationPanel.deleteChatMessage": {
-    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
-  },
-  "navigationPanel.deleteChatSuccess": {
-    "defaultMessage": "Chat and subagent histories deleted."
-  },
-  "navigationPanel.deleteChatTitle": {
-    "defaultMessage": "Delete chat?"
-  },
-  "navigationPanel.deleteConfirm": {
-    "defaultMessage": "Delete"
-  },
-  "navigationPanel.deleteFailure": {
-    "defaultMessage": "Could not delete chat: {error}"
-  },
-  "navigationPanel.deletePartialFailure": {
-    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
-  },
-  "navigationPanel.deleteProjectAction": {
-    "defaultMessage": "Delete catalog and chats"
-  },
-  "navigationPanel.deleteProjectMessage": {
-    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
-  },
-  "navigationPanel.deleteProjectSuccess": {
-    "defaultMessage": "Deleted {count} chats and their subagent histories."
-  },
-  "navigationPanel.deleteProjectTitle": {
-    "defaultMessage": "Delete catalog and chats?"
-  },
-  "navigationPanel.deleteStale": {
-    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
-  },
-  "navigationPanel.moreChatActions": {
-    "defaultMessage": "More chat actions"
-  },
-  "navigationPanel.moreProjectActions": {
-    "defaultMessage": "More catalog actions"
-  },
-  "navigationPanel.unknownProject": {
-    "defaultMessage": "Unknown directory"
-  },
-  "subagentMonitor.cancelled": {
-    "defaultMessage": "Cancelled"
-  },
-  "subagentMonitor.compacted": {
-    "defaultMessage": "Last compaction: {time}"
-  },
-  "subagentMonitor.compacting": {
-    "defaultMessage": "Compacting"
-  },
-  "subagentMonitor.completed": {
-    "defaultMessage": "Completed"
-  },
-  "subagentMonitor.failed": {
-    "defaultMessage": "Failed"
-  },
-  "subagentMonitor.free": {
-    "defaultMessage": "{tokens} free"
-  },
-  "subagentMonitor.logical": {
-    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
-  },
-  "subagentMonitor.main": {
-    "defaultMessage": "Main agent"
-  },
-  "subagentMonitor.numbered": {
-    "defaultMessage": "Subagent {number}"
-  },
-  "subagentMonitor.running": {
-    "defaultMessage": "Running"
-  },
-  "subagentMonitor.session": {
-    "defaultMessage": "Agent session"
-  },
-  "subagentMonitor.summary": {
-    "defaultMessage": "Subagents · {active} active"
-  },
-  "subagentMonitor.unknown": {
-    "defaultMessage": "Saved history"
-  },
-  "subagentMonitor.waiting": {
-    "defaultMessage": "Waiting"
-  },
-  "sessionSettings.minimal": {
-    "defaultMessage": "最小"
-  },
-  "generation.advanced": {
-    "defaultMessage": "進階設定"
-  },
-  "generation.agentic": {
-    "defaultMessage": "代理程式"
-  },
-  "generation.antiLoop": {
-    "defaultMessage": "防循環"
-  },
-  "generation.applied": {
-    "defaultMessage": "已套用"
-  },
-  "generation.apply": {
-    "defaultMessage": "套用"
-  },
-  "generation.balanced": {
-    "defaultMessage": "平衡"
-  },
-  "generation.busy": {
-    "defaultMessage": "生成設定已儲存，目前的生成不受影響。新設定將套用於下次請求。"
-  },
-  "generation.creative": {
-    "defaultMessage": "創意"
-  },
-  "generation.custom": {
-    "defaultMessage": "自訂"
-  },
-  "generation.default": {
-    "defaultMessage": "模型預設"
-  },
-  "generation.description": {
-    "defaultMessage": "不加入應用程式角色與額外環境資訊。僅適用於新工作階段。"
-  },
-  "generation.dry_allowed_length": {
-    "defaultMessage": "不受懲罰的重複長度。"
-  },
-  "generation.dry_base": {
-    "defaultMessage": "底數越大，對長重複序列的懲罰越強。"
-  },
-  "generation.dry_multiplier": {
-    "defaultMessage": "抑制重複序列的強度。設為零可關閉 DRY。"
-  },
-  "generation.dry_penalty_last_n": {
-    "defaultMessage": "檢查最近多少個權杖中的重複序列。"
-  },
-  "generation.duplicate": {
-    "defaultMessage": "複製"
-  },
-  "generation.exportJson": {
-    "defaultMessage": "匯出 JSON"
-  },
-  "generation.failure": {
-    "defaultMessage": "無法載入或儲存設定。"
-  },
-  "generation.frequency_penalty": {
-    "defaultMessage": "每次出現時增加懲罰。"
-  },
-  "generation.hint": {
-    "defaultMessage": "僅顯示支援的參數。留空使用模型預設值。"
-  },
-  "generation.importJson": {
-    "defaultMessage": "匯入 JSON"
-  },
-  "generation.invalid": {
-    "defaultMessage": "請檢查參數並使用不重複的名稱。"
-  },
-  "generation.label_dry_allowed_length": {
-    "defaultMessage": "DRY 允許長度"
-  },
-  "generation.label_dry_base": {
-    "defaultMessage": "DRY 底數"
-  },
-  "generation.label_dry_multiplier": {
-    "defaultMessage": "DRY 倍率"
-  },
-  "generation.label_dry_penalty_last_n": {
-    "defaultMessage": "DRY 檢查範圍"
-  },
-  "generation.label_frequency_penalty": {
-    "defaultMessage": "頻率懲罰"
-  },
-  "generation.label_max_tokens": {
-    "defaultMessage": "輸出權杖上限"
-  },
-  "generation.label_min_p": {
-    "defaultMessage": "Min P"
-  },
-  "generation.label_presence_penalty": {
-    "defaultMessage": "存在懲罰"
-  },
-  "generation.label_repeat_last_n": {
-    "defaultMessage": "重複檢查範圍"
-  },
-  "generation.label_repeat_penalty": {
-    "defaultMessage": "重複懲罰"
-  },
-  "generation.label_seed": {
-    "defaultMessage": "隨機種子"
-  },
-  "generation.label_temperature": {
-    "defaultMessage": "溫度"
-  },
-  "generation.label_top_k": {
-    "defaultMessage": "Top K"
-  },
-  "generation.label_top_p": {
-    "defaultMessage": "Top P"
-  },
-  "generation.max_tokens": {
-    "defaultMessage": "限制回答長度，不超過剩餘上下文。"
-  },
-  "generation.min_p": {
-    "defaultMessage": "相對於最高機率的門檻。"
-  },
-  "generation.name": {
-    "defaultMessage": "預設名稱"
-  },
-  "generation.native": {
-    "defaultMessage": "模型原生模式"
-  },
-  "generation.precise": {
-    "defaultMessage": "精確"
-  },
-  "generation.presence_penalty": {
-    "defaultMessage": "懲罰已出現的權杖。"
-  },
-  "generation.preset": {
-    "defaultMessage": "預設組合"
-  },
-  "generation.presets": {
-    "defaultMessage": "我的預設組合"
-  },
-  "generation.remove": {
-    "defaultMessage": "刪除"
-  },
-  "generation.repeat_last_n": {
-    "defaultMessage": "檢查最近多少個權杖是否重複。"
-  },
-  "generation.repeat_penalty": {
-    "defaultMessage": "大於 1 時減少重複。"
-  },
-  "generation.reset": {
-    "defaultMessage": "重設"
-  },
-  "generation.save": {
-    "defaultMessage": "儲存"
-  },
-  "generation.saved": {
-    "defaultMessage": "生成設定已儲存，將套用於下次請求。"
-  },
-  "generation.seed": {
-    "defaultMessage": "設定初始隨機值以便重現取樣。"
-  },
-  "generation.temperature": {
-    "defaultMessage": "值越大，隨機性越高。"
-  },
-  "generation.title": {
-    "defaultMessage": "生成設定"
-  },
-  "generation.top_k": {
-    "defaultMessage": "保留機率最高的 K 個權杖。"
-  },
-  "generation.top_p": {
-    "defaultMessage": "限制候選權杖的累積機率。"
-  },
-  "generation.unsupported": {
-    "defaultMessage": "供應商不支援"
-  },
-  "generation.update": {
-    "defaultMessage": "更新"
   }
 }

@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useState } from 'react';
 import { Button } from '../../ui/button';
 import { FolderKey } from 'lucide-react';
@@ -12,7 +13,7 @@ const i18n = defineMessages({
   description: {
     id: 'goosehintsSection.description',
     defaultMessage:
-      "Configure your project's .goosehints file to provide additional context to Goose",
+      "Configure your project's .goosehints file to provide additional context to Atria",
   },
   configure: {
     id: 'goosehintsSection.configure',

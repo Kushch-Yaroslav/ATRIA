@@ -1,3 +1,4 @@
+// Modified for Atria: keep runtime configuration names out of tool descriptions.
 use crate::agents::extension::PlatformExtensionContext;
 use crate::agents::final_output_tool::FinalOutputTool;
 use crate::agents::mcp_client::{Error, McpClientTrait};
@@ -509,7 +510,7 @@ impl SummonClient {
                 "max_turns": {
                     "type": "integer",
                     "minimum": 1,
-                    "description": "Maximum turns for this delegate. Overrides recipe settings.max_turns and GOOSE_SUBAGENT_MAX_TURNS."
+                    "description": "Maximum turns for this delegate. Overrides the recipe and environment turn limits."
                 },
                 "context": {
                     "type": "string",

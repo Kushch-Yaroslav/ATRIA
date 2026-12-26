@@ -1,3 +1,5 @@
+// Modified for Atria: project artifact bridge.
+import type {Artifact, ArtifactRequest} from './artifactFiles';
 // Modified for Local AI Desktop: native browser IPC and typed visual attachment support.
 import type { StorageChoice, StorageStatus, StoragePreview, StorageProgress } from './storageTypes';
 import type { MemorySnapshot } from './memoryTelemetryTypes';
@@ -226,6 +228,8 @@ type ElectronAPI = {
   } | null>;
   getBinaryPath: (binaryName: string) => Promise<string>;
   selectRecipeFile: () => Promise<FileResponse | null>;
+  artifact: (request:ArtifactRequest)=>Promise<Artifact|undefined>;
+  onArtifactChange:(callback:(id:string)=>void)=>()=>void;
   readGoosehints: () => Promise<FileResponse>;
   writeGoosehints: (content: string) => Promise<boolean>;
   writeFile: (directory: string, content: string) => Promise<boolean>;
@@ -483,6 +487,12 @@ const electronAPI: ElectronAPI = {
   selectImportSessionFile: () => ipcRenderer.invoke('select-import-session-file'),
   getBinaryPath: (binaryName: string) => ipcRenderer.invoke('get-binary-path', binaryName),
   selectRecipeFile: () => ipcRenderer.invoke('select-recipe-file'),
+  artifact: request=>ipcRenderer.invoke('artifact',request),
+  onArtifactChange: callback=>{
+  const handler=(_event:unknown,id:string)=>callback(id);
+  ipcRenderer.on('artifact-change',handler);
+  return ()=>{ipcRenderer.removeListener('artifact-change',handler)};
+  },
   readGoosehints: () => ipcRenderer.invoke('read-goosehints'),
   writeGoosehints: (content: string) => ipcRenderer.invoke('write-goosehints', content),
   writeFile: (filePath: string, content: string) =>

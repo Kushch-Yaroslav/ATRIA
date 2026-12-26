@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 //! Decides whether a completed response should finish, continue, or retry the turn.
 
 use anyhow::{anyhow, Result};
@@ -249,11 +250,6 @@ impl Operation<Session, GooseEffect> for RetryOperation {
                     "Maximum retry attempts ({}) exceeded. Unable to complete the task successfully.",
                     retry_config.max_retries
                 ),
-            );
-            #[cfg(feature = "telemetry")]
-            crate::posthog::emit_error(
-                "retry_max_exceeded",
-                &format!("Max retries ({}) exceeded", retry_config.max_retries),
             );
             let message = emit.message(message);
             return applied([message.into()]);

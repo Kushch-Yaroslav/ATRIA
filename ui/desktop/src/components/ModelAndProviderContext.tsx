@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 // Modified for Local AI Desktop: restore profile endpoints without loading weights.
 import { synchronizeLocalProfiles } from '../acp/managedLocalProfiles';
 import React, {
@@ -56,7 +57,7 @@ const i18n = defineMessages({
   },
   modelUnloadedMsg: {
     id: 'modelAndProviderContext.modelUnloadedMsg',
-    defaultMessage: 'VRAM was released. Select a Goose Secure model to load it again.',
+    defaultMessage: 'VRAM was released. Select a secure model profile to load it again.',
   },
   modelChangeFailed: {
     id: 'modelAndProviderContext.modelChangeFailed',

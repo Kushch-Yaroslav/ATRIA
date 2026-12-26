@@ -1,7 +1,8 @@
+// Modified for Atria: accessible modal model picker.
 // Local AI Desktop: profile preference and effective owned runtime are separate.
 import { useEffect, useState } from 'react';
 import { Zap, RotateCw } from 'lucide-react';
-import { DropdownMenuItem } from '../../../ui/dropdown-menu';
+
 import type { GgufProfile, RuntimeState } from '../../../../ggufTypes';
 import { defineMessages, useIntl } from '../../../../i18n';
 const messages = defineMessages({
@@ -51,12 +52,13 @@ export default function MtpQuickControl({
   );
   return (
     <>
-      <DropdownMenuItem
+      <button
+        type="button"
         aria-label={label}
         title={label}
         disabled={saving}
         className={`p-1.5 ${active ? 'text-green-500' : saved ? 'text-purple-500' : 'text-text-secondary'}`}
-        onSelect={(e) => {
+        onClick={(e) => {
           e.preventDefault();
           setSaving(true);
           void act(() => window.electron.ggufSetMtp(profile.id!, !saved)).finally(() =>
@@ -65,13 +67,14 @@ export default function MtpQuickControl({
         }}
       >
         <Zap className="h-3.5 w-3.5" />
-      </DropdownMenuItem>
+      </button>
       {pending && (
-        <DropdownMenuItem
+        <button
+          type="button"
           aria-label={intl.formatMessage(messages.reload)}
           title={intl.formatMessage(messages.reload)}
           className="p-1.5"
-          onSelect={(e) => {
+          onClick={(e) => {
             e.preventDefault();
             if (!window.confirm(intl.formatMessage(messages.confirm))) return;
             void act(async () => {
@@ -85,7 +88,7 @@ export default function MtpQuickControl({
           }}
         >
           <RotateCw className="h-3.5 w-3.5" />
-        </DropdownMenuItem>
+        </button>
       )}
     </>
   );

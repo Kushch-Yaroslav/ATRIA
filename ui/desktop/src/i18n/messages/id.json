@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Aplikasi dari server MCP Anda dan Aplikasi yang dibuat oleh goose sendiri. Anda dapat memintanya membuat aplikasi baru melalui antarmuka obrolan dan aplikasi tersebut akan muncul di sini."
+    "defaultMessage": "Aplikasi dari server MCP Anda dan Aplikasi yang dibuat oleh Atria sendiri. Anda dapat memintanya membuat aplikasi baru melalui antarmuka obrolan dan aplikasi tersebut akan muncul di sini."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Kesalahan saat memuat aplikasi: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Memuat aplikasi..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Buka obrolan dan mintalah goose membuat aplikasi yang Anda inginkan. goose dapat membuatkannya untuk Anda dan aplikasi tersebut akan muncul di sini. Atau jika seseorang membagikan sebuah aplikasi, Anda dapat mengimpornya menggunakan tombol di atas."
+    "defaultMessage": "Buka obrolan dan mintalah Atria membuat aplikasi yang Anda inginkan. Atria dapat membuatkannya untuk Anda dan aplikasi tersebut akan muncul di sini. Atau jika seseorang membagikan sebuah aplikasi, Anda dapat mengimpornya menggunakan tombol di atas."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Tidak ada aplikasi yang tersedia"
@@ -96,7 +96,7 @@
     "defaultMessage": "Kredensial dihapus"
   },
   "authSettings.description": {
-    "defaultMessage": "Kelola kredensial penyedia yang disimpan secara lokal oleh goose."
+    "defaultMessage": "Kelola kredensial penyedia yang disimpan secara lokal oleh Atria."
   },
   "authSettings.empty": {
     "defaultMessage": "Tidak ditemukan kredensial penyedia yang tersimpan secara lokal."
@@ -183,10 +183,10 @@
     "defaultMessage": "Jalankan"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Klik di sini untuk membawa Goose kembali ke fokus."
+    "defaultMessage": "Klik di sini untuk membawa Atria kembali ke fokus."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose telah menyelesaikan tugas."
+    "defaultMessage": "Atria telah menyelesaikan tugas."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Kesalahan Dikte"
@@ -234,13 +234,13 @@
     "defaultMessage": "Menunggu gambar disimpan..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Pilih mode default yang digunakan Goose untuk sesi baru. Sesi yang sudah ada tetap menggunakan mode saat ini."
+    "defaultMessage": "Pilih mode default yang digunakan Atria untuk sesi baru. Sesi yang sudah ada tetap menggunakan mode saat ini."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Mode Default"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Pilih bagaimana Goose memformat dan menata respons-nya"
+    "defaultMessage": "Pilih bagaimana Atria memformat dan menata respons-nya"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Gaya Respons"
@@ -261,10 +261,10 @@
     "defaultMessage": "Editor Konfigurasi"
   },
   "configSettings.description": {
-    "defaultMessage": "Edit pengaturan konfigurasi goose Anda"
+    "defaultMessage": "Edit pengaturan konfigurasi Atria Anda"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Edit pengaturan konfigurasi goose Anda (pengaturan saat ini untuk {provider})"
+    "defaultMessage": "Edit pengaturan konfigurasi Atria Anda (pengaturan saat ini untuk {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Selesai"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · jendela konteks {limit} token"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} menyimpan riwayat percakapannya sendiri dan hanya menerima prompt terbaru dari goose, sehingga tidak ada permintaan yang bisa diuraikan."
+    "defaultMessage": "{provider} menyimpan riwayat percakapannya sendiri dan hanya menerima prompt terbaru dari Atria, sehingga tidak ada permintaan yang bisa diuraikan."
   },
   "contextXray.refresh": {
     "defaultMessage": "Muat ulang"
@@ -393,7 +393,7 @@
     "defaultMessage": "Giliran Maksimum"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Giliran agen maksimum sebelum Goose meminta masukan pengguna"
+    "defaultMessage": "Giliran agen maksimum sebelum Atria meminta masukan pengguna"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Data biaya tidak tersedia untuk {model} ({inputTokens} token masukan, {outputTokens} token keluaran)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Edit pengaturan {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Mulai dengan goose!"
+    "defaultMessage": "Mulai dengan Atria!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Host API"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "Permintaan informasi dibatalkan."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Goose memerlukan beberapa informasi dari Anda."
+    "defaultMessage": "Atria memerlukan beberapa informasi dari Anda."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "Permintaan ini telah kedaluwarsa. Ekstensi perlu menanyakan lagi."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "Terjadi kesalahan."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Terjadi kesalahan di Goose v{version}."
+    "defaultMessage": "Terjadi kesalahan di Atria v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Ekstensi yang diaktifkan di sini digunakan sebagai bawaan untuk obrolan baru. Anda juga dapat mengaktifkan ekstensi aktif selama obrolan."
   },
   "extensionsView.description": {
-    "defaultMessage": "Ekstensi ini menggunakan Model Context Protocol (MCP). Mereka dapat memperluas kemampuan Goose menggunakan tiga komponen utama: Prompt, Sumber Daya, dan Alat. {searchShortcut} untuk mencari."
+    "defaultMessage": "Ekstensi ini menggunakan Model Context Protocol (MCP). Mereka dapat memperluas kemampuan Atria menggunakan tiga komponen utama: Prompt, Sumber Daya, dan Alat. {searchShortcut} untuk mencari."
   },
   "extensionsView.heading": {
     "defaultMessage": "Ekstensi"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:... atau sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Secara bawaan goose menjalankan server untuk Anda, gunakan ini untuk terhubung ke server goose eksternal"
+    "defaultMessage": "Secara bawaan Atria menjalankan server untuk Anda, gunakan ini untuk terhubung ke server Atria eksternal"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Perubahan memerlukan mulai ulang Goose agar berlaku. Jendela obrolan baru akan terhubung ke server eksternal."
+    "defaultMessage": "Perubahan memerlukan mulai ulang Atria agar berlaku. Jendela obrolan baru akan terhubung ke server eksternal."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Kunci Rahasia"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Kunci rahasia yang dikonfigurasi pada server Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Kunci rahasia yang dikonfigurasi pada server Atria (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Masukkan kunci rahasia server"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "URL Server"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Server Goose"
+    "defaultMessage": "Server Atria"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "Gunakan server eksternal"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Terhubung ke server goose yang berjalan di tempat lain (memerlukan mulai ulang aplikasi)"
+    "defaultMessage": "Terhubung ke server Atria yang berjalan di tempat lain (memerlukan mulai ulang aplikasi)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Direktori kerja jarak jauh (opsional)"
@@ -1318,6 +1318,189 @@
   },
   "externalBackendSection.workingDirPlaceholder": {
     "defaultMessage": "/home/goose/workspace"
+  },
+  "generation.advanced": {
+    "defaultMessage": "Pengaturan lanjutan"
+  },
+  "generation.agentic": {
+    "defaultMessage": "Agen"
+  },
+  "generation.antiLoop": {
+    "defaultMessage": "Antipengulangan"
+  },
+  "generation.applied": {
+    "defaultMessage": "Diterapkan"
+  },
+  "generation.apply": {
+    "defaultMessage": "Terapkan"
+  },
+  "generation.balanced": {
+    "defaultMessage": "Seimbang"
+  },
+  "generation.busy": {
+    "defaultMessage": "Pengaturan disimpan. Generasi saat ini tidak berubah. Pengaturan baru berlaku untuk permintaan berikutnya."
+  },
+  "generation.creative": {
+    "defaultMessage": "Kreatif"
+  },
+  "generation.custom": {
+    "defaultMessage": "Kustom"
+  },
+  "generation.default": {
+    "defaultMessage": "Bawaan model"
+  },
+  "generation.description": {
+    "defaultMessage": "Menghilangkan persona aplikasi dan informasi lingkungan tambahan. Hanya untuk sesi baru."
+  },
+  "generation.dry_allowed_length": {
+    "defaultMessage": "Panjang pengulangan tanpa penalti."
+  },
+  "generation.dry_base": {
+    "defaultMessage": "Basis besar lebih menekan pengulangan panjang."
+  },
+  "generation.dry_multiplier": {
+    "defaultMessage": "Menekan urutan berulang. Nol mematikan DRY."
+  },
+  "generation.dry_penalty_last_n": {
+    "defaultMessage": "Token terakhir yang diperiksa untuk urutan berulang."
+  },
+  "generation.duplicate": {
+    "defaultMessage": "Duplikat"
+  },
+  "generation.exportJson": {
+    "defaultMessage": "Ekspor JSON"
+  },
+  "generation.failure": {
+    "defaultMessage": "Pengaturan tidak dapat dimuat atau disimpan."
+  },
+  "generation.frequency_penalty": {
+    "defaultMessage": "Menambah penalti tiap kemunculan."
+  },
+  "generation.hint": {
+    "defaultMessage": "Hanya parameter yang didukung ditampilkan. Kolom kosong memakai nilai bawaan model."
+  },
+  "generation.importJson": {
+    "defaultMessage": "Impor JSON"
+  },
+  "generation.invalid": {
+    "defaultMessage": "Periksa nilai dan gunakan nama unik."
+  },
+  "generation.label_dry_allowed_length": {
+    "defaultMessage": "Panjang diizinkan DRY"
+  },
+  "generation.label_dry_base": {
+    "defaultMessage": "Basis DRY"
+  },
+  "generation.label_dry_multiplier": {
+    "defaultMessage": "Pengali DRY"
+  },
+  "generation.label_dry_penalty_last_n": {
+    "defaultMessage": "Rentang DRY"
+  },
+  "generation.label_frequency_penalty": {
+    "defaultMessage": "Penalti frekuensi"
+  },
+  "generation.label_max_tokens": {
+    "defaultMessage": "Token keluaran maksimum"
+  },
+  "generation.label_min_p": {
+    "defaultMessage": "Min P"
+  },
+  "generation.label_presence_penalty": {
+    "defaultMessage": "Penalti kemunculan"
+  },
+  "generation.label_repeat_last_n": {
+    "defaultMessage": "Rentang pengulangan"
+  },
+  "generation.label_repeat_penalty": {
+    "defaultMessage": "Penalti pengulangan"
+  },
+  "generation.label_seed": {
+    "defaultMessage": "Benih"
+  },
+  "generation.label_temperature": {
+    "defaultMessage": "Suhu"
+  },
+  "generation.label_top_k": {
+    "defaultMessage": "Top K"
+  },
+  "generation.label_top_p": {
+    "defaultMessage": "Top P"
+  },
+  "generation.max_tokens": {
+    "defaultMessage": "Membatasi jawaban sesuai sisa konteks."
+  },
+  "generation.min_p": {
+    "defaultMessage": "Ambang relatif terhadap probabilitas tertinggi."
+  },
+  "generation.name": {
+    "defaultMessage": "Nama prasetel"
+  },
+  "generation.native": {
+    "defaultMessage": "Mode asli model"
+  },
+  "generation.precise": {
+    "defaultMessage": "Presisi"
+  },
+  "generation.presence_penalty": {
+    "defaultMessage": "Memberi penalti pada token yang sudah muncul."
+  },
+  "generation.preset": {
+    "defaultMessage": "Prasetel"
+  },
+  "generation.presets": {
+    "defaultMessage": "Prasetel saya"
+  },
+  "generation.remove": {
+    "defaultMessage": "Hapus"
+  },
+  "generation.repeat_last_n": {
+    "defaultMessage": "Jumlah token terakhir yang diperiksa."
+  },
+  "generation.repeat_penalty": {
+    "defaultMessage": "Nilai di atas 1 mengurangi pengulangan."
+  },
+  "generation.reset": {
+    "defaultMessage": "Atur ulang"
+  },
+  "generation.save": {
+    "defaultMessage": "Simpan"
+  },
+  "generation.saved": {
+    "defaultMessage": "Pengaturan disimpan untuk permintaan berikutnya."
+  },
+  "generation.seed": {
+    "defaultMessage": "Nilai awal untuk pengambilan sampel yang dapat diulang."
+  },
+  "generation.temperature": {
+    "defaultMessage": "Nilai tinggi meningkatkan keacakan."
+  },
+  "generation.title": {
+    "defaultMessage": "Pengaturan generasi"
+  },
+  "generation.top_k": {
+    "defaultMessage": "Memilih K token paling mungkin."
+  },
+  "generation.top_p": {
+    "defaultMessage": "Membatasi probabilitas kumulatif."
+  },
+  "generation.unsupported": {
+    "defaultMessage": "Tidak didukung penyedia"
+  },
+  "generation.update": {
+    "defaultMessage": "Perbarui"
+  },
+  "gguf.effectiveContext": {
+    "defaultMessage": "Effective request context: {context} tokens"
+  },
+  "gguf.inferenceQueue": {
+    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
+  },
+  "gguf.lastRuntimeFailure": {
+    "defaultMessage": "Last runtime failure: {kind} {status}"
+  },
+  "gguf.slotStatus": {
+    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
   },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "Gagal beralih ke {branch}"
@@ -1338,7 +1521,7 @@
     "defaultMessage": "Pengembang"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Berikan konteks tambahan tentang proyek Anda untuk meningkatkan komunikasi dengan Goose"
+    "defaultMessage": "Berikan konteks tambahan tentang proyek Anda untuk meningkatkan komunikasi dengan Atria"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Konfigurasikan Petunjuk Proyek (.goosehints)"
@@ -1359,7 +1542,7 @@
     "defaultMessage": "File .goosehints ditemukan di: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints adalah file teks yang digunakan untuk memberikan konteks tambahan tentang proyek Anda dan meningkatkan komunikasi dengan Goose."
+    "defaultMessage": ".goosehints adalah file teks yang digunakan untuk memberikan konteks tambahan tentang proyek Anda dan meningkatkan komunikasi dengan Atria."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Pastikan ekstensi {bold} diaktifkan di halaman ekstensi. Ekstensi ini diperlukan untuk menggunakan .goosehints. Anda perlu memulai ulang sesi agar pembaruan .goosehints berlaku."
@@ -1386,13 +1569,13 @@
     "defaultMessage": "Konfigurasikan"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Konfigurasikan file .goosehints proyek Anda untuk memberikan konteks tambahan ke Goose"
+    "defaultMessage": "Konfigurasikan file .goosehints proyek Anda untuk memberikan konteks tambahan ke Atria"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Petunjuk Proyek (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Tanya goose"
+    "defaultMessage": "Tanya Atria"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Ciutkan detail"
@@ -1512,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "gambar goose"
+    "defaultMessage": "gambar Atria"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Klik untuk menciutkan"
@@ -1560,7 +1743,7 @@
     "defaultMessage": "File Resep"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Pastikan Anda meninjau konten file resep sebelum menambahkannya ke antarmuka goose Anda."
+    "defaultMessage": "Pastikan Anda meninjau konten file resep sebelum menambahkannya ke antarmuka Atria Anda."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "File YAML atau JSON Anda harus mengikuti struktur ini. Bidang yang diperlukan adalah: title, description, dan salah satu dari instructions atau prompt."
@@ -1671,13 +1854,13 @@
     "defaultMessage": "Pintasan Aplikasi"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Pintasan ini berfungsi saat Goose menjadi aplikasi aktif"
+    "defaultMessage": "Pintasan ini berfungsi saat Atria menjadi aplikasi aktif"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Pintasan Global"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, bahkan saat Goose tidak difokuskan"
+    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, bahkan saat Atria tidak difokuskan"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Pintasan Pencarian"
@@ -1719,10 +1902,10 @@
     "defaultMessage": "Cari Sebelumnya"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Bawa jendela Goose ke depan dari mana saja"
+    "defaultMessage": "Bawa jendela Atria ke depan dari mana saja"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Fokuskan Jendela Goose"
+    "defaultMessage": "Fokuskan Jendela Atria"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Memuat..."
@@ -1734,7 +1917,7 @@
     "defaultMessage": "Obrolan Baru"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Buka jendela Goose baru"
+    "defaultMessage": "Buka jendela Atria baru"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Jendela Obrolan Baru"
@@ -1773,7 +1956,7 @@
     "defaultMessage": "Atur Ulang ke Default"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Obrolan Baru, Pengaturan, dll.) memerlukan memulai ulang Goose agar berlaku. Pintasan global (Fokuskan Jendela, Peluncur Cepat) berfungsi segera."
+    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Obrolan Baru, Pengaturan, dll.) memerlukan memulai ulang Atria agar berlaku. Pintasan global (Fokuskan Jendela, Peluncur Cepat) berfungsi segera."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Perlu Memulai Ulang"
@@ -1803,7 +1986,7 @@
     "defaultMessage": "Alihkan Navigasi"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Tanyakan apa saja kepada goose..."
+    "defaultMessage": "Tanyakan apa saja kepada Atria..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Aksi agen: {detail}"
@@ -1817,14 +2000,35 @@
   "liveBrowser.areaDescription": {
     "defaultMessage": "Tugas / deskripsi"
   },
+  "liveBrowser.areaDescriptionExample": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.areaDescriptionHint": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.areaDescriptionLabel": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
   "liveBrowser.areaName": {
     "defaultMessage": "Nama"
+  },
+  "liveBrowser.attachmentHasDescription": {
+    "defaultMessage": "Has description"
+  },
+  "liveBrowser.attachmentRegionsCount": {
+    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
   },
   "liveBrowser.auto": {
     "defaultMessage": "Otomatis"
   },
   "liveBrowser.back": {
     "defaultMessage": "Kembali"
+  },
+  "liveBrowser.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.cannotUndo": {
+    "defaultMessage": "This cannot be undone."
   },
   "liveBrowser.captureFailed": {
     "defaultMessage": "Gagal menangkap area: {error}"
@@ -1844,6 +2048,24 @@
   "liveBrowser.createdLabel": {
     "defaultMessage": "Dibuat"
   },
+  "liveBrowser.defaultAreaName": {
+    "defaultMessage": "Area {number}"
+  },
+  "liveBrowser.deleteAll": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.deleteAllAreas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.deleteAllAreasConfirm": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.deleteAllAreasHistory": {
+    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
+  },
+  "liveBrowser.deleteAllAreasScope": {
+    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
+  },
   "liveBrowser.deselectAll": {
     "defaultMessage": "Tidak ada"
   },
@@ -1852,6 +2074,36 @@
   },
   "liveBrowser.dprLabel": {
     "defaultMessage": "DPR"
+  },
+  "liveBrowser.elementNotFound": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.emptyAreas": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.evidenceRecheck": {
+    "defaultMessage": "Recheck"
+  },
+  "liveBrowser.evidenceReselection": {
+    "defaultMessage": "Reselection"
+  },
+  "liveBrowser.evidenceSelection": {
+    "defaultMessage": "Selection"
+  },
+  "liveBrowser.findingElementOverlap": {
+    "defaultMessage": "Element overlap"
+  },
+  "liveBrowser.findingHorizontalOverflow": {
+    "defaultMessage": "Horizontal overflow"
+  },
+  "liveBrowser.findingOutdated": {
+    "defaultMessage": "No longer detected · recheck"
+  },
+  "liveBrowser.findingTextClipping": {
+    "defaultMessage": "Text clipping"
+  },
+  "liveBrowser.findingVerticalOverflow": {
+    "defaultMessage": "Vertical overflow"
   },
   "liveBrowser.fit": {
     "defaultMessage": "Pas"
@@ -1862,6 +2114,9 @@
   "liveBrowser.groundFailed": {
     "defaultMessage": "Gagal menyimpan pemilihan: {error}"
   },
+  "liveBrowser.hideRegionMarkers": {
+    "defaultMessage": "Hide region markers"
+  },
   "liveBrowser.historyLabel": {
     "defaultMessage": "Riwayat"
   },
@@ -1870,6 +2125,291 @@
   },
   "liveBrowser.includeInNext": {
     "defaultMessage": "Sertakan di pesan berikutnya"
+  },
+  "liveBrowser.inline.4k": {
+    "defaultMessage": "4K"
+  },
+  "liveBrowser.inline.active-task": {
+    "defaultMessage": "Active task"
+  },
+  "liveBrowser.inline.add-region": {
+    "defaultMessage": "Add region"
+  },
+  "liveBrowser.inline.agent-is-controlling-the-page": {
+    "defaultMessage": "Agent is controlling the page"
+  },
+  "liveBrowser.inline.apply-viewport": {
+    "defaultMessage": "Apply viewport"
+  },
+  "liveBrowser.inline.area": {
+    "defaultMessage": "Area"
+  },
+  "liveBrowser.inline.area-name": {
+    "defaultMessage": "Area name"
+  },
+  "liveBrowser.inline.area-status": {
+    "defaultMessage": "Area status"
+  },
+  "liveBrowser.inline.areas": {
+    "defaultMessage": "Areas"
+  },
+  "liveBrowser.inline.attach-to-message": {
+    "defaultMessage": "Attach to message"
+  },
+  "liveBrowser.inline.auto": {
+    "defaultMessage": "Auto"
+  },
+  "liveBrowser.inline.back": {
+    "defaultMessage": "Back"
+  },
+  "liveBrowser.inline.bottom-inspector": {
+    "defaultMessage": "Bottom inspector"
+  },
+  "liveBrowser.inline.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.inline.close-areas": {
+    "defaultMessage": "Close areas"
+  },
+  "liveBrowser.inline.complete-task": {
+    "defaultMessage": "Complete task"
+  },
+  "liveBrowser.inline.completion-does-not-certify-a-fix": {
+    "defaultMessage": "Completion does not certify a fix"
+  },
+  "liveBrowser.inline.connected": {
+    "defaultMessage": "Connected"
+  },
+  "liveBrowser.inline.connecting": {
+    "defaultMessage": "Connecting"
+  },
+  "liveBrowser.inline.delete-all": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.inline.delete-all-areas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.inline.delete-all-areas-2": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.inline.desktop": {
+    "defaultMessage": "Desktop"
+  },
+  "liveBrowser.inline.dispute-result": {
+    "defaultMessage": "Dispute result"
+  },
+  "liveBrowser.inline.drag-to-pan": {
+    "defaultMessage": "Drag to pan"
+  },
+  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
+    "defaultMessage": "Drag to select • Esc to cancel"
+  },
+  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.inline.evidence-history": {
+    "defaultMessage": "Evidence & history"
+  },
+  "liveBrowser.inline.expand": {
+    "defaultMessage": "Expand"
+  },
+  "liveBrowser.inline.find-area": {
+    "defaultMessage": "Find area"
+  },
+  "liveBrowser.inline.find-area-2": {
+    "defaultMessage": "Find area…"
+  },
+  "liveBrowser.inline.find-layout-candidates": {
+    "defaultMessage": "Find layout candidates"
+  },
+  "liveBrowser.inline.fit": {
+    "defaultMessage": "Fit"
+  },
+  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.inline.forward": {
+    "defaultMessage": "Forward"
+  },
+  "liveBrowser.inline.full-hd": {
+    "defaultMessage": "Full HD"
+  },
+  "liveBrowser.inline.hide-browser": {
+    "defaultMessage": "Hide browser"
+  },
+  "liveBrowser.inline.hide-region-markers": {
+    "defaultMessage": "Hide region markers"
+  },
+  "liveBrowser.inline.historical-evidence-not-current-page-state": {
+    "defaultMessage": "Historical evidence, not current page state"
+  },
+  "liveBrowser.inline.historical-selection-not-current-page": {
+    "defaultMessage": "Historical selection, not current page"
+  },
+  "liveBrowser.inline.include-current-crop": {
+    "defaultMessage": "Include current crop"
+  },
+  "liveBrowser.inline.inspector-position": {
+    "defaultMessage": "Inspector position"
+  },
+  "liveBrowser.inline.interact-with-page": {
+    "defaultMessage": "Interact with page"
+  },
+  "liveBrowser.inline.interaction-mode": {
+    "defaultMessage": "Interaction mode"
+  },
+  "liveBrowser.inline.legacy-claim-unverified": {
+    "defaultMessage": "Legacy claim • unverified"
+  },
+  "liveBrowser.inline.mobile": {
+    "defaultMessage": "Mobile"
+  },
+  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.inline.no-matching-areas": {
+    "defaultMessage": "No matching areas."
+  },
+  "liveBrowser.inline.no-potential-overflow-candidates-found": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.inline.no-project": {
+    "defaultMessage": "No project"
+  },
+  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
+    "defaultMessage": "No project bound. Choose a project in session settings."
+  },
+  "liveBrowser.inline.open-a-page-to-select": {
+    "defaultMessage": "Open a page to select"
+  },
+  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
+    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
+  },
+  "liveBrowser.inline.open-page": {
+    "defaultMessage": "Open page"
+  },
+  "liveBrowser.inline.open-saved-page": {
+    "defaultMessage": "Open saved page"
+  },
+  "liveBrowser.inline.page-address": {
+    "defaultMessage": "Page address"
+  },
+  "liveBrowser.inline.page-interaction": {
+    "defaultMessage": "Page interaction"
+  },
+  "liveBrowser.inline.page-zoom": {
+    "defaultMessage": "Page zoom"
+  },
+  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
+    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
+  },
+  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
+    "defaultMessage": "Pan preview • middle drag also works"
+  },
+  "liveBrowser.inline.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.inline.potential-findings": {
+    "defaultMessage": "Potential findings"
+  },
+  "liveBrowser.inline.potential-issue": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.inline.preview": {
+    "defaultMessage": "Preview"
+  },
+  "liveBrowser.inline.preview-scale": {
+    "defaultMessage": "Preview scale"
+  },
+  "liveBrowser.inline.problem-description-what-should-be-fixed": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
+  "liveBrowser.inline.recheck-text-fitting": {
+    "defaultMessage": "Recheck text fitting"
+  },
+  "liveBrowser.inline.reconnect": {
+    "defaultMessage": "Reconnect"
+  },
+  "liveBrowser.inline.reload": {
+    "defaultMessage": "Reload"
+  },
+  "liveBrowser.inline.remove-area": {
+    "defaultMessage": "Remove area"
+  },
+  "liveBrowser.inline.remove-region": {
+    "defaultMessage": "Remove region"
+  },
+  "liveBrowser.inline.reselect": {
+    "defaultMessage": "Reselect"
+  },
+  "liveBrowser.inline.reset-preview": {
+    "defaultMessage": "Reset preview"
+  },
+  "liveBrowser.inline.resize-areas": {
+    "defaultMessage": "Resize areas"
+  },
+  "liveBrowser.inline.resize-browser": {
+    "defaultMessage": "Resize browser"
+  },
+  "liveBrowser.inline.reveal": {
+    "defaultMessage": "Reveal"
+  },
+  "liveBrowser.inline.select-a-region-for-ai": {
+    "defaultMessage": "Select a region for AI"
+  },
+  "liveBrowser.inline.select-area": {
+    "defaultMessage": "Select area"
+  },
+  "liveBrowser.inline.show-on-page": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.inline.show-region-markers": {
+    "defaultMessage": "Show region markers"
+  },
+  "liveBrowser.inline.show-this-element-on-the-page": {
+    "defaultMessage": "Show this element on the page"
+  },
+  "liveBrowser.inline.side-inspector": {
+    "defaultMessage": "Side inspector"
+  },
+  "liveBrowser.inline.split": {
+    "defaultMessage": "Split"
+  },
+  "liveBrowser.inline.tablet": {
+    "defaultMessage": "Tablet"
+  },
+  "liveBrowser.inline.task-workflow": {
+    "defaultMessage": "Task workflow"
+  },
+  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
+    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
+  },
+  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.inline.use-as-area": {
+    "defaultMessage": "Use as area"
+  },
+  "liveBrowser.inline.view-saved-crop": {
+    "defaultMessage": "View saved crop"
+  },
+  "liveBrowser.inline.viewport": {
+    "defaultMessage": "Viewport"
+  },
+  "liveBrowser.inline.viewport-height": {
+    "defaultMessage": "Viewport height"
+  },
+  "liveBrowser.inline.viewport-preset": {
+    "defaultMessage": "Viewport preset"
+  },
+  "liveBrowser.inline.viewport-width": {
+    "defaultMessage": "Viewport width"
+  },
+  "liveBrowser.inline.your-browser-workspace": {
+    "defaultMessage": "Your browser workspace"
   },
   "liveBrowser.lastCheckLabel": {
     "defaultMessage": "Pemeriksaan terakhir"
@@ -1898,14 +2438,26 @@
   "liveBrowser.newArea": {
     "defaultMessage": "Area baru"
   },
+  "liveBrowser.noMatchingAreas": {
+    "defaultMessage": "No matching areas."
+  },
   "liveBrowser.noPage": {
     "defaultMessage": "Belum ada halaman terbuka — masukkan URL di atas."
+  },
+  "liveBrowser.noPotentialCandidates": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.noProjectBound": {
+    "defaultMessage": "No project linked to this chat"
   },
   "liveBrowser.notInElectron": {
     "defaultMessage": "Live Browser tersedia di aplikasi desktop."
   },
   "liveBrowser.open": {
     "defaultMessage": "Buka"
+  },
+  "liveBrowser.openPageToSelect": {
+    "defaultMessage": "Open a page to select"
   },
   "liveBrowser.ownershipAgent": {
     "defaultMessage": "Kendali agen"
@@ -1922,8 +2474,23 @@
   "liveBrowser.pendingNote": {
     "defaultMessage": "{names} akan disertakan dalam pesan berikutnya ke agen"
   },
+  "liveBrowser.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.potentialAreaName": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.potentialCandidateNotice": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.potentialFindings": {
+    "defaultMessage": "Potential findings"
+  },
   "liveBrowser.previewScale": {
     "defaultMessage": "Skala pratinjau"
+  },
+  "liveBrowser.projectLinked": {
+    "defaultMessage": "Project linked to this chat"
   },
   "liveBrowser.regionAdded": {
     "defaultMessage": "Area disimpan"
@@ -1936,6 +2503,9 @@
   },
   "liveBrowser.removeArea": {
     "defaultMessage": "Hapus area"
+  },
+  "liveBrowser.removeAttachment": {
+    "defaultMessage": "Remove {name}"
   },
   "liveBrowser.removeRegion": {
     "defaultMessage": "Hapus pemilihan"
@@ -1952,6 +2522,9 @@
   "liveBrowser.selectAll": {
     "defaultMessage": "Semua"
   },
+  "liveBrowser.selectArea": {
+    "defaultMessage": "Select area"
+  },
   "liveBrowser.selectHint": {
     "defaultMessage": "Tarik persegi panjang di atas halaman untuk memilih area"
   },
@@ -1961,11 +2534,44 @@
   "liveBrowser.sessionClosed": {
     "defaultMessage": "Sesi peramban ditutup"
   },
+  "liveBrowser.showOnPage": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.showRegionMarkers": {
+    "defaultMessage": "Show region markers"
+  },
   "liveBrowser.staleBinding": {
     "defaultMessage": "Pengikatan kedaluwarsa — data pemilihan asli disimpan"
   },
   "liveBrowser.status": {
     "defaultMessage": "Status"
+  },
+  "liveBrowser.statusActive": {
+    "defaultMessage": "Active"
+  },
+  "liveBrowser.statusCompleted": {
+    "defaultMessage": "Completed"
+  },
+  "liveBrowser.statusConfirmed": {
+    "defaultMessage": "Confirmed"
+  },
+  "liveBrowser.statusDetected": {
+    "defaultMessage": "Detected"
+  },
+  "liveBrowser.statusDisputed": {
+    "defaultMessage": "Disputed"
+  },
+  "liveBrowser.statusFixed": {
+    "defaultMessage": "Fixed"
+  },
+  "liveBrowser.statusInProgress": {
+    "defaultMessage": "In progress"
+  },
+  "liveBrowser.statusUnresolved": {
+    "defaultMessage": "Unresolved"
+  },
+  "liveBrowser.statusVerified": {
+    "defaultMessage": "Verified"
   },
   "liveBrowser.technicalData": {
     "defaultMessage": "Data teknis"
@@ -1979,11 +2585,23 @@
   "liveBrowser.urlPlaceholder": {
     "defaultMessage": "https://example.com"
   },
+  "liveBrowser.useAsArea": {
+    "defaultMessage": "Use as area"
+  },
   "liveBrowser.viewportLabel": {
     "defaultMessage": "Viewport"
   },
+  "liveBrowser.visionLabel": {
+    "defaultMessage": "Vision"
+  },
+  "liveBrowser.visionOff": {
+    "defaultMessage": "Off"
+  },
   "liveBrowser.visionOffNote": {
     "defaultMessage": "Vision nonaktif: model menerima konteks teks (DOM, geometri, CSS, URL), bukan gambar."
+  },
+  "liveBrowser.visionOn": {
+    "defaultMessage": "On"
   },
   "liveBrowser.visionOnNote": {
     "defaultMessage": "Vision aktif: model juga menerima tangkapan area."
@@ -2016,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Lakukan percakapan suara real-time dengan Goose"
+    "defaultMessage": "Lakukan percakapan suara real-time dengan Atria"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Suara langsung"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose sedang meringkas percakapan..."
+    "defaultMessage": "Atria sedang meringkas percakapan..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose sedang mengerjakannya…"
+    "defaultMessage": "Atria sedang mengerjakannya…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "memuat percakapan..."
@@ -2034,13 +2652,13 @@
     "defaultMessage": "memulai ulang sesi..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose sedang mengerjakannya…"
+    "defaultMessage": "Atria sedang mengerjakannya…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose sedang berpikir…"
+    "defaultMessage": "Atria sedang berpikir…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose sedang menunggu…"
+    "defaultMessage": "Atria sedang menunggu…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Hapus model ini? Anda dapat mengunduhnya kembali nanti."
@@ -2654,8 +3272,50 @@
   "navigation.itemSkills": {
     "defaultMessage": "Keterampilan"
   },
+  "navigationPanel.cancel": {
+    "defaultMessage": "Cancel"
+  },
   "navigationPanel.chats": {
     "defaultMessage": "Obrolan"
+  },
+  "navigationPanel.deleteBusy": {
+    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
+  },
+  "navigationPanel.deleteChatAction": {
+    "defaultMessage": "Delete chat"
+  },
+  "navigationPanel.deleteChatMessage": {
+    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
+  },
+  "navigationPanel.deleteChatSuccess": {
+    "defaultMessage": "Chat and subagent histories deleted."
+  },
+  "navigationPanel.deleteChatTitle": {
+    "defaultMessage": "Delete chat?"
+  },
+  "navigationPanel.deleteConfirm": {
+    "defaultMessage": "Delete"
+  },
+  "navigationPanel.deleteFailure": {
+    "defaultMessage": "Could not delete chat: {error}"
+  },
+  "navigationPanel.deletePartialFailure": {
+    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
+  },
+  "navigationPanel.deleteProjectAction": {
+    "defaultMessage": "Delete catalog and chats"
+  },
+  "navigationPanel.deleteProjectMessage": {
+    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
+  },
+  "navigationPanel.deleteProjectSuccess": {
+    "defaultMessage": "Deleted {count} chats and their subagent histories."
+  },
+  "navigationPanel.deleteProjectTitle": {
+    "defaultMessage": "Delete catalog and chats?"
+  },
+  "navigationPanel.deleteStale": {
+    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
   },
   "navigationPanel.loadingChats": {
     "defaultMessage": "Memuat obrolan…"
@@ -2675,6 +3335,12 @@
   "navigationPanel.metaUpdated": {
     "defaultMessage": "Diperbarui"
   },
+  "navigationPanel.moreChatActions": {
+    "defaultMessage": "More chat actions"
+  },
+  "navigationPanel.moreProjectActions": {
+    "defaultMessage": "More catalog actions"
+  },
   "navigationPanel.noChats": {
     "defaultMessage": "Tidak ada obrolan terbaru"
   },
@@ -2690,6 +3356,9 @@
   "navigationPanel.statusUnread": {
     "defaultMessage": "Aktivitas belum dibaca"
   },
+  "navigationPanel.unknownProject": {
+    "defaultMessage": "Unknown directory"
+  },
   "navigationPanel.untitledSession": {
     "defaultMessage": "Sesi tanpa judul"
   },
@@ -2697,7 +3366,7 @@
     "defaultMessage": "Server mungkin sedang dimulai atau tidak tersedia untuk sementara."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Tidak dapat terhubung ke server Goose"
+    "defaultMessage": "Tidak dapat terhubung ke server Atria"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Coba Lagi"
@@ -2706,10 +3375,10 @@
     "defaultMessage": "Agen AI lokal Anda. Hubungkan penyedia model AI untuk memulai."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Selamat datang di goose"
+    "defaultMessage": "Selamat datang di Atria"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Anda siap untuk mulai menggunakan goose."
+    "defaultMessage": "Anda siap untuk mulai menggunakan Atria."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Terhubung ke {providerName}"
@@ -2724,7 +3393,7 @@
     "defaultMessage": "Model lokal siap"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Data penggunaan anonim membantu meningkatkan goose. Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
+    "defaultMessage": "Data penggunaan anonim membantu meningkatkan Atria. Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "Privasi"
@@ -2876,36 +3545,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Instruksi tersembunyi yang akan diteruskan ke penyedia untuk membantu mengarahkan dan menambahkan konteks ke respons Anda."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Jenis kesalahan (mis., \"rate_limit\", \"auth\" - tanpa detail)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Jumlah penggunaan ekstensi dan alat (hanya nama)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Sistem operasi, versi, dan arsitektur"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Penyedia dan model yang digunakan"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Metrik sesi (durasi, jumlah interaksi, penggunaan token)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Versi goose dan metode instalasi"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Data penggunaan anonim membantu kami memahami cara goose digunakan dan mengidentifikasi area yang dapat ditingkatkan."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Kami tidak pernah mengumpulkan percakapan, kode, argumen alat, pesan kesalahan, atau data pribadi Anda. Anda dapat mengubah pengaturan ini kapan saja di Pengaturan."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Detail privasi"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Apa yang kami kumpulkan:"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Semua prompt disetel ulang ke default"
   },
@@ -2955,7 +3594,7 @@
     "defaultMessage": "Gagal menyimpan prompt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Sesuaikan prompt yang menentukan perilaku goose dalam berbagai konteks. Prompt ini menggunakan sintaks templat Jinja2. Berhati-hatilah saat memodifikasi variabel templat, karena perubahan yang salah dapat merusak fungsionalitas. Mohon bagikan setiap peningkatan dengan komunitas."
+    "defaultMessage": "Sesuaikan prompt yang menentukan perilaku Atria dalam berbagai konteks. Prompt ini menggunakan sintaks templat Jinja2. Berhati-hatilah saat memodifikasi variabel templat, karena perubahan yang salah dapat merusak fungsionalitas. Mohon bagikan setiap peningkatan dengan komunitas."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Pengeditan Prompt"
@@ -3057,7 +3696,7 @@
     "defaultMessage": "Sedang masuk..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Tambahkan kunci API Anda untuk penyedia ini agar terintegrasi ke dalam goose"
+    "defaultMessage": "Tambahkan kunci API Anda untuk penyedia ini agar terintegrasi ke dalam Atria"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Jendela browser akan terbuka agar Anda dapat menyelesaikan proses masuk."
@@ -3105,7 +3744,7 @@
     "defaultMessage": "Kesalahan"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Penyedia ini dikonfigurasi di luar goose. Ikuti langkah-langkah berikut:"
+    "defaultMessage": "Penyedia ini dikonfigurasi di luar Atria. Ikuti langkah-langkah berikut:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Kembali"
@@ -3189,7 +3828,7 @@
     "defaultMessage": "Memuat penyedia..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Pilih penyedia model AI untuk memulai dengan goose. Anda perlu menggunakan kunci API yang dihasilkan oleh setiap penyedia yang akan dienkripsi dan disimpan secara lokal. Anda dapat mengubah penyedia kapan saja di pengaturan."
+    "defaultMessage": "Pilih penyedia model AI untuk memulai dengan Atria. Anda perlu menggunakan kunci API yang dihasilkan oleh setiap penyedia yang akan dienkripsi dan disimpan secara lokal. Anda dapat mengubah penyedia kapan saja di pengaturan."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Penyedia lain"
@@ -4088,6 +4727,9 @@
   "sessionIndicators.streaming": {
     "defaultMessage": "Streaming"
   },
+  "sessionSettings.minimal": {
+    "defaultMessage": "Minimal"
+  },
   "sessions.acpBadge": {
     "defaultMessage": "ACP"
   },
@@ -4119,7 +4761,7 @@
     "defaultMessage": "Riwayat obrolan"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Lihat dan cari percakapan Anda sebelumnya dengan Goose. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat dan cari percakapan Anda sebelumnya dengan Atria. {shortcut} untuk mencari."
   },
   "sessions.close": {
     "defaultMessage": "Tutup"
@@ -4302,7 +4944,7 @@
     "defaultMessage": "Loop agen"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Konfigurasikan tampilan goose di sistem Anda"
+    "defaultMessage": "Konfigurasikan tampilan Atria di sistem Anda"
   },
   "settings.appearance.title": {
     "defaultMessage": "Tampilan"
@@ -4317,13 +4959,13 @@
     "defaultMessage": "Pelacakan Biaya"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Tampilkan goose di dock"
+    "defaultMessage": "Tampilkan Atria di dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Ikon dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Bantu kami meningkatkan goose dengan melaporkan masalah atau meminta fitur baru"
+    "defaultMessage": "Bantu kami meningkatkan Atria dengan melaporkan masalah atau meminta fitur baru"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Laporkan Bug"
@@ -4335,7 +4977,7 @@
     "defaultMessage": "Bantuan & masukan"
   },
   "settings.language.description": {
-    "defaultMessage": "Pilih bahasa tampilan untuk goose"
+    "defaultMessage": "Pilih bahasa tampilan untuk Atria"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -4392,7 +5034,7 @@
     "defaultMessage": "Bahasa Tionghoa (Tradisional)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Tampilkan goose di bilah menu"
+    "defaultMessage": "Tampilkan Atria di bilah menu"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Ikon bilah menu"
@@ -4413,7 +5055,7 @@
     "defaultMessage": "Klik Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Temukan dan pilih goose di daftar aplikasi"
+    "defaultMessage": "Temukan dan pilih Atria di daftar aplikasi"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Aktifkan notifikasi dan sesuaikan pengaturan sesuai keinginan"
@@ -4431,7 +5073,7 @@
     "defaultMessage": "Buka System > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Temukan dan pilih goose di daftar aplikasi"
+    "defaultMessage": "Temukan dan pilih Atria di daftar aplikasi"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Aktifkan notifikasi dan sesuaikan pengaturan sesuai keinginan"
@@ -4440,7 +5082,7 @@
     "defaultMessage": "Buka Pengaturan"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Beri tahu saat Goose menyelesaikan tugas selagi jendela berada di latar belakang"
+    "defaultMessage": "Beri tahu saat Atria menyelesaikan tugas selagi jendela berada di latar belakang"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Notifikasi penyelesaian tugas"
@@ -4449,19 +5091,19 @@
     "defaultMessage": "Notifikasi"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Jaga komputer Anda tetap menyala saat goose menjalankan tugas (layar tetap dapat terkunci)"
+    "defaultMessage": "Jaga komputer Anda tetap menyala saat Atria menjalankan tugas (layar tetap dapat terkunci)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Cegah Tidur"
   },
   "settings.theme.description": {
-    "defaultMessage": "Sesuaikan tampilan dan nuansa goose"
+    "defaultMessage": "Sesuaikan tampilan dan nuansa Atria"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
   },
   "settings.updates.description": {
-    "defaultMessage": "Periksa dan instal pembaruan agar goose berjalan optimal"
+    "defaultMessage": "Periksa dan instal pembaruan agar Atria berjalan optimal"
   },
   "settings.updates.title": {
     "defaultMessage": "Pembaruan"
@@ -4551,7 +5193,7 @@
     "defaultMessage": "Cari keterampilan..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Lihat keterampilan terpasang yang memperluas kemampuan Goose. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat keterampilan terpasang yang memperluas kemampuan Atria. {shortcut} untuk mencari."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Keterampilan"
@@ -4808,6 +5450,48 @@
   "subRecipeModal.subtitle": {
     "defaultMessage": "Konfigurasikan subresep yang dapat dipanggil sebagai alat selama eksekusi resep"
   },
+  "subagentMonitor.cancelled": {
+    "defaultMessage": "Cancelled"
+  },
+  "subagentMonitor.compacted": {
+    "defaultMessage": "Last compaction: {time}"
+  },
+  "subagentMonitor.compacting": {
+    "defaultMessage": "Compacting"
+  },
+  "subagentMonitor.completed": {
+    "defaultMessage": "Completed"
+  },
+  "subagentMonitor.failed": {
+    "defaultMessage": "Failed"
+  },
+  "subagentMonitor.free": {
+    "defaultMessage": "{tokens} free"
+  },
+  "subagentMonitor.logical": {
+    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
+  },
+  "subagentMonitor.main": {
+    "defaultMessage": "Main agent"
+  },
+  "subagentMonitor.numbered": {
+    "defaultMessage": "Subagent {number}"
+  },
+  "subagentMonitor.running": {
+    "defaultMessage": "Running"
+  },
+  "subagentMonitor.session": {
+    "defaultMessage": "Agent session"
+  },
+  "subagentMonitor.summary": {
+    "defaultMessage": "Subagents · {active} active"
+  },
+  "subagentMonitor.unknown": {
+    "defaultMessage": "Saved history"
+  },
+  "subagentMonitor.waiting": {
+    "defaultMessage": "Waiting"
+  },
   "subagentSessionNotice.loadLatestProgress": {
     "defaultMessage": "Muat progres terbaru"
   },
@@ -4937,45 +5621,6 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Gunakan penyedia lain"
   },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Apakah Anda ingin membagikan data penggunaan anonim untuk membantu meningkatkan goose? Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Bantu tingkatkan goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Pelajari lebih lanjut"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Ya, bagikan data penggunaan anonim"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Tidak, terima kasih"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Kesalahan Konfigurasi"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Kontrol bagaimana data Anda digunakan"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Pelajari lebih lanjut"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Gagal memuat pengaturan telemetri."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Privasi"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Bantu tingkatkan goose dengan membagikan statistik penggunaan anonim."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Data penggunaan anonim"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Gagal memperbarui pengaturan telemetri."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -5049,10 +5694,10 @@
     "defaultMessage": "Izinkan {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose ingin memanggil {toolName}. Izinkan?"
+    "defaultMessage": "Atria ingin memanggil {toolName}. Izinkan?"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Goose akan mengunduh pembaruan di latar belakang dan menginstalnya saat Anda keluar atau memulai ulang berikutnya."
+    "defaultMessage": "Atria akan mengunduh pembaruan di latar belakang dan menginstalnya saat Anda keluar atau memulai ulang berikutnya."
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "Pengunduhan otomatis dinonaktifkan melalui variabel lingkungan GOOSE_DISABLE_AUTO_DOWNLOAD."
@@ -5073,7 +5718,7 @@
     "defaultMessage": "Nonaktifkan pengunduhan pembaruan otomatis"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Saat diaktifkan, Goose akan memberi tahu Anda tentang versi baru tetapi tidak akan mengunduhnya secara otomatis."
+    "defaultMessage": "Saat diaktifkan, Atria akan memberi tahu Anda tentang versi baru tetapi tidak akan mengunduhnya secara otomatis."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Unduh Sekarang"
@@ -5158,719 +5803,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Hapus gambar dari pesan"
-  },
-  "liveBrowser.areaDescriptionExample": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.areaDescriptionHint": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.areaDescriptionLabel": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.attachmentHasDescription": {
-    "defaultMessage": "Has description"
-  },
-  "liveBrowser.attachmentRegionsCount": {
-    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
-  },
-  "liveBrowser.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.cannotUndo": {
-    "defaultMessage": "This cannot be undone."
-  },
-  "liveBrowser.defaultAreaName": {
-    "defaultMessage": "Area {number}"
-  },
-  "liveBrowser.deleteAll": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.deleteAllAreas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.deleteAllAreasConfirm": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.deleteAllAreasHistory": {
-    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
-  },
-  "liveBrowser.deleteAllAreasScope": {
-    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
-  },
-  "liveBrowser.elementNotFound": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.emptyAreas": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.evidenceRecheck": {
-    "defaultMessage": "Recheck"
-  },
-  "liveBrowser.evidenceReselection": {
-    "defaultMessage": "Reselection"
-  },
-  "liveBrowser.evidenceSelection": {
-    "defaultMessage": "Selection"
-  },
-  "liveBrowser.findingElementOverlap": {
-    "defaultMessage": "Element overlap"
-  },
-  "liveBrowser.findingHorizontalOverflow": {
-    "defaultMessage": "Horizontal overflow"
-  },
-  "liveBrowser.findingOutdated": {
-    "defaultMessage": "No longer detected · recheck"
-  },
-  "liveBrowser.findingTextClipping": {
-    "defaultMessage": "Text clipping"
-  },
-  "liveBrowser.findingVerticalOverflow": {
-    "defaultMessage": "Vertical overflow"
-  },
-  "liveBrowser.hideRegionMarkers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.4k": {
-    "defaultMessage": "4K"
-  },
-  "liveBrowser.inline.active-task": {
-    "defaultMessage": "Active task"
-  },
-  "liveBrowser.inline.add-region": {
-    "defaultMessage": "Add region"
-  },
-  "liveBrowser.inline.agent-is-controlling-the-page": {
-    "defaultMessage": "Agent is controlling the page"
-  },
-  "liveBrowser.inline.apply-viewport": {
-    "defaultMessage": "Apply viewport"
-  },
-  "liveBrowser.inline.area": {
-    "defaultMessage": "Area"
-  },
-  "liveBrowser.inline.area-name": {
-    "defaultMessage": "Area name"
-  },
-  "liveBrowser.inline.area-status": {
-    "defaultMessage": "Area status"
-  },
-  "liveBrowser.inline.areas": {
-    "defaultMessage": "Areas"
-  },
-  "liveBrowser.inline.attach-to-message": {
-    "defaultMessage": "Attach to message"
-  },
-  "liveBrowser.inline.auto": {
-    "defaultMessage": "Auto"
-  },
-  "liveBrowser.inline.back": {
-    "defaultMessage": "Back"
-  },
-  "liveBrowser.inline.bottom-inspector": {
-    "defaultMessage": "Bottom inspector"
-  },
-  "liveBrowser.inline.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.inline.close-areas": {
-    "defaultMessage": "Close areas"
-  },
-  "liveBrowser.inline.complete-task": {
-    "defaultMessage": "Complete task"
-  },
-  "liveBrowser.inline.completion-does-not-certify-a-fix": {
-    "defaultMessage": "Completion does not certify a fix"
-  },
-  "liveBrowser.inline.connected": {
-    "defaultMessage": "Connected"
-  },
-  "liveBrowser.inline.connecting": {
-    "defaultMessage": "Connecting"
-  },
-  "liveBrowser.inline.delete-all": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.inline.delete-all-areas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.inline.delete-all-areas-2": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.inline.desktop": {
-    "defaultMessage": "Desktop"
-  },
-  "liveBrowser.inline.dispute-result": {
-    "defaultMessage": "Dispute result"
-  },
-  "liveBrowser.inline.drag-to-pan": {
-    "defaultMessage": "Drag to pan"
-  },
-  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
-    "defaultMessage": "Drag to select • Esc to cancel"
-  },
-  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.inline.evidence-history": {
-    "defaultMessage": "Evidence & history"
-  },
-  "liveBrowser.inline.expand": {
-    "defaultMessage": "Expand"
-  },
-  "liveBrowser.inline.find-area": {
-    "defaultMessage": "Find area"
-  },
-  "liveBrowser.inline.find-area-2": {
-    "defaultMessage": "Find area…"
-  },
-  "liveBrowser.inline.find-layout-candidates": {
-    "defaultMessage": "Find layout candidates"
-  },
-  "liveBrowser.inline.fit": {
-    "defaultMessage": "Fit"
-  },
-  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.inline.forward": {
-    "defaultMessage": "Forward"
-  },
-  "liveBrowser.inline.full-hd": {
-    "defaultMessage": "Full HD"
-  },
-  "liveBrowser.inline.hide-browser": {
-    "defaultMessage": "Hide browser"
-  },
-  "liveBrowser.inline.hide-region-markers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.historical-evidence-not-current-page-state": {
-    "defaultMessage": "Historical evidence, not current page state"
-  },
-  "liveBrowser.inline.historical-selection-not-current-page": {
-    "defaultMessage": "Historical selection, not current page"
-  },
-  "liveBrowser.inline.include-current-crop": {
-    "defaultMessage": "Include current crop"
-  },
-  "liveBrowser.inline.inspector-position": {
-    "defaultMessage": "Inspector position"
-  },
-  "liveBrowser.inline.interact-with-page": {
-    "defaultMessage": "Interact with page"
-  },
-  "liveBrowser.inline.interaction-mode": {
-    "defaultMessage": "Interaction mode"
-  },
-  "liveBrowser.inline.legacy-claim-unverified": {
-    "defaultMessage": "Legacy claim • unverified"
-  },
-  "liveBrowser.inline.mobile": {
-    "defaultMessage": "Mobile"
-  },
-  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.inline.no-matching-areas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.inline.no-potential-overflow-candidates-found": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.inline.no-project": {
-    "defaultMessage": "No project"
-  },
-  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
-    "defaultMessage": "No project bound. Choose a project in session settings."
-  },
-  "liveBrowser.inline.open-a-page-to-select": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
-    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
-  },
-  "liveBrowser.inline.open-page": {
-    "defaultMessage": "Open page"
-  },
-  "liveBrowser.inline.open-saved-page": {
-    "defaultMessage": "Open saved page"
-  },
-  "liveBrowser.inline.page-address": {
-    "defaultMessage": "Page address"
-  },
-  "liveBrowser.inline.page-interaction": {
-    "defaultMessage": "Page interaction"
-  },
-  "liveBrowser.inline.page-zoom": {
-    "defaultMessage": "Page zoom"
-  },
-  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
-    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
-  },
-  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
-    "defaultMessage": "Pan preview • middle drag also works"
-  },
-  "liveBrowser.inline.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.inline.potential-findings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.inline.potential-issue": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.inline.preview": {
-    "defaultMessage": "Preview"
-  },
-  "liveBrowser.inline.preview-scale": {
-    "defaultMessage": "Preview scale"
-  },
-  "liveBrowser.inline.problem-description-what-should-be-fixed": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.inline.recheck-text-fitting": {
-    "defaultMessage": "Recheck text fitting"
-  },
-  "liveBrowser.inline.reconnect": {
-    "defaultMessage": "Reconnect"
-  },
-  "liveBrowser.inline.reload": {
-    "defaultMessage": "Reload"
-  },
-  "liveBrowser.inline.remove-area": {
-    "defaultMessage": "Remove area"
-  },
-  "liveBrowser.inline.remove-region": {
-    "defaultMessage": "Remove region"
-  },
-  "liveBrowser.inline.reselect": {
-    "defaultMessage": "Reselect"
-  },
-  "liveBrowser.inline.reset-preview": {
-    "defaultMessage": "Reset preview"
-  },
-  "liveBrowser.inline.resize-areas": {
-    "defaultMessage": "Resize areas"
-  },
-  "liveBrowser.inline.resize-browser": {
-    "defaultMessage": "Resize browser"
-  },
-  "liveBrowser.inline.reveal": {
-    "defaultMessage": "Reveal"
-  },
-  "liveBrowser.inline.select-a-region-for-ai": {
-    "defaultMessage": "Select a region for AI"
-  },
-  "liveBrowser.inline.select-area": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.inline.show-on-page": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.inline.show-region-markers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.inline.show-this-element-on-the-page": {
-    "defaultMessage": "Show this element on the page"
-  },
-  "liveBrowser.inline.side-inspector": {
-    "defaultMessage": "Side inspector"
-  },
-  "liveBrowser.inline.split": {
-    "defaultMessage": "Split"
-  },
-  "liveBrowser.inline.tablet": {
-    "defaultMessage": "Tablet"
-  },
-  "liveBrowser.inline.task-workflow": {
-    "defaultMessage": "Task workflow"
-  },
-  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
-    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
-  },
-  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.inline.use-as-area": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.inline.view-saved-crop": {
-    "defaultMessage": "View saved crop"
-  },
-  "liveBrowser.inline.viewport": {
-    "defaultMessage": "Viewport"
-  },
-  "liveBrowser.inline.viewport-height": {
-    "defaultMessage": "Viewport height"
-  },
-  "liveBrowser.inline.viewport-preset": {
-    "defaultMessage": "Viewport preset"
-  },
-  "liveBrowser.inline.viewport-width": {
-    "defaultMessage": "Viewport width"
-  },
-  "liveBrowser.inline.your-browser-workspace": {
-    "defaultMessage": "Your browser workspace"
-  },
-  "liveBrowser.noMatchingAreas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.noPotentialCandidates": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.noProjectBound": {
-    "defaultMessage": "No project linked to this chat"
-  },
-  "liveBrowser.openPageToSelect": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.potentialAreaName": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.potentialCandidateNotice": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.potentialFindings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.projectLinked": {
-    "defaultMessage": "Project linked to this chat"
-  },
-  "liveBrowser.removeAttachment": {
-    "defaultMessage": "Remove {name}"
-  },
-  "liveBrowser.selectArea": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.showOnPage": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.showRegionMarkers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.statusActive": {
-    "defaultMessage": "Active"
-  },
-  "liveBrowser.statusCompleted": {
-    "defaultMessage": "Completed"
-  },
-  "liveBrowser.statusConfirmed": {
-    "defaultMessage": "Confirmed"
-  },
-  "liveBrowser.statusDetected": {
-    "defaultMessage": "Detected"
-  },
-  "liveBrowser.statusDisputed": {
-    "defaultMessage": "Disputed"
-  },
-  "liveBrowser.statusFixed": {
-    "defaultMessage": "Fixed"
-  },
-  "liveBrowser.statusInProgress": {
-    "defaultMessage": "In progress"
-  },
-  "liveBrowser.statusUnresolved": {
-    "defaultMessage": "Unresolved"
-  },
-  "liveBrowser.statusVerified": {
-    "defaultMessage": "Verified"
-  },
-  "liveBrowser.useAsArea": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.visionLabel": {
-    "defaultMessage": "Vision"
-  },
-  "liveBrowser.visionOff": {
-    "defaultMessage": "Off"
-  },
-  "liveBrowser.visionOn": {
-    "defaultMessage": "On"
-  },
-  "gguf.effectiveContext": {
-    "defaultMessage": "Effective request context: {context} tokens"
-  },
-  "gguf.inferenceQueue": {
-    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
-  },
-  "gguf.lastRuntimeFailure": {
-    "defaultMessage": "Last runtime failure: {kind} {status}"
-  },
-  "gguf.slotStatus": {
-    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
-  },
-  "navigationPanel.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "navigationPanel.deleteBusy": {
-    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
-  },
-  "navigationPanel.deleteChatAction": {
-    "defaultMessage": "Delete chat"
-  },
-  "navigationPanel.deleteChatMessage": {
-    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
-  },
-  "navigationPanel.deleteChatSuccess": {
-    "defaultMessage": "Chat and subagent histories deleted."
-  },
-  "navigationPanel.deleteChatTitle": {
-    "defaultMessage": "Delete chat?"
-  },
-  "navigationPanel.deleteConfirm": {
-    "defaultMessage": "Delete"
-  },
-  "navigationPanel.deleteFailure": {
-    "defaultMessage": "Could not delete chat: {error}"
-  },
-  "navigationPanel.deletePartialFailure": {
-    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
-  },
-  "navigationPanel.deleteProjectAction": {
-    "defaultMessage": "Delete catalog and chats"
-  },
-  "navigationPanel.deleteProjectMessage": {
-    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
-  },
-  "navigationPanel.deleteProjectSuccess": {
-    "defaultMessage": "Deleted {count} chats and their subagent histories."
-  },
-  "navigationPanel.deleteProjectTitle": {
-    "defaultMessage": "Delete catalog and chats?"
-  },
-  "navigationPanel.deleteStale": {
-    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
-  },
-  "navigationPanel.moreChatActions": {
-    "defaultMessage": "More chat actions"
-  },
-  "navigationPanel.moreProjectActions": {
-    "defaultMessage": "More catalog actions"
-  },
-  "navigationPanel.unknownProject": {
-    "defaultMessage": "Unknown directory"
-  },
-  "subagentMonitor.cancelled": {
-    "defaultMessage": "Cancelled"
-  },
-  "subagentMonitor.compacted": {
-    "defaultMessage": "Last compaction: {time}"
-  },
-  "subagentMonitor.compacting": {
-    "defaultMessage": "Compacting"
-  },
-  "subagentMonitor.completed": {
-    "defaultMessage": "Completed"
-  },
-  "subagentMonitor.failed": {
-    "defaultMessage": "Failed"
-  },
-  "subagentMonitor.free": {
-    "defaultMessage": "{tokens} free"
-  },
-  "subagentMonitor.logical": {
-    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
-  },
-  "subagentMonitor.main": {
-    "defaultMessage": "Main agent"
-  },
-  "subagentMonitor.numbered": {
-    "defaultMessage": "Subagent {number}"
-  },
-  "subagentMonitor.running": {
-    "defaultMessage": "Running"
-  },
-  "subagentMonitor.session": {
-    "defaultMessage": "Agent session"
-  },
-  "subagentMonitor.summary": {
-    "defaultMessage": "Subagents · {active} active"
-  },
-  "subagentMonitor.unknown": {
-    "defaultMessage": "Saved history"
-  },
-  "subagentMonitor.waiting": {
-    "defaultMessage": "Waiting"
-  },
-  "sessionSettings.minimal": {
-    "defaultMessage": "Minimal"
-  },
-  "generation.advanced": {
-    "defaultMessage": "Pengaturan lanjutan"
-  },
-  "generation.agentic": {
-    "defaultMessage": "Agen"
-  },
-  "generation.antiLoop": {
-    "defaultMessage": "Antipengulangan"
-  },
-  "generation.applied": {
-    "defaultMessage": "Diterapkan"
-  },
-  "generation.apply": {
-    "defaultMessage": "Terapkan"
-  },
-  "generation.balanced": {
-    "defaultMessage": "Seimbang"
-  },
-  "generation.busy": {
-    "defaultMessage": "Pengaturan disimpan. Generasi saat ini tidak berubah. Pengaturan baru berlaku untuk permintaan berikutnya."
-  },
-  "generation.creative": {
-    "defaultMessage": "Kreatif"
-  },
-  "generation.custom": {
-    "defaultMessage": "Kustom"
-  },
-  "generation.default": {
-    "defaultMessage": "Bawaan model"
-  },
-  "generation.description": {
-    "defaultMessage": "Menghilangkan persona aplikasi dan informasi lingkungan tambahan. Hanya untuk sesi baru."
-  },
-  "generation.dry_allowed_length": {
-    "defaultMessage": "Panjang pengulangan tanpa penalti."
-  },
-  "generation.dry_base": {
-    "defaultMessage": "Basis besar lebih menekan pengulangan panjang."
-  },
-  "generation.dry_multiplier": {
-    "defaultMessage": "Menekan urutan berulang. Nol mematikan DRY."
-  },
-  "generation.dry_penalty_last_n": {
-    "defaultMessage": "Token terakhir yang diperiksa untuk urutan berulang."
-  },
-  "generation.duplicate": {
-    "defaultMessage": "Duplikat"
-  },
-  "generation.exportJson": {
-    "defaultMessage": "Ekspor JSON"
-  },
-  "generation.failure": {
-    "defaultMessage": "Pengaturan tidak dapat dimuat atau disimpan."
-  },
-  "generation.frequency_penalty": {
-    "defaultMessage": "Menambah penalti tiap kemunculan."
-  },
-  "generation.hint": {
-    "defaultMessage": "Hanya parameter yang didukung ditampilkan. Kolom kosong memakai nilai bawaan model."
-  },
-  "generation.importJson": {
-    "defaultMessage": "Impor JSON"
-  },
-  "generation.invalid": {
-    "defaultMessage": "Periksa nilai dan gunakan nama unik."
-  },
-  "generation.label_dry_allowed_length": {
-    "defaultMessage": "Panjang diizinkan DRY"
-  },
-  "generation.label_dry_base": {
-    "defaultMessage": "Basis DRY"
-  },
-  "generation.label_dry_multiplier": {
-    "defaultMessage": "Pengali DRY"
-  },
-  "generation.label_dry_penalty_last_n": {
-    "defaultMessage": "Rentang DRY"
-  },
-  "generation.label_frequency_penalty": {
-    "defaultMessage": "Penalti frekuensi"
-  },
-  "generation.label_max_tokens": {
-    "defaultMessage": "Token keluaran maksimum"
-  },
-  "generation.label_min_p": {
-    "defaultMessage": "Min P"
-  },
-  "generation.label_presence_penalty": {
-    "defaultMessage": "Penalti kemunculan"
-  },
-  "generation.label_repeat_last_n": {
-    "defaultMessage": "Rentang pengulangan"
-  },
-  "generation.label_repeat_penalty": {
-    "defaultMessage": "Penalti pengulangan"
-  },
-  "generation.label_seed": {
-    "defaultMessage": "Benih"
-  },
-  "generation.label_temperature": {
-    "defaultMessage": "Suhu"
-  },
-  "generation.label_top_k": {
-    "defaultMessage": "Top K"
-  },
-  "generation.label_top_p": {
-    "defaultMessage": "Top P"
-  },
-  "generation.max_tokens": {
-    "defaultMessage": "Membatasi jawaban sesuai sisa konteks."
-  },
-  "generation.min_p": {
-    "defaultMessage": "Ambang relatif terhadap probabilitas tertinggi."
-  },
-  "generation.name": {
-    "defaultMessage": "Nama prasetel"
-  },
-  "generation.native": {
-    "defaultMessage": "Mode asli model"
-  },
-  "generation.precise": {
-    "defaultMessage": "Presisi"
-  },
-  "generation.presence_penalty": {
-    "defaultMessage": "Memberi penalti pada token yang sudah muncul."
-  },
-  "generation.preset": {
-    "defaultMessage": "Prasetel"
-  },
-  "generation.presets": {
-    "defaultMessage": "Prasetel saya"
-  },
-  "generation.remove": {
-    "defaultMessage": "Hapus"
-  },
-  "generation.repeat_last_n": {
-    "defaultMessage": "Jumlah token terakhir yang diperiksa."
-  },
-  "generation.repeat_penalty": {
-    "defaultMessage": "Nilai di atas 1 mengurangi pengulangan."
-  },
-  "generation.reset": {
-    "defaultMessage": "Atur ulang"
-  },
-  "generation.save": {
-    "defaultMessage": "Simpan"
-  },
-  "generation.saved": {
-    "defaultMessage": "Pengaturan disimpan untuk permintaan berikutnya."
-  },
-  "generation.seed": {
-    "defaultMessage": "Nilai awal untuk pengambilan sampel yang dapat diulang."
-  },
-  "generation.temperature": {
-    "defaultMessage": "Nilai tinggi meningkatkan keacakan."
-  },
-  "generation.title": {
-    "defaultMessage": "Pengaturan generasi"
-  },
-  "generation.top_k": {
-    "defaultMessage": "Memilih K token paling mungkin."
-  },
-  "generation.top_p": {
-    "defaultMessage": "Membatasi probabilitas kumulatif."
-  },
-  "generation.unsupported": {
-    "defaultMessage": "Tidak didukung penyedia"
-  },
-  "generation.update": {
-    "defaultMessage": "Perbarui"
   }
 }

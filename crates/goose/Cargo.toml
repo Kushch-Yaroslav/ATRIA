@@ -1,3 +1,4 @@
+# Modified for Atria: telemetry is an inert compatibility feature.
 [package]
 name = "goose"
 version.workspace = true
@@ -90,7 +91,6 @@ portable-default = [
     "tree-sitter",
     "live-voice",
     "aws-providers",
-    "telemetry",
     "otel",
     "scheduler",
     "platform-apps",

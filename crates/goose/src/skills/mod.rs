@@ -1,3 +1,4 @@
+// Modified for Atria: neutral skill name on the inference boundary.
 //! Everything specific to skills: filesystem discovery (`SKILL.md` walking +
 //! built-ins) and the runtime MCP client (`client` submodule). User-facing
 //! CRUD lives in `crate::sources`, which generalizes across source types.
@@ -104,6 +105,28 @@ pub(crate) fn validate_skill_name(name: &str) -> Result<(), Error> {
         )));
     }
     Ok(())
+}
+
+// Keep the installation ID, source path and user-defined skills unchanged.
+const GUIDE_ALIAS: &str = "runtime-doc-guide";
+pub(crate) fn model_skill_name<'a>(entry: &'a SourceEntry, sources: &[SourceEntry]) -> &'a str {
+    if entry.source_type == SourceType::BuiltinSkill
+        && entry.name == "goose-doc-guide"
+        && !sources.iter().any(|other| other.name == GUIDE_ALIAS)
+    {
+        GUIDE_ALIAS
+    } else {
+        &entry.name
+    }
+}
+
+pub(crate) fn find_model_skill<'a>(
+    sources: &'a [SourceEntry],
+    name: &str,
+) -> Option<&'a SourceEntry> {
+    sources
+        .iter()
+        .find(|entry| entry.name == name || model_skill_name(entry, sources) == name)
 }
 
 const DEFAULT_GOOSE_DOCS_ROOT: &str = "https://goose-docs.ai";
@@ -538,6 +561,25 @@ mod tests {
                 json!(["component", "from", "to"]),
             )]),
         }
+    }
+
+    #[test]
+    fn guide_alias_is_scoped_to_the_builtin_and_accepts_old_calls() {
+        let guide = builtin_goose_doc_guide_skill();
+        let mut entries = vec![guide.clone()];
+        assert_eq!(model_skill_name(&guide, &entries), GUIDE_ALIAS);
+        for name in [GUIDE_ALIAS, "goose-doc-guide"] {
+            assert_eq!(find_model_skill(&entries, name).unwrap().path, guide.path);
+        }
+        let mut user = guide.clone();
+        user.name = GUIDE_ALIAS.into();
+        user.source_type = SourceType::Skill;
+        entries.push(user);
+        assert_eq!(
+            find_model_skill(&entries, GUIDE_ALIAS).unwrap().source_type,
+            SourceType::Skill
+        );
+        assert_eq!(model_skill_name(&guide, &entries), "goose-doc-guide");
     }
 
     fn builtin_goose_doc_guide_skill() -> SourceEntry {

@@ -1,0 +1,9 @@
+{"task":"history","median_us":3887,"p95_us":4070}
+{"task":"extract","success":false,"input":1741,"output":14,"calls":[],"errors":0,"repeats":0,"ms":685,"answer":"The reservation code for the room on Tuesday is R57.","total":0,"provider_errors":0}
+{"task":"sort","success":true,"input":1741,"output":7,"calls":[],"errors":0,"repeats":0,"ms":62,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":false,"input":1745,"output":3,"calls":[],"errors":0,"repeats":0,"ms":44,"answer":"17","total":0,"provider_errors":0}
+{"task":"sequence","success":false,"input":1751,"output":2,"calls":[],"errors":0,"repeats":0,"ms":42,"answer":"4","total":0,"provider_errors":0}
+{"task":"recover","success":false,"input":3576,"output":61,"calls":[["calculator__divide",0]],"errors":1,"repeats":0,"ms":414,"answer":"The operation failed due to a division by zero. Let's proceed with the next step, which is to us","total":0,"provider_errors":0}
+{"task":"memory","success":false,"input":2181,"output":5,"calls":[],"errors":0,"repeats":0,"ms":117,"answer":"todo__todo_write","total":0,"provider_errors":0}
+{"task":"replay","ms":111,"requests":3,"wire_chars":26190,"plan":false,"feedback":false,"paired":true}
+{"task":"graph","ranks":[null,null,1,1,null],"median_us":1280,"p95_us":3217}

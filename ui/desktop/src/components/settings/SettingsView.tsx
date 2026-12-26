@@ -1,3 +1,4 @@
+// Modified for Atria: align navigation and settings hierarchy.
 // Modified for Local AI Desktop: integrate Local AI Desktop settings sections.
 import { ScrollArea } from '../ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
@@ -71,7 +72,7 @@ const i18n = defineMessages({
 });
 
 const settingsTabClass =
-  'w-full gap-3 rounded-full px-3 py-2 text-sm font-medium hover:bg-background-tertiary/60 data-[state=active]:bg-background-tertiary data-[state=active]:shadow-none';
+  'w-full gap-3 rounded-sm px-3 py-2 text-sm font-medium hover:bg-background-tertiary/60 data-[state=active]:bg-background-tertiary data-[state=active]:shadow-none';
 
 export type SettingsViewOptions = {
   deepLinkConfig?: ExtensionConfig;
@@ -171,19 +172,19 @@ export default function SettingsView({
         value={activeTab}
         onValueChange={handleTabChange}
         orientation="vertical"
-        className="h-full min-h-0 w-full flex-row rounded-none"
+        className="atria-settings h-full min-h-0 w-full flex-row rounded-none"
       >
-        <div className="h-full flex-shrink-0 p-2" style={{ width: navWidth }}>
+        <div className="h-full flex-shrink-0" style={{ width: navWidth }}>
           <aside
             aria-label={intl.formatMessage(i18n.title)}
-            className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-border-primary bg-background-primary"
+            className="flex h-full w-full flex-col overflow-y-auto border-r border-border-primary bg-background-secondary"
           >
             <div className="h-[48px] flex-shrink-0 no-drag" />
             <div className="px-2">
               <BackButton
                 onClick={onClose}
                 variant="ghost"
-                className="mb-3 w-full justify-start rounded-full px-3 text-sm font-medium hover:bg-background-tertiary/60"
+                className="mb-3 w-full justify-start rounded-sm px-3 text-sm font-medium hover:bg-background-tertiary/60"
               />
             </div>
             <TabsList className="w-full flex-col items-stretch gap-0.5 bg-transparent px-2 py-0">
@@ -245,11 +246,7 @@ export default function SettingsView({
                 <KeyRound className="h-5 w-5 text-text-secondary" />
                 {intl.formatMessage(i18n.tabAuth)}
               </TabsTrigger>
-              <TabsTrigger
-                value="app"
-                className={settingsTabClass}
-                data-testid="settings-app-tab"
-              >
+              <TabsTrigger value="app" className={settingsTabClass} data-testid="settings-app-tab">
                 <Monitor className="h-5 w-5 text-text-secondary" />
                 {intl.formatMessage(i18n.tabApp)}
               </TabsTrigger>

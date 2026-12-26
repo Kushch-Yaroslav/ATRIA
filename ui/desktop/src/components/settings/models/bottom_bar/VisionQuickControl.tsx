@@ -1,12 +1,16 @@
+// Modified for Atria: accessible modal model picker.
 import { registerLocalProfile } from '../../../../acp/managedLocalProfiles';
 // Local AI Desktop: profile preference and effective owned runtime are separate.
 import { useEffect, useState } from 'react';
 import { Eye, RotateCw } from 'lucide-react';
-import { DropdownMenuItem } from '../../../ui/dropdown-menu';
+
 import type { GgufProfile, RuntimeState } from '../../../../ggufTypes';
 import { defineMessages, useIntl } from '../../../../i18n';
 const messages = defineMessages({
-  invalid:{id:'visionQuick.invalid',defaultMessage:'Vision: projector unavailable or incompatible'},
+  invalid: {
+    id: 'visionQuick.invalid',
+    defaultMessage: 'Vision: projector unavailable or incompatible',
+  },
   active: { id: 'visionQuick.active', defaultMessage: 'Vision: active in runtime' },
   on: { id: 'visionQuick.on', defaultMessage: 'Vision: enabled (saved)' },
   off: { id: 'visionQuick.off', defaultMessage: 'Vision: disabled' },
@@ -27,7 +31,7 @@ export default function VisionQuickControl({
   act: (action: () => Promise<unknown>) => Promise<void>;
 }) {
   const intl = useIntl();
-  const [invalid,setInvalid]=useState(false);
+  const [invalid, setInvalid] = useState(false);
   const [supported, setSupported] = useState(false);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
@@ -55,27 +59,30 @@ export default function VisionQuickControl({
   );
   return (
     <>
-      <DropdownMenuItem
+      <button
+        type="button"
         aria-label={label}
         title={label}
         disabled={saving || invalid}
         className={`p-1.5 ${active ? 'text-green-500' : saved ? 'text-purple-500' : 'text-text-secondary'}`}
-        onSelect={(e) => {
+        onClick={(e) => {
           e.preventDefault();
           setSaving(true);
-          void act(async () => { const updated = await window.electron.ggufSetVision(profile.id!, !saved); await registerLocalProfile(updated); }).finally(() =>
-            setSaving(false)
-          );
+          void act(async () => {
+            const updated = await window.electron.ggufSetVision(profile.id!, !saved);
+            await registerLocalProfile(updated);
+          }).finally(() => setSaving(false));
         }}
       >
         <Eye className="h-3.5 w-3.5" />
-      </DropdownMenuItem>
+      </button>
       {pending && (
-        <DropdownMenuItem
+        <button
+          type="button"
           aria-label={intl.formatMessage(messages.reload)}
           title={intl.formatMessage(messages.reload)}
           className="p-1.5"
-          onSelect={(e) => {
+          onClick={(e) => {
             e.preventDefault();
             if (!window.confirm(intl.formatMessage(messages.confirm))) return;
             void act(async () => {
@@ -90,7 +97,7 @@ export default function VisionQuickControl({
           }}
         >
           <RotateCw className="h-3.5 w-3.5" />
-        </DropdownMenuItem>
+        </button>
       )}
     </>
   );

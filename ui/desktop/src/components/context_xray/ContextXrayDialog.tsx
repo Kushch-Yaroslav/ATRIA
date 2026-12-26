@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 // Modified for Local AI Desktop: inspect each agent's logical context and persisted status.
 import { useSubagentFamily } from '../../acp/subagentSessions';
 import { SubagentSummary } from '../SubagentRows';
@@ -49,7 +50,7 @@ const i18n = defineMessages({
   providerManagesContext: {
     id: 'contextXray.providerManagesContext',
     defaultMessage:
-      '{provider} keeps its own conversation history and only receives the latest prompt from goose, so there is no request to break down.',
+      '{provider} keeps its own conversation history and only receives the latest prompt from Atria, so there is no request to break down.',
   },
   autoCompactionPending: {
     id: 'contextXray.autoCompactionPending',
@@ -227,6 +228,39 @@ export function ContextXrayDialog({
                 {intl.formatMessage(i18n.compactNow)}
               </Button>
             </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function DraftContextDialog({
+  open,
+  onOpenChange,
+  model,
+  tokenLimit,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  model: string;
+  tokenLimit: number;
+}) {
+  const intl = useIntl();
+  const limit = formatTokenCount(tokenLimit);
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>{intl.formatMessage(i18n.title)}</DialogTitle>
+          <DialogDescription className="break-words">
+            {intl.formatMessage(i18n.modelSummary, { model, limit })}
+          </DialogDescription>
+        </DialogHeader>
+        <div>
+          <div className="text-3xl font-semibold text-text-primary">0</div>
+          <div className="mt-1 text-sm text-text-secondary">
+            {intl.formatMessage(i18n.usage, { limit, percent: formatPercent(0, tokenLimit) })}
           </div>
         </div>
       </DialogContent>

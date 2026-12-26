@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 // Modified for Local AI Desktop: choose shared knowledge before the first message.
 import { KnowledgeGraph, attachGraph } from './knowledgeGraph/KnowledgeGraph';
 import { isExternalBackendWindow, isRemoteArchiveOnlyWindow } from '../remoteSessionArchive';
@@ -16,12 +17,21 @@ import { PendingBrowserAttachments } from './liveBrowser/PendingBrowserAttachmen
  * Modified for Local AI Desktop: apply per-chat controls before first submission.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
+import { SessionToolbar } from './Layout/SessionToolbar';
+import {
+  useContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react';
 import { useLocation } from 'react-router';
 import { defineMessages, useIntl } from '../i18n';
 import { AppEvents } from '../constants/events';
 import ChatInput from './ChatInput';
-import MemoryMonitor from './settings/localInference/MemoryMonitor';
 import type { NewChatSettings } from './SessionSettingsPopover';
 import { configureNewChatSession } from '../acp/newChatSettings';
 import { ChatInputCard } from './ChatInputCard';
@@ -34,6 +44,7 @@ import { useConfig } from './ConfigContext';
 import { getEffectiveWorkingDir, getInitialWorkingDir } from '../utils/workingDir';
 import { createSession } from '../sessions';
 import { acpUpdateWorkingDir } from '../acp/sessions';
+import { AtriaMark } from './AtriaMark';
 import LoadingGoose from './LoadingGoose';
 import { UserInput } from '../types/message';
 import {
@@ -86,6 +97,7 @@ export default function Hub({
   liveVoice: LiveVoiceController;
 }) {
   const intl = useIntl();
+  const toolbar = useContext(SessionToolbar);
   const [graphId, setGraphId] = useState<number>();
   const hubId = useMemo(() => browserHubId(), []);
   const { state } = useLocation();
@@ -216,12 +228,18 @@ export default function Hub({
       const session = preparedSession.current ?? (await createSession(dir, sessionOptions));
       if (userSelectedWorkingDirRef.current) await acpUpdateWorkingDir(session.id, dir);
       preparedSession.current = session;
-      const configuredSession = await configureNewChatSession(session, newChatSettings, (skipped) => {
-        const labels = skipped.map((field) =>
-          intl.formatMessage(generationMessages[`label_${field}`])
-        );
-        toast.warn(`${intl.formatMessage(generationMessages.unsupported)} · ${labels.join(', ')}`);
-      });
+      const configuredSession = await configureNewChatSession(
+        session,
+        newChatSettings,
+        (skipped) => {
+          const labels = skipped.map((field) =>
+            intl.formatMessage(generationMessages[`label_${field}`])
+          );
+          toast.warn(
+            `${intl.formatMessage(generationMessages.unsupported)} · ${labels.join(', ')}`
+          );
+        }
+      );
       // The explicit scope was acknowledged above after session creation. Preserve
       // it in the initial UI snapshot as well as the backend extension state.
       if (userSelectedWorkingDirRef.current) {
@@ -315,49 +333,52 @@ export default function Hub({
     });
   };
 
+  const sessionTools = (
+    <div className={cn('atria-tool-group flex gap-1', !toolbar && 'absolute right-3 top-3 z-[30]')}>
+      {!isExternalBackendWindow() && !isRemoteArchiveOnlyWindow() && (
+        <KnowledgeGraph draft={{ id: graphId, select: setGraphId }} />
+      )}
+      <Button
+        variant={browserMode !== 'chatOnly' ? 'secondary' : 'ghost'}
+        size="sm"
+        className="no-drag h-8 w-8 p-0"
+        title={intl.formatMessage(liveBrowserMessages.iconTooltip)}
+        aria-label={intl.formatMessage(liveBrowserMessages.iconTooltip)}
+        data-testid="browser-toggle"
+        data-mode={browserMode}
+        onClick={() => setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'))}
+      >
+        <Globe className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+
   return (
     <div className="lb-workspace flex h-full min-h-0 min-w-0 overflow-hidden relative">
+      {toolbar && createPortal(sessionTools, toolbar)}
       <div
         className={cn(
           'lb-chat relative flex min-h-0 min-w-0 overflow-hidden flex-1 flex-col items-center justify-center px-6',
           browserMode === 'expanded' && 'hidden'
         )}
       >
-        <div className="absolute right-24 top-9 z-10 max-w-[calc(100%-6rem)]">
-          <MemoryMonitor />
-        </div>
-        <div className="absolute right-3 top-9 z-[30] flex gap-1">
-          {!isExternalBackendWindow() && !isRemoteArchiveOnlyWindow() && (
-            <KnowledgeGraph draft={{ id: graphId, select: setGraphId }} />
-          )}
-          <Button
-            variant={browserMode !== 'chatOnly' ? 'secondary' : 'ghost'}
-            size="sm"
-            className="no-drag h-8 w-8 p-0"
-            title={intl.formatMessage(liveBrowserMessages.iconTooltip)}
-            aria-label={intl.formatMessage(liveBrowserMessages.iconTooltip)}
-            data-testid="browser-toggle"
-            data-mode={browserMode}
-            onClick={() => setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'))}
-          >
-            <Globe className="h-4 w-4" />
-          </Button>
-        </div>
+        {!toolbar && sessionTools}
         <div className="w-full max-w-3xl">
-          <div className="flex items-baseline gap-2 mb-1">
-            <span className="text-6xl font-light text-text-primary tracking-tight tabular-nums">
-              {time}
-            </span>
-            {meridiem ? (
-              <span className="text-2xl font-light text-text-secondary">{meridiem}</span>
-            ) : null}
+          <div className="atria-cover">
+            <AtriaMark className="size-14" />
+            Atria
           </div>
-          <p className="text-xl text-text-secondary mb-6">{greeting}</p>
+          <div className="flex items-baseline gap-2 mb-1">
+            <span className="text-sm text-text-secondary tabular-nums">{time}</span>
+            {meridiem ? <span className="text-sm text-text-secondary">{meridiem}</span> : null}
+          </div>
+          <p className="atria-display text-4xl mb-6">{greeting}</p>
 
           <PendingBrowserAttachments conversationId={hubId} />
 
           <ChatInputCard>
             <ChatInput
+              toolbar={toolbar}
               sessionId={null}
               newChatSettings={newChatSettings}
               onNewChatSettingsChange={changeNewChatSettings}

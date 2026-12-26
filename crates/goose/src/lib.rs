@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 #![recursion_limit = "256"]
 
 #[cfg(all(feature = "rustls-tls", feature = "native-tls"))]
@@ -35,8 +36,6 @@ pub mod oauth;
 pub mod otel;
 pub mod permission;
 pub mod plugins;
-#[cfg(feature = "telemetry")]
-pub mod posthog;
 pub mod prompt_template;
 pub mod providers;
 pub mod recipe;

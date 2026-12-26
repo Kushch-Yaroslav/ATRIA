@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { AppEvents } from '../../constants/events';
 import React, { useEffect, useState, useRef, useCallback, useMemo, startTransition } from 'react';
 import { defineMessages, useIntl } from '../../i18n';
@@ -72,7 +73,7 @@ const i18n = defineMessages({
   importSession: { id: 'sessions.import', defaultMessage: 'Import Session' },
   chatHistoryDesc: {
     id: 'sessions.chatHistoryDesc',
-    defaultMessage: 'View and search your past conversations with Goose. {shortcut} to search.',
+    defaultMessage: 'View and search your past conversations with Atria. {shortcut} to search.',
   },
   searchPlaceholder: { id: 'sessions.searchPlaceholder', defaultMessage: 'Search history...' },
   errorLoading: { id: 'sessions.error.loading', defaultMessage: 'Error Loading Sessions' },

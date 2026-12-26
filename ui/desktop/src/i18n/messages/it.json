@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Applicazioni dai tuoi server MCP e app create da goose stesso. Puoi chiedere di creare nuove app tramite l'interfaccia di chat e appariranno qui."
+    "defaultMessage": "Applicazioni dai tuoi server MCP e app create da Atria stesso. Puoi chiedere di creare nuove app tramite l'interfaccia di chat e appariranno qui."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Errore durante il caricamento delle app: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Caricamento app..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Apri una chat e chiedi a goose l'app che desideri avere. Può crearne una per te e apparirà qui. Oppure, se qualcuno ha condiviso un'app, puoi importarla usando il pulsante qui sopra."
+    "defaultMessage": "Apri una chat e chiedi a Atria l'app che desideri avere. Può crearne una per te e apparirà qui. Oppure, se qualcuno ha condiviso un'app, puoi importarla usando il pulsante qui sopra."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Nessuna app disponibile"
@@ -96,7 +96,7 @@
     "defaultMessage": "Credenziale eliminata"
   },
   "authSettings.description": {
-    "defaultMessage": "Gestisci le credenziali dei provider memorizzate localmente da goose."
+    "defaultMessage": "Gestisci le credenziali dei provider memorizzate localmente da Atria."
   },
   "authSettings.empty": {
     "defaultMessage": "Nessuna credenziale di provider memorizzata localmente è stata trovata."
@@ -183,10 +183,10 @@
     "defaultMessage": "Avvia"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Fai clic qui per riportare Goose in primo piano."
+    "defaultMessage": "Fai clic qui per riportare Atria in primo piano."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose ha completato l'attività."
+    "defaultMessage": "Atria ha completato l'attività."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Errore di dettatura"
@@ -234,13 +234,13 @@
     "defaultMessage": "In attesa del salvataggio delle immagini..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Scegli la modalità predefinita che Goose usa per le nuove sessioni. Le sessioni esistenti mantengono la loro modalità corrente."
+    "defaultMessage": "Scegli la modalità predefinita che Atria usa per le nuove sessioni. Le sessioni esistenti mantengono la loro modalità corrente."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Modalità predefinita"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Scegli come Goose deve formattare e definire lo stile delle sue risposte"
+    "defaultMessage": "Scegli come Atria deve formattare e definire lo stile delle sue risposte"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Stili di risposta"
@@ -261,10 +261,10 @@
     "defaultMessage": "Editor di configurazione"
   },
   "configSettings.description": {
-    "defaultMessage": "Modifica le impostazioni di configurazione di goose"
+    "defaultMessage": "Modifica le impostazioni di configurazione di Atria"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Modifica le impostazioni di configurazione di goose (impostazioni correnti per {provider})"
+    "defaultMessage": "Modifica le impostazioni di configurazione di Atria (impostazioni correnti per {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Fatto"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · finestra di contesto da {limit} token"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} mantiene la propria cronologia della conversazione e riceve da goose solo l'ultimo prompt, quindi non c'è nessuna richiesta da scomporre."
+    "defaultMessage": "{provider} mantiene la propria cronologia della conversazione e riceve da Atria solo l'ultimo prompt, quindi non c'è nessuna richiesta da scomporre."
   },
   "contextXray.refresh": {
     "defaultMessage": "Aggiorna"
@@ -393,7 +393,7 @@
     "defaultMessage": "Numero massimo di turni"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Numero massimo di turni dell'agente prima che Goose richieda l'input dell'utente"
+    "defaultMessage": "Numero massimo di turni dell'agente prima che Atria richieda l'input dell'utente"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Dati sui costi non disponibili per {model} ({inputTokens} token di input, {outputTokens} token di output)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Modifica le impostazioni di {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Inizia con goose!"
+    "defaultMessage": "Inizia con Atria!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Host API"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "La richiesta di informazioni è stata annullata."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Goose ha bisogno di alcune informazioni da te."
+    "defaultMessage": "Atria ha bisogno di alcune informazioni da te."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "Questa richiesta è scaduta. L'estensione dovrà chiedere di nuovo."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "Si è verificato un errore."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Si è verificato un errore in Goose v{version}."
+    "defaultMessage": "Si è verificato un errore in Atria v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Le estensioni abilitate qui vengono usate come predefinite per le nuove chat. Puoi anche attivare o disattivare le estensioni attive durante una chat."
   },
   "extensionsView.description": {
-    "defaultMessage": "Queste estensioni usano il Model Context Protocol (MCP). Possono ampliare le capacità di Goose tramite tre componenti principali: Prompt, Risorse e Strumenti. {searchShortcut} per cercare."
+    "defaultMessage": "Queste estensioni usano il Model Context Protocol (MCP). Possono ampliare le capacità di Atria tramite tre componenti principali: Prompt, Risorse e Strumenti. {searchShortcut} per cercare."
   },
   "extensionsView.heading": {
     "defaultMessage": "Estensioni"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:... o sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Per impostazione predefinita goose avvia un server per te; usa questa opzione per connetterti a un server goose esterno"
+    "defaultMessage": "Per impostazione predefinita Atria avvia un server per te; usa questa opzione per connetterti a un server Atria esterno"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Le modifiche richiedono il riavvio di Goose per avere effetto. Le nuove finestre di chat si connetteranno al server esterno."
+    "defaultMessage": "Le modifiche richiedono il riavvio di Atria per avere effetto. Le nuove finestre di chat si connetteranno al server esterno."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Chiave segreta"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "La chiave segreta configurata sul server Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "La chiave segreta configurata sul server Atria (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Inserisci la chiave segreta del server"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "URL del server"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Server Goose"
+    "defaultMessage": "Server Atria"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "Usa un server esterno"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Connettiti a un server goose in esecuzione altrove (richiede il riavvio dell'app)"
+    "defaultMessage": "Connettiti a un server Atria in esecuzione altrove (richiede il riavvio dell'app)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Directory di lavoro remota (facoltativa)"
@@ -1318,6 +1318,189 @@
   },
   "externalBackendSection.workingDirPlaceholder": {
     "defaultMessage": "/home/goose/workspace"
+  },
+  "generation.advanced": {
+    "defaultMessage": "Impostazioni avanzate"
+  },
+  "generation.agentic": {
+    "defaultMessage": "Agente"
+  },
+  "generation.antiLoop": {
+    "defaultMessage": "Anti-ciclo"
+  },
+  "generation.applied": {
+    "defaultMessage": "Attivo"
+  },
+  "generation.apply": {
+    "defaultMessage": "Applica"
+  },
+  "generation.balanced": {
+    "defaultMessage": "Bilanciato"
+  },
+  "generation.busy": {
+    "defaultMessage": "Impostazioni salvate. La generazione in corso resta invariata. Saranno applicate alla prossima richiesta."
+  },
+  "generation.creative": {
+    "defaultMessage": "Creativo"
+  },
+  "generation.custom": {
+    "defaultMessage": "Personalizzato"
+  },
+  "generation.default": {
+    "defaultMessage": "Predefinito del modello"
+  },
+  "generation.description": {
+    "defaultMessage": "Omette la personalità dell’app e i dati aggiuntivi dell’ambiente. Solo per nuove sessioni."
+  },
+  "generation.dry_allowed_length": {
+    "defaultMessage": "Lunghezza ripetibile senza penalità."
+  },
+  "generation.dry_base": {
+    "defaultMessage": "Una base alta penalizza di più le ripetizioni lunghe."
+  },
+  "generation.dry_multiplier": {
+    "defaultMessage": "Riduce le sequenze ripetute. Zero disattiva DRY."
+  },
+  "generation.dry_penalty_last_n": {
+    "defaultMessage": "Token recenti esaminati per le sequenze ripetute."
+  },
+  "generation.duplicate": {
+    "defaultMessage": "Duplica"
+  },
+  "generation.exportJson": {
+    "defaultMessage": "Esporta JSON"
+  },
+  "generation.failure": {
+    "defaultMessage": "Impossibile caricare o salvare le impostazioni."
+  },
+  "generation.frequency_penalty": {
+    "defaultMessage": "Aumenta la penalità a ogni occorrenza."
+  },
+  "generation.hint": {
+    "defaultMessage": "Sono visibili solo i parametri supportati. I campi vuoti usano i valori del modello."
+  },
+  "generation.importJson": {
+    "defaultMessage": "Importa JSON"
+  },
+  "generation.invalid": {
+    "defaultMessage": "Controlla i valori e usa un nome univoco."
+  },
+  "generation.label_dry_allowed_length": {
+    "defaultMessage": "Lunghezza consentita DRY"
+  },
+  "generation.label_dry_base": {
+    "defaultMessage": "Base DRY"
+  },
+  "generation.label_dry_multiplier": {
+    "defaultMessage": "Moltiplicatore DRY"
+  },
+  "generation.label_dry_penalty_last_n": {
+    "defaultMessage": "Finestra DRY"
+  },
+  "generation.label_frequency_penalty": {
+    "defaultMessage": "Penalità di frequenza"
+  },
+  "generation.label_max_tokens": {
+    "defaultMessage": "Token massimi in uscita"
+  },
+  "generation.label_min_p": {
+    "defaultMessage": "Min P"
+  },
+  "generation.label_presence_penalty": {
+    "defaultMessage": "Penalità di presenza"
+  },
+  "generation.label_repeat_last_n": {
+    "defaultMessage": "Finestra di ripetizione"
+  },
+  "generation.label_repeat_penalty": {
+    "defaultMessage": "Penalità di ripetizione"
+  },
+  "generation.label_seed": {
+    "defaultMessage": "Seme"
+  },
+  "generation.label_temperature": {
+    "defaultMessage": "Temperatura"
+  },
+  "generation.label_top_k": {
+    "defaultMessage": "Top K"
+  },
+  "generation.label_top_p": {
+    "defaultMessage": "Top P"
+  },
+  "generation.max_tokens": {
+    "defaultMessage": "Limita la risposta al contesto disponibile."
+  },
+  "generation.min_p": {
+    "defaultMessage": "Soglia relativa alla probabilità massima."
+  },
+  "generation.name": {
+    "defaultMessage": "Nome profilo"
+  },
+  "generation.native": {
+    "defaultMessage": "Modalità nativa del modello"
+  },
+  "generation.precise": {
+    "defaultMessage": "Preciso"
+  },
+  "generation.presence_penalty": {
+    "defaultMessage": "Penalizza i token già usati."
+  },
+  "generation.preset": {
+    "defaultMessage": "Profilo"
+  },
+  "generation.presets": {
+    "defaultMessage": "I miei profili"
+  },
+  "generation.remove": {
+    "defaultMessage": "Elimina"
+  },
+  "generation.repeat_last_n": {
+    "defaultMessage": "Numero di token recenti controllati."
+  },
+  "generation.repeat_penalty": {
+    "defaultMessage": "Oltre 1 riduce le ripetizioni."
+  },
+  "generation.reset": {
+    "defaultMessage": "Ripristina"
+  },
+  "generation.save": {
+    "defaultMessage": "Salva"
+  },
+  "generation.saved": {
+    "defaultMessage": "Impostazioni salvate per la prossima richiesta."
+  },
+  "generation.seed": {
+    "defaultMessage": "Valore iniziale per una selezione riproducibile."
+  },
+  "generation.temperature": {
+    "defaultMessage": "Valori alti aumentano la casualità."
+  },
+  "generation.title": {
+    "defaultMessage": "Impostazioni di generazione"
+  },
+  "generation.top_k": {
+    "defaultMessage": "Mantiene i K token più probabili."
+  },
+  "generation.top_p": {
+    "defaultMessage": "Limita la probabilità cumulativa."
+  },
+  "generation.unsupported": {
+    "defaultMessage": "Non supportato dal fornitore"
+  },
+  "generation.update": {
+    "defaultMessage": "Aggiorna"
+  },
+  "gguf.effectiveContext": {
+    "defaultMessage": "Effective request context: {context} tokens"
+  },
+  "gguf.inferenceQueue": {
+    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
+  },
+  "gguf.lastRuntimeFailure": {
+    "defaultMessage": "Last runtime failure: {kind} {status}"
+  },
+  "gguf.slotStatus": {
+    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
   },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "Impossibile passare a {branch}"
@@ -1338,7 +1521,7 @@
     "defaultMessage": "Developer"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Fornisci ulteriore contesto sul tuo progetto per migliorare la comunicazione con Goose"
+    "defaultMessage": "Fornisci ulteriore contesto sul tuo progetto per migliorare la comunicazione con Atria"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Configura i suggerimenti del progetto (.goosehints)"
@@ -1359,7 +1542,7 @@
     "defaultMessage": "File .goosehints trovato in: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints è un file di testo usato per fornire ulteriore contesto sul tuo progetto e migliorare la comunicazione con Goose."
+    "defaultMessage": ".goosehints è un file di testo usato per fornire ulteriore contesto sul tuo progetto e migliorare la comunicazione con Atria."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Assicurati che l'estensione {bold} sia abilitata nella pagina delle estensioni. Questa estensione è necessaria per usare .goosehints. Dovrai riavviare la sessione affinché gli aggiornamenti di .goosehints abbiano effetto."
@@ -1386,13 +1569,13 @@
     "defaultMessage": "Configura"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Configura il file .goosehints del tuo progetto per fornire ulteriore contesto a Goose"
+    "defaultMessage": "Configura il file .goosehints del tuo progetto per fornire ulteriore contesto a Atria"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Suggerimenti del progetto (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Chiedi a goose"
+    "defaultMessage": "Chiedi a Atria"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Comprimi i dettagli"
@@ -1512,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "immagine goose"
+    "defaultMessage": "immagine Atria"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Fai clic per comprimere"
@@ -1560,7 +1743,7 @@
     "defaultMessage": "File della ricetta"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Assicurati di esaminare il contenuto dei file delle ricette prima di aggiungerli alla tua interfaccia goose."
+    "defaultMessage": "Assicurati di esaminare il contenuto dei file delle ricette prima di aggiungerli alla tua interfaccia Atria."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Il tuo file YAML o JSON deve seguire questa struttura. I campi obbligatori sono: title, description e instructions oppure prompt."
@@ -1671,13 +1854,13 @@
     "defaultMessage": "Scorciatoie dell'applicazione"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Queste scorciatoie funzionano quando Goose è l'applicazione attiva"
+    "defaultMessage": "Queste scorciatoie funzionano quando Atria è l'applicazione attiva"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Scorciatoie globali"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Queste scorciatoie funzionano a livello di sistema, anche quando Goose non è in primo piano"
+    "defaultMessage": "Queste scorciatoie funzionano a livello di sistema, anche quando Atria non è in primo piano"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Scorciatoie di ricerca"
@@ -1719,10 +1902,10 @@
     "defaultMessage": "Trova precedente"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Porta la finestra di Goose in primo piano da qualsiasi punto"
+    "defaultMessage": "Porta la finestra di Atria in primo piano da qualsiasi punto"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Metti a fuoco la finestra di Goose"
+    "defaultMessage": "Metti a fuoco la finestra di Atria"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Caricamento in corso..."
@@ -1734,7 +1917,7 @@
     "defaultMessage": "Nuova chat"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Apri una nuova finestra di Goose"
+    "defaultMessage": "Apri una nuova finestra di Atria"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Nuova finestra di chat"
@@ -1773,7 +1956,7 @@
     "defaultMessage": "Ripristina i valori predefiniti"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Le modifiche alle scorciatoie dell'applicazione (come Nuova chat, Impostazioni, ecc.) richiedono il riavvio di Goose per avere effetto. Le scorciatoie globali (Metti a fuoco la finestra, Avvio rapido) funzionano immediatamente."
+    "defaultMessage": "Le modifiche alle scorciatoie dell'applicazione (come Nuova chat, Impostazioni, ecc.) richiedono il riavvio di Atria per avere effetto. Le scorciatoie globali (Metti a fuoco la finestra, Avvio rapido) funzionano immediatamente."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Riavvio necessario"
@@ -1803,7 +1986,7 @@
     "defaultMessage": "Attiva/disattiva navigazione"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Chiedi qualsiasi cosa a goose..."
+    "defaultMessage": "Chiedi qualsiasi cosa a Atria..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Azione dell'agente: {detail}"
@@ -1817,14 +2000,35 @@
   "liveBrowser.areaDescription": {
     "defaultMessage": "Compito / descrizione"
   },
+  "liveBrowser.areaDescriptionExample": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.areaDescriptionHint": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.areaDescriptionLabel": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
   "liveBrowser.areaName": {
     "defaultMessage": "Nome"
+  },
+  "liveBrowser.attachmentHasDescription": {
+    "defaultMessage": "Has description"
+  },
+  "liveBrowser.attachmentRegionsCount": {
+    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
   },
   "liveBrowser.auto": {
     "defaultMessage": "Auto"
   },
   "liveBrowser.back": {
     "defaultMessage": "Indietro"
+  },
+  "liveBrowser.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.cannotUndo": {
+    "defaultMessage": "This cannot be undone."
   },
   "liveBrowser.captureFailed": {
     "defaultMessage": "Impossibile catturare l'area: {error}"
@@ -1844,6 +2048,24 @@
   "liveBrowser.createdLabel": {
     "defaultMessage": "Creata"
   },
+  "liveBrowser.defaultAreaName": {
+    "defaultMessage": "Area {number}"
+  },
+  "liveBrowser.deleteAll": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.deleteAllAreas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.deleteAllAreasConfirm": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.deleteAllAreasHistory": {
+    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
+  },
+  "liveBrowser.deleteAllAreasScope": {
+    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
+  },
   "liveBrowser.deselectAll": {
     "defaultMessage": "Nessuna"
   },
@@ -1852,6 +2074,36 @@
   },
   "liveBrowser.dprLabel": {
     "defaultMessage": "DPR"
+  },
+  "liveBrowser.elementNotFound": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.emptyAreas": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.evidenceRecheck": {
+    "defaultMessage": "Recheck"
+  },
+  "liveBrowser.evidenceReselection": {
+    "defaultMessage": "Reselection"
+  },
+  "liveBrowser.evidenceSelection": {
+    "defaultMessage": "Selection"
+  },
+  "liveBrowser.findingElementOverlap": {
+    "defaultMessage": "Element overlap"
+  },
+  "liveBrowser.findingHorizontalOverflow": {
+    "defaultMessage": "Horizontal overflow"
+  },
+  "liveBrowser.findingOutdated": {
+    "defaultMessage": "No longer detected · recheck"
+  },
+  "liveBrowser.findingTextClipping": {
+    "defaultMessage": "Text clipping"
+  },
+  "liveBrowser.findingVerticalOverflow": {
+    "defaultMessage": "Vertical overflow"
   },
   "liveBrowser.fit": {
     "defaultMessage": "Adatta"
@@ -1862,6 +2114,9 @@
   "liveBrowser.groundFailed": {
     "defaultMessage": "Impossibile salvare la selezione: {error}"
   },
+  "liveBrowser.hideRegionMarkers": {
+    "defaultMessage": "Hide region markers"
+  },
   "liveBrowser.historyLabel": {
     "defaultMessage": "Cronologia"
   },
@@ -1870,6 +2125,291 @@
   },
   "liveBrowser.includeInNext": {
     "defaultMessage": "Includi nel prossimo messaggio"
+  },
+  "liveBrowser.inline.4k": {
+    "defaultMessage": "4K"
+  },
+  "liveBrowser.inline.active-task": {
+    "defaultMessage": "Active task"
+  },
+  "liveBrowser.inline.add-region": {
+    "defaultMessage": "Add region"
+  },
+  "liveBrowser.inline.agent-is-controlling-the-page": {
+    "defaultMessage": "Agent is controlling the page"
+  },
+  "liveBrowser.inline.apply-viewport": {
+    "defaultMessage": "Apply viewport"
+  },
+  "liveBrowser.inline.area": {
+    "defaultMessage": "Area"
+  },
+  "liveBrowser.inline.area-name": {
+    "defaultMessage": "Area name"
+  },
+  "liveBrowser.inline.area-status": {
+    "defaultMessage": "Area status"
+  },
+  "liveBrowser.inline.areas": {
+    "defaultMessage": "Areas"
+  },
+  "liveBrowser.inline.attach-to-message": {
+    "defaultMessage": "Attach to message"
+  },
+  "liveBrowser.inline.auto": {
+    "defaultMessage": "Auto"
+  },
+  "liveBrowser.inline.back": {
+    "defaultMessage": "Back"
+  },
+  "liveBrowser.inline.bottom-inspector": {
+    "defaultMessage": "Bottom inspector"
+  },
+  "liveBrowser.inline.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "liveBrowser.inline.close-areas": {
+    "defaultMessage": "Close areas"
+  },
+  "liveBrowser.inline.complete-task": {
+    "defaultMessage": "Complete task"
+  },
+  "liveBrowser.inline.completion-does-not-certify-a-fix": {
+    "defaultMessage": "Completion does not certify a fix"
+  },
+  "liveBrowser.inline.connected": {
+    "defaultMessage": "Connected"
+  },
+  "liveBrowser.inline.connecting": {
+    "defaultMessage": "Connecting"
+  },
+  "liveBrowser.inline.delete-all": {
+    "defaultMessage": "Delete all"
+  },
+  "liveBrowser.inline.delete-all-areas": {
+    "defaultMessage": "Delete all areas"
+  },
+  "liveBrowser.inline.delete-all-areas-2": {
+    "defaultMessage": "Delete all areas?"
+  },
+  "liveBrowser.inline.desktop": {
+    "defaultMessage": "Desktop"
+  },
+  "liveBrowser.inline.dispute-result": {
+    "defaultMessage": "Dispute result"
+  },
+  "liveBrowser.inline.drag-to-pan": {
+    "defaultMessage": "Drag to pan"
+  },
+  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
+    "defaultMessage": "Drag to select • Esc to cancel"
+  },
+  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
+    "defaultMessage": "Element not found or binding is stale"
+  },
+  "liveBrowser.inline.evidence-history": {
+    "defaultMessage": "Evidence & history"
+  },
+  "liveBrowser.inline.expand": {
+    "defaultMessage": "Expand"
+  },
+  "liveBrowser.inline.find-area": {
+    "defaultMessage": "Find area"
+  },
+  "liveBrowser.inline.find-area-2": {
+    "defaultMessage": "Find area…"
+  },
+  "liveBrowser.inline.find-layout-candidates": {
+    "defaultMessage": "Find layout candidates"
+  },
+  "liveBrowser.inline.fit": {
+    "defaultMessage": "Fit"
+  },
+  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
+    "defaultMessage": "For example: the button needs more padding."
+  },
+  "liveBrowser.inline.forward": {
+    "defaultMessage": "Forward"
+  },
+  "liveBrowser.inline.full-hd": {
+    "defaultMessage": "Full HD"
+  },
+  "liveBrowser.inline.hide-browser": {
+    "defaultMessage": "Hide browser"
+  },
+  "liveBrowser.inline.hide-region-markers": {
+    "defaultMessage": "Hide region markers"
+  },
+  "liveBrowser.inline.historical-evidence-not-current-page-state": {
+    "defaultMessage": "Historical evidence, not current page state"
+  },
+  "liveBrowser.inline.historical-selection-not-current-page": {
+    "defaultMessage": "Historical selection, not current page"
+  },
+  "liveBrowser.inline.include-current-crop": {
+    "defaultMessage": "Include current crop"
+  },
+  "liveBrowser.inline.inspector-position": {
+    "defaultMessage": "Inspector position"
+  },
+  "liveBrowser.inline.interact-with-page": {
+    "defaultMessage": "Interact with page"
+  },
+  "liveBrowser.inline.interaction-mode": {
+    "defaultMessage": "Interaction mode"
+  },
+  "liveBrowser.inline.legacy-claim-unverified": {
+    "defaultMessage": "Legacy claim • unverified"
+  },
+  "liveBrowser.inline.mobile": {
+    "defaultMessage": "Mobile"
+  },
+  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
+    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
+  },
+  "liveBrowser.inline.no-matching-areas": {
+    "defaultMessage": "No matching areas."
+  },
+  "liveBrowser.inline.no-potential-overflow-candidates-found": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.inline.no-project": {
+    "defaultMessage": "No project"
+  },
+  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
+    "defaultMessage": "No project bound. Choose a project in session settings."
+  },
+  "liveBrowser.inline.open-a-page-to-select": {
+    "defaultMessage": "Open a page to select"
+  },
+  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
+    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
+  },
+  "liveBrowser.inline.open-page": {
+    "defaultMessage": "Open page"
+  },
+  "liveBrowser.inline.open-saved-page": {
+    "defaultMessage": "Open saved page"
+  },
+  "liveBrowser.inline.page-address": {
+    "defaultMessage": "Page address"
+  },
+  "liveBrowser.inline.page-interaction": {
+    "defaultMessage": "Page interaction"
+  },
+  "liveBrowser.inline.page-zoom": {
+    "defaultMessage": "Page zoom"
+  },
+  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
+    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
+  },
+  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
+    "defaultMessage": "Pan preview • middle drag also works"
+  },
+  "liveBrowser.inline.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.inline.potential-findings": {
+    "defaultMessage": "Potential findings"
+  },
+  "liveBrowser.inline.potential-issue": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.inline.preview": {
+    "defaultMessage": "Preview"
+  },
+  "liveBrowser.inline.preview-scale": {
+    "defaultMessage": "Preview scale"
+  },
+  "liveBrowser.inline.problem-description-what-should-be-fixed": {
+    "defaultMessage": "Problem description / what should be fixed"
+  },
+  "liveBrowser.inline.recheck-text-fitting": {
+    "defaultMessage": "Recheck text fitting"
+  },
+  "liveBrowser.inline.reconnect": {
+    "defaultMessage": "Reconnect"
+  },
+  "liveBrowser.inline.reload": {
+    "defaultMessage": "Reload"
+  },
+  "liveBrowser.inline.remove-area": {
+    "defaultMessage": "Remove area"
+  },
+  "liveBrowser.inline.remove-region": {
+    "defaultMessage": "Remove region"
+  },
+  "liveBrowser.inline.reselect": {
+    "defaultMessage": "Reselect"
+  },
+  "liveBrowser.inline.reset-preview": {
+    "defaultMessage": "Reset preview"
+  },
+  "liveBrowser.inline.resize-areas": {
+    "defaultMessage": "Resize areas"
+  },
+  "liveBrowser.inline.resize-browser": {
+    "defaultMessage": "Resize browser"
+  },
+  "liveBrowser.inline.reveal": {
+    "defaultMessage": "Reveal"
+  },
+  "liveBrowser.inline.select-a-region-for-ai": {
+    "defaultMessage": "Select a region for AI"
+  },
+  "liveBrowser.inline.select-area": {
+    "defaultMessage": "Select area"
+  },
+  "liveBrowser.inline.show-on-page": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.inline.show-region-markers": {
+    "defaultMessage": "Show region markers"
+  },
+  "liveBrowser.inline.show-this-element-on-the-page": {
+    "defaultMessage": "Show this element on the page"
+  },
+  "liveBrowser.inline.side-inspector": {
+    "defaultMessage": "Side inspector"
+  },
+  "liveBrowser.inline.split": {
+    "defaultMessage": "Split"
+  },
+  "liveBrowser.inline.tablet": {
+    "defaultMessage": "Tablet"
+  },
+  "liveBrowser.inline.task-workflow": {
+    "defaultMessage": "Task workflow"
+  },
+  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
+    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
+  },
+  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
+    "defaultMessage": "This description is sent to AI with the selected area."
+  },
+  "liveBrowser.inline.use-as-area": {
+    "defaultMessage": "Use as area"
+  },
+  "liveBrowser.inline.view-saved-crop": {
+    "defaultMessage": "View saved crop"
+  },
+  "liveBrowser.inline.viewport": {
+    "defaultMessage": "Viewport"
+  },
+  "liveBrowser.inline.viewport-height": {
+    "defaultMessage": "Viewport height"
+  },
+  "liveBrowser.inline.viewport-preset": {
+    "defaultMessage": "Viewport preset"
+  },
+  "liveBrowser.inline.viewport-width": {
+    "defaultMessage": "Viewport width"
+  },
+  "liveBrowser.inline.your-browser-workspace": {
+    "defaultMessage": "Your browser workspace"
   },
   "liveBrowser.lastCheckLabel": {
     "defaultMessage": "Ultimo controllo"
@@ -1898,14 +2438,26 @@
   "liveBrowser.newArea": {
     "defaultMessage": "Nuova area"
   },
+  "liveBrowser.noMatchingAreas": {
+    "defaultMessage": "No matching areas."
+  },
   "liveBrowser.noPage": {
     "defaultMessage": "Nessuna pagina aperta — inserisci un URL sopra."
+  },
+  "liveBrowser.noPotentialCandidates": {
+    "defaultMessage": "No potential overflow candidates found."
+  },
+  "liveBrowser.noProjectBound": {
+    "defaultMessage": "No project linked to this chat"
   },
   "liveBrowser.notInElectron": {
     "defaultMessage": "Live Browser è disponibile nell'app desktop."
   },
   "liveBrowser.open": {
     "defaultMessage": "Apri"
+  },
+  "liveBrowser.openPageToSelect": {
+    "defaultMessage": "Open a page to select"
   },
   "liveBrowser.ownershipAgent": {
     "defaultMessage": "Controllo dell'agente"
@@ -1922,8 +2474,23 @@
   "liveBrowser.pendingNote": {
     "defaultMessage": "{names} sarà incluso nel prossimo messaggio per l'agente"
   },
+  "liveBrowser.potential": {
+    "defaultMessage": "Potential"
+  },
+  "liveBrowser.potentialAreaName": {
+    "defaultMessage": "Potential issue"
+  },
+  "liveBrowser.potentialCandidateNotice": {
+    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
+  },
+  "liveBrowser.potentialFindings": {
+    "defaultMessage": "Potential findings"
+  },
   "liveBrowser.previewScale": {
     "defaultMessage": "Scala anteprima"
+  },
+  "liveBrowser.projectLinked": {
+    "defaultMessage": "Project linked to this chat"
   },
   "liveBrowser.regionAdded": {
     "defaultMessage": "Area salvata"
@@ -1936,6 +2503,9 @@
   },
   "liveBrowser.removeArea": {
     "defaultMessage": "Rimuovi area"
+  },
+  "liveBrowser.removeAttachment": {
+    "defaultMessage": "Remove {name}"
   },
   "liveBrowser.removeRegion": {
     "defaultMessage": "Rimuovi selezione"
@@ -1952,6 +2522,9 @@
   "liveBrowser.selectAll": {
     "defaultMessage": "Tutte"
   },
+  "liveBrowser.selectArea": {
+    "defaultMessage": "Select area"
+  },
   "liveBrowser.selectHint": {
     "defaultMessage": "Trascina un rettangolo sulla pagina per selezionare un'area"
   },
@@ -1961,11 +2534,44 @@
   "liveBrowser.sessionClosed": {
     "defaultMessage": "Sessione browser chiusa"
   },
+  "liveBrowser.showOnPage": {
+    "defaultMessage": "Show on page"
+  },
+  "liveBrowser.showRegionMarkers": {
+    "defaultMessage": "Show region markers"
+  },
   "liveBrowser.staleBinding": {
     "defaultMessage": "Legame obsoleto — i dati della selezione originale sono conservati"
   },
   "liveBrowser.status": {
     "defaultMessage": "Stato"
+  },
+  "liveBrowser.statusActive": {
+    "defaultMessage": "Active"
+  },
+  "liveBrowser.statusCompleted": {
+    "defaultMessage": "Completed"
+  },
+  "liveBrowser.statusConfirmed": {
+    "defaultMessage": "Confirmed"
+  },
+  "liveBrowser.statusDetected": {
+    "defaultMessage": "Detected"
+  },
+  "liveBrowser.statusDisputed": {
+    "defaultMessage": "Disputed"
+  },
+  "liveBrowser.statusFixed": {
+    "defaultMessage": "Fixed"
+  },
+  "liveBrowser.statusInProgress": {
+    "defaultMessage": "In progress"
+  },
+  "liveBrowser.statusUnresolved": {
+    "defaultMessage": "Unresolved"
+  },
+  "liveBrowser.statusVerified": {
+    "defaultMessage": "Verified"
   },
   "liveBrowser.technicalData": {
     "defaultMessage": "Dati tecnici"
@@ -1979,11 +2585,23 @@
   "liveBrowser.urlPlaceholder": {
     "defaultMessage": "https://example.com"
   },
+  "liveBrowser.useAsArea": {
+    "defaultMessage": "Use as area"
+  },
   "liveBrowser.viewportLabel": {
     "defaultMessage": "Viewport"
   },
+  "liveBrowser.visionLabel": {
+    "defaultMessage": "Vision"
+  },
+  "liveBrowser.visionOff": {
+    "defaultMessage": "Off"
+  },
   "liveBrowser.visionOffNote": {
     "defaultMessage": "Visione disattivata: il modello riceve il contesto testuale (DOM, geometria, CSS, URL), non l'immagine."
+  },
+  "liveBrowser.visionOn": {
+    "defaultMessage": "On"
   },
   "liveBrowser.visionOnNote": {
     "defaultMessage": "Visione attivata: il modello riceve anche la cattura dell'area."
@@ -2016,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Parla con Goose in tempo reale"
+    "defaultMessage": "Parla con Atria in tempo reale"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Voce in tempo reale"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose sta compattando la conversazione..."
+    "defaultMessage": "Atria sta compattando la conversazione..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose ci sta lavorando…"
+    "defaultMessage": "Atria ci sta lavorando…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "caricamento conversazione..."
@@ -2034,13 +2652,13 @@
     "defaultMessage": "riavvio della sessione..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose ci sta lavorando…"
+    "defaultMessage": "Atria ci sta lavorando…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose sta pensando…"
+    "defaultMessage": "Atria sta pensando…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose è in attesa…"
+    "defaultMessage": "Atria è in attesa…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Eliminare questo modello? Potrai scaricarlo di nuovo in seguito."
@@ -2654,8 +3272,50 @@
   "navigation.itemSkills": {
     "defaultMessage": "Competenze"
   },
+  "navigationPanel.cancel": {
+    "defaultMessage": "Cancel"
+  },
   "navigationPanel.chats": {
     "defaultMessage": "Chat"
+  },
+  "navigationPanel.deleteBusy": {
+    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
+  },
+  "navigationPanel.deleteChatAction": {
+    "defaultMessage": "Delete chat"
+  },
+  "navigationPanel.deleteChatMessage": {
+    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
+  },
+  "navigationPanel.deleteChatSuccess": {
+    "defaultMessage": "Chat and subagent histories deleted."
+  },
+  "navigationPanel.deleteChatTitle": {
+    "defaultMessage": "Delete chat?"
+  },
+  "navigationPanel.deleteConfirm": {
+    "defaultMessage": "Delete"
+  },
+  "navigationPanel.deleteFailure": {
+    "defaultMessage": "Could not delete chat: {error}"
+  },
+  "navigationPanel.deletePartialFailure": {
+    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
+  },
+  "navigationPanel.deleteProjectAction": {
+    "defaultMessage": "Delete catalog and chats"
+  },
+  "navigationPanel.deleteProjectMessage": {
+    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
+  },
+  "navigationPanel.deleteProjectSuccess": {
+    "defaultMessage": "Deleted {count} chats and their subagent histories."
+  },
+  "navigationPanel.deleteProjectTitle": {
+    "defaultMessage": "Delete catalog and chats?"
+  },
+  "navigationPanel.deleteStale": {
+    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
   },
   "navigationPanel.loadingChats": {
     "defaultMessage": "Caricamento chat…"
@@ -2675,6 +3335,12 @@
   "navigationPanel.metaUpdated": {
     "defaultMessage": "Aggiornato"
   },
+  "navigationPanel.moreChatActions": {
+    "defaultMessage": "More chat actions"
+  },
+  "navigationPanel.moreProjectActions": {
+    "defaultMessage": "More catalog actions"
+  },
   "navigationPanel.noChats": {
     "defaultMessage": "Nessuna chat recente"
   },
@@ -2690,6 +3356,9 @@
   "navigationPanel.statusUnread": {
     "defaultMessage": "Attività non letta"
   },
+  "navigationPanel.unknownProject": {
+    "defaultMessage": "Unknown directory"
+  },
   "navigationPanel.untitledSession": {
     "defaultMessage": "Sessione senza titolo"
   },
@@ -2697,7 +3366,7 @@
     "defaultMessage": "Il server potrebbe essere in fase di avvio o temporaneamente non disponibile."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Impossibile connettersi al server Goose"
+    "defaultMessage": "Impossibile connettersi al server Atria"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Riprova"
@@ -2706,10 +3375,10 @@
     "defaultMessage": "Il tuo agente IA locale. Collega un provider di modelli IA per iniziare."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Benvenuto in goose"
+    "defaultMessage": "Benvenuto in Atria"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Tutto è pronto per iniziare a usare goose."
+    "defaultMessage": "Tutto è pronto per iniziare a usare Atria."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Connesso a {providerName}"
@@ -2724,7 +3393,7 @@
     "defaultMessage": "Modello locale pronto"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "I dati di utilizzo anonimi aiutano a migliorare goose. Non raccogliamo mai le tue conversazioni, il tuo codice o i tuoi dati personali."
+    "defaultMessage": "I dati di utilizzo anonimi aiutano a migliorare Atria. Non raccogliamo mai le tue conversazioni, il tuo codice o i tuoi dati personali."
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "Privacy"
@@ -2876,36 +3545,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Istruzioni nascoste che verranno passate al provider per aiutare a indirizzare e aggiungere contesto alle tue risposte."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Tipi di errore (es. \"rate_limit\", \"auth\" - nessun dettaglio)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Conteggi di utilizzo di estensioni e strumenti (solo nomi)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Sistema operativo, versione e architettura"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Provider e modello utilizzati"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Metriche della sessione (durata, numero di interazioni, utilizzo di token)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Versione di goose e metodo di installazione"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "I dati di utilizzo anonimi ci aiutano a capire come viene usato goose e a individuare le aree di miglioramento."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Non raccogliamo mai le tue conversazioni, il tuo codice, gli argomenti degli strumenti, i messaggi di errore o alcun dato personale. Puoi modificare questa impostazione in qualsiasi momento in Impostazioni."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Dettagli sulla privacy"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Cosa raccogliamo:"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Tutti i prompt ripristinati ai valori predefiniti"
   },
@@ -2955,7 +3594,7 @@
     "defaultMessage": "Impossibile salvare il prompt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Personalizza i prompt che definiscono il comportamento di goose in diversi contesti. Questi prompt usano la sintassi dei template Jinja2. Fai attenzione quando modifichi le variabili dei template, poiché modifiche errate possono compromettere le funzionalità. Condividi eventuali miglioramenti con la community."
+    "defaultMessage": "Personalizza i prompt che definiscono il comportamento di Atria in diversi contesti. Questi prompt usano la sintassi dei template Jinja2. Fai attenzione quando modifichi le variabili dei template, poiché modifiche errate possono compromettere le funzionalità. Condividi eventuali miglioramenti con la community."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Modifica prompt"
@@ -3057,7 +3696,7 @@
     "defaultMessage": "Accesso in corso..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Aggiungi la tua chiave o le tue chiavi API per questo provider da integrare in goose"
+    "defaultMessage": "Aggiungi la tua chiave o le tue chiavi API per questo provider da integrare in Atria"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Si aprirà una finestra del browser per completare l'accesso."
@@ -3105,7 +3744,7 @@
     "defaultMessage": "Errore"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Questo provider è configurato al di fuori di goose. Segui questi passaggi:"
+    "defaultMessage": "Questo provider è configurato al di fuori di Atria. Segui questi passaggi:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Torna indietro"
@@ -3189,7 +3828,7 @@
     "defaultMessage": "Caricamento provider..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Seleziona un provider di modelli IA per iniziare con goose. Dovrai usare le chiavi API generate da ciascun provider, che verranno crittografate e archiviate localmente. Puoi cambiare provider in qualsiasi momento nelle impostazioni."
+    "defaultMessage": "Seleziona un provider di modelli IA per iniziare con Atria. Dovrai usare le chiavi API generate da ciascun provider, che verranno crittografate e archiviate localmente. Puoi cambiare provider in qualsiasi momento nelle impostazioni."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Altri provider"
@@ -4088,6 +4727,9 @@
   "sessionIndicators.streaming": {
     "defaultMessage": "Streaming"
   },
+  "sessionSettings.minimal": {
+    "defaultMessage": "Minimo"
+  },
   "sessions.acpBadge": {
     "defaultMessage": "ACP"
   },
@@ -4119,7 +4761,7 @@
     "defaultMessage": "Cronologia chat"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Visualizza e cerca le tue conversazioni passate con Goose. {shortcut} per cercare."
+    "defaultMessage": "Visualizza e cerca le tue conversazioni passate con Atria. {shortcut} per cercare."
   },
   "sessions.close": {
     "defaultMessage": "Chiudi"
@@ -4302,7 +4944,7 @@
     "defaultMessage": "Ciclo agente"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Configura l'aspetto di goose sul tuo sistema"
+    "defaultMessage": "Configura l'aspetto di Atria sul tuo sistema"
   },
   "settings.appearance.title": {
     "defaultMessage": "Aspetto"
@@ -4317,13 +4959,13 @@
     "defaultMessage": "Monitoraggio dei costi"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Mostra goose nel dock"
+    "defaultMessage": "Mostra Atria nel dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Icona del dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Aiutaci a migliorare goose segnalando problemi o richiedendo nuove funzionalità"
+    "defaultMessage": "Aiutaci a migliorare Atria segnalando problemi o richiedendo nuove funzionalità"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Segnala un bug"
@@ -4335,7 +4977,7 @@
     "defaultMessage": "Guida e feedback"
   },
   "settings.language.description": {
-    "defaultMessage": "Scegli la lingua di visualizzazione per goose"
+    "defaultMessage": "Scegli la lingua di visualizzazione per Atria"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -4392,7 +5034,7 @@
     "defaultMessage": "Cinese (tradizionale)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Mostra goose nella barra dei menu"
+    "defaultMessage": "Mostra Atria nella barra dei menu"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Icona della barra dei menu"
@@ -4413,7 +5055,7 @@
     "defaultMessage": "Fai clic su Notifiche"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Trova e seleziona goose nell'elenco delle applicazioni"
+    "defaultMessage": "Trova e seleziona Atria nell'elenco delle applicazioni"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Abilita le notifiche e regola le impostazioni come preferisci"
@@ -4431,7 +5073,7 @@
     "defaultMessage": "Vai a Sistema > Notifiche"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Trova e seleziona goose nell'elenco delle applicazioni"
+    "defaultMessage": "Trova e seleziona Atria nell'elenco delle applicazioni"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Attiva le notifiche e regola le impostazioni come preferisci"
@@ -4440,7 +5082,7 @@
     "defaultMessage": "Apri Impostazioni"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Notifica quando Goose completa un'attività mentre la finestra è in secondo piano"
+    "defaultMessage": "Notifica quando Atria completa un'attività mentre la finestra è in secondo piano"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Notifiche di completamento attività"
@@ -4449,19 +5091,19 @@
     "defaultMessage": "Notifiche"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Mantieni il computer attivo mentre goose esegue un'attività (lo schermo può comunque bloccarsi)"
+    "defaultMessage": "Mantieni il computer attivo mentre Atria esegue un'attività (lo schermo può comunque bloccarsi)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Impedisci la sospensione"
   },
   "settings.theme.description": {
-    "defaultMessage": "Personalizza l'aspetto e lo stile di goose"
+    "defaultMessage": "Personalizza l'aspetto e lo stile di Atria"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
   },
   "settings.updates.description": {
-    "defaultMessage": "Controlla e installa gli aggiornamenti per mantenere goose sempre al meglio"
+    "defaultMessage": "Controlla e installa gli aggiornamenti per mantenere Atria sempre al meglio"
   },
   "settings.updates.title": {
     "defaultMessage": "Aggiornamenti"
@@ -4551,7 +5193,7 @@
     "defaultMessage": "Cerca competenze..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Visualizza le competenze installate che estendono le funzionalità di Goose. {shortcut} per cercare."
+    "defaultMessage": "Visualizza le competenze installate che estendono le funzionalità di Atria. {shortcut} per cercare."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Competenze"
@@ -4808,6 +5450,48 @@
   "subRecipeModal.subtitle": {
     "defaultMessage": "Configura una sottoricetta che può essere richiamata come strumento durante l'esecuzione della ricetta"
   },
+  "subagentMonitor.cancelled": {
+    "defaultMessage": "Cancelled"
+  },
+  "subagentMonitor.compacted": {
+    "defaultMessage": "Last compaction: {time}"
+  },
+  "subagentMonitor.compacting": {
+    "defaultMessage": "Compacting"
+  },
+  "subagentMonitor.completed": {
+    "defaultMessage": "Completed"
+  },
+  "subagentMonitor.failed": {
+    "defaultMessage": "Failed"
+  },
+  "subagentMonitor.free": {
+    "defaultMessage": "{tokens} free"
+  },
+  "subagentMonitor.logical": {
+    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
+  },
+  "subagentMonitor.main": {
+    "defaultMessage": "Main agent"
+  },
+  "subagentMonitor.numbered": {
+    "defaultMessage": "Subagent {number}"
+  },
+  "subagentMonitor.running": {
+    "defaultMessage": "Running"
+  },
+  "subagentMonitor.session": {
+    "defaultMessage": "Agent session"
+  },
+  "subagentMonitor.summary": {
+    "defaultMessage": "Subagents · {active} active"
+  },
+  "subagentMonitor.unknown": {
+    "defaultMessage": "Saved history"
+  },
+  "subagentMonitor.waiting": {
+    "defaultMessage": "Waiting"
+  },
   "subagentSessionNotice.loadLatestProgress": {
     "defaultMessage": "Carica gli ultimi progressi"
   },
@@ -4937,45 +5621,6 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Usa un altro provider"
   },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Vuoi condividere dati di utilizzo anonimi per aiutare a migliorare goose? Non raccogliamo mai le tue conversazioni, il tuo codice o i tuoi dati personali."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Aiuta a migliorare goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Scopri di più"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Sì, condividi dati di utilizzo anonimi"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "No, grazie"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Errore di configurazione"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Controlla come vengono usati i tuoi dati"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Scopri di più"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Impossibile caricare le impostazioni di telemetria."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Privacy"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Aiuta a migliorare goose condividendo statistiche di utilizzo anonime."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Dati di utilizzo anonimi"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Impossibile aggiornare le impostazioni di telemetria."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -5049,10 +5694,10 @@
     "defaultMessage": "Consentire {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose desidera richiamare {toolName}. Consentire?"
+    "defaultMessage": "Atria desidera richiamare {toolName}. Consentire?"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Goose scaricherà l'aggiornamento in background e lo installerà al prossimo arresto o riavvio."
+    "defaultMessage": "Atria scaricherà l'aggiornamento in background e lo installerà al prossimo arresto o riavvio."
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "I download automatici sono disabilitati tramite la variabile d'ambiente GOOSE_DISABLE_AUTO_DOWNLOAD."
@@ -5073,7 +5718,7 @@
     "defaultMessage": "Disabilita i download automatici degli aggiornamenti"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Se abilitato, Goose ti avviserà delle nuove versioni ma non le scaricherà automaticamente."
+    "defaultMessage": "Se abilitato, Atria ti avviserà delle nuove versioni ma non le scaricherà automaticamente."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Scarica ora"
@@ -5158,719 +5803,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Rimuovi immagine dal messaggio"
-  },
-  "liveBrowser.areaDescriptionExample": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.areaDescriptionHint": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.areaDescriptionLabel": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.attachmentHasDescription": {
-    "defaultMessage": "Has description"
-  },
-  "liveBrowser.attachmentRegionsCount": {
-    "defaultMessage": "{count,plural,=0{no regions} one{# region} other{# regions}}"
-  },
-  "liveBrowser.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.cannotUndo": {
-    "defaultMessage": "This cannot be undone."
-  },
-  "liveBrowser.defaultAreaName": {
-    "defaultMessage": "Area {number}"
-  },
-  "liveBrowser.deleteAll": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.deleteAllAreas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.deleteAllAreasConfirm": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.deleteAllAreasHistory": {
-    "defaultMessage": "{historyCount,plural,one{{captureCount,plural,one{It also removes {historyCount, number} history record and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history record and # saved screenshots. This cannot be undone.}}} other{{captureCount,plural,one{It also removes {historyCount, number} history records and # saved screenshot. This cannot be undone.} other{It also removes {historyCount, number} history records and # saved screenshots. This cannot be undone.}}}}"
-  },
-  "liveBrowser.deleteAllAreasScope": {
-    "defaultMessage": "{areaCount,plural,one{{regionCount,plural,one{This removes {areaCount, number} area and # region from this chat only.} other{This removes {areaCount, number} area and # regions from this chat only.}}} other{{regionCount,plural,one{This removes {areaCount, number} areas and # region from this chat only.} other{This removes {areaCount, number} areas and # regions from this chat only.}}}}"
-  },
-  "liveBrowser.elementNotFound": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.emptyAreas": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.evidenceRecheck": {
-    "defaultMessage": "Recheck"
-  },
-  "liveBrowser.evidenceReselection": {
-    "defaultMessage": "Reselection"
-  },
-  "liveBrowser.evidenceSelection": {
-    "defaultMessage": "Selection"
-  },
-  "liveBrowser.findingElementOverlap": {
-    "defaultMessage": "Element overlap"
-  },
-  "liveBrowser.findingHorizontalOverflow": {
-    "defaultMessage": "Horizontal overflow"
-  },
-  "liveBrowser.findingOutdated": {
-    "defaultMessage": "No longer detected · recheck"
-  },
-  "liveBrowser.findingTextClipping": {
-    "defaultMessage": "Text clipping"
-  },
-  "liveBrowser.findingVerticalOverflow": {
-    "defaultMessage": "Vertical overflow"
-  },
-  "liveBrowser.hideRegionMarkers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.4k": {
-    "defaultMessage": "4K"
-  },
-  "liveBrowser.inline.active-task": {
-    "defaultMessage": "Active task"
-  },
-  "liveBrowser.inline.add-region": {
-    "defaultMessage": "Add region"
-  },
-  "liveBrowser.inline.agent-is-controlling-the-page": {
-    "defaultMessage": "Agent is controlling the page"
-  },
-  "liveBrowser.inline.apply-viewport": {
-    "defaultMessage": "Apply viewport"
-  },
-  "liveBrowser.inline.area": {
-    "defaultMessage": "Area"
-  },
-  "liveBrowser.inline.area-name": {
-    "defaultMessage": "Area name"
-  },
-  "liveBrowser.inline.area-status": {
-    "defaultMessage": "Area status"
-  },
-  "liveBrowser.inline.areas": {
-    "defaultMessage": "Areas"
-  },
-  "liveBrowser.inline.attach-to-message": {
-    "defaultMessage": "Attach to message"
-  },
-  "liveBrowser.inline.auto": {
-    "defaultMessage": "Auto"
-  },
-  "liveBrowser.inline.back": {
-    "defaultMessage": "Back"
-  },
-  "liveBrowser.inline.bottom-inspector": {
-    "defaultMessage": "Bottom inspector"
-  },
-  "liveBrowser.inline.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "liveBrowser.inline.close-areas": {
-    "defaultMessage": "Close areas"
-  },
-  "liveBrowser.inline.complete-task": {
-    "defaultMessage": "Complete task"
-  },
-  "liveBrowser.inline.completion-does-not-certify-a-fix": {
-    "defaultMessage": "Completion does not certify a fix"
-  },
-  "liveBrowser.inline.connected": {
-    "defaultMessage": "Connected"
-  },
-  "liveBrowser.inline.connecting": {
-    "defaultMessage": "Connecting"
-  },
-  "liveBrowser.inline.delete-all": {
-    "defaultMessage": "Delete all"
-  },
-  "liveBrowser.inline.delete-all-areas": {
-    "defaultMessage": "Delete all areas"
-  },
-  "liveBrowser.inline.delete-all-areas-2": {
-    "defaultMessage": "Delete all areas?"
-  },
-  "liveBrowser.inline.desktop": {
-    "defaultMessage": "Desktop"
-  },
-  "liveBrowser.inline.dispute-result": {
-    "defaultMessage": "Dispute result"
-  },
-  "liveBrowser.inline.drag-to-pan": {
-    "defaultMessage": "Drag to pan"
-  },
-  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
-    "defaultMessage": "Drag to select • Esc to cancel"
-  },
-  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
-    "defaultMessage": "Element not found or binding is stale"
-  },
-  "liveBrowser.inline.evidence-history": {
-    "defaultMessage": "Evidence & history"
-  },
-  "liveBrowser.inline.expand": {
-    "defaultMessage": "Expand"
-  },
-  "liveBrowser.inline.find-area": {
-    "defaultMessage": "Find area"
-  },
-  "liveBrowser.inline.find-area-2": {
-    "defaultMessage": "Find area…"
-  },
-  "liveBrowser.inline.find-layout-candidates": {
-    "defaultMessage": "Find layout candidates"
-  },
-  "liveBrowser.inline.fit": {
-    "defaultMessage": "Fit"
-  },
-  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
-    "defaultMessage": "For example: the button needs more padding."
-  },
-  "liveBrowser.inline.forward": {
-    "defaultMessage": "Forward"
-  },
-  "liveBrowser.inline.full-hd": {
-    "defaultMessage": "Full HD"
-  },
-  "liveBrowser.inline.hide-browser": {
-    "defaultMessage": "Hide browser"
-  },
-  "liveBrowser.inline.hide-region-markers": {
-    "defaultMessage": "Hide region markers"
-  },
-  "liveBrowser.inline.historical-evidence-not-current-page-state": {
-    "defaultMessage": "Historical evidence, not current page state"
-  },
-  "liveBrowser.inline.historical-selection-not-current-page": {
-    "defaultMessage": "Historical selection, not current page"
-  },
-  "liveBrowser.inline.include-current-crop": {
-    "defaultMessage": "Include current crop"
-  },
-  "liveBrowser.inline.inspector-position": {
-    "defaultMessage": "Inspector position"
-  },
-  "liveBrowser.inline.interact-with-page": {
-    "defaultMessage": "Interact with page"
-  },
-  "liveBrowser.inline.interaction-mode": {
-    "defaultMessage": "Interaction mode"
-  },
-  "liveBrowser.inline.legacy-claim-unverified": {
-    "defaultMessage": "Legacy claim • unverified"
-  },
-  "liveBrowser.inline.mobile": {
-    "defaultMessage": "Mobile"
-  },
-  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
-    "defaultMessage": "No areas yet. Select the part of the page you want the AI to inspect."
-  },
-  "liveBrowser.inline.no-matching-areas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.inline.no-potential-overflow-candidates-found": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.inline.no-project": {
-    "defaultMessage": "No project"
-  },
-  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
-    "defaultMessage": "No project bound. Choose a project in session settings."
-  },
-  "liveBrowser.inline.open-a-page-to-select": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
-    "defaultMessage": "Open an address above. Select a region when you need the agent to inspect it."
-  },
-  "liveBrowser.inline.open-page": {
-    "defaultMessage": "Open page"
-  },
-  "liveBrowser.inline.open-saved-page": {
-    "defaultMessage": "Open saved page"
-  },
-  "liveBrowser.inline.page-address": {
-    "defaultMessage": "Page address"
-  },
-  "liveBrowser.inline.page-interaction": {
-    "defaultMessage": "Page interaction"
-  },
-  "liveBrowser.inline.page-zoom": {
-    "defaultMessage": "Page zoom"
-  },
-  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
-    "defaultMessage": "Page zoom changes the page. Preview changes only its presentation. Middle drag pans; the wheel pans in Hand mode and scrolls the site in Interact mode."
-  },
-  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
-    "defaultMessage": "Pan preview • middle drag also works"
-  },
-  "liveBrowser.inline.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.inline.potential-findings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.inline.potential-issue": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.inline.preview": {
-    "defaultMessage": "Preview"
-  },
-  "liveBrowser.inline.preview-scale": {
-    "defaultMessage": "Preview scale"
-  },
-  "liveBrowser.inline.problem-description-what-should-be-fixed": {
-    "defaultMessage": "Problem description / what should be fixed"
-  },
-  "liveBrowser.inline.recheck-text-fitting": {
-    "defaultMessage": "Recheck text fitting"
-  },
-  "liveBrowser.inline.reconnect": {
-    "defaultMessage": "Reconnect"
-  },
-  "liveBrowser.inline.reload": {
-    "defaultMessage": "Reload"
-  },
-  "liveBrowser.inline.remove-area": {
-    "defaultMessage": "Remove area"
-  },
-  "liveBrowser.inline.remove-region": {
-    "defaultMessage": "Remove region"
-  },
-  "liveBrowser.inline.reselect": {
-    "defaultMessage": "Reselect"
-  },
-  "liveBrowser.inline.reset-preview": {
-    "defaultMessage": "Reset preview"
-  },
-  "liveBrowser.inline.resize-areas": {
-    "defaultMessage": "Resize areas"
-  },
-  "liveBrowser.inline.resize-browser": {
-    "defaultMessage": "Resize browser"
-  },
-  "liveBrowser.inline.reveal": {
-    "defaultMessage": "Reveal"
-  },
-  "liveBrowser.inline.select-a-region-for-ai": {
-    "defaultMessage": "Select a region for AI"
-  },
-  "liveBrowser.inline.select-area": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.inline.show-on-page": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.inline.show-region-markers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.inline.show-this-element-on-the-page": {
-    "defaultMessage": "Show this element on the page"
-  },
-  "liveBrowser.inline.side-inspector": {
-    "defaultMessage": "Side inspector"
-  },
-  "liveBrowser.inline.split": {
-    "defaultMessage": "Split"
-  },
-  "liveBrowser.inline.tablet": {
-    "defaultMessage": "Tablet"
-  },
-  "liveBrowser.inline.task-workflow": {
-    "defaultMessage": "Task workflow"
-  },
-  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
-    "defaultMessage": "This browser is attached to another window. Return to that window to use it."
-  },
-  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
-    "defaultMessage": "This description is sent to AI with the selected area."
-  },
-  "liveBrowser.inline.use-as-area": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.inline.view-saved-crop": {
-    "defaultMessage": "View saved crop"
-  },
-  "liveBrowser.inline.viewport": {
-    "defaultMessage": "Viewport"
-  },
-  "liveBrowser.inline.viewport-height": {
-    "defaultMessage": "Viewport height"
-  },
-  "liveBrowser.inline.viewport-preset": {
-    "defaultMessage": "Viewport preset"
-  },
-  "liveBrowser.inline.viewport-width": {
-    "defaultMessage": "Viewport width"
-  },
-  "liveBrowser.inline.your-browser-workspace": {
-    "defaultMessage": "Your browser workspace"
-  },
-  "liveBrowser.noMatchingAreas": {
-    "defaultMessage": "No matching areas."
-  },
-  "liveBrowser.noPotentialCandidates": {
-    "defaultMessage": "No potential overflow candidates found."
-  },
-  "liveBrowser.noProjectBound": {
-    "defaultMessage": "No project linked to this chat"
-  },
-  "liveBrowser.openPageToSelect": {
-    "defaultMessage": "Open a page to select"
-  },
-  "liveBrowser.potential": {
-    "defaultMessage": "Potential"
-  },
-  "liveBrowser.potentialAreaName": {
-    "defaultMessage": "Potential issue"
-  },
-  "liveBrowser.potentialCandidateNotice": {
-    "defaultMessage": "Potential layout issue. The scan found a measurable condition; it does not prove a visual defect."
-  },
-  "liveBrowser.potentialFindings": {
-    "defaultMessage": "Potential findings"
-  },
-  "liveBrowser.projectLinked": {
-    "defaultMessage": "Project linked to this chat"
-  },
-  "liveBrowser.removeAttachment": {
-    "defaultMessage": "Remove {name}"
-  },
-  "liveBrowser.selectArea": {
-    "defaultMessage": "Select area"
-  },
-  "liveBrowser.showOnPage": {
-    "defaultMessage": "Show on page"
-  },
-  "liveBrowser.showRegionMarkers": {
-    "defaultMessage": "Show region markers"
-  },
-  "liveBrowser.statusActive": {
-    "defaultMessage": "Active"
-  },
-  "liveBrowser.statusCompleted": {
-    "defaultMessage": "Completed"
-  },
-  "liveBrowser.statusConfirmed": {
-    "defaultMessage": "Confirmed"
-  },
-  "liveBrowser.statusDetected": {
-    "defaultMessage": "Detected"
-  },
-  "liveBrowser.statusDisputed": {
-    "defaultMessage": "Disputed"
-  },
-  "liveBrowser.statusFixed": {
-    "defaultMessage": "Fixed"
-  },
-  "liveBrowser.statusInProgress": {
-    "defaultMessage": "In progress"
-  },
-  "liveBrowser.statusUnresolved": {
-    "defaultMessage": "Unresolved"
-  },
-  "liveBrowser.statusVerified": {
-    "defaultMessage": "Verified"
-  },
-  "liveBrowser.useAsArea": {
-    "defaultMessage": "Use as area"
-  },
-  "liveBrowser.visionLabel": {
-    "defaultMessage": "Vision"
-  },
-  "liveBrowser.visionOff": {
-    "defaultMessage": "Off"
-  },
-  "liveBrowser.visionOn": {
-    "defaultMessage": "On"
-  },
-  "gguf.effectiveContext": {
-    "defaultMessage": "Effective request context: {context} tokens"
-  },
-  "gguf.inferenceQueue": {
-    "defaultMessage": "Inference queue: {active} active, {waiting} waiting, capacity {capacity}"
-  },
-  "gguf.lastRuntimeFailure": {
-    "defaultMessage": "Last runtime failure: {kind} {status}"
-  },
-  "gguf.slotStatus": {
-    "defaultMessage": "Server slots: {slots}; unified KV: {unified}"
-  },
-  "navigationPanel.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "navigationPanel.deleteBusy": {
-    "defaultMessage": "A chat or subagent is still running. Stop generation before deleting it."
-  },
-  "navigationPanel.deleteChatAction": {
-    "defaultMessage": "Delete chat"
-  },
-  "navigationPanel.deleteChatMessage": {
-    "defaultMessage": "Delete the saved chat “{name}” and its subagent histories? This action cannot be undone."
-  },
-  "navigationPanel.deleteChatSuccess": {
-    "defaultMessage": "Chat and subagent histories deleted."
-  },
-  "navigationPanel.deleteChatTitle": {
-    "defaultMessage": "Delete chat?"
-  },
-  "navigationPanel.deleteConfirm": {
-    "defaultMessage": "Delete"
-  },
-  "navigationPanel.deleteFailure": {
-    "defaultMessage": "Could not delete chat: {error}"
-  },
-  "navigationPanel.deletePartialFailure": {
-    "defaultMessage": "Deleted {deleted} of {total} chats. Remaining chats were kept: {error}"
-  },
-  "navigationPanel.deleteProjectAction": {
-    "defaultMessage": "Delete catalog and chats"
-  },
-  "navigationPanel.deleteProjectMessage": {
-    "defaultMessage": "{count,plural,one{Delete {count} saved chat from “{name}”, including their subagent histories? Project files will remain untouched.} other{Delete {count} saved chats from “{name}”, including their subagent histories? Project files will remain untouched.}}"
-  },
-  "navigationPanel.deleteProjectSuccess": {
-    "defaultMessage": "Deleted {count} chats and their subagent histories."
-  },
-  "navigationPanel.deleteProjectTitle": {
-    "defaultMessage": "Delete catalog and chats?"
-  },
-  "navigationPanel.deleteStale": {
-    "defaultMessage": "The chat list changed. Review the updated count and confirm again."
-  },
-  "navigationPanel.moreChatActions": {
-    "defaultMessage": "More chat actions"
-  },
-  "navigationPanel.moreProjectActions": {
-    "defaultMessage": "More catalog actions"
-  },
-  "navigationPanel.unknownProject": {
-    "defaultMessage": "Unknown directory"
-  },
-  "subagentMonitor.cancelled": {
-    "defaultMessage": "Cancelled"
-  },
-  "subagentMonitor.compacted": {
-    "defaultMessage": "Last compaction: {time}"
-  },
-  "subagentMonitor.compacting": {
-    "defaultMessage": "Compacting"
-  },
-  "subagentMonitor.completed": {
-    "defaultMessage": "Completed"
-  },
-  "subagentMonitor.failed": {
-    "defaultMessage": "Failed"
-  },
-  "subagentMonitor.free": {
-    "defaultMessage": "{tokens} free"
-  },
-  "subagentMonitor.logical": {
-    "defaultMessage": "Last reported session tokens; these are not physical KV or VRAM usage."
-  },
-  "subagentMonitor.main": {
-    "defaultMessage": "Main agent"
-  },
-  "subagentMonitor.numbered": {
-    "defaultMessage": "Subagent {number}"
-  },
-  "subagentMonitor.running": {
-    "defaultMessage": "Running"
-  },
-  "subagentMonitor.session": {
-    "defaultMessage": "Agent session"
-  },
-  "subagentMonitor.summary": {
-    "defaultMessage": "Subagents · {active} active"
-  },
-  "subagentMonitor.unknown": {
-    "defaultMessage": "Saved history"
-  },
-  "subagentMonitor.waiting": {
-    "defaultMessage": "Waiting"
-  },
-  "sessionSettings.minimal": {
-    "defaultMessage": "Minimo"
-  },
-  "generation.advanced": {
-    "defaultMessage": "Impostazioni avanzate"
-  },
-  "generation.agentic": {
-    "defaultMessage": "Agente"
-  },
-  "generation.antiLoop": {
-    "defaultMessage": "Anti-ciclo"
-  },
-  "generation.applied": {
-    "defaultMessage": "Attivo"
-  },
-  "generation.apply": {
-    "defaultMessage": "Applica"
-  },
-  "generation.balanced": {
-    "defaultMessage": "Bilanciato"
-  },
-  "generation.busy": {
-    "defaultMessage": "Impostazioni salvate. La generazione in corso resta invariata. Saranno applicate alla prossima richiesta."
-  },
-  "generation.creative": {
-    "defaultMessage": "Creativo"
-  },
-  "generation.custom": {
-    "defaultMessage": "Personalizzato"
-  },
-  "generation.default": {
-    "defaultMessage": "Predefinito del modello"
-  },
-  "generation.description": {
-    "defaultMessage": "Omette la personalità dell’app e i dati aggiuntivi dell’ambiente. Solo per nuove sessioni."
-  },
-  "generation.dry_allowed_length": {
-    "defaultMessage": "Lunghezza ripetibile senza penalità."
-  },
-  "generation.dry_base": {
-    "defaultMessage": "Una base alta penalizza di più le ripetizioni lunghe."
-  },
-  "generation.dry_multiplier": {
-    "defaultMessage": "Riduce le sequenze ripetute. Zero disattiva DRY."
-  },
-  "generation.dry_penalty_last_n": {
-    "defaultMessage": "Token recenti esaminati per le sequenze ripetute."
-  },
-  "generation.duplicate": {
-    "defaultMessage": "Duplica"
-  },
-  "generation.exportJson": {
-    "defaultMessage": "Esporta JSON"
-  },
-  "generation.failure": {
-    "defaultMessage": "Impossibile caricare o salvare le impostazioni."
-  },
-  "generation.frequency_penalty": {
-    "defaultMessage": "Aumenta la penalità a ogni occorrenza."
-  },
-  "generation.hint": {
-    "defaultMessage": "Sono visibili solo i parametri supportati. I campi vuoti usano i valori del modello."
-  },
-  "generation.importJson": {
-    "defaultMessage": "Importa JSON"
-  },
-  "generation.invalid": {
-    "defaultMessage": "Controlla i valori e usa un nome univoco."
-  },
-  "generation.label_dry_allowed_length": {
-    "defaultMessage": "Lunghezza consentita DRY"
-  },
-  "generation.label_dry_base": {
-    "defaultMessage": "Base DRY"
-  },
-  "generation.label_dry_multiplier": {
-    "defaultMessage": "Moltiplicatore DRY"
-  },
-  "generation.label_dry_penalty_last_n": {
-    "defaultMessage": "Finestra DRY"
-  },
-  "generation.label_frequency_penalty": {
-    "defaultMessage": "Penalità di frequenza"
-  },
-  "generation.label_max_tokens": {
-    "defaultMessage": "Token massimi in uscita"
-  },
-  "generation.label_min_p": {
-    "defaultMessage": "Min P"
-  },
-  "generation.label_presence_penalty": {
-    "defaultMessage": "Penalità di presenza"
-  },
-  "generation.label_repeat_last_n": {
-    "defaultMessage": "Finestra di ripetizione"
-  },
-  "generation.label_repeat_penalty": {
-    "defaultMessage": "Penalità di ripetizione"
-  },
-  "generation.label_seed": {
-    "defaultMessage": "Seme"
-  },
-  "generation.label_temperature": {
-    "defaultMessage": "Temperatura"
-  },
-  "generation.label_top_k": {
-    "defaultMessage": "Top K"
-  },
-  "generation.label_top_p": {
-    "defaultMessage": "Top P"
-  },
-  "generation.max_tokens": {
-    "defaultMessage": "Limita la risposta al contesto disponibile."
-  },
-  "generation.min_p": {
-    "defaultMessage": "Soglia relativa alla probabilità massima."
-  },
-  "generation.name": {
-    "defaultMessage": "Nome profilo"
-  },
-  "generation.native": {
-    "defaultMessage": "Modalità nativa del modello"
-  },
-  "generation.precise": {
-    "defaultMessage": "Preciso"
-  },
-  "generation.presence_penalty": {
-    "defaultMessage": "Penalizza i token già usati."
-  },
-  "generation.preset": {
-    "defaultMessage": "Profilo"
-  },
-  "generation.presets": {
-    "defaultMessage": "I miei profili"
-  },
-  "generation.remove": {
-    "defaultMessage": "Elimina"
-  },
-  "generation.repeat_last_n": {
-    "defaultMessage": "Numero di token recenti controllati."
-  },
-  "generation.repeat_penalty": {
-    "defaultMessage": "Oltre 1 riduce le ripetizioni."
-  },
-  "generation.reset": {
-    "defaultMessage": "Ripristina"
-  },
-  "generation.save": {
-    "defaultMessage": "Salva"
-  },
-  "generation.saved": {
-    "defaultMessage": "Impostazioni salvate per la prossima richiesta."
-  },
-  "generation.seed": {
-    "defaultMessage": "Valore iniziale per una selezione riproducibile."
-  },
-  "generation.temperature": {
-    "defaultMessage": "Valori alti aumentano la casualità."
-  },
-  "generation.title": {
-    "defaultMessage": "Impostazioni di generazione"
-  },
-  "generation.top_k": {
-    "defaultMessage": "Mantiene i K token più probabili."
-  },
-  "generation.top_p": {
-    "defaultMessage": "Limita la probabilità cumulativa."
-  },
-  "generation.unsupported": {
-    "defaultMessage": "Non supportato dal fornitore"
-  },
-  "generation.update": {
-    "defaultMessage": "Aggiorna"
   }
 }

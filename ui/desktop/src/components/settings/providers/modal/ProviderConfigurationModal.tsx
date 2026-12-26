@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useState, Fragment } from 'react';
 import {
   Dialog,
@@ -54,7 +55,7 @@ const i18n = defineMessages({
   },
   addApiKeyDescription: {
     id: 'providerConfigurationModal.addApiKeyDescription',
-    defaultMessage: 'Add your API key(s) for this provider to integrate into goose',
+    defaultMessage: 'Add your API key(s) for this provider to integrate into Atria',
   },
   oauthLoginFailed: {
     id: 'providerConfigurationModal.oauthLoginFailed',
@@ -99,7 +100,7 @@ const i18n = defineMessages({
   },
   externalSetupIntro: {
     id: 'providerConfigurationModal.externalSetupIntro',
-    defaultMessage: 'This provider is configured outside of goose. Follow these steps:',
+    defaultMessage: 'This provider is configured outside of Atria. Follow these steps:',
   },
   chooseModel: {
     id: 'providerConfigurationModal.chooseModel',

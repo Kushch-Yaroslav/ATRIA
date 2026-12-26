@@ -1,3 +1,5 @@
+// Modified for Atria: shared editorial interface.
+import {AtriaMark} from '../AtriaMark';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Link2, Network, Plus, Trash2, Unlink } from 'lucide-react';
 import { getAcpClient } from '../../acp/acpConnection';
@@ -34,6 +36,7 @@ type Library = {
   graphs: Graph[];
   nodes: Note[];
   active: number | null;
+  count?: number;
   selected: number | null;
 };
 type Action =
@@ -74,6 +77,7 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
   const { formatMessage: t } = useIntl();
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Library>();
+  const [count,setCount] = useState<number>();
   const [attached, setAttached] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState(false);
@@ -110,6 +114,7 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
         }
         if (action.action === 'view' && action.before) result.historic = true;
         setAttached(result.active !== null);
+        setCount(result.count ?? result.graphs?.find(g=>g.id===result.active)?.count);
         if (action.action !== 'status')
           setData((old) => {
             if (result.after == null) return result;
@@ -224,12 +229,13 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
         <Button
           variant="ghost"
           size="sm"
-          className="no-drag relative h-8 w-8 p-0"
+          className="atria-memory no-drag relative h-8 px-2"
           aria-label={t(m.title)}
           title={t(m.title) + (hasGraph ? ' · ' + t(m.active) : '')}
         >
           <Network />
-          {hasGraph && (
+          <span>{t(m.memory)}{hasGraph && count != null ? " · " + count : ""}</span>
+          {hasGraph && (draft || count == null) && (
             <span className="absolute top-1 right-1 size-2 bg-emerald-500 rounded-full" />
           )}
         </Button>
@@ -427,7 +433,7 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
                   )}
                   {data.memory && linked && !draft && (
                     <Button size="sm" variant="outline" onClick={() => setForm('memory')}>
-                      {t(m.memory)}
+                      {data.memory.config.enabled && !data.memory.error && data.memory.indexed<graph.count && <AtriaMark phase="embedding" className="size-5"/>}{t(m.memory)}
                       {data.memory.config.enabled &&
                         ' · ' +
                           data.memory.indexed +

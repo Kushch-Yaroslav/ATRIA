@@ -1,3 +1,5 @@
+// Modified for Atria: shared editorial interface.
+import { AtriaMark } from './AtriaMark';
 import { memo, useMemo, useRef } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import ImagePreview from './ImagePreview';
@@ -99,6 +101,12 @@ function GooseMessage({
   return (
     <div className="goose-message flex w-[90%] justify-start min-w-0">
       <div className="flex flex-col w-full min-w-0">
+        {displayText && (
+          <div className="atria-byline">
+            <AtriaMark className="size-5" phase="completed" />
+            Atria
+          </div>
+        )}
         {thinkingContent && (
           <div className="group">
             <ThinkingContent content={thinkingContent} />

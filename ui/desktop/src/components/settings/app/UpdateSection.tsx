@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import React, { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Loader2, Download, CheckCircle, AlertCircle } from 'lucide-react';
@@ -12,7 +13,7 @@ const i18n = defineMessages({
   disableAutoDownloadDesc: {
     id: 'updateSection.disableAutoDownloadDesc',
     defaultMessage:
-      'When enabled, Goose will notify you of new versions but will not download them automatically.',
+      'When enabled, Atria will notify you of new versions but will not download them automatically.',
   },
   autoDownloadDisabledByEnv: {
     id: 'updateSection.autoDownloadDisabledByEnv',
@@ -82,7 +83,7 @@ const i18n = defineMessages({
   autoDownload: {
     id: 'updateSection.autoDownload',
     defaultMessage:
-      'Goose will download the update in the background and install it the next time you quit or restart.',
+      'Atria will download the update in the background and install it the next time you quit or restart.',
   },
 });
 

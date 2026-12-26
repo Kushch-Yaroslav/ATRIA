@@ -23,10 +23,10 @@ trap 'rm -f -- "$temp"' EXIT
 cat > "$temp" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Local AI Desktop
-Name[ru]=Local AI Desktop
-Comment=Local AI Desktop with Goose runtime
-Comment[ru]=Local AI Desktop с Goose runtime
+Name=Atria
+Name[ru]=Atria
+Comment=Atria — local AI workspace
+Comment[ru]=Atria — локальное рабочее пространство ИИ
 Exec=$launcher
 TryExec=$launcher
 Path=$repo

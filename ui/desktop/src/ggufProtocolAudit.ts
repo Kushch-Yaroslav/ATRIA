@@ -1,3 +1,4 @@
+// Modified for Atria: recognize current and historical system prompts.
 // Local AI Desktop: opt-in, bounded, memory-only structural diagnostics. Never retain text/keys/IDs.
 export interface ProtocolSummary {
   roles: Record<string, number>;
@@ -38,19 +39,25 @@ export class ProtocolObservation {
   constructor(body: Buffer) {
     try {
       const value = JSON.parse(body.toString('utf8'));
-      if (typeof value.chat_template_kwargs?.enable_thinking === 'boolean') this.summary.thinkingEnabled = value.chat_template_kwargs.enable_thinking;
-      if (['low','medium','xhigh'].includes(value.chat_template_kwargs?.reasoning_effort)) this.summary.nativeEffort = value.chat_template_kwargs.reasoning_effort;
-      if (Number.isInteger(value.reasoning_budget_tokens)) this.summary.reasoningBudget = value.reasoning_budget_tokens;
+      if (typeof value.chat_template_kwargs?.enable_thinking === 'boolean')
+        this.summary.thinkingEnabled = value.chat_template_kwargs.enable_thinking;
+      if (['low', 'medium', 'xhigh'].includes(value.chat_template_kwargs?.reasoning_effort))
+        this.summary.nativeEffort = value.chat_template_kwargs.reasoning_effort;
+      if (Number.isInteger(value.reasoning_budget_tokens))
+        this.summary.reasoningBudget = value.reasoning_budget_tokens;
       for (const message of Array.isArray(value.messages) ? value.messages : []) {
         const role = ['system', 'developer', 'user', 'assistant', 'tool'].includes(message.role)
           ? message.role
           : 'other';
         this.summary.roles[role] = (this.summary.roles[role] ?? 0) + 1;
-        if (Array.isArray(message.content)) this.summary.images += message.content.filter((part: { type?: string }) => part.type === 'image_url').length;
+        if (Array.isArray(message.content))
+          this.summary.images += message.content.filter(
+            (part: { type?: string }) => part.type === 'image_url'
+          ).length;
         if (role === 'tool') this.summary.toolResults++;
         if ((role === 'system' || role === 'developer') && typeof message.content === 'string')
           this.summary.gooseInstructions ||=
-            /general-purpose AI agent called goose|You are goose, an autonomous AI agent/.test(
+            /general-purpose AI agent called goose|You are (?:goose|Atria), (?:an autonomous|a general-purpose) AI agent/.test(
               message.content
             );
         this.summary.requestReasoning ||=
@@ -82,14 +89,19 @@ export class ProtocolObservation {
       const message = record.delta ?? record.message;
       if (typeof message === 'object' && message !== null) {
         const fields = message as { reasoning_content?: unknown; tool_calls?: unknown };
-        this.summary.responseReasoning ||= typeof fields.reasoning_content === 'string' && fields.reasoning_content.length > 0;
-        this.summary.responseToolCalls ||= Array.isArray(fields.tool_calls) && fields.tool_calls.length > 0;
+        this.summary.responseReasoning ||=
+          typeof fields.reasoning_content === 'string' && fields.reasoning_content.length > 0;
+        this.summary.responseToolCalls ||=
+          Array.isArray(fields.tool_calls) && fields.tool_calls.length > 0;
       }
       const rawReason = record.finish_reason;
-      const reason = ['stop', 'tool_calls', 'length', 'content_filter', 'function_call'].includes(String(rawReason))
+      const reason = ['stop', 'tool_calls', 'length', 'content_filter', 'function_call'].includes(
+        String(rawReason)
+      )
         ? String(rawReason)
         : 'other';
-      if (rawReason && !this.summary.finishReasons.includes(reason)) this.summary.finishReasons.push(reason);
+      if (rawReason && !this.summary.finishReasons.includes(reason))
+        this.summary.finishReasons.push(reason);
     }
   }
   private event(event: string) {
@@ -102,8 +114,11 @@ export class ProtocolObservation {
       this.summary.done = true;
       return;
     }
-    try { this.response(JSON.parse(data)); }
-    catch { /* Drop malformed or non-JSON event content. */ }
+    try {
+      this.response(JSON.parse(data));
+    } catch {
+      /* Drop malformed or non-JSON event content. */
+    }
   }
   chunk(bytes: Uint8Array) {
     this.pending += this.decoder.decode(bytes, { stream: true });
@@ -123,8 +138,11 @@ export class ProtocolObservation {
     this.pending += this.decoder.decode();
     const trailing = this.pending.trim();
     if (trailing.startsWith('{')) {
-      try { this.response(JSON.parse(trailing)); }
-      catch { /* Incomplete JSON responses remain unobserved. */ }
+      try {
+        this.response(JSON.parse(trailing));
+      } catch {
+        /* Incomplete JSON responses remain unobserved. */
+      }
     } else if (trailing.startsWith('data:')) this.event(trailing);
     this.pending = '';
   }

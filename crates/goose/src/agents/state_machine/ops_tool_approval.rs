@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: index call origins once instead of rescanning a turn per request.
 //! Resolves approval requirements for pending tool requests.
 
 use std::collections::{HashMap, HashSet};
@@ -5,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 use anyhow::Result;
 use async_trait::async_trait;
 
-use crate::agents::state_machine::ops_toolcalling::request_was_advertised;
+use crate::agents::state_machine::ops_toolcalling::advertised_by;
 use crate::agents::state_machine::{
     applied, messages_since_kickoff, not_applicable, ConversationEffect, Emitter, GooseEffect,
     Operation, OperationResult,
@@ -168,6 +169,9 @@ impl ApprovalState {
         let mut approval_requests = HashSet::new();
         let mut approval_responses = HashMap::new();
         let mut tool_requests = Vec::new();
+        // Match request_was_advertised's first assistant occurrence even if
+        // a provider reuses an ID. Never trust user-supplied tool requests.
+        let mut origins = HashMap::new();
 
         for message in messages {
             for content in &message.content {
@@ -176,9 +180,16 @@ impl ApprovalState {
                         answered.insert(response.id.clone());
                     }
                     MessageContent::ToolRequest(request)
-                        if request_was_advertised(messages, request) =>
+                        if message.role == rmcp::model::Role::Assistant =>
                     {
-                        tool_requests.push(request.clone());
+                        let origin = *origins.entry(request.id.as_str()).or_insert(message);
+                        if request
+                            .tool_call
+                            .as_ref()
+                            .map_or(true, |call| advertised_by(origin, &call.name))
+                        {
+                            tool_requests.push(request.clone());
+                        }
                     }
                     MessageContent::ActionRequired(action) => match &action.data {
                         ActionRequiredData::ToolConfirmation { id, .. } => {

@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: detect failed call cycles within a turn.
 use crate::config::GooseMode;
 use crate::conversation::message::{Message, ToolRequest};
 use crate::tool_inspection::{InspectionAction, InspectionResult, ToolInspector};
@@ -103,17 +104,17 @@ impl ToolInspector for RepetitionInspector {
         _messages: &[Message],
         _goose_mode: GooseMode,
     ) -> Result<Vec<InspectionResult>> {
+        if self.max_repetitions.is_none() {
+            return Ok(Vec::new());
+        }
         let mut results = Vec::new();
 
-        // Check repetition limits for each tool request
+        // One simulation per batch. State from other sessions must not leak.
+        let mut temp_inspector = RepetitionInspector::new(self.max_repetitions);
+        temp_inspector.last_call = self.last_call.clone();
+        temp_inspector.repeat_count = self.repeat_count;
         for tool_request in tool_requests {
             if let Ok(tool_call) = &tool_request.tool_call {
-                // Create a temporary clone to check without modifying state
-                let mut temp_inspector = RepetitionInspector::new(self.max_repetitions);
-                temp_inspector.last_call = self.last_call.clone();
-                temp_inspector.repeat_count = self.repeat_count;
-                temp_inspector.call_counts = self.call_counts.clone();
-
                 if !temp_inspector.check_tool_call(tool_call.clone()) {
                     results.push(InspectionResult {
                         tool_request_id: tool_request.id.clone(),
@@ -131,5 +132,104 @@ impl ToolInspector for RepetitionInspector {
         }
 
         Ok(results)
+    }
+}
+
+// Reconstruct the failed suffix on each request. No state escapes a turn or
+// survives a change of session, and parallel batches are never serial retries.
+pub(crate) fn failed_cycle(turn: &[Message]) -> Option<usize> {
+    use crate::conversation::message::MessageContent;
+    use rmcp::model::Role;
+    let mut recent = turn
+        .iter()
+        .rev()
+        .take(24)
+        .filter(|m| m.is_agent_visible() && !m.is_turn_context());
+    let mut calls = Vec::with_capacity(4);
+    for _ in 0..4 {
+        let response = recent.next()?;
+        let [MessageContent::ToolResponse(answer)] = response.content.as_slice() else {
+            return None;
+        };
+        if response.role != Role::User
+            || answer.tool_result.as_ref().is_ok_and(|r| {
+                r.is_error != Some(true)
+                    && !r
+                        .structured_content
+                        .as_ref()
+                        .and_then(|data| data.get("exit_code")?.as_i64())
+                        .is_some_and(|code| code != 0)
+            })
+        {
+            return None;
+        }
+        let message = recent.next()?;
+        let mut requests = message
+            .content
+            .iter()
+            .filter_map(MessageContent::as_tool_request);
+        let request = requests.next()?;
+        if message.role != Role::Assistant
+            || request.id != answer.id
+            || requests.next().is_some()
+            || request.was_executed_externally()
+        {
+            return None;
+        }
+        let call = request.tool_call.as_ref().ok()?;
+        calls.push((&call.name, &call.arguments));
+        if calls.len() == 2 && calls[0] == calls[1] {
+            return Some(1);
+        }
+    }
+    (calls[..2] == calls[2..]).then_some(2)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rmcp::model::{CallToolResult, ContentBlock, ErrorData};
+
+    fn pair(id: &str, name: &'static str, arg: i64) -> [Message; 2] {
+        let call = CallToolRequestParams::new(name)
+            .with_arguments(serde_json::json!({"n":arg}).as_object().unwrap().clone());
+        [
+            Message::assistant().with_tool_request(id, Ok(call)),
+            Message::user().with_tool_response(
+                id,
+                Ok(CallToolResult::error(vec![ContentBlock::text("failed")])),
+            ),
+        ]
+    }
+
+    #[test]
+    fn only_consecutive_matched_failures_count() {
+        let mut turn = pair("1", "find", 1).to_vec();
+        turn.extend(pair("2", "find", 1));
+        assert_eq!(failed_cycle(&turn), Some(1));
+        turn[3] =
+            Message::user().with_tool_response("2", Err(ErrorData::invalid_params("bad", None)));
+        assert_eq!(failed_cycle(&turn), Some(1));
+        turn[3] = Message::user().with_tool_response("2", Ok(CallToolResult::success(vec![])));
+        assert_eq!(failed_cycle(&turn), None);
+        turn[3] = pair("other", "find", 1)[1].clone();
+        assert_eq!(failed_cycle(&turn), None);
+        turn[3] = pair("2", "find", 1)[1].clone();
+        turn[2]
+            .content
+            .push(pair("3", "find", 1)[0].content[0].clone());
+        assert_eq!(failed_cycle(&turn), None);
+    }
+
+    #[test]
+    fn changed_arguments_and_progress_break_a_cycle() {
+        let mut turn = pair("1", "find", 1).to_vec();
+        turn.extend(pair("2", "find", 2));
+        assert_eq!(failed_cycle(&turn), None);
+        turn.extend(pair("3", "find", 1));
+        turn.extend(pair("4", "find", 2));
+        assert_eq!(failed_cycle(&turn), Some(2));
+        turn.insert(4, Message::user().with_text("new direction"));
+        assert_eq!(failed_cycle(&turn), None);
     }
 }

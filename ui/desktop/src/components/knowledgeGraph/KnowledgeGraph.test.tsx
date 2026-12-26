@@ -1,3 +1,4 @@
+// Modified for Atria: scope memory actions to the graph dialog.
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { IntlTestWrapper } from '../../i18n/test-utils';
@@ -146,12 +147,12 @@ it('saves a per-graph CPU endpoint only after explicit opt-in', async () => {
   });
   render(<KnowledgeGraph sessionId="cpu" idle={false} />, { wrapper: IntlTestWrapper });
   fireEvent.click(screen.getByRole('button', { name: 'Knowledge graphs' }));
-  fireEvent.click(await screen.findByText('Memory'));
+  fireEvent.click(await within(await screen.findByRole('dialog')).findByText('Memory'));
   const toggle = screen.getByLabelText('Local embeddings');
   expect(toggle).not.toBeChecked();
   fireEvent.click(toggle);
   fireEvent.click(screen.getByText('Save'));
-  await screen.findByText('Memory');
+  await within(await screen.findByRole('dialog')).findByText('Memory');
   expect(request).toHaveBeenLastCalledWith('_local_ai/knowledge_graph', {
     sessionId: 'cpu',
     action: 'configure',
@@ -207,7 +208,7 @@ it('uses the built-in CPU worker by default and preserves the external server op
     });
   render(<KnowledgeGraph sessionId="cpu" idle={false} />, { wrapper: IntlTestWrapper });
   fireEvent.click(screen.getByRole('button', { name: 'Knowledge graphs' }));
-  fireEvent.click(await screen.findByText('Memory'));
+  fireEvent.click(await within(await screen.findByRole('dialog')).findByText('Memory'));
   fireEvent.click(screen.getByLabelText('Local embeddings'));
   const external = screen.getByLabelText('Use a separate local server');
   expect(external).not.toBeChecked();
@@ -216,7 +217,7 @@ it('uses the built-in CPU worker by default and preserves the external server op
   expect(screen.getByLabelText('Embedding model')).toHaveValue(config.model);
   fireEvent.click(external);
   fireEvent.click(screen.getByText('Save'));
-  await screen.findByText('Memory');
+  await within(await screen.findByRole('dialog')).findByText('Memory');
   expect(request).toHaveBeenLastCalledWith('_local_ai/knowledge_graph', {
     sessionId: 'cpu',
     action: 'configure',

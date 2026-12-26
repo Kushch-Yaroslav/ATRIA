@@ -615,53 +615,32 @@ pre:has(> code.bg-inline-code) {
 }
 
 .dark .user-message-bubble {
-  --code-block-background: #0f1628;
-  background-color: #171d30;
-  color: #d2dae6;
+  --code-block-background: var(--atria-paper);
+  color: var(--color-text-primary);
 }
-
-.dark .user-message pre {
-  background-color: var(--code-block-background);
-}
-
-.dark .user-message :is(h1, h2, h3, h4, h5, h6, strong) {
-  color: #e7ebf2 !important;
-}
-
-.dark .user-message li {
-  color: #c4cfde !important;
-}
-
-.dark .user-message li::marker {
-  color: #8798b0;
-}
-
 .dark .user-message a {
-  color: #aecfe3 !important;
+  color: var(--atria-accent);
 }
-
-.dark .user-message em {
-  color: #c6d9df !important;
-}
-
 .dark .agent-message-bubble {
-  background-color: #1f2126;
-  border-radius: 0.75rem;
-  padding: 0.625rem 1rem;
+  background: transparent;
 }
-
 .dark :is(.agent-message-bubble, .user-message-bubble) :not(pre) > code.bg-inline-code {
-  background-color: transparent;
-  color: #8cd3d6;
-  padding: 0;
+  color: var(--atria-accent);
+  background: var(--atria-tint);
 }
-
-.dark :is(.agent-message-bubble, .user-message-bubble) pre > code.bg-inline-code {
-  background-color: transparent;
-  color: #b8c4d1;
-  padding: 0;
+.atria-settings [data-slot='card'] {
+  border: 0;
+  border-top: 1px solid var(--atria-line);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
 }
-
+.atria-settings [data-slot='card-title'] {
+  font: 500 21px/1.3 var(--atria-display);
+}
+.atria-settings [role='tab'] {
+  justify-content: flex-start;
+}
 .scrollbar-thin {
   scrollbar-width: thin;
 }
@@ -1017,4 +996,595 @@ pre:has(> code.bg-inline-code) {
 [data-theme='aura'] .user-message-bubble {
   background-color: #393647;
   color: #edecee;
+}
+
+/* Modified for Atria: common editorial surfaces and graph transitions. */
+:root {
+  --atria-display: Georgia, 'Liberation Serif', serif;
+  --atria-accent: var(--color-text-info);
+  --atria-paper: var(--color-background-primary);
+  --atria-wash: var(--color-background-secondary);
+  --atria-line: var(--color-border-primary);
+  --atria-tint: color-mix(in srgb, var(--atria-accent) 10%, var(--atria-paper));
+  --color-inline-code: var(--atria-accent);
+  --radius-lg: 7px;
+  --radius-xl: 9px;
+  --radius-2xl: 10px;
+  --toastify-color-light: var(--atria-paper);
+  --toastify-text-color-light: var(--color-text-primary);
+}
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+body {
+  background: var(--atria-paper);
+  color: var(--color-text-primary);
+  font-kerning: normal;
+}
+::selection {
+  background: color-mix(in srgb, var(--atria-accent) 24%, transparent);
+}
+.atria-display,
+.atria-cover,
+.atria-wordmark,
+.atria-byline,
+h1,
+[role='dialog'] h2,
+.kg h2 {
+  font-family: var(--atria-display);
+  letter-spacing: -0.022em;
+}
+.atria-mark {
+  color: var(--atria-accent);
+  flex-shrink: 0;
+}
+.atria-nav {
+  background: var(--atria-wash);
+}
+.atria-wordmark,
+.atria-cover,
+.atria-byline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.atria-wordmark {
+  height: 54px;
+  padding-left: 62px;
+  font-size: 24px;
+  font-weight: 600;
+  flex: none;
+  border-bottom: 1px solid var(--atria-line);
+  margin-bottom: 10px;
+}
+.atria-cover {
+  font-size: clamp(40px, 5vw, 72px);
+  border-top: 2px solid currentColor;
+  padding: 22px 0 14px;
+  line-height: 1.1;
+}
+.atria-byline {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.atria-compose {
+  background: var(--atria-wash);
+  border: 1px solid var(--color-border-tertiary);
+  border-radius: 7px;
+  transition: border-color 0.2s;
+}
+.atria-compose:focus-within {
+  border-color: var(--atria-accent);
+}
+.atria-compose textarea {
+  line-height: 1.6;
+}
+body .user-message-bubble {
+  background: var(--atria-wash);
+  border-radius: 2px 7px 7px 2px;
+  border-inline-start: 3px solid var(--atria-accent);
+}
+.agent-message-bubble {
+  line-height: 1.7;
+  max-width: 83ch;
+}
+.agent-message-bubble pre,
+.agent-message-bubble table {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--atria-line);
+  border-radius: 4px;
+}
+.atria-thinking {
+  border-inline-start: 1px solid var(--color-border-tertiary);
+  padding-inline-start: 12px;
+  line-height: 1.65;
+}
+.goose-message-tool {
+  border-bottom: 1px solid var(--atria-line);
+  padding-block: 4px;
+}
+.atria-nav button[aria-current],
+button[data-state='active']:not([role='switch']),
+.lb2-panel button[aria-pressed='true'] {
+  color: var(--atria-accent);
+  background: var(--atria-tint);
+}
+.lb2-panel :focus-visible,
+.kg :focus-visible {
+  outline-color: var(--atria-accent) !important;
+}
+.kg-heading {
+  color: var(--atria-accent) !important;
+}
+[role='dialog'],
+.Toastify__toast {
+  border: 1px solid var(--atria-line);
+  border-radius: 8px;
+  box-shadow: 0 16px 60px #20150826;
+}
+.atria-mark[data-phase='error'] {
+  color: var(--color-text-danger);
+}
+.atria-mark[data-phase='waiting'],
+.atria-mark[data-phase='cancelled'] {
+  color: var(--color-text-secondary);
+}
+.atria-mark .impulse {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atria-mark[data-moving='true'] circle {
+    animation: atria-wave 3.8s ease-in-out infinite both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .atria-mark[data-moving='true'] path:not(.impulse) {
+    stroke-dasharray: 1;
+    animation: atria-thread 3.8s ease-in-out infinite both;
+  }
+  .atria-mark[data-moving='true'] .impulse {
+    display: block;
+    stroke-dasharray: 0.09 0.91;
+    stroke: var(--color-text-primary);
+    stroke-width: 5;
+    animation: atria-pulse 2.1s linear infinite both;
+  }
+  .atria-mark[data-phase='waiting'] .impulse {
+    animation-duration: 5s;
+  }
+  .atria-mark[data-phase='tool'] .impulse {
+    animation-duration: 1.25s;
+  }
+  .atria-mark:is([data-phase='embedding'], [data-phase='retrieval']) .impulse {
+    animation-direction: reverse;
+    stroke-dasharray: 0.13 0.37;
+  }
+  .atria-mark.asleep * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes atria-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.95;
+  }
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.atria-paths > button {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 2px 14px;
+  text-align: start;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--atria-line);
+  border-radius: 0;
+  padding: 18px 10px;
+}
+.atria-paths > button:last-child {
+  border-bottom: 1px solid var(--atria-line);
+}
+.atria-paths > button > svg {
+  grid-row: 1/3;
+  margin: auto;
+  color: var(--atria-accent);
+}
+.atria-paths > button > p {
+  grid-column: 2;
+  margin: 0;
+}
+.atria-paths > button:after {
+  content: '→';
+  font-size: 20px;
+  grid-area: 1/3/3/4;
+  color: var(--atria-accent);
+}
+.atria-paths > button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: var(--atria-tint);
+}
+
+/* Atria • persistent folio navigation and in-flow session tools */
+.atria-masthead {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 56px;
+  gap: 8px;
+  padding-right: 16px;
+  border-bottom: 1px solid var(--atria-line);
+  background: var(--atria-paper);
+  position: relative;
+  -webkit-app-region: drag;
+}
+.atria-masthead button {
+  cursor: pointer;
+  flex: none;
+}
+.atria-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 24px/1 var(--atria-display);
+  padding-right: 22px;
+  margin-right: 4px;
+  border-right: 1px solid var(--atria-line);
+  letter-spacing: -0.035em;
+}
+.atria-resources {
+  flex: 1;
+  min-width: 0;
+  max-height: 75px;
+  overflow: auto;
+  padding-block: 6px;
+}
+.atria-resources span {
+  white-space: nowrap;
+}
+.atria-rail {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 0;
+  overflow: auto;
+  background: var(--atria-wash);
+}
+.atria-rail button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  flex: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+.atria-rail button:last-child {
+  margin-top: auto;
+}
+.atria-rail button:is(:hover, [aria-current]) {
+  background: var(--atria-tint);
+  color: var(--atria-accent);
+}
+.atria-nav {
+  padding-top: 12px;
+}
+.atria-session-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  min-height: 51px;
+  border-bottom: 1px solid var(--atria-line);
+}
+.atria-session-bar .atria-session-name {
+  position: static;
+  translate: none;
+  transform: none;
+  max-width: none;
+  min-width: 0;
+  margin-right: auto;
+}
+.atria-session-name button > span {
+  font: 600 19px/1.25 var(--atria-display);
+  letter-spacing: -0.02em;
+}
+.atria-running {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--color-text-success);
+}
+.atria-running:before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.atria-chat {
+  container: editor / inline-size;
+}
+.atria-chat > .atria-main-panel {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.atria-chat .chat-scroll-area {
+  padding-top: 18px;
+}
+.atria-progress {
+  padding: 0 18px;
+  flex: none;
+  max-height: 95px;
+  overflow: auto;
+}
+.atria-progress [data-testid='loading-indicator'] {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.atria-request > div {
+  max-width: 95%;
+  min-width: 0;
+}
+.atria-request .user-message-bubble {
+  padding: 5px 14px;
+  background: transparent;
+  border-radius: 0;
+  border-left: 2px solid var(--atria-accent);
+}
+.atria-author,
+.atria-byline {
+  font: 600 14px/1.5 var(--font-sans);
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.atria-file-note {
+  font-size: 12px;
+  color: var(--atria-accent);
+  margin-bottom: 6px;
+}
+.atria-file-note summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.atria-file-note pre {
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--color-text-secondary);
+}
+.atria-compose {
+  border-radius: 5px;
+  box-shadow: none;
+}
+@container editor (width < 440px) {
+  .atria-running {
+    font-size: 0;
+  }
+  .atria-session-bar {
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  .atria-session-name button > span {
+    font-size: 16px;
+  }
+}
+@media (max-width: 850px) {
+  .atria-masthead button[data-slot='button'] span {
+    display: none;
+  }
+  .atria-brand {
+    padding-right: 10px;
+  }
+  .atria-masthead {
+    gap: 3px;
+  }
+}
+/* Quiet status notices */
+.Toastify .atria-notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 15px 32px 15px 15px;
+  margin-bottom: 10px;
+  border: 1px solid var(--atria-line);
+  border-inline-start: 3px solid var(--notice, var(--atria-accent));
+  background: var(--atria-paper);
+  color: var(--color-text-secondary);
+  font: 400 13px/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  box-shadow: 0 5px 24px #261a111a;
+  --toastify-icon-color-success: var(--color-text-success);
+  --toastify-icon-color-error: var(--color-text-danger);
+  --toastify-icon-color-info: var(--atria-accent);
+  --toastify-icon-color-warning: var(--color-text-warning);
+}
+.Toastify .atria-notice strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.Toastify .atria-notice .Toastify__close-button {
+  color: var(--color-text-secondary) !important;
+}
+.Toastify .atria-notice .Toastify__progress-bar {
+  background: var(--notice, var(--atria-accent));
+  height: 2px;
+}
+.atria-notice.Toastify__toast--success {
+  --notice: var(--color-text-success);
+}
+.atria-notice.Toastify__toast--error {
+  --notice: var(--color-text-danger);
+}
+.atria-notice.Toastify__toast--warning {
+  --notice: var(--color-text-warning);
+}
+@keyframes atria-thread {
+  0%,
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0.12;
+  }
+  30%,
+  64% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  88% {
+    stroke-dashoffset: -1;
+    opacity: 0.2;
+  }
+}
+@keyframes atria-wave {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  18%,
+  68% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.65);
+  }
+}
+
+/* Atria — active session tools stay available in the document and browser layouts. */
+.atria-session-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  border-inline-start: 1px solid var(--atria-line);
+  padding-left: 12px;
+  margin-left: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.atria-session-tools:empty {
+  display: none;
+}
+.atria-session-tools .atria-tool-group {
+  display: contents;
+}
+.atria-session-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  border-radius: 7px;
+}
+.atria-session-tools button:hover,
+.atria-session-tools button[data-state='open'] {
+  background: var(--color-background-secondary);
+}
+.atria-session-tools .atria-memory {
+  order: 1;
+}
+.atria-model-control {
+  order: 2;
+  min-width: 0;
+}
+.atria-model-control button {
+  padding: 0 9px;
+  font-weight: 550;
+  max-width: clamp(128px, 18vw, 310px);
+}
+.atria-session-tools .atria-context {
+  order: 3;
+}
+.atria-session-tools [data-testid='artifacts-toggle'] {
+  order: 4;
+}
+.atria-session-tools [data-testid='browser-toggle'] {
+  order: 5;
+}
+.atria-model-dialog [role='group'],
+.atria-model-dialog .atria-model-list {
+  min-width: 0;
+}
+.atria-model-dialog {
+  grid-template-columns: minmax(0, 1fr);
+}
+.atria-model-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 7px;
+  cursor: pointer;
+}
+.atria-model-list button:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+}
+.atria-model-list button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+@media (max-width: 1050px) {
+  .atria-session-tools .atria-memory span:not(.absolute) {
+    display: none;
+  }
+  .atria-session-tools {
+    padding-left: 5px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 920px) {
+  .atria-masthead {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 5px;
+  }
+  .atria-masthead .atria-resources:has(span) {
+    order: 10;
+    flex: 0 0 100%;
+    padding-block: 2px;
+  }
+  .atria-session-tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 660px) {
+  .atria-model-control button {
+    max-width: 100px;
+  }
+  .atria-session-tools .atria-context span {
+    display: none;
+  }
 }

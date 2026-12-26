@@ -1,3 +1,4 @@
+// Modified for Atria: reuse the graph status request for the header count.
 // Local AI Desktop. Only session bindings depend on the lifetime of a chat.
 mod automation;
 mod retrieval;
@@ -123,8 +124,10 @@ pub(crate) async fn manage(manager: &SessionManager, params: Value) -> Result<Va
     let action: Action = serde_json::from_value(params)?;
     let pool = manager.storage().pool().await?;
     if matches!(action, Action::Status) {
-        let active = current(&mut *pool.acquire().await?, &session).await?;
-        return Ok(json!({"active":active}));
+        let status: Option<(i64, i64)> = sqlx::query_as(
+            "SELECT s.graph_id,COALESCE(m.total,0) FROM graph_sessions s LEFT JOIN graph_memory m ON m.graph=s.graph_id WHERE s.session_id=?"
+        ).bind(&session).fetch_optional(pool).await?;
+        return Ok(json!({"active":status.map(|row|row.0),"count":status.map(|row|row.1)}));
     }
     if let Action::Search { id, query } = action {
         ensure!(
@@ -522,31 +525,61 @@ pub(crate) async fn read(
             .take(1200)
             .collect::<String>();
         vectors::wake(pool, id);
+        let started = std::time::Instant::now();
         let semantic = vectors::search(pool, id, &s, &q, brief)
             .await
-            .unwrap_or_default();
+            .unwrap_or_else(|_| {
+                tracing::debug!(brief, "Graph embedding lookup failed, using text and links");
+                Vec::new()
+            });
         let mut tx = pool.begin().await?;
         ensure!(
             current(&mut tx, session).await? == Some(id),
             "Graph changed"
         );
         let hits = retrieval::search(&mut tx, id, &q, &semantic, s.config.depth, brief).await?;
+        // Do not hold a SQLite snapshot while formatting or repeatedly
+        // serialize the growing result. Account for escaped JSON and commas.
+        tx.commit().await?;
         let mut result = json!({"graph_id":id,"title":title,"nodes":[],"more":false});
+        let mut used = if brief {
+            result.to_string().chars().count()
+        } else {
+            0
+        };
+        if used > budget {
+            return Ok(None);
+        }
+        let mut nodes = Vec::new();
+        let mut more = false;
         for hit in hits {
-            if brief
-                && page
+            if brief {
+                if page
                     .visible
                     .lines()
                     .any(|line| line.trim() == hit["content"].as_str().unwrap_or_default())
-            {
-                continue;
+                {
+                    continue;
+                }
+                let size = hit.to_string().chars().count() + usize::from(!nodes.is_empty());
+                if used + size > budget {
+                    more = true;
+                    continue;
+                }
+                used += size;
             }
-            result["nodes"].as_array_mut().unwrap().push(hit);
-            if brief && result.to_string().chars().count() > budget {
-                result["nodes"].as_array_mut().unwrap().pop();
-                result["more"] = json!(true);
-            }
+            nodes.push(hit);
         }
+        tracing::debug!(
+            brief,
+            semantic_hits = semantic.len(),
+            selected = nodes.len(),
+            more,
+            elapsed_us = started.elapsed().as_micros() as u64,
+            "Graph retrieval"
+        );
+        result["nodes"] = Value::Array(nodes);
+        result["more"] = json!(more);
         return Ok(Some(result));
     }
     let mut nodes: Vec<Node> = sqlx::query_as(

@@ -184,6 +184,40 @@ fn fuse(
         rank.why.push(reason);
     }
 }
+// Keep evidence near a matching word, even for scripts where a lower-case
+// character has a different byte length. Never slice using a folded offset.
+fn excerpt(text: &str, words: &BTreeSet<String>) -> String {
+    const LIMIT: usize = 240;
+    let len = text.chars().count();
+    if len <= LIMIT {
+        return text.to_owned();
+    }
+    let mut offset = 0;
+    let mut best = (0, 0);
+    for part in text.split_inclusive(|c: char| !c.is_alphanumeric() && c != '_') {
+        let word = part.trim_end_matches(|c: char| !c.is_alphanumeric() && c != '_');
+        if !word.is_empty() && words.contains(&word.to_lowercase()) {
+            let score = word.chars().count() + 32 * usize::from(word.contains('_'));
+            if score > best.0 {
+                best = (score, offset);
+            }
+        }
+        offset += part.chars().count();
+    }
+    let start = best.1.saturating_sub(80).min(len - (LIMIT - 1));
+    let prefix = usize::from(start > 0);
+    let suffix = usize::from(start + LIMIT - prefix < len);
+    let mut out = String::new();
+    if prefix != 0 {
+        out.push('…');
+    }
+    out.extend(text.chars().skip(start).take(LIMIT - prefix - suffix));
+    if suffix != 0 {
+        out.push('…');
+    }
+    out
+}
+
 pub(super) async fn search(
     db: &mut SqliteConnection,
     id: i64,
@@ -217,6 +251,17 @@ pub(super) async fn search(
         .bind(expression(id, &words))
         .fetch_all(&mut *db)
         .await?;
+        // A frequent word can displace every older multi-term match before
+        // ranking. Add a bounded intersection only if the OR list saturated.
+        if hits.len() == 64 && (2..=16).contains(&words.len()) {
+            let matches: Vec<i64> = sqlx::query_scalar(
+                "SELECT rowid FROM graph_fts WHERE graph_fts MATCH ? ORDER BY rowid DESC LIMIT 12",
+            )
+            .bind(expression(id, &words).replace(" OR ", " AND "))
+            .fetch_all(&mut *db)
+            .await?;
+            fuse(&mut ranks, &matches, "all_terms", 1.6);
+        }
         hits.sort_by_cached_key(|(_, body)| {
             let other = terms(body);
             let exact = body.to_lowercase().contains(&lower);
@@ -309,7 +354,7 @@ pub(super) async fn search(
             continue;
         }
         if brief {
-            n.content = n.content.chars().take(240).collect();
+            n.content = excerpt(&n.content, &words);
             n.session = None;
             n.links.0.truncate(3);
         }

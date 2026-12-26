@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 // Local AI Desktop messages use the existing react-intl catalogs.
 import { defineMessages } from './i18n';
 import type { IntlShape } from 'react-intl';
@@ -112,7 +113,7 @@ export const ggufMessages = defineMessages({
   nativeDuplicatePath: {
     id: 'gguf.nativeDuplicatePath',
     defaultMessage:
-      'Native Goose settings are shared by model path. Edit the existing native profile or use an external profile.',
+      'Native Atria settings are shared by model path. Edit the existing native profile or use an external profile.',
   },
   nativeGpuUnsupported: {
     id: 'gguf.nativeGpuUnsupported',
@@ -157,7 +158,7 @@ export const ggufMessages = defineMessages({
   executable: { id: 'gguf.executable', defaultMessage: 'llama-server executable' },
   backend: { id: 'gguf.backend', defaultMessage: 'Inference backend' },
   external: { id: 'gguf.external', defaultMessage: 'Managed llama-server' },
-  native: { id: 'gguf.native', defaultMessage: 'Native Goose inference' },
+  native: { id: 'gguf.native', defaultMessage: 'Native Atria inference' },
   browse: { id: 'gguf.browse', defaultMessage: 'Browse' },
   gpuLayers: { id: 'gguf.gpuLayers', defaultMessage: 'GPU Layers' },
   gpuLayersHelp: { id: 'gguf.gpuLayersHelp', defaultMessage: '0 = CPU · 999 = all available GPU layers' },
@@ -282,7 +283,7 @@ export const ggufMessages = defineMessages({
   nativeUnsupported: {
     id: 'gguf.nativeUnsupported',
     defaultMessage:
-      'This setting is not supported by the native profile adapter. Use native Goose settings or an external runtime.',
+      'This setting is not supported by the native profile adapter. Use native Atria settings or an external runtime.',
   },
   unsupportedFlag: {
     id: 'gguf.unsupportedFlag',
@@ -325,11 +326,11 @@ export const ggufMessages = defineMessages({
   nativeNote: {
     id: 'gguf.nativeNote',
     defaultMessage:
-      'Native Goose manages loading and eviction. External runtime controls do not apply.',
+      'Native Atria manages loading and eviction. External runtime controls do not apply.',
   },
   advancedCard: {
     id: 'gguf.advancedCard',
-    defaultMessage: 'Use saved GGUF profiles with native Goose or a managed llama-server.',
+    defaultMessage: 'Use saved GGUF profiles with native Atria or a managed llama-server.',
   },
 });
 export function formatGgufError(intl: IntlShape, error: unknown) {

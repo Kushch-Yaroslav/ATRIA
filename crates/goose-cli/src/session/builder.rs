@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 use crate::cli::StreamableHttpOptions;
 
 use super::output;
@@ -661,9 +662,6 @@ pub async fn build_session(session_config: SessionBuilderConfig) -> CliSession {
 }
 
 pub async fn try_build_session(session_config: SessionBuilderConfig) -> anyhow::Result<CliSession> {
-    #[cfg(feature = "telemetry")]
-    goose::posthog::set_session_context("cli", session_config.resume);
-
     let config = Config::global();
     let services = StateMachineServices::with_config(StateMachineServicesConfig::cli());
 

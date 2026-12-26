@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useState } from 'react';
 import { defineMessages, useIntl } from '../i18n';
 
@@ -8,7 +9,7 @@ const i18n = defineMessages({
   },
   altText: {
     id: 'imagePreview.altText',
-    defaultMessage: 'goose image',
+    defaultMessage: 'Atria image',
   },
   clickToCollapse: {
     id: 'imagePreview.clickToCollapse',

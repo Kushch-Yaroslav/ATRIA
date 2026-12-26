@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 import { useState, useEffect } from 'react';
 import MarkdownContent from './MarkdownContent';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
@@ -34,7 +35,11 @@ export default function ThinkingContent({ content }: ThinkingContentProps) {
   const expanded = manualToggle !== null ? manualToggle : showThinking === 'always';
 
   return (
-    <Collapsible open={expanded} onOpenChange={(open) => setManualToggle(open)} className="mb-2">
+    <Collapsible
+      open={expanded}
+      onOpenChange={(open) => setManualToggle(open)}
+      className="atria-thinking mb-2"
+    >
       <CollapsibleTrigger className="flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer">
         <Expand size={3} isExpanded={expanded} />
         <span className="italic">Thinking</span>

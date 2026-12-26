@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import { SessionToolbar } from './Layout/SessionToolbar';
 // Modified for Local AI Desktop: responsive Live Browser workspace.
 // Modified for Local AI Desktop: expose managed-runtime memory state in chat.
 import { AppEvents } from '../constants/events';
@@ -5,7 +7,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 // Modified for Local AI Desktop: open the local knowledge graph library.
 import { KnowledgeGraph } from './knowledgeGraph/KnowledgeGraph';
 import { isExternalBackendWindow, isRemoteArchiveOnlyWindow } from '../remoteSessionArchive';
-import { Globe } from 'lucide-react';
+// Modified for Atria: keep project documents beside the live session.
+import { withDocument, type ActiveDocument } from './artifactContext';
+import ArtifactWorkspace from './ArtifactWorkspace';
+import { Globe, Files } from 'lucide-react';
 import { defineMessages, useIntl } from '../i18n';
 import { LiveBrowserPanel } from './liveBrowser/LiveBrowserPanel';
 import { PendingBrowserAttachments } from './liveBrowser/PendingBrowserAttachments';
@@ -13,11 +18,11 @@ import { i18n as liveBrowserMessages } from './liveBrowser/i18n';
 import { useLiveBrowserWiring } from './liveBrowser/useLiveBrowserWiring';
 import { useLocation, useNavigate } from 'react-router';
 import { SearchView } from './conversation/SearchView';
+import { AtriaMark } from './AtriaMark';
 import LoadingGoose from './LoadingGoose';
 import MessageList from './MessageList';
 import { MainPanelLayout } from './Layout/MainPanelLayout';
 import ChatInput from './ChatInput';
-import MemoryMonitor from './settings/localInference/MemoryMonitor';
 import { ChatInputCard } from './ChatInputCard';
 import { SubagentSessionNotice } from './SubagentSessionNotice';
 import { Button } from './ui/button';
@@ -25,8 +30,6 @@ import { ScrollArea, ScrollAreaHandle } from './ui/scroll-area';
 import { useFileDrop } from '../hooks/useFileDrop';
 import { ChatState } from '../types/chatState';
 import { ChatType } from '../types/chat';
-import { useIsMobile } from '../hooks/use-mobile';
-import { useNavigationContextSafe } from './Layout/NavigationContext';
 import { cn } from '../utils';
 import { useChatSession } from '../hooks/useChatSession';
 import { acpUpdateWorkingDir } from '../acp/sessions';
@@ -145,8 +148,6 @@ export default function BaseChat({
   const [acpRecovering, setAcpRecovering] = useState(isAcpRecovering);
   const [liveVoiceAvailability, setLiveVoiceAvailability] =
     useState<LiveVoiceAvailabilityResponse_unstable | null>(null);
-  const isMobile = useIsMobile();
-  const navContext = useNavigationContextSafe();
   const setView = useNavigation();
   const {
     activeSessionId: activeLiveVoiceSessionId,
@@ -166,8 +167,7 @@ export default function BaseChat({
     },
     [activeLiveVoiceSessionId, sessionId, setView, startSharedLiveVoice]
   );
-  const isNavCollapsed = !navContext?.isNavExpanded;
-  const contentClassName = cn('pr-1 pb-10 pt-12', (isMobile || isNavCollapsed) && 'pt-16');
+  const contentClassName = 'pr-1 pb-4 pt-5';
   const { droppedFiles, setDroppedFiles, handleDrop, handleDragOver } = useFileDrop();
   const onStreamFinish = useCallback(() => {}, []);
 
@@ -179,6 +179,8 @@ export default function BaseChat({
   const [browserMode, setBrowserMode] = useState<BrowserMode>(
     () => loadBrowserUIState(sessionId).mode
   );
+  const [artifacts, setArtifacts] = useState(false);
+  const [full, setFull] = useState(false);
   const [browserPanelWidth, setBrowserPanelWidth] = useState(
     () => loadBrowserUIState(sessionId).panelWidth
   );
@@ -252,8 +254,19 @@ export default function BaseChat({
     [ChatState.Streaming, ChatState.Thinking, ChatState.Compacting].includes(chatState)
   );
 
+  const [cancelled, setCancelled] = useState(false);
+  useEffect(() => {
+    if (chatState === ChatState.Thinking || chatState === ChatState.Streaming) setCancelled(false);
+  }, [chatState]);
   const sessionLoaded = session !== undefined;
+  const toolbarHost = React.useContext(SessionToolbar);
+  const toolbar = isActiveSession ? toolbarHost : null;
   const isSubagentSession = session?.session_type === 'sub_agent';
+  const project =
+    !isSubagentSession && !isExternalBackendWindow() && !isRemoteArchiveOnlyWindow()
+      ? session?.working_dir
+      : undefined;
+  const showArtifacts = !!project && artifacts && browserMode === 'chatOnly';
   const revealedBrowser = useRef(new Set<string>());
   useEffect(() => {
     if (!isActiveSession || !sessionLoaded || isSubagentSession || !liveBrowserUsed) return;
@@ -401,11 +414,19 @@ export default function BaseChat({
       .reverse();
   }, [messages]);
 
+  const selection = useRef<ActiveDocument | null>(null);
   const chatInputSubmit = (input: UserInput) => {
     if (recipe && input.msg.trim()) {
       setHasStartedUsingRecipe(true);
     }
-    handleSubmit(input);
+    handleSubmit({
+      ...input,
+      msg: withDocument(
+        input.msg,
+        showArtifacts ? selection.current : null,
+        tokenState?.contextLimit ?? session?.model_config?.context_limit
+      ),
+    });
   };
 
   const sessionModel = session?.model_config?.model_name ?? null;
@@ -535,11 +556,20 @@ export default function BaseChat({
           <div className="flex flex-col flex-1 min-h-0 relative">
             <div className="flex-1 flex items-center justify-center">
               <div className="flex flex-col items-center justify-center p-8">
-                <div className="text-red-700 dark:text-red-300 bg-red-400/50 p-4 rounded-lg mb-4 max-w-md">
+                <div className="text-text-danger bg-background-secondary border border-border-danger p-4 rounded-lg mb-4 max-w-md">
                   <h3 className="font-semibold mb-2">
                     {intl.formatMessage(i18n.failedToLoadSession)}
                   </h3>
                   <p className="text-sm">{sessionLoadError}</p>
+                  {/GOOSE_(PROVIDER|MODEL)|Failed to resolve provider/.test(sessionLoadError) && (
+                    <Button
+                      variant="outline"
+                      className="mt-3"
+                      onClick={() => setView('settings', { section: 'models' })}
+                    >
+                      {intl.locale.startsWith('ru') ? 'Настроить модель' : 'Configure model'}
+                    </Button>
+                  )}
                 </div>
                 <div className="flex gap-2">
                   <Button variant="outline" onClick={() => void retrySessionLoad()}>
@@ -557,42 +587,89 @@ export default function BaseChat({
     );
   }
 
+  const sessionTools = !isSubagentSession && (
+    <div className="atria-tool-group flex gap-1 shrink-0">
+      {isActiveSession &&
+        sessionLoaded &&
+        !isExternalBackendWindow() &&
+        !isRemoteArchiveOnlyWindow() && (
+          <KnowledgeGraph
+            key={sessionId}
+            sessionId={sessionId}
+            idle={chatState === ChatState.Idle}
+          />
+        )}
+      {project && (
+        <Button
+          variant={showArtifacts ? 'secondary' : 'ghost'}
+          size="sm"
+          className="no-drag h-8 w-8 p-0"
+          title={intl.locale.startsWith('ru') ? 'Артефакты' : 'Artifacts'}
+          data-testid="artifacts-toggle"
+          onClick={() => {
+            setArtifacts(!showArtifacts);
+            setBrowserMode('chatOnly');
+          }}
+        >
+          <Files className="size-4" />
+        </Button>
+      )}
+      <Button
+        variant={browserMode !== 'chatOnly' ? 'secondary' : 'ghost'}
+        size="sm"
+        className="no-drag h-8 w-8 p-0"
+        title={intl.formatMessage(liveBrowserMessages.iconTooltip)}
+        aria-label={intl.formatMessage(liveBrowserMessages.iconTooltip)}
+        data-testid="browser-toggle"
+        data-mode={browserMode}
+        onClick={() => {
+          setArtifacts(false);
+          setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'));
+        }}
+      >
+        <Globe className="h-4 w-4" />
+      </Button>
+    </div>
+  );
   return (
     <div className="h-full flex flex-col min-h-0 relative">
-      <div className="absolute right-24 top-9 z-10 max-w-[calc(100%-7rem)] pointer-events-none">
-        <MemoryMonitor />
-      </div>
-      {!isSubagentSession && (
-        <div className="absolute right-3 top-9 z-[30] flex gap-1">
-          {isActiveSession && sessionLoaded && !isExternalBackendWindow() && !isRemoteArchiveOnlyWindow() && (
-            <KnowledgeGraph key={sessionId} sessionId={sessionId} idle={chatState === ChatState.Idle} />
-          )}
-          <Button
-            variant={browserMode !== 'chatOnly' ? 'secondary' : 'ghost'}
-            size="sm"
-            className="no-drag h-8 w-8 p-0"
-            title={intl.formatMessage(liveBrowserMessages.iconTooltip)}
-            aria-label={intl.formatMessage(liveBrowserMessages.iconTooltip)}
-            data-testid="browser-toggle"
-            data-mode={browserMode}
-            onClick={() => setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'))}
-          >
-            <Globe className="h-4 w-4" />
-          </Button>
-        </div>
-      )}
       <div className="lb-workspace flex min-h-0 min-w-0 flex-1 overflow-hidden">
+        {project && (
+          <ArtifactWorkspace
+            selection={selection}
+            key={JSON.stringify([sessionId, project])}
+            session={sessionId}
+            root={project}
+            messages={messages}
+            visible={showArtifacts}
+            full={full}
+            onFull={() => setFull(!full)}
+            onClose={() => setArtifacts(false)}
+          />
+        )}
         <div
           className={cn(
-            'lb-chat flex min-w-0 flex-1 flex-col overflow-hidden',
-            browserMode === 'expanded' && 'hidden'
+            'lb-chat atria-chat relative flex min-w-0 flex-1 flex-col overflow-hidden',
+            (browserMode === 'expanded' || (showArtifacts && full)) && 'hidden'
           )}
         >
+          {toolbar && createPortal(sessionTools, toolbar)}
+          <div className="atria-session-bar">
+            <SessionActionsHeader
+              className="atria-session-name"
+              session={session}
+              onSessionChange={updateSession}
+            />
+            {chatState !== ChatState.Idle && (
+              <span className="atria-running">
+                {intl.locale.startsWith('ru') ? 'В работе' : 'Running'}
+              </span>
+            )}
+            {!toolbar && sessionTools}
+          </div>
           <MainPanelLayout backgroundColor={'bg-background-primary'} removeTopPadding={true}>
             {/* Chat container with sticky recipe header */}
             <div className="flex flex-col flex-1 min-h-0 relative">
-              <SessionActionsHeader session={session} onSessionChange={updateSession} />
-
               <ScrollArea
                 ref={scrollRef}
                 className={`chat-scroll-area flex-1 min-h-0 relative ${contentClassName}`}
@@ -642,8 +719,14 @@ export default function BaseChat({
                 ) : null}
               </ScrollArea>
 
+              {cancelled && chatState === ChatState.Idle && (
+                <div className="px-5 py-2 flex gap-2 items-center text-xs text-text-secondary">
+                  <AtriaMark phase="cancelled" className="size-5" />
+                  {intl.locale.startsWith('ru') ? 'Остановлено' : 'Stopped'}
+                </div>
+              )}
               {chatState !== ChatState.Idle && (
-                <div className="absolute bottom-1 left-4 z-20 pointer-events-none">
+                <div className="atria-progress">
                   <LoadingGoose chatState={chatState} message={progressMessage} />
                 </div>
               )}
@@ -699,12 +782,16 @@ export default function BaseChat({
                 )}
               >
                 <ChatInput
+                  toolbar={toolbar}
                   inputRef={chatInputRef}
                   sessionId={sessionId}
                   handleSubmit={chatInputSubmit}
                   chatState={chatState}
                   hasActiveRun={hasActiveRun}
-                  onStop={stopStreaming}
+                  onStop={() => {
+                    setCancelled(true);
+                    return stopStreaming();
+                  }}
                   onSteerQueuedMessage={onSteerQueuedMessage}
                   pauseQueueOnStop={pauseQueueOnStop}
                   queueProcessingBlocked={queueProcessingBlocked || acpRecovering}

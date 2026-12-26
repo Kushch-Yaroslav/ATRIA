@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: avoid redundant deep copies during audience projection.
 use crate::conversation::token_usage::{CostSource, ProviderUsage};
 use crate::conversation::tool_result_serde;
 use crate::mcp_utils::extract_text_from_resource;
@@ -425,21 +426,11 @@ impl MessageContentBlock {
                     return Some(self.clone());
                 };
 
-                let filtered_content: Vec<ContentBlock> = result
-                    .content
-                    .iter()
-                    .filter(|c| {
-                        content_audience(c)
-                            .map(|roles| roles.contains(&audience))
-                            .unwrap_or(true)
-                    })
-                    .cloned()
-                    .collect();
-
-                // Preserve ToolResponse even when content is empty - some providers
-                // (like Google) need to handle empty tool responses specially
+                // Keep the response (and ID) even if every block is hidden.
                 let mut tool_result = result.clone();
-                tool_result.content = filtered_content;
+                tool_result
+                    .content
+                    .retain(|c| content_audience(c).is_none_or(|roles| roles.contains(&audience)));
                 Some(MessageContentBlock::ToolResponse(ToolResponse {
                     id: res.id.clone(),
                     tool_result: Ok(tool_result),
@@ -1002,9 +993,16 @@ impl Message {
             .filter_map(|c| c.filter_for_audience(Role::Assistant))
             .collect();
 
-        Message {
-            content: filtered_content,
-            ..self.clone()
+        self.with_projected_content(filtered_content)
+    }
+
+    fn with_projected_content(&self, content: Vec<MessageContentBlock>) -> Self {
+        Self {
+            id: self.id.clone(),
+            role: self.role.clone(),
+            created: self.created,
+            metadata: self.metadata.clone(),
+            content,
         }
     }
 
@@ -1034,10 +1032,7 @@ impl Message {
             }
         }
 
-        Message {
-            content: filtered_content,
-            ..self.clone()
-        }
+        self.with_projected_content(filtered_content)
     }
 
     /// Create a new user message with the current timestamp

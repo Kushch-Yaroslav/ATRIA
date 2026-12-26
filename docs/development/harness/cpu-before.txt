@@ -1,0 +1,12 @@
+
+running 1 test
+5 notes, restart 855.415156ms, dim Some(1024), error None
+rank Some(0) time 310.74979ms
+rank Some(0) time 359.284533ms
+rank Some(0) time 329.565017ms
+rank Some(0) time 359.943652ms
+top1 4/4 MRR 1
+cached query 528.96µs
+test session::knowledge_graph::tests::hybrid::knowledge_graph_real_cpu ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2243 filtered out; finished in 2.42s

@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import type { ActionRequired } from '../types/message';
 import { defineMessages, useIntl } from '../i18n';
 import { snakeToTitleCase } from '../utils';
@@ -11,7 +12,7 @@ const i18n = defineMessages({
   },
   gooseWouldLikeToCallWithName: {
     id: 'toolConfirmation.gooseWouldLikeToCallWithName',
-    defaultMessage: 'Goose would like to call {toolName}. Allow?',
+    defaultMessage: 'Atria would like to call {toolName}. Allow?',
   },
 });
 

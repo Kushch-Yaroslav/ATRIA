@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 import React from 'react';
 import { cn } from '../utils';
 
@@ -15,7 +16,7 @@ export const ChatInputCard: React.FC<{
 }> = ({ className, children }) => (
   <div
     className={cn(
-      'rounded-2xl border border-border-primary shadow-sm overflow-hidden bg-background-primary',
+      'atria-compose overflow-hidden',
       className
     )}
   >

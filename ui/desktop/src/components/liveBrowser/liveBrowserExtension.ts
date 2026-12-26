@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 /**
  * Live Browser ↔ Goose wiring.
  *
@@ -16,13 +17,13 @@ import {
   addConfigExtension,
   getConfiguredExtensions,
   removeConfigExtension,
-  setConfigExtensionEnabled,
+
 } from '../../acp/extensions';
 
 export const LIVE_BROWSER_EXTENSION_NAME = 'local-ai-live-browser';
 
 const LIVE_BROWSER_EXTENSION_DESCRIPTION =
-  'Local AI Desktop Live Browser: the same Chromium page the user watches in the Live Browser panel. ' +
+  'Atria Live Browser: the same Chromium page the user watches in the Live Browser panel. ' +
   'Tools: browser_open (navigate to URL), browser_back/browser_forward/browser_reload, browser_state (url/title/ownership), ' +
   'browser_read (page text), browser_inspect (element info incl. CSS/selector/a11y), browser_click, browser_fill, browser_scroll, ' +
   'browser_set_viewport, browser_screenshot (full or region crop), browser_list_areas, browser_describe_area (bounded context of a user selection), ' +
@@ -90,22 +91,21 @@ export async function stopLiveBrowserRuntimeIfDisabled(): Promise<void> {
  * Make sure the Live Browser MCP extension is registered and enabled for the
  * given runtime endpoint. Safe to call repeatedly.
  */
-export async function ensureLiveBrowserExtension(endpoint: { url: string; token: string }): Promise<void> {
+export async function ensureLiveBrowserExtension(endpoint: { url: string; token: string }): Promise<boolean> {
   const uri = mcpUri(endpoint);
   const { extensions } = await getConfiguredExtensions();
   const entry = extensions.find((e) => e.name === LIVE_BROWSER_EXTENSION_NAME);
+  // Recheck after fetching the endpoint. Never undo an explicit opt-out.
+  if (entry?.enabled === false) return false;
   if (entry) {
     // The runtime may restart on the same port. URI equality alone must not
     // retain the old bearer key.
     if (entry.type === 'streamable_http' && entry.uri === uri &&
         Object.entries(entry.headers ?? {}).some(([name,value])=>
           name.toLowerCase()==='authorization' && value===`Bearer ${endpoint.token}`)) {
-      if (!entry.enabled && entry.configKey) {
-        await setConfigExtensionEnabled(entry.configKey, true);
-      }
-      return; // already registered for this endpoint
+      return true;
     }
-    // Local AI Desktop: configExtensionsAdd upserts the canonical key. Removing it
+    // Atria: configExtensionsAdd upserts the canonical key. Removing it
     // first lets concurrent session loads see a temporarily missing browser.
     if (entry.configKey && entry.configKey !== LIVE_BROWSER_EXTENSION_NAME) {
       await removeConfigExtension(entry.configKey);
@@ -123,4 +123,5 @@ export async function ensureLiveBrowserExtension(endpoint: { url: string; token:
     },
     true,
   );
+  return true;
 }

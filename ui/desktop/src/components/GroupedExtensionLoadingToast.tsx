@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
@@ -32,7 +33,7 @@ const i18n = defineMessages({
   },
   askGoose: {
     id: 'groupedExtensionLoadingToast.askGoose',
-    defaultMessage: 'Ask goose',
+    defaultMessage: 'Ask Atria',
   },
   copied: {
     id: 'groupedExtensionLoadingToast.copied',

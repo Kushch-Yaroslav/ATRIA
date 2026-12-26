@@ -1,3 +1,6 @@
+// Modified for Atria: project artifact bridge.
+import {artifactAction} from './artifactBridge';
+// Modified for Atria: desktop identity and local-first experience.
 // Modified for Local AI Desktop: restore reviewed v0.4.1 native choice compatibility.
 import { setImmediate } from 'node:timers';
 import { revealWindow } from './windowActivation';
@@ -145,11 +148,11 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'New Chat Window': '新建聊天窗口',
   'Open Directory...': '打开目录…',
   'Recent Directories': '最近的目录',
-  'Focus Goose Window': '聚焦 Goose 窗口',
+  'Focus Atria Window': '聚焦 Atria 窗口',
   'Quick Launcher': '快速启动器',
   'Always on Top': '窗口置顶',
   'Toggle Navigation': '切换导航',
-  'About Goose': '关于 Goose',
+  'About Atria': '关于 Atria',
   // Electron's default role-based labels we want to translate as well.
   // (The menu role itself still provides the correct behaviour; only the
   // display string is overridden.)
@@ -175,7 +178,7 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'Bring All to Front': '全部置于最前',
   'Emoji & Symbols': '表情符号',
   'Start Dictation…': '开始听写…',
-  'Hide Local AI Desktop': '隐藏 Local AI Desktop',
+  'Hide Atria': '隐藏 Atria',
   'Hide Others': '隐藏其他',
   'Show All': '全部显示',
   Services: '服务',
@@ -266,7 +269,7 @@ try {
   }
 } catch (error) {
   dialog.showErrorBox(
-    'Local AI Desktop — storage unavailable / диск недоступен',
+    'Atria — storage unavailable / диск недоступен',
     `${String(error)}\nMount the configured disk and launch again. / Смонтируйте настроенный диск и повторите запуск. Existing data has not been opened.`
   );
   app.exit(1);
@@ -277,10 +280,6 @@ if (process.env.LOCAL_AI_DESKTOP_DEV_ROOT) {
   const root = process.env.LOCAL_AI_DESKTOP_DEV_ROOT;
   if (!path.isAbsolute(root)) throw new Error('Development data root must be absolute');
   app.setPath('userData', path.join(root, 'electron'));
-  if (process.platform === 'linux') {
-    app.setDesktopName('local-ai-desktop.desktop');
-    app.commandLine.appendSwitch('class', 'local-ai-desktop');
-  }
   process.env.GOOSE_PATH_ROOT = path.join(root, 'goose-backend');
   console.log(`[Main] dev root active: userData=${app.getPath('userData')}`);
 }
@@ -857,7 +856,7 @@ app.on('open-url', async (_event, url) => {
 app.on('will-finish-launching', () => {
   if (process.platform === 'darwin') {
     app.setAboutPanelOptions({
-      applicationName: 'Local AI Desktop',
+      applicationName: 'Atria',
       applicationVersion: app.getVersion(),
     });
   }
@@ -912,7 +911,7 @@ async function handleFileOpen(filePath: string) {
 
     // Show user-friendly error notification
     new Notification({
-      title: 'Local AI Desktop',
+      title: 'Atria',
       body: `Could not open directory: ${path.basename(filePath)}`,
     }).show();
   }
@@ -2759,7 +2758,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
   requireRegularRendererWindow(event);
   const canonicalProfile = canonicalGooseSecureModelProfileId(requestedProfile);
   if (!canonicalProfile) {
-    throw new Error('Unknown fixed Goose Secure model profile');
+    throw new Error('Unknown fixed Secure host model profile');
   }
 
   // Profile changes use the existing inference-only method. The selected ID
@@ -2800,7 +2799,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
           const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
           size += bytes.length;
           if (size > 64 * 1024) {
-            request.destroy(new Error('Goose Secure profile response exceeded its size limit'));
+            request.destroy(new Error('Secure host profile response exceeded its size limit'));
             return;
           }
           chunks.push(bytes);
@@ -2810,7 +2809,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
           try {
             payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
           } catch {
-            reject(new Error('Goose Secure profile service returned invalid JSON'));
+            reject(new Error('Secure host profile service returned invalid JSON'));
             return;
           }
           const profileHeader = incoming.headers['x-goose-secure-profile'];
@@ -2833,7 +2832,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
               'error' in payload &&
               typeof payload.error === 'string'
                 ? payload.error
-                : 'Goose Secure could not load the selected model profile';
+                : 'Secure host could not load the selected model profile';
             reject(new Error(message));
             return;
           }
@@ -2847,7 +2846,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
       }
     );
     request.setTimeout(20 * 60 * 1000, () => {
-      request.destroy(new Error('Goose Secure model loading timed out'));
+      request.destroy(new Error('Secure host model loading timed out'));
     });
     request.on('error', reject);
     request.end(requestBody);
@@ -3190,6 +3189,8 @@ ipcMain.handle('select-recipe-file', async (event) => {
   return readSelectedRecipe(result.filePaths[0]);
 });
 
+ipcMain.handle('artifact', (event,request)=>artifactAction(requireRegularRendererWindow(event),request));
+
 ipcMain.handle('read-goosehints', async (event) => {
   const senderWindow = requireRegularRendererWindow(event);
   return desktopFileAccess.readGoosehints(senderWindow.id);
@@ -3481,7 +3482,7 @@ async function appMain() {
 
   const shortcuts = getKeyboardShortcuts(settings);
 
-  const appMenu = menu?.items.find((item) => item.label === 'Goose' || item.role === 'appMenu');
+  const appMenu = menu?.items.find((item) => item.label === 'Atria' || item.role === 'appMenu');
   if (appMenu?.submenu) {
     appMenu.submenu.insert(1, new MenuItem({ type: 'separator' }));
     if (shortcuts.settings) {
@@ -3609,7 +3610,7 @@ async function appMain() {
     if (shortcuts.focusWindow) {
       fileMenu.submenu.append(
         new MenuItem({
-          label: menuT('Focus Goose Window'),
+          label: menuT('Focus Atria Window'),
           accelerator: shortcuts.focusWindow,
           click() {
             focusWindow();
@@ -3728,7 +3729,7 @@ async function appMain() {
 
       // Create the About Goose menu item with a submenu
       const aboutGooseMenuItem = new MenuItem({
-        label: menuT('About Goose'),
+        label: menuT('About Atria'),
         submenu: Menu.buildFromTemplate([]), // Start with an empty submenu for About
       });
 
@@ -4081,7 +4082,7 @@ app.whenReady().then(async () => {
   try {
     await appMain();
   } catch (error) {
-    dialog.showErrorBox('Goose Error', `Failed to create main window: ${error}`);
+    dialog.showErrorBox('Atria Error', `Failed to create main window: ${error}`);
     app.quit();
   }
 });

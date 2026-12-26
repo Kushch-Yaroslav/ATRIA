@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: skip whole-history projection below the message cap.
 //! Compacts conversation history when it is too large for the configured context window.
 // Modified for Local AI Desktop: stop automatic compaction when retained history cannot fit.
 
@@ -82,9 +83,21 @@ impl CompactionOperation {
     /// the token count is below the context limit. Compact ahead of that
     /// instead of letting the session die on the provider's limit.
     fn over_message_limit(&self, conversation: &Conversation) -> bool {
+        // Projection and merging can only reduce this upper bound.
+        let limit = MAX_PROVIDER_REQUEST_MESSAGES - COMPACTION_MESSAGE_HEADROOM;
+        if conversation
+            .messages()
+            .iter()
+            .filter(|m| m.is_agent_visible())
+            .take(limit + 1)
+            .count()
+            <= limit
+        {
+            return false;
+        }
         let projected =
             merge_consecutive_messages_for_request(conversation.agent_visible_messages());
-        projected.len() > MAX_PROVIDER_REQUEST_MESSAGES - COMPACTION_MESSAGE_HEADROOM
+        projected.len() > limit
     }
 
     async fn context_tokens(&self, session: &Session, conversation: &Conversation) -> Result<i32> {

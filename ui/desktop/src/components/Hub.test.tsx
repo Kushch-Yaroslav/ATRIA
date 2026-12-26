@@ -1,12 +1,14 @@
+// Modified for Atria: keep the empty chat controls in the window header.
 // Modified for Local AI Desktop: confirmed per-request reasoning controls.
 /**
  * @vitest-environment jsdom
  * Modified for Local AI Desktop: cover settings applied before a new chat starts.
  */
-import { act, render, waitFor } from '@testing-library/react';
+import { act, render, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import Hub from './Hub';
+import { SessionToolbar } from './Layout/SessionToolbar';
 import { IntlTestWrapper } from '../i18n/test-utils';
 import { createSession } from '../sessions';
 import { UserInput } from '../types/message';
@@ -15,6 +17,7 @@ import { subscribeToAcpRecovery } from '../acp/acpConnection';
 import type { LiveVoiceController } from '../liveVoice/useLiveVoice';
 
 type ChatInputCapture = {
+  toolbar?: HTMLDivElement | null;
   onNewChatSettingsChange?: (settings: { mode?: 'approve'; effort?: 'low' }) => void;
   draftRef?: { current: string };
   handleSubmit: (input: UserInput) => void;
@@ -117,6 +120,24 @@ describe('Hub', () => {
     captured.chatInput = null;
     vi.mocked(acpGetLiveVoiceAvailability).mockRejectedValue(new Error('ACP unavailable'));
     vi.mocked(subscribeToAcpRecovery).mockReturnValue(() => undefined);
+  });
+
+  it('docks the empty chat controls before creating a session', () => {
+    const toolbar = document.createElement('div');
+    render(
+      <IntlTestWrapper>
+        <MemoryRouter>
+          <SessionToolbar.Provider value={toolbar}>
+            <Hub setView={vi.fn()} draftRef={{ current: '' }} liveVoice={liveVoice} />
+          </SessionToolbar.Provider>
+        </MemoryRouter>
+      </IntlTestWrapper>
+    );
+
+    expect(captured.chatInput?.toolbar).toBe(toolbar);
+    expect(within(toolbar).getByRole('button', { name: 'Knowledge graphs' })).toBeTruthy();
+    expect(within(toolbar).getByTestId('browser-toggle')).toBeTruthy();
+    expect(createSession).not.toHaveBeenCalled();
   });
 
   it('holds the initial-message event until draft mode and effort are acknowledged', async () => {

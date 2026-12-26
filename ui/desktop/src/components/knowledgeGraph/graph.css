@@ -1,3 +1,13 @@
+/* Modified for Atria: restrained colors for graph categories. */
+.kg {
+  --kg-clay: var(--atria-accent);
+  --kg-slate: light-dark(#486586, #9cbcdc);
+  --kg-plum: light-dark(#805579, #dbabd2);
+  --kg-teal: light-dark(#236c6b, #82c8c3);
+  --kg-green: var(--color-text-success);
+  --kg-amber: var(--color-text-warning);
+  --kg-danger: var(--color-text-danger);
+}
 .kg {
   --paper: var(--color-background-primary);
   --wash: var(--color-background-secondary);
@@ -59,7 +69,7 @@
   font-weight: 550;
 }
 .kg nav svg {
-  color: #16ac83;
+  color: var(--color-text-success);
   flex-shrink: 0;
 }
 .kg small,
@@ -118,8 +128,8 @@
   width: 56px;
   height: 56px;
   padding: 12px;
-  background: #16ac8318;
-  color: #16ac83;
+  background: color-mix(in srgb, var(--color-text-success) 10%, transparent);
+  color: var(--color-text-success);
   border-radius: 16px;
 }
 .kg-tools {

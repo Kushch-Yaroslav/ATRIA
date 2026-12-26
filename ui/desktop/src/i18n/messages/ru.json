@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Приложения с ваших MCP-серверов и приложения, созданные самим goose. Вы можете попросить его создать новые приложения через чат, и они появятся здесь."
+    "defaultMessage": "Приложения с ваших MCP-серверов и приложения, созданные самим Atria. Вы можете попросить его создать новые приложения через чат, и они появятся здесь."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Ошибка загрузки приложений: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Загрузка приложений..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Откройте чат и попросите goose создать нужное приложение. Он может собрать его для вас, после чего оно появится здесь. Если кто-то поделился приложением, импортируйте его кнопкой выше."
+    "defaultMessage": "Откройте чат и попросите Atria создать нужное приложение. Он может собрать его для вас, после чего оно появится здесь. Если кто-то поделился приложением, импортируйте его кнопкой выше."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Нет доступных приложений"
@@ -96,7 +96,7 @@
     "defaultMessage": "Учетные данные удалены"
   },
   "authSettings.description": {
-    "defaultMessage": "Управляйте учетными данными провайдеров, сохраненными локально в goose."
+    "defaultMessage": "Управляйте учетными данными провайдеров, сохраненными локально в Atria."
   },
   "authSettings.empty": {
     "defaultMessage": "Локально сохраненные учетные данные провайдеров не найдены."
@@ -183,10 +183,10 @@
     "defaultMessage": "Запустить"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Нажмите здесь, чтобы сфокусироваться на Goose."
+    "defaultMessage": "Нажмите здесь, чтобы сфокусироваться на Atria."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose завершил задачу."
+    "defaultMessage": "Atria завершил задачу."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Ошибка диктовки"
@@ -234,13 +234,13 @@
     "defaultMessage": "Ожидание сохранения изображений..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Настройте как Goose взаимодействует с инструментами и расширениями"
+    "defaultMessage": "Настройте как Atria взаимодействует с инструментами и расширениями"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Режим"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Выберите как Goose должен форматировать и оформлять ответы"
+    "defaultMessage": "Выберите как Atria должен форматировать и оформлять ответы"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Стили ответов"
@@ -261,10 +261,10 @@
     "defaultMessage": "Редактор конфигурации"
   },
   "configSettings.description": {
-    "defaultMessage": "Измените настройки конфигурации goose"
+    "defaultMessage": "Измените настройки конфигурации Atria"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Измените настройки конфигурации goose (текущие настройки для {provider})"
+    "defaultMessage": "Измените настройки конфигурации Atria (текущие настройки для {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Готово"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · контекстное окно {limit} токенов"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} хранит собственную историю разговора и получает от goose только последний запрос, поэтому разбирать нечего."
+    "defaultMessage": "{provider} хранит собственную историю разговора и получает от Atria только последний запрос, поэтому разбирать нечего."
   },
   "contextXray.refresh": {
     "defaultMessage": "Обновить"
@@ -849,7 +849,7 @@
     "defaultMessage": "Изменить параметры {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Начните работу с goose!"
+    "defaultMessage": "Начните работу с Atria!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Хост API"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "Запрос на информацию был отменен."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Goose нужна от вас дополнительная информация."
+    "defaultMessage": "Atria нужна от вас дополнительная информация."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "Срок действия запроса истек. Расширению нужно будет запросить его снова."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "Произошла ошибка."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Произошла ошибка в Goose v{version}."
+    "defaultMessage": "Произошла ошибка в Atria v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Га-га!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Расширения, включенные здесь, используются по умолчанию для новых чатов. Активные расширения также можно переключать во время чата."
   },
   "extensionsView.description": {
-    "defaultMessage": "Эти расширения используют Model Context Protocol (MCP). Они расширяют возможности Goose с помощью трех основных компонентов: промптов, ресурсов и инструментов. {searchShortcut} для поиска."
+    "defaultMessage": "Эти расширения используют Model Context Protocol (MCP). Они расширяют возможности Atria с помощью трех основных компонентов: промптов, ресурсов и инструментов. {searchShortcut} для поиска."
   },
   "extensionsView.heading": {
     "defaultMessage": "Расширения"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:... or sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "По умолчанию goose запускает сервер за вас; используйте это для подключения к внешнему серверу goose"
+    "defaultMessage": "По умолчанию Atria запускает сервер за вас; используйте это для подключения к внешнему серверу Atria"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Чтобы изменения вступили в силу, требуется перезапуск Goose. Новые окна чата будут подключаться к внешнему серверу."
+    "defaultMessage": "Чтобы изменения вступили в силу, требуется перезапуск Atria. Новые окна чата будут подключаться к внешнему серверу."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Секретный ключ"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Секретный ключ, настроенный на сервере Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Секретный ключ, настроенный на сервере Atria (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Введите секретный ключ сервера"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "URL сервера"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Сервер Goose"
+    "defaultMessage": "Сервер Atria"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "Использовать внешний сервер"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Подключиться к серверу goose, запущенному в другом месте (требуется перезапуск приложения)"
+    "defaultMessage": "Подключиться к серверу Atria, запущенному в другом месте (требуется перезапуск приложения)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Удалённый рабочий каталог (необязательно)"
@@ -1318,6 +1318,177 @@
   },
   "externalBackendSection.workingDirPlaceholder": {
     "defaultMessage": "/home/goose/workspace"
+  },
+  "generation.advanced": {
+    "defaultMessage": "Расширенные настройки"
+  },
+  "generation.agentic": {
+    "defaultMessage": "Агентный"
+  },
+  "generation.antiLoop": {
+    "defaultMessage": "Против повторов"
+  },
+  "generation.applied": {
+    "defaultMessage": "Применено"
+  },
+  "generation.apply": {
+    "defaultMessage": "Применить"
+  },
+  "generation.balanced": {
+    "defaultMessage": "Сбалансированный"
+  },
+  "generation.busy": {
+    "defaultMessage": "Настройки генерации сохранены. Текущая генерация продолжится без изменений. Новые параметры будут применены к следующему запросу."
+  },
+  "generation.creative": {
+    "defaultMessage": "Творческий"
+  },
+  "generation.custom": {
+    "defaultMessage": "Пользовательский"
+  },
+  "generation.default": {
+    "defaultMessage": "По умолчанию модели"
+  },
+  "generation.description": {
+    "defaultMessage": "Отключает внедрение личности приложения и дополнительной информации об окружении в контекст модели. Применяется только к новым сеансам."
+  },
+  "generation.dry_allowed_length": {
+    "defaultMessage": "Сколько токенов подряд можно повторить без штрафа."
+  },
+  "generation.dry_base": {
+    "defaultMessage": "Чем выше основание, тем быстрее растёт штраф за длинные повторы."
+  },
+  "generation.dry_multiplier": {
+    "defaultMessage": "Сила подавления повторяющихся фрагментов. Ноль отключает DRY."
+  },
+  "generation.dry_penalty_last_n": {
+    "defaultMessage": "Сколько последних токенов проверяется на повтор фрагментов."
+  },
+  "generation.duplicate": {
+    "defaultMessage": "Дублировать"
+  },
+  "generation.exportJson": {
+    "defaultMessage": "Экспорт JSON"
+  },
+  "generation.failure": {
+    "defaultMessage": "Не удалось загрузить или сохранить настройки."
+  },
+  "generation.frequency_penalty": {
+    "defaultMessage": "Усиливает штраф с каждым повторением токена."
+  },
+  "generation.hint": {
+    "defaultMessage": "Показаны поддерживаемые параметры. Пустое поле оставляет значение модели."
+  },
+  "generation.importJson": {
+    "defaultMessage": "Импорт JSON"
+  },
+  "generation.invalid": {
+    "defaultMessage": "Проверьте значения и укажите уникальное имя пресета."
+  },
+  "generation.label_dry_allowed_length": {
+    "defaultMessage": "Допустимая длина DRY"
+  },
+  "generation.label_dry_base": {
+    "defaultMessage": "Основание DRY"
+  },
+  "generation.label_dry_multiplier": {
+    "defaultMessage": "Множитель DRY"
+  },
+  "generation.label_dry_penalty_last_n": {
+    "defaultMessage": "Окно DRY"
+  },
+  "generation.label_frequency_penalty": {
+    "defaultMessage": "Штраф за частоту"
+  },
+  "generation.label_max_tokens": {
+    "defaultMessage": "Макс. токенов ответа"
+  },
+  "generation.label_min_p": {
+    "defaultMessage": "Min P"
+  },
+  "generation.label_presence_penalty": {
+    "defaultMessage": "Штраф за присутствие"
+  },
+  "generation.label_repeat_last_n": {
+    "defaultMessage": "Окно повторов"
+  },
+  "generation.label_repeat_penalty": {
+    "defaultMessage": "Штраф за повтор"
+  },
+  "generation.label_seed": {
+    "defaultMessage": "Зерно (Seed)"
+  },
+  "generation.label_temperature": {
+    "defaultMessage": "Температура"
+  },
+  "generation.label_top_k": {
+    "defaultMessage": "Top K"
+  },
+  "generation.label_top_p": {
+    "defaultMessage": "Top P"
+  },
+  "generation.max_tokens": {
+    "defaultMessage": "Ограничивает длину ответа в пределах свободного контекста."
+  },
+  "generation.min_p": {
+    "defaultMessage": "Порог относительно вероятности самого вероятного токена."
+  },
+  "generation.name": {
+    "defaultMessage": "Имя пресета"
+  },
+  "generation.native": {
+    "defaultMessage": "Нативный режим модели"
+  },
+  "generation.precise": {
+    "defaultMessage": "Точный"
+  },
+  "generation.presence_penalty": {
+    "defaultMessage": "Штрафует токены, которые уже встречались."
+  },
+  "generation.preset": {
+    "defaultMessage": "Пресет"
+  },
+  "generation.presets": {
+    "defaultMessage": "Мои пресеты"
+  },
+  "generation.remove": {
+    "defaultMessage": "Удалить"
+  },
+  "generation.repeat_last_n": {
+    "defaultMessage": "Сколько последних токенов проверяется на повтор."
+  },
+  "generation.repeat_penalty": {
+    "defaultMessage": "Значения выше 1 снижают вероятность повторов."
+  },
+  "generation.reset": {
+    "defaultMessage": "Сбросить"
+  },
+  "generation.save": {
+    "defaultMessage": "Сохранить"
+  },
+  "generation.saved": {
+    "defaultMessage": "Настройки генерации сохранены. Они будут применены к следующему запросу."
+  },
+  "generation.seed": {
+    "defaultMessage": "Начальное значение для воспроизводимого выбора токенов."
+  },
+  "generation.temperature": {
+    "defaultMessage": "Чем выше значение, тем случайнее выбор токенов."
+  },
+  "generation.title": {
+    "defaultMessage": "Настройки генерации"
+  },
+  "generation.top_k": {
+    "defaultMessage": "Оставляет K самых вероятных токенов."
+  },
+  "generation.top_p": {
+    "defaultMessage": "Ограничивает набор токенов по суммарной вероятности."
+  },
+  "generation.unsupported": {
+    "defaultMessage": "Провайдер не поддерживает"
+  },
+  "generation.update": {
+    "defaultMessage": "Обновить"
   },
   "gguf.absolutePath": {
     "defaultMessage": "Необходим абсолютный путь к файлу."
@@ -1329,7 +1500,7 @@
     "defaultMessage": "Расширенный режим"
   },
   "gguf.advancedCard": {
-    "defaultMessage": "Используйте профили GGUF со встроенным Goose или управляемым llama-server."
+    "defaultMessage": "Используйте профили GGUF со встроенным Atria или управляемым llama-server."
   },
   "gguf.auto": {
     "defaultMessage": "Авто"
@@ -1439,6 +1610,9 @@
   "gguf.edit": {
     "defaultMessage": "Изменить"
   },
+  "gguf.effectiveContext": {
+    "defaultMessage": "Фактический лимит одного запроса: {context} токенов"
+  },
   "gguf.error": {
     "defaultMessage": "Ошибка локального runtime"
   },
@@ -1469,6 +1643,9 @@
   "gguf.idle": {
     "defaultMessage": "Выгружена"
   },
+  "gguf.inferenceQueue": {
+    "defaultMessage": "Очередь inference: активно {active}, ожидают {waiting}, лимит {capacity}"
+  },
   "gguf.invalidValue": {
     "defaultMessage": "Недопустимое значение настройки."
   },
@@ -1477,6 +1654,9 @@
   },
   "gguf.language": {
     "defaultMessage": "Язык интерфейса"
+  },
+  "gguf.lastRuntimeFailure": {
+    "defaultMessage": "Последняя ошибка runtime: {kind} {status}"
   },
   "gguf.load": {
     "defaultMessage": "Загрузить модель"
@@ -1518,19 +1698,19 @@
     "defaultMessage": "Введите название профиля (до 120 символов)."
   },
   "gguf.native": {
-    "defaultMessage": "Встроенный инференс Goose"
+    "defaultMessage": "Встроенный инференс Atria"
   },
   "gguf.nativeDuplicatePath": {
-    "defaultMessage": "Настройки встроенного Goose общие для пути модели. Измените существующий встроенный профиль или используйте внешний."
+    "defaultMessage": "Настройки встроенного Atria общие для пути модели. Измените существующий встроенный профиль или используйте внешний."
   },
   "gguf.nativeGpuUnsupported": {
     "defaultMessage": "Для этой встроенной сборки CUDA-адаптер не проверен. Выберите внешний CUDA runtime или задайте 0 слоёв GPU."
   },
   "gguf.nativeNote": {
-    "defaultMessage": "Загрузкой и выгрузкой управляет Goose. Настройки внешнего runtime не применяются."
+    "defaultMessage": "Загрузкой и выгрузкой управляет Atria. Настройки внешнего runtime не применяются."
   },
   "gguf.nativeUnsupported": {
-    "defaultMessage": "Эта настройка не поддерживается адаптером встроенных профилей. Используйте настройки Goose или внешний runtime."
+    "defaultMessage": "Эта настройка не поддерживается адаптером встроенных профилей. Используйте настройки Atria или внешний runtime."
   },
   "gguf.notGguf": {
     "defaultMessage": "Выбранный файл не является GGUF."
@@ -1600,6 +1780,9 @@
   },
   "gguf.simple": {
     "defaultMessage": "Простой режим"
+  },
+  "gguf.slotStatus": {
+    "defaultMessage": "Слоты сервера: {slots}; общий KV-кэш: {unified}"
   },
   "gguf.specAcceptance": {
     "defaultMessage": "Принято/предложено draft-токенов"
@@ -1752,7 +1935,7 @@
     "defaultMessage": "Разработчик"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Предоставьте дополнительный контекст о проекте, чтобы улучшить взаимодействие с Goose"
+    "defaultMessage": "Предоставьте дополнительный контекст о проекте, чтобы улучшить взаимодействие с Atria"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Настроить подсказки проекта (.goosehints)"
@@ -1773,7 +1956,7 @@
     "defaultMessage": "Файл .goosehints найден по пути: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints — это текстовый файл для дополнительного контекста о проекте и улучшения взаимодействия с Goose."
+    "defaultMessage": ".goosehints — это текстовый файл для дополнительного контекста о проекте и улучшения взаимодействия с Atria."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Убедитесь, что расширение {bold} включено на странице расширений. Оно необходимо для использования .goosehints. Чтобы обновления .goosehints вступили в силу, перезапустите сеанс."
@@ -1800,13 +1983,13 @@
     "defaultMessage": "Настроить"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Настройте файл .goosehints вашего проекта, чтобы предоставить Goose дополнительный контекст"
+    "defaultMessage": "Настройте файл .goosehints вашего проекта, чтобы предоставить Atria дополнительный контекст"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Подсказки проекта (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Спросить goose"
+    "defaultMessage": "Спросить Atria"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Свернуть детали"
@@ -1926,7 +2109,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "изображение goose"
+    "defaultMessage": "изображение Atria"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Нажмите, чтобы свернуть"
@@ -1974,7 +2157,7 @@
     "defaultMessage": "Файл рецепта"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Проверяйте содержимое файлов рецептов перед добавлением в интерфейс goose."
+    "defaultMessage": "Проверяйте содержимое файлов рецептов перед добавлением в интерфейс Atria."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Ваш YAML- или JSON-файл должен соответствовать этой структуре. Обязательные поля: title, description и instructions или prompt."
@@ -2085,13 +2268,13 @@
     "defaultMessage": "Горячие клавиши приложения"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Эти сочетания работают, когда Goose является активным приложением"
+    "defaultMessage": "Эти сочетания работают, когда Atria является активным приложением"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Глобальные горячие клавиши"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Эти сочетания работают во всей системе, даже когда Goose не в фокусе"
+    "defaultMessage": "Эти сочетания работают во всей системе, даже когда Atria не в фокусе"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Горячие клавиши поиска"
@@ -2133,10 +2316,10 @@
     "defaultMessage": "Найти предыдущее"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Вывести окно Goose на передний план из любого места"
+    "defaultMessage": "Вывести окно Atria на передний план из любого места"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Сфокусировать окно Goose"
+    "defaultMessage": "Сфокусировать окно Atria"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Загрузка..."
@@ -2148,7 +2331,7 @@
     "defaultMessage": "Новый чат"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Открыть новое окно Goose"
+    "defaultMessage": "Открыть новое окно Atria"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Новое окно чата"
@@ -2187,7 +2370,7 @@
     "defaultMessage": "Сбросить к значениям по умолчанию"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Чтобы изменения сочетаний приложения (например, Новый чат, Настройки и т. д.) вступили в силу, требуется перезапуск Goose. Глобальные сочетания (Фокус окна, Быстрый запуск) работают сразу."
+    "defaultMessage": "Чтобы изменения сочетаний приложения (например, Новый чат, Настройки и т. д.) вступили в силу, требуется перезапуск Atria. Глобальные сочетания (Фокус окна, Быстрый запуск) работают сразу."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Требуется перезапуск"
@@ -2216,8 +2399,272 @@
   "keyboardShortcuts.toggleNavigationLabel": {
     "defaultMessage": "Переключить навигацию"
   },
+  "knowledgeGraph.active": {
+    "defaultMessage": "Подключён к этому чату"
+  },
+  "knowledgeGraph.add": {
+    "defaultMessage": "Добавить запись"
+  },
+  "knowledgeGraph.allKinds": {
+    "defaultMessage": "Все типы"
+  },
+  "knowledgeGraph.attach": {
+    "defaultMessage": "Подключить к чату"
+  },
+  "knowledgeGraph.automatic": {
+    "defaultMessage": "Автозапись в чате"
+  },
+  "knowledgeGraph.autostart": {
+    "defaultMessage": "Qwen3-Embedding-0.6B работает локально на CPU. Приложение запустит сервер после сохранения и остановит его, когда эмбеддинги будут отключены во всех графах."
+  },
+  "knowledgeGraph.back": {
+    "defaultMessage": "Вернуться к графу"
+  },
+  "knowledgeGraph.batch": {
+    "defaultMessage": "Размер пакета"
+  },
+  "knowledgeGraph.budget": {
+    "defaultMessage": "Бюджет контекста в символах"
+  },
+  "knowledgeGraph.cancel": {
+    "defaultMessage": "Отмена"
+  },
+  "knowledgeGraph.causes": {
+    "defaultMessage": "Вызывает"
+  },
+  "knowledgeGraph.chats": {
+    "defaultMessage": "Чаты"
+  },
+  "knowledgeGraph.close": {
+    "defaultMessage": "Закрыть подробности"
+  },
+  "knowledgeGraph.collapse": {
+    "defaultMessage": "Свернуть ветвь"
+  },
+  "knowledgeGraph.conclusion": {
+    "defaultMessage": "Вывод"
+  },
+  "knowledgeGraph.confirm": {
+    "defaultMessage": "Удалить граф «{name}» навсегда? Он исчезнет из всех чатов. Сообщения сохранятся."
+  },
+  "knowledgeGraph.consolidate": {
+    "defaultMessage": "Предлагать связи в фоне"
+  },
+  "knowledgeGraph.contradicts": {
+    "defaultMessage": "Противоречит"
+  },
+  "knowledgeGraph.create": {
+    "defaultMessage": "Создать и подключить"
+  },
+  "knowledgeGraph.decision": {
+    "defaultMessage": "Решение"
+  },
+  "knowledgeGraph.delete": {
+    "defaultMessage": "Удалить граф"
+  },
+  "knowledgeGraph.depends_on": {
+    "defaultMessage": "Зависит от"
+  },
+  "knowledgeGraph.depth": {
+    "defaultMessage": "Глубина обхода"
+  },
+  "knowledgeGraph.derived_from": {
+    "defaultMessage": "Основано на"
+  },
+  "knowledgeGraph.detach": {
+    "defaultMessage": "Отключить"
+  },
+  "knowledgeGraph.embedding": {
+    "defaultMessage": "Локальные эмбеддинги"
+  },
+  "knowledgeGraph.empty": {
+    "defaultMessage": "Сохраните ход исследования"
+  },
+  "knowledgeGraph.error": {
+    "defaultMessage": "Не удалось обновить граф. Проверьте соединение и версию сервера."
+  },
+  "knowledgeGraph.expand": {
+    "defaultMessage": "Развернуть ветвь"
+  },
+  "knowledgeGraph.external": {
+    "defaultMessage": "Использовать свой локальный сервер"
+  },
+  "knowledgeGraph.fact": {
+    "defaultMessage": "Факт"
+  },
+  "knowledgeGraph.failure": {
+    "defaultMessage": "Неудача"
+  },
+  "knowledgeGraph.fit": {
+    "defaultMessage": "Вписать граф"
+  },
+  "knowledgeGraph.follows": {
+    "defaultMessage": "Следует за"
+  },
+  "knowledgeGraph.from": {
+    "defaultMessage": "Продолжает"
+  },
+  "knowledgeGraph.gestures": {
+    "defaultMessage": "Колесо — масштаб · Зажмите ЛКМ на фоне для перемещения"
+  },
+  "knowledgeGraph.goal": {
+    "defaultMessage": "Цель"
+  },
+  "knowledgeGraph.hidden": {
+    "defaultMessage": "Скрыто на странице"
+  },
+  "knowledgeGraph.hint": {
+    "defaultMessage": "В многошаговых задачах приложение сохраняет цель, результаты проверок и короткий фрагмент ответа. Граф можно подключить к другому чату. Удаление чата сохраняет граф."
+  },
+  "knowledgeGraph.hybrid": {
+    "defaultMessage": "Поиск по всему графу"
+  },
+  "knowledgeGraph.hypothesis": {
+    "defaultMessage": "Гипотеза"
+  },
+  "knowledgeGraph.indexed": {
+    "defaultMessage": "В индексе"
+  },
+  "knowledgeGraph.intention": {
+    "defaultMessage": "Намерение"
+  },
+  "knowledgeGraph.latest": {
+    "defaultMessage": "Последняя запись"
+  },
+  "knowledgeGraph.library": {
+    "defaultMessage": "Библиотека"
+  },
+  "knowledgeGraph.loading": {
+    "defaultMessage": "Загрузка графов…"
+  },
+  "knowledgeGraph.manual": {
+    "defaultMessage": "Записи добавляете только вы. Модель может читать подключённый граф. Включите автозапись, чтобы возобновить ведение графа."
+  },
+  "knowledgeGraph.memory": {
+    "defaultMessage": "Память"
+  },
+  "knowledgeGraph.model": {
+    "defaultMessage": "Модель эмбеддингов"
+  },
+  "knowledgeGraph.name": {
+    "defaultMessage": "Название графа"
+  },
+  "knowledgeGraph.new": {
+    "defaultMessage": "Новый граф"
+  },
+  "knowledgeGraph.newest": {
+    "defaultMessage": "Новые записи"
+  },
+  "knowledgeGraph.next": {
+    "defaultMessage": "Следующее совпадение"
+  },
+  "knowledgeGraph.noMatches": {
+    "defaultMessage": "Совпадений нет"
+  },
+  "knowledgeGraph.noNodes": {
+    "defaultMessage": "Записей пока нет. Добавьте цель или попросите модель провести исследование."
+  },
+  "knowledgeGraph.nodes": {
+    "defaultMessage": "Узлы"
+  },
+  "knowledgeGraph.note": {
+    "defaultMessage": "Текст записи"
+  },
+  "knowledgeGraph.observation": {
+    "defaultMessage": "Наблюдение"
+  },
+  "knowledgeGraph.offline": {
+    "defaultMessage": "Индексация приостановлена. Проверьте сервер и сохраните настройки для повтора."
+  },
+  "knowledgeGraph.older": {
+    "defaultMessage": "Предыдущие записи"
+  },
+  "knowledgeGraph.part_of": {
+    "defaultMessage": "Часть ветви"
+  },
+  "knowledgeGraph.plan": {
+    "defaultMessage": "План"
+  },
+  "knowledgeGraph.preview": {
+    "defaultMessage": "Предпросмотр. Подключите граф, чтобы модель могла с ним работать."
+  },
+  "knowledgeGraph.reindex": {
+    "defaultMessage": "Перестроить индекс"
+  },
+  "knowledgeGraph.related_to": {
+    "defaultMessage": "Связано с"
+  },
+  "knowledgeGraph.relation": {
+    "defaultMessage": "Связь с выбранной записью"
+  },
+  "knowledgeGraph.replaced": {
+    "defaultMessage": "Заменено записью"
+  },
+  "knowledgeGraph.resolves": {
+    "defaultMessage": "Устраняет"
+  },
+  "knowledgeGraph.result": {
+    "defaultMessage": "Результат"
+  },
+  "knowledgeGraph.retry": {
+    "defaultMessage": "Повторить"
+  },
+  "knowledgeGraph.review": {
+    "defaultMessage": "Возможное противоречие"
+  },
+  "knowledgeGraph.revision": {
+    "defaultMessage": "Версия модели"
+  },
+  "knowledgeGraph.root": {
+    "defaultMessage": "Отдельный узел"
+  },
+  "knowledgeGraph.same_text": {
+    "defaultMessage": "Тот же текст"
+  },
+  "knowledgeGraph.save": {
+    "defaultMessage": "Сохранить"
+  },
+  "knowledgeGraph.search": {
+    "defaultMessage": "Найти запись"
+  },
+  "knowledgeGraph.server": {
+    "defaultMessage": "При включении записи графа и запросы отправляются локальному OpenAI-совместимому серверу эмбеддингов. Используйте отдельный сервер на CPU."
+  },
+  "knowledgeGraph.showLinks": {
+    "defaultMessage": "Перекрёстные связи"
+  },
+  "knowledgeGraph.similar": {
+    "defaultMessage": "Похоже на"
+  },
+  "knowledgeGraph.startupError": {
+    "defaultMessage": "Не удалось запустить встроенный CPU-сервер. Проверьте наличие модели и llama-server, затем сохраните настройки ещё раз."
+  },
+  "knowledgeGraph.supersedes": {
+    "defaultMessage": "Заменяет"
+  },
+  "knowledgeGraph.supports": {
+    "defaultMessage": "Поддерживает"
+  },
+  "knowledgeGraph.title": {
+    "defaultMessage": "Графы знаний"
+  },
+  "knowledgeGraph.to": {
+    "defaultMessage": "Ведёт к"
+  },
+  "knowledgeGraph.topic": {
+    "defaultMessage": "Предложенная ветвь"
+  },
+  "knowledgeGraph.type": {
+    "defaultMessage": "Тип записи"
+  },
+  "knowledgeGraph.zoomIn": {
+    "defaultMessage": "Приблизить"
+  },
+  "knowledgeGraph.zoomOut": {
+    "defaultMessage": "Отдалить"
+  },
   "launcher.placeholder": {
-    "defaultMessage": "Спросите goose о чем угодно..."
+    "defaultMessage": "Спросите Atria о чем угодно..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Действие агента: {detail}"
@@ -2231,14 +2678,35 @@
   "liveBrowser.areaDescription": {
     "defaultMessage": "Задача / описание"
   },
+  "liveBrowser.areaDescriptionExample": {
+    "defaultMessage": "Например: кнопке не хватает внутренних отступов."
+  },
+  "liveBrowser.areaDescriptionHint": {
+    "defaultMessage": "Это описание будет передано AI вместе с выбранной областью."
+  },
+  "liveBrowser.areaDescriptionLabel": {
+    "defaultMessage": "Описание проблемы / что нужно исправить"
+  },
   "liveBrowser.areaName": {
     "defaultMessage": "Название"
+  },
+  "liveBrowser.attachmentHasDescription": {
+    "defaultMessage": "Есть описание"
+  },
+  "liveBrowser.attachmentRegionsCount": {
+    "defaultMessage": "{count, plural, =0 {нет областей} one {# область} few {# области} many {# областей} other {# области}}"
   },
   "liveBrowser.auto": {
     "defaultMessage": "Авто"
   },
   "liveBrowser.back": {
     "defaultMessage": "Назад"
+  },
+  "liveBrowser.cancel": {
+    "defaultMessage": "Отмена"
+  },
+  "liveBrowser.cannotUndo": {
+    "defaultMessage": "Это действие нельзя отменить."
   },
   "liveBrowser.captureFailed": {
     "defaultMessage": "Не удалось захватить область: {error}"
@@ -2258,6 +2726,24 @@
   "liveBrowser.createdLabel": {
     "defaultMessage": "Создана"
   },
+  "liveBrowser.defaultAreaName": {
+    "defaultMessage": "Область {number}"
+  },
+  "liveBrowser.deleteAll": {
+    "defaultMessage": "Удалить всё"
+  },
+  "liveBrowser.deleteAllAreas": {
+    "defaultMessage": "Удалить все области"
+  },
+  "liveBrowser.deleteAllAreasConfirm": {
+    "defaultMessage": "Удалить все области?"
+  },
+  "liveBrowser.deleteAllAreasHistory": {
+    "defaultMessage": "Также будут удалены {historyCount, plural, one {# запись истории} few {# записи истории} many {# записей истории} other {# записи истории}} и {captureCount, plural, one {# сохранённый снимок} few {# сохранённых снимка} many {# сохранённых снимков} other {# сохранённого снимка}}. Это действие нельзя отменить."
+  },
+  "liveBrowser.deleteAllAreasScope": {
+    "defaultMessage": "Из этого чата будут удалены {areaCount, plural, one {# область} few {# области} many {# областей} other {# области}} и {regionCount, plural, one {# регион} few {# региона} many {# регионов} other {# региона}}."
+  },
   "liveBrowser.deselectAll": {
     "defaultMessage": "Ничего"
   },
@@ -2266,6 +2752,36 @@
   },
   "liveBrowser.dprLabel": {
     "defaultMessage": "DPR"
+  },
+  "liveBrowser.elementNotFound": {
+    "defaultMessage": "Элемент не найден или привязка устарела"
+  },
+  "liveBrowser.emptyAreas": {
+    "defaultMessage": "Пока нет областей. Выделите часть страницы, которую нужно показать AI."
+  },
+  "liveBrowser.evidenceRecheck": {
+    "defaultMessage": "Повторная проверка"
+  },
+  "liveBrowser.evidenceReselection": {
+    "defaultMessage": "Повторное выделение"
+  },
+  "liveBrowser.evidenceSelection": {
+    "defaultMessage": "Выделение"
+  },
+  "liveBrowser.findingElementOverlap": {
+    "defaultMessage": "Перекрытие элементов"
+  },
+  "liveBrowser.findingHorizontalOverflow": {
+    "defaultMessage": "Горизонтальное переполнение"
+  },
+  "liveBrowser.findingOutdated": {
+    "defaultMessage": "Больше не обнаруживается · перепроверьте"
+  },
+  "liveBrowser.findingTextClipping": {
+    "defaultMessage": "Обрезка текста"
+  },
+  "liveBrowser.findingVerticalOverflow": {
+    "defaultMessage": "Вертикальное переполнение"
   },
   "liveBrowser.fit": {
     "defaultMessage": "Вписать"
@@ -2276,6 +2792,9 @@
   "liveBrowser.groundFailed": {
     "defaultMessage": "Не удалось сохранить выделение: {error}"
   },
+  "liveBrowser.hideRegionMarkers": {
+    "defaultMessage": "Скрыть маркеры областей"
+  },
   "liveBrowser.historyLabel": {
     "defaultMessage": "История"
   },
@@ -2284,6 +2803,291 @@
   },
   "liveBrowser.includeInNext": {
     "defaultMessage": "Включить в следующее сообщение"
+  },
+  "liveBrowser.inline.4k": {
+    "defaultMessage": "4K"
+  },
+  "liveBrowser.inline.active-task": {
+    "defaultMessage": "В работе"
+  },
+  "liveBrowser.inline.add-region": {
+    "defaultMessage": "Добавить выделение"
+  },
+  "liveBrowser.inline.agent-is-controlling-the-page": {
+    "defaultMessage": "Агент управляет страницей"
+  },
+  "liveBrowser.inline.apply-viewport": {
+    "defaultMessage": "Применить размер"
+  },
+  "liveBrowser.inline.area": {
+    "defaultMessage": "Область"
+  },
+  "liveBrowser.inline.area-name": {
+    "defaultMessage": "Название области"
+  },
+  "liveBrowser.inline.area-status": {
+    "defaultMessage": "Статус области"
+  },
+  "liveBrowser.inline.areas": {
+    "defaultMessage": "Области"
+  },
+  "liveBrowser.inline.attach-to-message": {
+    "defaultMessage": "Прикрепить к сообщению"
+  },
+  "liveBrowser.inline.auto": {
+    "defaultMessage": "Авто"
+  },
+  "liveBrowser.inline.back": {
+    "defaultMessage": "Назад"
+  },
+  "liveBrowser.inline.bottom-inspector": {
+    "defaultMessage": "Снизу"
+  },
+  "liveBrowser.inline.cancel": {
+    "defaultMessage": "Отмена"
+  },
+  "liveBrowser.inline.close-areas": {
+    "defaultMessage": "Закрыть области"
+  },
+  "liveBrowser.inline.complete-task": {
+    "defaultMessage": "Завершить задачу"
+  },
+  "liveBrowser.inline.completion-does-not-certify-a-fix": {
+    "defaultMessage": "Завершение не означает Verified"
+  },
+  "liveBrowser.inline.connected": {
+    "defaultMessage": "Подключён"
+  },
+  "liveBrowser.inline.connecting": {
+    "defaultMessage": "Подключение"
+  },
+  "liveBrowser.inline.delete-all": {
+    "defaultMessage": "Удалить всё"
+  },
+  "liveBrowser.inline.delete-all-areas": {
+    "defaultMessage": "Удалить все области"
+  },
+  "liveBrowser.inline.delete-all-areas-2": {
+    "defaultMessage": "Удалить все области?"
+  },
+  "liveBrowser.inline.desktop": {
+    "defaultMessage": "Компьютер"
+  },
+  "liveBrowser.inline.dispute-result": {
+    "defaultMessage": "Оспорить результат"
+  },
+  "liveBrowser.inline.drag-to-pan": {
+    "defaultMessage": "Перетаскивайте поверхность"
+  },
+  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
+    "defaultMessage": "Выделите прямоугольник • Esc — отмена"
+  },
+  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
+    "defaultMessage": "Элемент не найден или привязка устарела"
+  },
+  "liveBrowser.inline.evidence-history": {
+    "defaultMessage": "Данные и история"
+  },
+  "liveBrowser.inline.expand": {
+    "defaultMessage": "Развернуть"
+  },
+  "liveBrowser.inline.find-area": {
+    "defaultMessage": "Найти область"
+  },
+  "liveBrowser.inline.find-area-2": {
+    "defaultMessage": "Найти область…"
+  },
+  "liveBrowser.inline.find-layout-candidates": {
+    "defaultMessage": "Найти проблемы вёрстки"
+  },
+  "liveBrowser.inline.fit": {
+    "defaultMessage": "По размеру"
+  },
+  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
+    "defaultMessage": "Например: кнопке не хватает внутренних отступов."
+  },
+  "liveBrowser.inline.forward": {
+    "defaultMessage": "Вперёд"
+  },
+  "liveBrowser.inline.full-hd": {
+    "defaultMessage": "Full HD"
+  },
+  "liveBrowser.inline.hide-browser": {
+    "defaultMessage": "Скрыть браузер"
+  },
+  "liveBrowser.inline.hide-region-markers": {
+    "defaultMessage": "Скрыть маркеры областей"
+  },
+  "liveBrowser.inline.historical-evidence-not-current-page-state": {
+    "defaultMessage": "Исторические данные, не текущее состояние страницы"
+  },
+  "liveBrowser.inline.historical-selection-not-current-page": {
+    "defaultMessage": "Историческое выделение, не текущая страница"
+  },
+  "liveBrowser.inline.include-current-crop": {
+    "defaultMessage": "Прикрепить изображение"
+  },
+  "liveBrowser.inline.inspector-position": {
+    "defaultMessage": "Положение инспектора"
+  },
+  "liveBrowser.inline.interact-with-page": {
+    "defaultMessage": "Работать со страницей"
+  },
+  "liveBrowser.inline.interaction-mode": {
+    "defaultMessage": "Режим взаимодействия"
+  },
+  "liveBrowser.inline.legacy-claim-unverified": {
+    "defaultMessage": "Старая запись • не проверено"
+  },
+  "liveBrowser.inline.mobile": {
+    "defaultMessage": "Телефон"
+  },
+  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
+    "defaultMessage": "Пока нет областей. Выделите часть страницы, которую нужно показать AI."
+  },
+  "liveBrowser.inline.no-matching-areas": {
+    "defaultMessage": "Подходящих областей нет."
+  },
+  "liveBrowser.inline.no-potential-overflow-candidates-found": {
+    "defaultMessage": "Потенциальных проблем переполнения не найдено."
+  },
+  "liveBrowser.inline.no-project": {
+    "defaultMessage": "Без проекта"
+  },
+  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
+    "defaultMessage": "Проект не привязан. Выберите проект в настройках чата."
+  },
+  "liveBrowser.inline.open-a-page-to-select": {
+    "defaultMessage": "Откройте страницу для выделения"
+  },
+  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
+    "defaultMessage": "Откройте адрес выше. Выделите область, когда нужна помощь агента."
+  },
+  "liveBrowser.inline.open-page": {
+    "defaultMessage": "Открыть страницу"
+  },
+  "liveBrowser.inline.open-saved-page": {
+    "defaultMessage": "Открыть сохранённую страницу"
+  },
+  "liveBrowser.inline.page-address": {
+    "defaultMessage": "Адрес страницы"
+  },
+  "liveBrowser.inline.page-interaction": {
+    "defaultMessage": "Управление страницей"
+  },
+  "liveBrowser.inline.page-zoom": {
+    "defaultMessage": "Масштаб страницы"
+  },
+  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
+    "defaultMessage": "Масштаб страницы меняет страницу; предпросмотр — только её показ. Средняя кнопка перемещает поверхность. В режиме руки колесо двигает предпросмотр, в режиме указателя — страницу."
+  },
+  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
+    "defaultMessage": "Перемещать предпросмотр • также средней кнопкой"
+  },
+  "liveBrowser.inline.potential": {
+    "defaultMessage": "Возможная"
+  },
+  "liveBrowser.inline.potential-findings": {
+    "defaultMessage": "Возможные проблемы"
+  },
+  "liveBrowser.inline.potential-issue": {
+    "defaultMessage": "Кандидат вёрстки"
+  },
+  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
+    "defaultMessage": "Возможная проблема вёрстки. Поиск обнаружил измеримое условие, но оно не доказывает визуальный дефект."
+  },
+  "liveBrowser.inline.preview": {
+    "defaultMessage": "Предпросмотр"
+  },
+  "liveBrowser.inline.preview-scale": {
+    "defaultMessage": "Масштаб предпросмотра"
+  },
+  "liveBrowser.inline.problem-description-what-should-be-fixed": {
+    "defaultMessage": "Описание проблемы / что нужно исправить"
+  },
+  "liveBrowser.inline.recheck-text-fitting": {
+    "defaultMessage": "Перепроверить обрезку текста"
+  },
+  "liveBrowser.inline.reconnect": {
+    "defaultMessage": "Переподключить"
+  },
+  "liveBrowser.inline.reload": {
+    "defaultMessage": "Обновить"
+  },
+  "liveBrowser.inline.remove-area": {
+    "defaultMessage": "Удалить область"
+  },
+  "liveBrowser.inline.remove-region": {
+    "defaultMessage": "Удалить регион"
+  },
+  "liveBrowser.inline.reselect": {
+    "defaultMessage": "Выделить заново"
+  },
+  "liveBrowser.inline.reset-preview": {
+    "defaultMessage": "Сбросить положение"
+  },
+  "liveBrowser.inline.resize-areas": {
+    "defaultMessage": "Изменить размер списка областей"
+  },
+  "liveBrowser.inline.resize-browser": {
+    "defaultMessage": "Изменить ширину браузера"
+  },
+  "liveBrowser.inline.reveal": {
+    "defaultMessage": "Показать"
+  },
+  "liveBrowser.inline.select-a-region-for-ai": {
+    "defaultMessage": "Выделить область для AI"
+  },
+  "liveBrowser.inline.select-area": {
+    "defaultMessage": "Выделить область"
+  },
+  "liveBrowser.inline.show-on-page": {
+    "defaultMessage": "Показать на странице"
+  },
+  "liveBrowser.inline.show-region-markers": {
+    "defaultMessage": "Показать маркеры областей"
+  },
+  "liveBrowser.inline.show-this-element-on-the-page": {
+    "defaultMessage": "Показать этот элемент на странице"
+  },
+  "liveBrowser.inline.side-inspector": {
+    "defaultMessage": "Сбоку"
+  },
+  "liveBrowser.inline.split": {
+    "defaultMessage": "Разделить"
+  },
+  "liveBrowser.inline.tablet": {
+    "defaultMessage": "Планшет"
+  },
+  "liveBrowser.inline.task-workflow": {
+    "defaultMessage": "Состояние задачи"
+  },
+  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
+    "defaultMessage": "Браузер этого чата открыт в другом окне. Перейдите в то окно."
+  },
+  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
+    "defaultMessage": "Это описание будет передано AI вместе с выбранной областью."
+  },
+  "liveBrowser.inline.use-as-area": {
+    "defaultMessage": "Сохранить как область"
+  },
+  "liveBrowser.inline.view-saved-crop": {
+    "defaultMessage": "Сохранённый снимок"
+  },
+  "liveBrowser.inline.viewport": {
+    "defaultMessage": "Размер области страницы"
+  },
+  "liveBrowser.inline.viewport-height": {
+    "defaultMessage": "Высота области страницы"
+  },
+  "liveBrowser.inline.viewport-preset": {
+    "defaultMessage": "Предустановки области страницы"
+  },
+  "liveBrowser.inline.viewport-width": {
+    "defaultMessage": "Ширина области страницы"
+  },
+  "liveBrowser.inline.your-browser-workspace": {
+    "defaultMessage": "Ваше браузерное пространство"
   },
   "liveBrowser.lastCheckLabel": {
     "defaultMessage": "Последняя проверка"
@@ -2312,14 +3116,26 @@
   "liveBrowser.newArea": {
     "defaultMessage": "Новая область"
   },
+  "liveBrowser.noMatchingAreas": {
+    "defaultMessage": "Подходящих областей нет."
+  },
   "liveBrowser.noPage": {
     "defaultMessage": "Страница ещё не открыта — введите URL выше."
+  },
+  "liveBrowser.noPotentialCandidates": {
+    "defaultMessage": "Потенциальных проблем переполнения не найдено."
+  },
+  "liveBrowser.noProjectBound": {
+    "defaultMessage": "К этому чату не привязан проект"
   },
   "liveBrowser.notInElectron": {
     "defaultMessage": "Live Browser доступен в настольном приложении."
   },
   "liveBrowser.open": {
     "defaultMessage": "Открыть"
+  },
+  "liveBrowser.openPageToSelect": {
+    "defaultMessage": "Откройте страницу для выделения"
   },
   "liveBrowser.ownershipAgent": {
     "defaultMessage": "Управление агентом"
@@ -2336,8 +3152,23 @@
   "liveBrowser.pendingNote": {
     "defaultMessage": "{names} будет включено в следующее сообщение агенту"
   },
+  "liveBrowser.potential": {
+    "defaultMessage": "Возможная"
+  },
+  "liveBrowser.potentialAreaName": {
+    "defaultMessage": "Кандидат вёрстки"
+  },
+  "liveBrowser.potentialCandidateNotice": {
+    "defaultMessage": "Возможная проблема вёрстки. Поиск обнаружил измеримое условие, но оно не доказывает визуальный дефект."
+  },
+  "liveBrowser.potentialFindings": {
+    "defaultMessage": "Возможные проблемы"
+  },
   "liveBrowser.previewScale": {
     "defaultMessage": "Масштаб предпросмотра"
+  },
+  "liveBrowser.projectLinked": {
+    "defaultMessage": "Проект привязан к этому чату"
   },
   "liveBrowser.regionAdded": {
     "defaultMessage": "Область сохранена"
@@ -2350,6 +3181,9 @@
   },
   "liveBrowser.removeArea": {
     "defaultMessage": "Удалить область"
+  },
+  "liveBrowser.removeAttachment": {
+    "defaultMessage": "Удалить {name}"
   },
   "liveBrowser.removeRegion": {
     "defaultMessage": "Удалить выделение"
@@ -2366,6 +3200,9 @@
   "liveBrowser.selectAll": {
     "defaultMessage": "Все"
   },
+  "liveBrowser.selectArea": {
+    "defaultMessage": "Выделить область"
+  },
   "liveBrowser.selectHint": {
     "defaultMessage": "Выделите прямоугольник на странице, чтобы выбрать область"
   },
@@ -2375,11 +3212,44 @@
   "liveBrowser.sessionClosed": {
     "defaultMessage": "Браузерная сессия закрыта"
   },
+  "liveBrowser.showOnPage": {
+    "defaultMessage": "Показать на странице"
+  },
+  "liveBrowser.showRegionMarkers": {
+    "defaultMessage": "Показать маркеры областей"
+  },
   "liveBrowser.staleBinding": {
     "defaultMessage": "Связка устарела — исходные данные выделения сохранены"
   },
   "liveBrowser.status": {
     "defaultMessage": "Статус"
+  },
+  "liveBrowser.statusActive": {
+    "defaultMessage": "Активно"
+  },
+  "liveBrowser.statusCompleted": {
+    "defaultMessage": "Завершено"
+  },
+  "liveBrowser.statusConfirmed": {
+    "defaultMessage": "Подтверждено"
+  },
+  "liveBrowser.statusDetected": {
+    "defaultMessage": "Обнаружено"
+  },
+  "liveBrowser.statusDisputed": {
+    "defaultMessage": "Оспорено"
+  },
+  "liveBrowser.statusFixed": {
+    "defaultMessage": "Исправлено"
+  },
+  "liveBrowser.statusInProgress": {
+    "defaultMessage": "В работе"
+  },
+  "liveBrowser.statusUnresolved": {
+    "defaultMessage": "Не решено"
+  },
+  "liveBrowser.statusVerified": {
+    "defaultMessage": "Проверено"
   },
   "liveBrowser.technicalData": {
     "defaultMessage": "Технические данные"
@@ -2393,11 +3263,23 @@
   "liveBrowser.urlPlaceholder": {
     "defaultMessage": "https://example.com"
   },
+  "liveBrowser.useAsArea": {
+    "defaultMessage": "Сохранить как область"
+  },
   "liveBrowser.viewportLabel": {
     "defaultMessage": "Вьюпорт"
   },
+  "liveBrowser.visionLabel": {
+    "defaultMessage": "Зрение"
+  },
+  "liveBrowser.visionOff": {
+    "defaultMessage": "Выключено"
+  },
   "liveBrowser.visionOffNote": {
     "defaultMessage": "Vision выключен: модель получает текстовый контекст (DOM, геометрия, CSS, URL), а не изображение."
+  },
+  "liveBrowser.visionOn": {
+    "defaultMessage": "Включено"
   },
   "liveBrowser.visionOnNote": {
     "defaultMessage": "Vision включён: модель также получает скриншот области."
@@ -2430,16 +3312,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Общайтесь с Goose голосом в реальном времени"
+    "defaultMessage": "Общайтесь с Atria голосом в реальном времени"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Голосовой режим"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose сжимает разговор..."
+    "defaultMessage": "Atria сжимает разговор..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose работает над этим…"
+    "defaultMessage": "Atria работает над этим…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "загрузка разговора..."
@@ -2448,13 +3330,13 @@
     "defaultMessage": "перезапуск сеанса..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose работает над этим…"
+    "defaultMessage": "Atria работает над этим…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose думает…"
+    "defaultMessage": "Atria думает…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose ждет…"
+    "defaultMessage": "Atria ждет…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Удалить эту модель? Позже ее можно скачать снова."
@@ -2855,6 +3737,12 @@
   "modelAndProviderContext.modelChangedTitle": {
     "defaultMessage": "Модель изменена"
   },
+  "modelAndProviderContext.modelUnloadedMsg": {
+    "defaultMessage": "Память VRAM освобождена. Выберите защищённый профиль, чтобы снова загрузить модель."
+  },
+  "modelAndProviderContext.modelUnloadedTitle": {
+    "defaultMessage": "Модель выгружена"
+  },
   "modelAndProviderContext.selectModel": {
     "defaultMessage": "Выбрать модель"
   },
@@ -3122,8 +4010,50 @@
   "navigation.itemSkills": {
     "defaultMessage": "Навыки"
   },
+  "navigationPanel.cancel": {
+    "defaultMessage": "Отмена"
+  },
   "navigationPanel.chats": {
     "defaultMessage": "Чаты"
+  },
+  "navigationPanel.deleteBusy": {
+    "defaultMessage": "Чат или субагент ещё выполняется. Остановите генерацию перед удалением."
+  },
+  "navigationPanel.deleteChatAction": {
+    "defaultMessage": "Удалить чат"
+  },
+  "navigationPanel.deleteChatMessage": {
+    "defaultMessage": "Удалить сохранённый чат «{name}» и историю его субагентов? Это действие нельзя отменить."
+  },
+  "navigationPanel.deleteChatSuccess": {
+    "defaultMessage": "Чат и истории субагентов удалены."
+  },
+  "navigationPanel.deleteChatTitle": {
+    "defaultMessage": "Удалить чат?"
+  },
+  "navigationPanel.deleteConfirm": {
+    "defaultMessage": "Удалить"
+  },
+  "navigationPanel.deleteFailure": {
+    "defaultMessage": "Не удалось удалить чат: {error}"
+  },
+  "navigationPanel.deletePartialFailure": {
+    "defaultMessage": "Удалено чатов: {deleted} из {total}. Остальные сохранены: {error}"
+  },
+  "navigationPanel.deleteProjectAction": {
+    "defaultMessage": "Удалить каталог и чаты"
+  },
+  "navigationPanel.deleteProjectMessage": {
+    "defaultMessage": "{count, plural, one {Удалить {count} сохранённый чат из «{name}» вместе с историей субагентов? Файлы проекта останутся нетронутыми.} few {Удалить {count} сохранённых чата из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.} many {Удалить {count} сохранённых чатов из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.} other {Удалить {count} сохранённых чатов из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.}}"
+  },
+  "navigationPanel.deleteProjectSuccess": {
+    "defaultMessage": "Удалено чатов: {count}. Истории субагентов также удалены."
+  },
+  "navigationPanel.deleteProjectTitle": {
+    "defaultMessage": "Удалить каталог и чаты?"
+  },
+  "navigationPanel.deleteStale": {
+    "defaultMessage": "Список чатов изменился. Проверьте новое количество и подтвердите удаление ещё раз."
   },
   "navigationPanel.loadingChats": {
     "defaultMessage": "Загрузка чатов…"
@@ -3143,6 +4073,12 @@
   "navigationPanel.metaUpdated": {
     "defaultMessage": "Обновлено"
   },
+  "navigationPanel.moreChatActions": {
+    "defaultMessage": "Другие действия с чатом"
+  },
+  "navigationPanel.moreProjectActions": {
+    "defaultMessage": "Другие действия с каталогом"
+  },
   "navigationPanel.noChats": {
     "defaultMessage": "Нет недавних чатов"
   },
@@ -3158,6 +4094,9 @@
   "navigationPanel.statusUnread": {
     "defaultMessage": "Непрочитанная активность"
   },
+  "navigationPanel.unknownProject": {
+    "defaultMessage": "Неизвестный каталог"
+  },
   "navigationPanel.untitledSession": {
     "defaultMessage": "Безымянный сеанс"
   },
@@ -3165,7 +4104,7 @@
     "defaultMessage": "Сервер может запускаться или быть временно недоступен."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Не удалось подключиться к серверу Goose"
+    "defaultMessage": "Не удалось подключиться к серверу Atria"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Повторить"
@@ -3174,10 +4113,10 @@
     "defaultMessage": "Ваш локальный ИИ-агент. Подключите провайдера ИИ-модели, чтобы начать."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Добро пожаловать в goose"
+    "defaultMessage": "Добро пожаловать в Atria"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Все готово для начала работы с goose."
+    "defaultMessage": "Все готово для начала работы с Atria."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Подключено к {providerName}"
@@ -3192,7 +4131,7 @@
     "defaultMessage": "Локальная модель готова"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Анонимные данные об использовании помогают улучшать goose. Мы никогда не собираем ваши разговоры, код или персональные данные."
+    "defaultMessage": "Анонимные данные об использовании помогают улучшать Atria. Мы никогда не собираем ваши разговоры, код или персональные данные."
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "Конфиденциальность"
@@ -3404,36 +4343,6 @@
   "placement.unavailable": {
     "defaultMessage": "Недоступно для этой модели/runtime или метаданные неполны."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Типы ошибок (например, «rate_limit», «auth» - без подробностей)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Расширения и счетчики использования инструментов (только имена)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Операционная система, версия и архитектура"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Используемые провайдер и модель"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Метрики сеанса (длительность, число взаимодействий, использование токенов)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Версия goose и способ установки"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Анонимные данные об использовании помогают понять как используется goose и найти области для улучшения."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Мы никогда не собираем ваши разговоры, код, аргументы инструментов, сообщения об ошибках или персональные данные. Эту настройку можно изменить в любое время в настройках."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Сведения о конфиденциальности"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Что мы собираем:"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Все промпты сброшены к значениям по умолчанию"
   },
@@ -3483,7 +4392,7 @@
     "defaultMessage": "Не удалось сохранить промпт"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Настраивайте промпты, определяющие поведение goose в разных контекстах. Эти промпты используют синтаксис шаблонов Jinja2. Будьте осторожны при изменении переменных шаблона: неверные изменения могут нарушить работу. Делитесь улучшениями с сообществом."
+    "defaultMessage": "Настраивайте промпты, определяющие поведение Atria в разных контекстах. Эти промпты используют синтаксис шаблонов Jinja2. Будьте осторожны при изменении переменных шаблона: неверные изменения могут нарушить работу. Делитесь улучшениями с сообществом."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Редактирование промптов"
@@ -3585,7 +4494,7 @@
     "defaultMessage": "Вход..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Добавьте API-ключи для этого провайдера, чтобы интегрировать его в goose"
+    "defaultMessage": "Добавьте API-ключи для этого провайдера, чтобы интегрировать его в Atria"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Откроется окно браузера для завершения входа."
@@ -3633,7 +4542,7 @@
     "defaultMessage": "Ошибка"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Этот провайдер настраивается вне goose. Выполните следующие шаги:"
+    "defaultMessage": "Этот провайдер настраивается вне Atria. Выполните следующие шаги:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Назад"
@@ -3717,7 +4626,7 @@
     "defaultMessage": "Загрузка провайдеров..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Выберите провайдера ИИ-модели, чтобы начать работу с goose. Понадобятся API-ключи, созданные каждым провайдером; они будут зашифрованы и сохранены локально. Провайдера можно изменить в настройках в любое время."
+    "defaultMessage": "Выберите провайдера ИИ-модели, чтобы начать работу с Atria. Понадобятся API-ключи, созданные каждым провайдером; они будут зашифрованы и сохранены локально. Провайдера можно изменить в настройках в любое время."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Другие провайдеры"
@@ -4685,6 +5594,9 @@
   "sessionSettings.effortHelp": {
     "defaultMessage": "Уровень задаётся шаблоном; это не жёсткий лимит токенов."
   },
+  "sessionSettings.effortSelected": {
+    "defaultMessage": "Уровень рассуждения · {level}"
+  },
   "sessionSettings.exactContext": {
     "defaultMessage": "{tokens} токенов · {status}"
   },
@@ -4729,6 +5641,9 @@
   },
   "sessionSettings.medium": {
     "defaultMessage": "Medium"
+  },
+  "sessionSettings.minimal": {
+    "defaultMessage": "Minimal"
   },
   "sessionSettings.mixedKv": {
     "defaultMessage": "Смешанная / расширенная"
@@ -4799,6 +5714,27 @@
   "sessionSettings.thinkingBudget": {
     "defaultMessage": "{tokens} токенов размышлений"
   },
+  "sessionSettings.thinkingBusy": {
+    "defaultMessage": "Текущая генерация не изменится. Настройка вступит в силу при следующем вызове модели."
+  },
+  "sessionSettings.thinkingDisabled": {
+    "defaultMessage": "Размышления выключены"
+  },
+  "sessionSettings.thinkingDraft": {
+    "defaultMessage": "Выбрано для первого запроса в новом чате."
+  },
+  "sessionSettings.thinkingEnabled": {
+    "defaultMessage": "Размышления включены"
+  },
+  "sessionSettings.thinkingError": {
+    "defaultMessage": "Сервер не подтвердил изменение. Проверьте выбранное значение."
+  },
+  "sessionSettings.thinkingHint": {
+    "defaultMessage": "Изменения действуют со следующего вызова модели, в том числе после работы инструмента."
+  },
+  "sessionSettings.thinkingNext": {
+    "defaultMessage": "Сохранено для следующего запроса к модели."
+  },
   "sessionSettings.thinkingOn": {
     "defaultMessage": "Вкл."
   },
@@ -4866,7 +5802,7 @@
     "defaultMessage": "История чатов"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Просматривайте и ищите прошлые разговоры с Goose. {shortcut} для поиска."
+    "defaultMessage": "Просматривайте и ищите прошлые разговоры с Atria. {shortcut} для поиска."
   },
   "sessions.close": {
     "defaultMessage": "Закрыть"
@@ -5049,7 +5985,7 @@
     "defaultMessage": "Цикл агента"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Настройте, как goose отображается в вашей системе"
+    "defaultMessage": "Настройте, как Atria отображается в вашей системе"
   },
   "settings.appearance.title": {
     "defaultMessage": "Внешний вид"
@@ -5064,13 +6000,13 @@
     "defaultMessage": "Отслеживание стоимости"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Показывать goose в Dock"
+    "defaultMessage": "Показывать Atria в Dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Значок Dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Помогите улучшить goose: сообщайте о проблемах или запрашивайте новые функции"
+    "defaultMessage": "Помогите улучшить Atria. сообщайте о проблемах или запрашивайте новые функции"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Сообщить об ошибке"
@@ -5082,7 +6018,7 @@
     "defaultMessage": "Помощь и отзывы"
   },
   "settings.language.description": {
-    "defaultMessage": "Выберите язык интерфейса goose"
+    "defaultMessage": "Выберите язык интерфейса Atria"
   },
   "settings.language.english": {
     "defaultMessage": "Английский"
@@ -5139,7 +6075,7 @@
     "defaultMessage": "Китайский (традиционный)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Показывать goose в строке меню"
+    "defaultMessage": "Показывать Atria в строке меню"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Значок строки меню"
@@ -5160,7 +6096,7 @@
     "defaultMessage": "Нажмите «Уведомления»"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Найдите и выберите goose в списке приложений"
+    "defaultMessage": "Найдите и выберите Atria в списке приложений"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Включите уведомления и настройте параметры по желанию"
@@ -5178,7 +6114,7 @@
     "defaultMessage": "Перейдите в Система > Уведомления"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Найдите и выберите goose в списке приложений"
+    "defaultMessage": "Найдите и выберите Atria в списке приложений"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Включите уведомления и настройте параметры по желанию"
@@ -5187,7 +6123,7 @@
     "defaultMessage": "Откройте «Параметры»"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Уведомлять, когда Goose завершает задачу, пока окно в фоне"
+    "defaultMessage": "Уведомлять, когда Atria завершает задачу, пока окно в фоне"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Уведомления о завершении задач"
@@ -5196,19 +6132,31 @@
     "defaultMessage": "Уведомления"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Не давать компьютеру засыпать, пока goose выполняет задачу (экран все равно может блокироваться)"
+    "defaultMessage": "Не давать компьютеру засыпать, пока Atria выполняет задачу (экран все равно может блокироваться)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Запретить сон"
   },
   "settings.theme.description": {
-    "defaultMessage": "Настройте внешний вид и ощущения goose"
+    "defaultMessage": "Настройте внешний вид и ощущения Atria"
   },
   "settings.theme.title": {
     "defaultMessage": "Тема"
   },
+  "settings.torOnly.description": {
+    "defaultMessage": "Направлять запросы к API провайдеров моделей из новых чатов через SOCKS5h-прокси."
+  },
+  "settings.torOnly.note": {
+    "defaultMessage": "Tor должен быть запущен. Если прокси недоступен, удаленные запросы к моделям завершатся ошибкой без прямого подключения. Локальные серверы моделей на этом компьютере останутся доступны. Открытые чаты сохраняют текущий backend; эта настройка не управляет внешними ACP-backend. Голосовой режим недоступен, так как его WebRTC-медиа не использует SOCKS5h."
+  },
+  "settings.torOnly.proxyLabel": {
+    "defaultMessage": "Адрес SOCKS5h-прокси"
+  },
+  "settings.torOnly.title": {
+    "defaultMessage": "Tor-only"
+  },
   "settings.updates.description": {
-    "defaultMessage": "Проверяйте и устанавливайте обновления, чтобы goose работал оптимально"
+    "defaultMessage": "Проверяйте и устанавливайте обновления, чтобы Atria работал оптимально"
   },
   "settings.updates.title": {
     "defaultMessage": "Обновления"
@@ -5555,6 +6503,48 @@
   "subRecipeModal.subtitle": {
     "defaultMessage": "Настройте подрецепт, который можно вызывать как инструмент при выполнении рецепта"
   },
+  "subagentMonitor.cancelled": {
+    "defaultMessage": "Отменён"
+  },
+  "subagentMonitor.compacted": {
+    "defaultMessage": "Последнее сжатие: {time}"
+  },
+  "subagentMonitor.compacting": {
+    "defaultMessage": "Сжатие контекста"
+  },
+  "subagentMonitor.completed": {
+    "defaultMessage": "Завершён"
+  },
+  "subagentMonitor.failed": {
+    "defaultMessage": "Ошибка"
+  },
+  "subagentMonitor.free": {
+    "defaultMessage": "Свободно: {tokens}"
+  },
+  "subagentMonitor.logical": {
+    "defaultMessage": "Последнее зарегистрированное число токенов сессии. Это не физическое использование KV или VRAM."
+  },
+  "subagentMonitor.main": {
+    "defaultMessage": "Основной агент"
+  },
+  "subagentMonitor.numbered": {
+    "defaultMessage": "Субагент {number}"
+  },
+  "subagentMonitor.running": {
+    "defaultMessage": "Выполняется"
+  },
+  "subagentMonitor.session": {
+    "defaultMessage": "Сессия агента"
+  },
+  "subagentMonitor.summary": {
+    "defaultMessage": "Субагенты · {active} активных"
+  },
+  "subagentMonitor.unknown": {
+    "defaultMessage": "Сохранённая история"
+  },
+  "subagentMonitor.waiting": {
+    "defaultMessage": "Ожидает"
+  },
   "subagentSessionNotice.loadLatestProgress": {
     "defaultMessage": "Загрузить последний прогресс"
   },
@@ -5684,45 +6674,6 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Использовать другого провайдера"
   },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Хотите поделиться анонимными данными об использовании, чтобы помочь улучшить goose? Мы никогда не собираем ваши разговоры, код или персональные данные."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Помогите улучшить goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Подробнее"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Да, делиться анонимными данными об использовании"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Нет, спасибо"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Ошибка конфигурации"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Управляйте использованием ваших данных"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Подробнее"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Не удалось загрузить настройки телеметрии."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Конфиденциальность"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Помогите улучшить goose, делясь анонимной статистикой использования."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Анонимные данные об использовании"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Не удалось обновить настройки телеметрии."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -5796,7 +6747,7 @@
     "defaultMessage": "Разрешить {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose хочет вызвать {toolName}. Разрешить?"
+    "defaultMessage": "Atria хочет вызвать {toolName}. Разрешить?"
   },
   "updateSection.autoDownload": {
     "defaultMessage": "Обновление будет автоматически скачано в фоновом режиме."
@@ -5820,7 +6771,7 @@
     "defaultMessage": "Отключить автоматическую загрузку обновлений"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Когда включено, Goose будет уведомлять о новых версиях, но не будет загружать их автоматически."
+    "defaultMessage": "Когда включено, Atria будет уведомлять о новых версиях, но не будет загружать их автоматически."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Скачать сейчас"
@@ -5926,1025 +6877,5 @@
   },
   "visionQuick.reload": {
     "defaultMessage": "Применить Vision / перезагрузить модель"
-  },
-  "liveBrowser.areaDescriptionExample": {
-    "defaultMessage": "Например: кнопке не хватает внутренних отступов."
-  },
-  "liveBrowser.areaDescriptionHint": {
-    "defaultMessage": "Это описание будет передано AI вместе с выбранной областью."
-  },
-  "liveBrowser.areaDescriptionLabel": {
-    "defaultMessage": "Описание проблемы / что нужно исправить"
-  },
-  "liveBrowser.attachmentHasDescription": {
-    "defaultMessage": "Есть описание"
-  },
-  "liveBrowser.attachmentRegionsCount": {
-    "defaultMessage": "{count, plural, =0 {нет областей} one {# область} few {# области} many {# областей} other {# области}}"
-  },
-  "liveBrowser.cancel": {
-    "defaultMessage": "Отмена"
-  },
-  "liveBrowser.cannotUndo": {
-    "defaultMessage": "Это действие нельзя отменить."
-  },
-  "liveBrowser.defaultAreaName": {
-    "defaultMessage": "Область {number}"
-  },
-  "liveBrowser.deleteAll": {
-    "defaultMessage": "Удалить всё"
-  },
-  "liveBrowser.deleteAllAreas": {
-    "defaultMessage": "Удалить все области"
-  },
-  "liveBrowser.deleteAllAreasConfirm": {
-    "defaultMessage": "Удалить все области?"
-  },
-  "liveBrowser.deleteAllAreasHistory": {
-    "defaultMessage": "Также будут удалены {historyCount, plural, one {# запись истории} few {# записи истории} many {# записей истории} other {# записи истории}} и {captureCount, plural, one {# сохранённый снимок} few {# сохранённых снимка} many {# сохранённых снимков} other {# сохранённого снимка}}. Это действие нельзя отменить."
-  },
-  "liveBrowser.deleteAllAreasScope": {
-    "defaultMessage": "Из этого чата будут удалены {areaCount, plural, one {# область} few {# области} many {# областей} other {# области}} и {regionCount, plural, one {# регион} few {# региона} many {# регионов} other {# региона}}."
-  },
-  "liveBrowser.elementNotFound": {
-    "defaultMessage": "Элемент не найден или привязка устарела"
-  },
-  "liveBrowser.emptyAreas": {
-    "defaultMessage": "Пока нет областей. Выделите часть страницы, которую нужно показать AI."
-  },
-  "liveBrowser.evidenceRecheck": {
-    "defaultMessage": "Повторная проверка"
-  },
-  "liveBrowser.evidenceReselection": {
-    "defaultMessage": "Повторное выделение"
-  },
-  "liveBrowser.evidenceSelection": {
-    "defaultMessage": "Выделение"
-  },
-  "liveBrowser.findingElementOverlap": {
-    "defaultMessage": "Перекрытие элементов"
-  },
-  "liveBrowser.findingHorizontalOverflow": {
-    "defaultMessage": "Горизонтальное переполнение"
-  },
-  "liveBrowser.findingOutdated": {
-    "defaultMessage": "Больше не обнаруживается · перепроверьте"
-  },
-  "liveBrowser.findingTextClipping": {
-    "defaultMessage": "Обрезка текста"
-  },
-  "liveBrowser.findingVerticalOverflow": {
-    "defaultMessage": "Вертикальное переполнение"
-  },
-  "liveBrowser.hideRegionMarkers": {
-    "defaultMessage": "Скрыть маркеры областей"
-  },
-  "liveBrowser.inline.4k": {
-    "defaultMessage": "4K"
-  },
-  "liveBrowser.inline.active-task": {
-    "defaultMessage": "В работе"
-  },
-  "liveBrowser.inline.add-region": {
-    "defaultMessage": "Добавить выделение"
-  },
-  "liveBrowser.inline.agent-is-controlling-the-page": {
-    "defaultMessage": "Агент управляет страницей"
-  },
-  "liveBrowser.inline.apply-viewport": {
-    "defaultMessage": "Применить размер"
-  },
-  "liveBrowser.inline.area": {
-    "defaultMessage": "Область"
-  },
-  "liveBrowser.inline.area-name": {
-    "defaultMessage": "Название области"
-  },
-  "liveBrowser.inline.area-status": {
-    "defaultMessage": "Статус области"
-  },
-  "liveBrowser.inline.areas": {
-    "defaultMessage": "Области"
-  },
-  "liveBrowser.inline.attach-to-message": {
-    "defaultMessage": "Прикрепить к сообщению"
-  },
-  "liveBrowser.inline.auto": {
-    "defaultMessage": "Авто"
-  },
-  "liveBrowser.inline.back": {
-    "defaultMessage": "Назад"
-  },
-  "liveBrowser.inline.bottom-inspector": {
-    "defaultMessage": "Снизу"
-  },
-  "liveBrowser.inline.cancel": {
-    "defaultMessage": "Отмена"
-  },
-  "liveBrowser.inline.close-areas": {
-    "defaultMessage": "Закрыть области"
-  },
-  "liveBrowser.inline.complete-task": {
-    "defaultMessage": "Завершить задачу"
-  },
-  "liveBrowser.inline.completion-does-not-certify-a-fix": {
-    "defaultMessage": "Завершение не означает Verified"
-  },
-  "liveBrowser.inline.connected": {
-    "defaultMessage": "Подключён"
-  },
-  "liveBrowser.inline.connecting": {
-    "defaultMessage": "Подключение"
-  },
-  "liveBrowser.inline.delete-all": {
-    "defaultMessage": "Удалить всё"
-  },
-  "liveBrowser.inline.delete-all-areas": {
-    "defaultMessage": "Удалить все области"
-  },
-  "liveBrowser.inline.delete-all-areas-2": {
-    "defaultMessage": "Удалить все области?"
-  },
-  "liveBrowser.inline.desktop": {
-    "defaultMessage": "Компьютер"
-  },
-  "liveBrowser.inline.dispute-result": {
-    "defaultMessage": "Оспорить результат"
-  },
-  "liveBrowser.inline.drag-to-pan": {
-    "defaultMessage": "Перетаскивайте поверхность"
-  },
-  "liveBrowser.inline.drag-to-select-esc-to-cancel": {
-    "defaultMessage": "Выделите прямоугольник • Esc — отмена"
-  },
-  "liveBrowser.inline.element-not-found-or-binding-is-stale": {
-    "defaultMessage": "Элемент не найден или привязка устарела"
-  },
-  "liveBrowser.inline.evidence-history": {
-    "defaultMessage": "Данные и история"
-  },
-  "liveBrowser.inline.expand": {
-    "defaultMessage": "Развернуть"
-  },
-  "liveBrowser.inline.find-area": {
-    "defaultMessage": "Найти область"
-  },
-  "liveBrowser.inline.find-area-2": {
-    "defaultMessage": "Найти область…"
-  },
-  "liveBrowser.inline.find-layout-candidates": {
-    "defaultMessage": "Найти проблемы вёрстки"
-  },
-  "liveBrowser.inline.fit": {
-    "defaultMessage": "По размеру"
-  },
-  "liveBrowser.inline.for-example-the-button-needs-more-padding": {
-    "defaultMessage": "Например: кнопке не хватает внутренних отступов."
-  },
-  "liveBrowser.inline.forward": {
-    "defaultMessage": "Вперёд"
-  },
-  "liveBrowser.inline.full-hd": {
-    "defaultMessage": "Full HD"
-  },
-  "liveBrowser.inline.hide-browser": {
-    "defaultMessage": "Скрыть браузер"
-  },
-  "liveBrowser.inline.hide-region-markers": {
-    "defaultMessage": "Скрыть маркеры областей"
-  },
-  "liveBrowser.inline.historical-evidence-not-current-page-state": {
-    "defaultMessage": "Исторические данные, не текущее состояние страницы"
-  },
-  "liveBrowser.inline.historical-selection-not-current-page": {
-    "defaultMessage": "Историческое выделение, не текущая страница"
-  },
-  "liveBrowser.inline.include-current-crop": {
-    "defaultMessage": "Прикрепить изображение"
-  },
-  "liveBrowser.inline.inspector-position": {
-    "defaultMessage": "Положение инспектора"
-  },
-  "liveBrowser.inline.interact-with-page": {
-    "defaultMessage": "Работать со страницей"
-  },
-  "liveBrowser.inline.interaction-mode": {
-    "defaultMessage": "Режим взаимодействия"
-  },
-  "liveBrowser.inline.legacy-claim-unverified": {
-    "defaultMessage": "Старая запись • не проверено"
-  },
-  "liveBrowser.inline.mobile": {
-    "defaultMessage": "Телефон"
-  },
-  "liveBrowser.inline.no-areas-yet-select-the-part-of-the-page-you-want-the-ai-to-inspect": {
-    "defaultMessage": "Пока нет областей. Выделите часть страницы, которую нужно показать AI."
-  },
-  "liveBrowser.inline.no-matching-areas": {
-    "defaultMessage": "Подходящих областей нет."
-  },
-  "liveBrowser.inline.no-potential-overflow-candidates-found": {
-    "defaultMessage": "Потенциальных проблем переполнения не найдено."
-  },
-  "liveBrowser.inline.no-project": {
-    "defaultMessage": "Без проекта"
-  },
-  "liveBrowser.inline.no-project-bound-choose-a-project-in-session-settings": {
-    "defaultMessage": "Проект не привязан. Выберите проект в настройках чата."
-  },
-  "liveBrowser.inline.open-a-page-to-select": {
-    "defaultMessage": "Откройте страницу для выделения"
-  },
-  "liveBrowser.inline.open-an-address-above-select-a-region-when-you-need-the-agent-to-inspect-it": {
-    "defaultMessage": "Откройте адрес выше. Выделите область, когда нужна помощь агента."
-  },
-  "liveBrowser.inline.open-page": {
-    "defaultMessage": "Открыть страницу"
-  },
-  "liveBrowser.inline.open-saved-page": {
-    "defaultMessage": "Открыть сохранённую страницу"
-  },
-  "liveBrowser.inline.page-address": {
-    "defaultMessage": "Адрес страницы"
-  },
-  "liveBrowser.inline.page-interaction": {
-    "defaultMessage": "Управление страницей"
-  },
-  "liveBrowser.inline.page-zoom": {
-    "defaultMessage": "Масштаб страницы"
-  },
-  "liveBrowser.inline.page-zoom-changes-the-page-preview-changes-only-its-presentation-middle-drag-pans-the-whee": {
-    "defaultMessage": "Масштаб страницы меняет страницу; предпросмотр — только её показ. Средняя кнопка перемещает поверхность. В режиме руки колесо двигает предпросмотр, в режиме указателя — страницу."
-  },
-  "liveBrowser.inline.pan-preview-middle-drag-also-works": {
-    "defaultMessage": "Перемещать предпросмотр • также средней кнопкой"
-  },
-  "liveBrowser.inline.potential": {
-    "defaultMessage": "Возможная"
-  },
-  "liveBrowser.inline.potential-findings": {
-    "defaultMessage": "Возможные проблемы"
-  },
-  "liveBrowser.inline.potential-issue": {
-    "defaultMessage": "Кандидат вёрстки"
-  },
-  "liveBrowser.inline.potential-layout-issue-the-scan-found-a-measurable-condition-it-does-not-prove-a-visual-de": {
-    "defaultMessage": "Возможная проблема вёрстки. Поиск обнаружил измеримое условие, но оно не доказывает визуальный дефект."
-  },
-  "liveBrowser.inline.preview": {
-    "defaultMessage": "Предпросмотр"
-  },
-  "liveBrowser.inline.preview-scale": {
-    "defaultMessage": "Масштаб предпросмотра"
-  },
-  "liveBrowser.inline.problem-description-what-should-be-fixed": {
-    "defaultMessage": "Описание проблемы / что нужно исправить"
-  },
-  "liveBrowser.inline.recheck-text-fitting": {
-    "defaultMessage": "Перепроверить обрезку текста"
-  },
-  "liveBrowser.inline.reconnect": {
-    "defaultMessage": "Переподключить"
-  },
-  "liveBrowser.inline.reload": {
-    "defaultMessage": "Обновить"
-  },
-  "liveBrowser.inline.remove-area": {
-    "defaultMessage": "Удалить область"
-  },
-  "liveBrowser.inline.remove-region": {
-    "defaultMessage": "Удалить регион"
-  },
-  "liveBrowser.inline.reselect": {
-    "defaultMessage": "Выделить заново"
-  },
-  "liveBrowser.inline.reset-preview": {
-    "defaultMessage": "Сбросить положение"
-  },
-  "liveBrowser.inline.resize-areas": {
-    "defaultMessage": "Изменить размер списка областей"
-  },
-  "liveBrowser.inline.resize-browser": {
-    "defaultMessage": "Изменить ширину браузера"
-  },
-  "liveBrowser.inline.reveal": {
-    "defaultMessage": "Показать"
-  },
-  "liveBrowser.inline.select-a-region-for-ai": {
-    "defaultMessage": "Выделить область для AI"
-  },
-  "liveBrowser.inline.select-area": {
-    "defaultMessage": "Выделить область"
-  },
-  "liveBrowser.inline.show-on-page": {
-    "defaultMessage": "Показать на странице"
-  },
-  "liveBrowser.inline.show-region-markers": {
-    "defaultMessage": "Показать маркеры областей"
-  },
-  "liveBrowser.inline.show-this-element-on-the-page": {
-    "defaultMessage": "Показать этот элемент на странице"
-  },
-  "liveBrowser.inline.side-inspector": {
-    "defaultMessage": "Сбоку"
-  },
-  "liveBrowser.inline.split": {
-    "defaultMessage": "Разделить"
-  },
-  "liveBrowser.inline.tablet": {
-    "defaultMessage": "Планшет"
-  },
-  "liveBrowser.inline.task-workflow": {
-    "defaultMessage": "Состояние задачи"
-  },
-  "liveBrowser.inline.this-browser-is-attached-to-another-window-return-to-that-window-to-use-it": {
-    "defaultMessage": "Браузер этого чата открыт в другом окне. Перейдите в то окно."
-  },
-  "liveBrowser.inline.this-description-is-sent-to-ai-with-the-selected-area": {
-    "defaultMessage": "Это описание будет передано AI вместе с выбранной областью."
-  },
-  "liveBrowser.inline.use-as-area": {
-    "defaultMessage": "Сохранить как область"
-  },
-  "liveBrowser.inline.view-saved-crop": {
-    "defaultMessage": "Сохранённый снимок"
-  },
-  "liveBrowser.inline.viewport": {
-    "defaultMessage": "Размер области страницы"
-  },
-  "liveBrowser.inline.viewport-height": {
-    "defaultMessage": "Высота области страницы"
-  },
-  "liveBrowser.inline.viewport-preset": {
-    "defaultMessage": "Предустановки области страницы"
-  },
-  "liveBrowser.inline.viewport-width": {
-    "defaultMessage": "Ширина области страницы"
-  },
-  "liveBrowser.inline.your-browser-workspace": {
-    "defaultMessage": "Ваше браузерное пространство"
-  },
-  "liveBrowser.noMatchingAreas": {
-    "defaultMessage": "Подходящих областей нет."
-  },
-  "liveBrowser.noPotentialCandidates": {
-    "defaultMessage": "Потенциальных проблем переполнения не найдено."
-  },
-  "liveBrowser.noProjectBound": {
-    "defaultMessage": "К этому чату не привязан проект"
-  },
-  "liveBrowser.openPageToSelect": {
-    "defaultMessage": "Откройте страницу для выделения"
-  },
-  "liveBrowser.potential": {
-    "defaultMessage": "Возможная"
-  },
-  "liveBrowser.potentialAreaName": {
-    "defaultMessage": "Кандидат вёрстки"
-  },
-  "liveBrowser.potentialCandidateNotice": {
-    "defaultMessage": "Возможная проблема вёрстки. Поиск обнаружил измеримое условие, но оно не доказывает визуальный дефект."
-  },
-  "liveBrowser.potentialFindings": {
-    "defaultMessage": "Возможные проблемы"
-  },
-  "liveBrowser.projectLinked": {
-    "defaultMessage": "Проект привязан к этому чату"
-  },
-  "liveBrowser.removeAttachment": {
-    "defaultMessage": "Удалить {name}"
-  },
-  "liveBrowser.selectArea": {
-    "defaultMessage": "Выделить область"
-  },
-  "liveBrowser.showOnPage": {
-    "defaultMessage": "Показать на странице"
-  },
-  "liveBrowser.showRegionMarkers": {
-    "defaultMessage": "Показать маркеры областей"
-  },
-  "liveBrowser.statusActive": {
-    "defaultMessage": "Активно"
-  },
-  "liveBrowser.statusCompleted": {
-    "defaultMessage": "Завершено"
-  },
-  "liveBrowser.statusConfirmed": {
-    "defaultMessage": "Подтверждено"
-  },
-  "liveBrowser.statusDetected": {
-    "defaultMessage": "Обнаружено"
-  },
-  "liveBrowser.statusDisputed": {
-    "defaultMessage": "Оспорено"
-  },
-  "liveBrowser.statusFixed": {
-    "defaultMessage": "Исправлено"
-  },
-  "liveBrowser.statusInProgress": {
-    "defaultMessage": "В работе"
-  },
-  "liveBrowser.statusUnresolved": {
-    "defaultMessage": "Не решено"
-  },
-  "liveBrowser.statusVerified": {
-    "defaultMessage": "Проверено"
-  },
-  "liveBrowser.useAsArea": {
-    "defaultMessage": "Сохранить как область"
-  },
-  "liveBrowser.visionLabel": {
-    "defaultMessage": "Зрение"
-  },
-  "liveBrowser.visionOff": {
-    "defaultMessage": "Выключено"
-  },
-  "liveBrowser.visionOn": {
-    "defaultMessage": "Включено"
-  },
-  "gguf.effectiveContext": {
-    "defaultMessage": "Фактический лимит одного запроса: {context} токенов"
-  },
-  "gguf.inferenceQueue": {
-    "defaultMessage": "Очередь inference: активно {active}, ожидают {waiting}, лимит {capacity}"
-  },
-  "gguf.lastRuntimeFailure": {
-    "defaultMessage": "Последняя ошибка runtime: {kind} {status}"
-  },
-  "gguf.slotStatus": {
-    "defaultMessage": "Слоты сервера: {slots}; общий KV-кэш: {unified}"
-  },
-  "navigationPanel.cancel": {
-    "defaultMessage": "Отмена"
-  },
-  "navigationPanel.deleteBusy": {
-    "defaultMessage": "Чат или субагент ещё выполняется. Остановите генерацию перед удалением."
-  },
-  "navigationPanel.deleteChatAction": {
-    "defaultMessage": "Удалить чат"
-  },
-  "navigationPanel.deleteChatMessage": {
-    "defaultMessage": "Удалить сохранённый чат «{name}» и историю его субагентов? Это действие нельзя отменить."
-  },
-  "navigationPanel.deleteChatSuccess": {
-    "defaultMessage": "Чат и истории субагентов удалены."
-  },
-  "navigationPanel.deleteChatTitle": {
-    "defaultMessage": "Удалить чат?"
-  },
-  "navigationPanel.deleteConfirm": {
-    "defaultMessage": "Удалить"
-  },
-  "navigationPanel.deleteFailure": {
-    "defaultMessage": "Не удалось удалить чат: {error}"
-  },
-  "navigationPanel.deletePartialFailure": {
-    "defaultMessage": "Удалено чатов: {deleted} из {total}. Остальные сохранены: {error}"
-  },
-  "navigationPanel.deleteProjectAction": {
-    "defaultMessage": "Удалить каталог и чаты"
-  },
-  "navigationPanel.deleteProjectMessage": {
-    "defaultMessage": "{count, plural, one {Удалить {count} сохранённый чат из «{name}» вместе с историей субагентов? Файлы проекта останутся нетронутыми.} few {Удалить {count} сохранённых чата из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.} many {Удалить {count} сохранённых чатов из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.} other {Удалить {count} сохранённых чатов из «{name}» вместе с их историями субагентов? Файлы проекта останутся нетронутыми.}}"
-  },
-  "navigationPanel.deleteProjectSuccess": {
-    "defaultMessage": "Удалено чатов: {count}. Истории субагентов также удалены."
-  },
-  "navigationPanel.deleteProjectTitle": {
-    "defaultMessage": "Удалить каталог и чаты?"
-  },
-  "navigationPanel.deleteStale": {
-    "defaultMessage": "Список чатов изменился. Проверьте новое количество и подтвердите удаление ещё раз."
-  },
-  "navigationPanel.moreChatActions": {
-    "defaultMessage": "Другие действия с чатом"
-  },
-  "navigationPanel.moreProjectActions": {
-    "defaultMessage": "Другие действия с каталогом"
-  },
-  "navigationPanel.unknownProject": {
-    "defaultMessage": "Неизвестный каталог"
-  },
-  "subagentMonitor.cancelled": {
-    "defaultMessage": "Отменён"
-  },
-  "subagentMonitor.compacted": {
-    "defaultMessage": "Последнее сжатие: {time}"
-  },
-  "subagentMonitor.compacting": {
-    "defaultMessage": "Сжатие контекста"
-  },
-  "subagentMonitor.completed": {
-    "defaultMessage": "Завершён"
-  },
-  "subagentMonitor.failed": {
-    "defaultMessage": "Ошибка"
-  },
-  "subagentMonitor.free": {
-    "defaultMessage": "Свободно: {tokens}"
-  },
-  "subagentMonitor.logical": {
-    "defaultMessage": "Последнее зарегистрированное число токенов сессии. Это не физическое использование KV или VRAM."
-  },
-  "subagentMonitor.main": {
-    "defaultMessage": "Основной агент"
-  },
-  "subagentMonitor.numbered": {
-    "defaultMessage": "Субагент {number}"
-  },
-  "subagentMonitor.running": {
-    "defaultMessage": "Выполняется"
-  },
-  "subagentMonitor.session": {
-    "defaultMessage": "Сессия агента"
-  },
-  "subagentMonitor.summary": {
-    "defaultMessage": "Субагенты · {active} активных"
-  },
-  "subagentMonitor.unknown": {
-    "defaultMessage": "Сохранённая история"
-  },
-  "subagentMonitor.waiting": {
-    "defaultMessage": "Ожидает"
-  },
-  "modelAndProviderContext.modelUnloadedMsg": {
-    "defaultMessage": "Память VRAM освобождена. Выберите профиль Goose Secure, чтобы снова загрузить модель."
-  },
-  "modelAndProviderContext.modelUnloadedTitle": {
-    "defaultMessage": "Модель выгружена"
-  },
-  "sessionSettings.minimal": {
-    "defaultMessage": "Minimal"
-  },
-  "settings.torOnly.description": {
-    "defaultMessage": "Направлять запросы к API провайдеров моделей из новых чатов через SOCKS5h-прокси."
-  },
-  "settings.torOnly.note": {
-    "defaultMessage": "Tor должен быть запущен. Если прокси недоступен, удаленные запросы к моделям завершатся ошибкой без прямого подключения. Локальные серверы моделей на этом компьютере останутся доступны. Открытые чаты сохраняют текущий backend; эта настройка не управляет внешними ACP-backend. Голосовой режим недоступен, так как его WebRTC-медиа не использует SOCKS5h."
-  },
-  "settings.torOnly.proxyLabel": {
-    "defaultMessage": "Адрес SOCKS5h-прокси"
-  },
-  "settings.torOnly.title": {
-    "defaultMessage": "Tor-only"
-  },
-  "knowledgeGraph.title": {
-    "defaultMessage": "Графы знаний"
-  },
-  "knowledgeGraph.library": {
-    "defaultMessage": "Библиотека"
-  },
-  "knowledgeGraph.new": {
-    "defaultMessage": "Новый граф"
-  },
-  "knowledgeGraph.create": {
-    "defaultMessage": "Создать и подключить"
-  },
-  "knowledgeGraph.name": {
-    "defaultMessage": "Название графа"
-  },
-  "knowledgeGraph.attach": {
-    "defaultMessage": "Подключить к чату"
-  },
-  "knowledgeGraph.detach": {
-    "defaultMessage": "Отключить"
-  },
-  "knowledgeGraph.active": {
-    "defaultMessage": "Подключён к этому чату"
-  },
-  "knowledgeGraph.delete": {
-    "defaultMessage": "Удалить граф"
-  },
-  "knowledgeGraph.confirm": {
-    "defaultMessage": "Удалить граф «{name}» навсегда? Он исчезнет из всех чатов. Сообщения сохранятся."
-  },
-  "knowledgeGraph.cancel": {
-    "defaultMessage": "Отмена"
-  },
-  "knowledgeGraph.empty": {
-    "defaultMessage": "Сохраните ход исследования"
-  },
-  "knowledgeGraph.manual": {
-    "defaultMessage": "Записи добавляете только вы. Модель может читать подключённый граф. Включите автозапись, чтобы возобновить ведение графа."
-  },
-  "knowledgeGraph.automatic": {
-    "defaultMessage": "Автозапись в чате"
-  },
-  "knowledgeGraph.gestures": {
-    "defaultMessage": "Колесо — масштаб · Зажмите ЛКМ на фоне для перемещения"
-  },
-  "knowledgeGraph.conclusion": {
-    "defaultMessage": "Вывод"
-  },
-  "knowledgeGraph.hint": {
-    "defaultMessage": "В многошаговых задачах приложение сохраняет цель, результаты проверок и короткий фрагмент ответа. Граф можно подключить к другому чату. Удаление чата сохраняет граф."
-  },
-  "knowledgeGraph.noNodes": {
-    "defaultMessage": "Записей пока нет. Добавьте цель или попросите модель провести исследование."
-  },
-  "knowledgeGraph.goal": {
-    "defaultMessage": "Цель"
-  },
-  "knowledgeGraph.plan": {
-    "defaultMessage": "План"
-  },
-  "knowledgeGraph.intention": {
-    "defaultMessage": "Намерение"
-  },
-  "knowledgeGraph.fact": {
-    "defaultMessage": "Факт"
-  },
-  "knowledgeGraph.failure": {
-    "defaultMessage": "Неудача"
-  },
-  "knowledgeGraph.nodes": {
-    "defaultMessage": "Узлы"
-  },
-  "knowledgeGraph.chats": {
-    "defaultMessage": "Чаты"
-  },
-  "knowledgeGraph.search": {
-    "defaultMessage": "Найти запись"
-  },
-  "knowledgeGraph.zoomIn": {
-    "defaultMessage": "Приблизить"
-  },
-  "knowledgeGraph.zoomOut": {
-    "defaultMessage": "Отдалить"
-  },
-  "knowledgeGraph.fit": {
-    "defaultMessage": "Вписать граф"
-  },
-  "knowledgeGraph.add": {
-    "defaultMessage": "Добавить запись"
-  },
-  "knowledgeGraph.save": {
-    "defaultMessage": "Сохранить"
-  },
-  "knowledgeGraph.note": {
-    "defaultMessage": "Текст записи"
-  },
-  "knowledgeGraph.type": {
-    "defaultMessage": "Тип записи"
-  },
-  "knowledgeGraph.from": {
-    "defaultMessage": "Продолжает"
-  },
-  "knowledgeGraph.to": {
-    "defaultMessage": "Ведёт к"
-  },
-  "knowledgeGraph.root": {
-    "defaultMessage": "Отдельный узел"
-  },
-  "knowledgeGraph.error": {
-    "defaultMessage": "Не удалось обновить граф. Проверьте соединение и версию сервера."
-  },
-  "knowledgeGraph.retry": {
-    "defaultMessage": "Повторить"
-  },
-  "knowledgeGraph.close": {
-    "defaultMessage": "Закрыть подробности"
-  },
-  "knowledgeGraph.latest": {
-    "defaultMessage": "Последняя запись"
-  },
-  "knowledgeGraph.loading": {
-    "defaultMessage": "Загрузка графов…"
-  },
-  "knowledgeGraph.next": {
-    "defaultMessage": "Следующее совпадение"
-  },
-  "knowledgeGraph.preview": {
-    "defaultMessage": "Предпросмотр. Подключите граф, чтобы модель могла с ним работать."
-  },
-  "sessionSettings.effortSelected": {
-    "defaultMessage": "Уровень рассуждения · {level}"
-  },
-  "sessionSettings.thinkingEnabled": {
-    "defaultMessage": "Размышления включены"
-  },
-  "sessionSettings.thinkingDisabled": {
-    "defaultMessage": "Размышления выключены"
-  },
-  "sessionSettings.thinkingDraft": {
-    "defaultMessage": "Выбрано для первого запроса в новом чате."
-  },
-  "sessionSettings.thinkingNext": {
-    "defaultMessage": "Сохранено для следующего запроса к модели."
-  },
-  "sessionSettings.thinkingBusy": {
-    "defaultMessage": "Текущая генерация не изменится. Настройка вступит в силу при следующем вызове модели."
-  },
-  "sessionSettings.thinkingHint": {
-    "defaultMessage": "Изменения действуют со следующего вызова модели, в том числе после работы инструмента."
-  },
-  "sessionSettings.thinkingError": {
-    "defaultMessage": "Сервер не подтвердил изменение. Проверьте выбранное значение."
-  },
-  "generation.advanced": {
-    "defaultMessage": "Расширенные настройки"
-  },
-  "generation.agentic": {
-    "defaultMessage": "Агентный"
-  },
-  "generation.antiLoop": {
-    "defaultMessage": "Против повторов"
-  },
-  "generation.applied": {
-    "defaultMessage": "Применено"
-  },
-  "generation.apply": {
-    "defaultMessage": "Применить"
-  },
-  "generation.balanced": {
-    "defaultMessage": "Сбалансированный"
-  },
-  "generation.busy": {
-    "defaultMessage": "Настройки генерации сохранены. Текущая генерация продолжится без изменений. Новые параметры будут применены к следующему запросу."
-  },
-  "generation.creative": {
-    "defaultMessage": "Творческий"
-  },
-  "generation.custom": {
-    "defaultMessage": "Пользовательский"
-  },
-  "generation.default": {
-    "defaultMessage": "По умолчанию модели"
-  },
-  "generation.description": {
-    "defaultMessage": "Отключает внедрение личности приложения и дополнительной информации об окружении в контекст модели. Применяется только к новым сеансам."
-  },
-  "generation.dry_allowed_length": {
-    "defaultMessage": "Сколько токенов подряд можно повторить без штрафа."
-  },
-  "generation.dry_base": {
-    "defaultMessage": "Чем выше основание, тем быстрее растёт штраф за длинные повторы."
-  },
-  "generation.dry_multiplier": {
-    "defaultMessage": "Сила подавления повторяющихся фрагментов. Ноль отключает DRY."
-  },
-  "generation.dry_penalty_last_n": {
-    "defaultMessage": "Сколько последних токенов проверяется на повтор фрагментов."
-  },
-  "generation.duplicate": {
-    "defaultMessage": "Дублировать"
-  },
-  "generation.exportJson": {
-    "defaultMessage": "Экспорт JSON"
-  },
-  "generation.failure": {
-    "defaultMessage": "Не удалось загрузить или сохранить настройки."
-  },
-  "generation.frequency_penalty": {
-    "defaultMessage": "Усиливает штраф с каждым повторением токена."
-  },
-  "generation.hint": {
-    "defaultMessage": "Показаны поддерживаемые параметры. Пустое поле оставляет значение модели."
-  },
-  "generation.importJson": {
-    "defaultMessage": "Импорт JSON"
-  },
-  "generation.invalid": {
-    "defaultMessage": "Проверьте значения и укажите уникальное имя пресета."
-  },
-  "generation.label_dry_allowed_length": {
-    "defaultMessage": "Допустимая длина DRY"
-  },
-  "generation.label_dry_base": {
-    "defaultMessage": "Основание DRY"
-  },
-  "generation.label_dry_multiplier": {
-    "defaultMessage": "Множитель DRY"
-  },
-  "generation.label_dry_penalty_last_n": {
-    "defaultMessage": "Окно DRY"
-  },
-  "generation.label_frequency_penalty": {
-    "defaultMessage": "Штраф за частоту"
-  },
-  "generation.label_max_tokens": {
-    "defaultMessage": "Макс. токенов ответа"
-  },
-  "generation.label_min_p": {
-    "defaultMessage": "Min P"
-  },
-  "generation.label_presence_penalty": {
-    "defaultMessage": "Штраф за присутствие"
-  },
-  "generation.label_repeat_last_n": {
-    "defaultMessage": "Окно повторов"
-  },
-  "generation.label_repeat_penalty": {
-    "defaultMessage": "Штраф за повтор"
-  },
-  "generation.label_seed": {
-    "defaultMessage": "Зерно (Seed)"
-  },
-  "generation.label_temperature": {
-    "defaultMessage": "Температура"
-  },
-  "generation.label_top_k": {
-    "defaultMessage": "Top K"
-  },
-  "generation.label_top_p": {
-    "defaultMessage": "Top P"
-  },
-  "generation.max_tokens": {
-    "defaultMessage": "Ограничивает длину ответа в пределах свободного контекста."
-  },
-  "generation.min_p": {
-    "defaultMessage": "Порог относительно вероятности самого вероятного токена."
-  },
-  "generation.name": {
-    "defaultMessage": "Имя пресета"
-  },
-  "generation.native": {
-    "defaultMessage": "Нативный режим модели"
-  },
-  "generation.precise": {
-    "defaultMessage": "Точный"
-  },
-  "generation.presence_penalty": {
-    "defaultMessage": "Штрафует токены, которые уже встречались."
-  },
-  "generation.preset": {
-    "defaultMessage": "Пресет"
-  },
-  "generation.presets": {
-    "defaultMessage": "Мои пресеты"
-  },
-  "generation.remove": {
-    "defaultMessage": "Удалить"
-  },
-  "generation.repeat_last_n": {
-    "defaultMessage": "Сколько последних токенов проверяется на повтор."
-  },
-  "generation.repeat_penalty": {
-    "defaultMessage": "Значения выше 1 снижают вероятность повторов."
-  },
-  "generation.reset": {
-    "defaultMessage": "Сбросить"
-  },
-  "generation.save": {
-    "defaultMessage": "Сохранить"
-  },
-  "generation.saved": {
-    "defaultMessage": "Настройки генерации сохранены. Они будут применены к следующему запросу."
-  },
-  "generation.seed": {
-    "defaultMessage": "Начальное значение для воспроизводимого выбора токенов."
-  },
-  "generation.temperature": {
-    "defaultMessage": "Чем выше значение, тем случайнее выбор токенов."
-  },
-  "generation.title": {
-    "defaultMessage": "Настройки генерации"
-  },
-  "generation.top_k": {
-    "defaultMessage": "Оставляет K самых вероятных токенов."
-  },
-  "generation.top_p": {
-    "defaultMessage": "Ограничивает набор токенов по суммарной вероятности."
-  },
-  "generation.unsupported": {
-    "defaultMessage": "Провайдер не поддерживает"
-  },
-  "generation.update": {
-    "defaultMessage": "Обновить"
-  },
-  "knowledgeGraph.allKinds": {
-    "defaultMessage": "Все типы"
-  },
-  "knowledgeGraph.autostart": {
-    "defaultMessage": "Qwen3-Embedding-0.6B работает локально на CPU. Приложение запустит сервер после сохранения и остановит его, когда эмбеддинги будут отключены во всех графах."
-  },
-  "knowledgeGraph.back": {
-    "defaultMessage": "Вернуться к графу"
-  },
-  "knowledgeGraph.batch": {
-    "defaultMessage": "Размер пакета"
-  },
-  "knowledgeGraph.budget": {
-    "defaultMessage": "Бюджет контекста в символах"
-  },
-  "knowledgeGraph.causes": {
-    "defaultMessage": "Вызывает"
-  },
-  "knowledgeGraph.collapse": {
-    "defaultMessage": "Свернуть ветвь"
-  },
-  "knowledgeGraph.consolidate": {
-    "defaultMessage": "Предлагать связи в фоне"
-  },
-  "knowledgeGraph.contradicts": {
-    "defaultMessage": "Противоречит"
-  },
-  "knowledgeGraph.decision": {
-    "defaultMessage": "Решение"
-  },
-  "knowledgeGraph.depends_on": {
-    "defaultMessage": "Зависит от"
-  },
-  "knowledgeGraph.depth": {
-    "defaultMessage": "Глубина обхода"
-  },
-  "knowledgeGraph.derived_from": {
-    "defaultMessage": "Основано на"
-  },
-  "knowledgeGraph.embedding": {
-    "defaultMessage": "Локальные эмбеддинги"
-  },
-  "knowledgeGraph.expand": {
-    "defaultMessage": "Развернуть ветвь"
-  },
-  "knowledgeGraph.external": {
-    "defaultMessage": "Использовать свой локальный сервер"
-  },
-  "knowledgeGraph.follows": {
-    "defaultMessage": "Следует за"
-  },
-  "knowledgeGraph.hidden": {
-    "defaultMessage": "Скрыто на странице"
-  },
-  "knowledgeGraph.hybrid": {
-    "defaultMessage": "Поиск по всему графу"
-  },
-  "knowledgeGraph.hypothesis": {
-    "defaultMessage": "Гипотеза"
-  },
-  "knowledgeGraph.indexed": {
-    "defaultMessage": "В индексе"
-  },
-  "knowledgeGraph.memory": {
-    "defaultMessage": "Память"
-  },
-  "knowledgeGraph.model": {
-    "defaultMessage": "Модель эмбеддингов"
-  },
-  "knowledgeGraph.newest": {
-    "defaultMessage": "Новые записи"
-  },
-  "knowledgeGraph.noMatches": {
-    "defaultMessage": "Совпадений нет"
-  },
-  "knowledgeGraph.observation": {
-    "defaultMessage": "Наблюдение"
-  },
-  "knowledgeGraph.offline": {
-    "defaultMessage": "Индексация приостановлена. Проверьте сервер и сохраните настройки для повтора."
-  },
-  "knowledgeGraph.older": {
-    "defaultMessage": "Предыдущие записи"
-  },
-  "knowledgeGraph.part_of": {
-    "defaultMessage": "Часть ветви"
-  },
-  "knowledgeGraph.reindex": {
-    "defaultMessage": "Перестроить индекс"
-  },
-  "knowledgeGraph.related_to": {
-    "defaultMessage": "Связано с"
-  },
-  "knowledgeGraph.relation": {
-    "defaultMessage": "Связь с выбранной записью"
-  },
-  "knowledgeGraph.replaced": {
-    "defaultMessage": "Заменено записью"
-  },
-  "knowledgeGraph.resolves": {
-    "defaultMessage": "Устраняет"
-  },
-  "knowledgeGraph.result": {
-    "defaultMessage": "Результат"
-  },
-  "knowledgeGraph.review": {
-    "defaultMessage": "Возможное противоречие"
-  },
-  "knowledgeGraph.revision": {
-    "defaultMessage": "Версия модели"
-  },
-  "knowledgeGraph.same_text": {
-    "defaultMessage": "Тот же текст"
-  },
-  "knowledgeGraph.server": {
-    "defaultMessage": "При включении записи графа и запросы отправляются локальному OpenAI-совместимому серверу эмбеддингов. Используйте отдельный сервер на CPU."
-  },
-  "knowledgeGraph.showLinks": {
-    "defaultMessage": "Перекрёстные связи"
-  },
-  "knowledgeGraph.similar": {
-    "defaultMessage": "Похоже на"
-  },
-  "knowledgeGraph.startupError": {
-    "defaultMessage": "Не удалось запустить встроенный CPU-сервер. Проверьте наличие модели и llama-server, затем сохраните настройки ещё раз."
-  },
-  "knowledgeGraph.supersedes": {
-    "defaultMessage": "Заменяет"
-  },
-  "knowledgeGraph.supports": {
-    "defaultMessage": "Поддерживает"
-  },
-  "knowledgeGraph.topic": {
-    "defaultMessage": "Предложенная ветвь"
   }
 }

@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: omit instructions for absent turn context without changing overrides.
 // Modified for Local AI Desktop: session inference settings.
 #[cfg(test)]
 use chrono::DateTime;
@@ -18,6 +19,7 @@ use std::path::Path;
 
 pub struct PromptManager {
     current_date_timestamp: String,
+    context_limit: Option<usize>,
 }
 
 impl Default for PromptManager {
@@ -133,7 +135,13 @@ impl<'a> SystemPromptBuilder<'a, PromptManager> {
             is_autonomous: goose_mode == GooseMode::Auto,
             code_execution_mode: self.code_execution_mode,
             include_extensions: self.include_extensions,
-            moim_system_prompt_block: moim::system_prompt_block(),
+            moim_system_prompt_block: if self.system_prompt_override.is_none()
+                && moim::should_skip_moim(self.manager.context_limit)
+            {
+                None
+            } else {
+                moim::system_prompt_block()
+            },
         };
 
         let base_is_override = self.system_prompt_override.is_some();
@@ -204,6 +212,7 @@ impl PromptManager {
         PromptManager {
             // Use the fixed current date time so that prompt cache can be used.
             // Filtering to an hour to balance user time accuracy and multi session prompt cache hits.
+            context_limit: None,
             current_date_timestamp: Utc::now().format("%Y-%m-%d %H:00 %:z").to_string(),
         }
     }
@@ -211,7 +220,15 @@ impl PromptManager {
     #[cfg(test)]
     pub fn with_timestamp(dt: DateTime<Utc>) -> Self {
         PromptManager {
+            context_limit: None,
             current_date_timestamp: dt.format("%Y-%m-%d %H:%M:%S %:z").to_string(),
+        }
+    }
+
+    pub(crate) fn for_context(limit: usize) -> Self {
+        Self {
+            context_limit: Some(limit),
+            ..Self::new()
         }
     }
 

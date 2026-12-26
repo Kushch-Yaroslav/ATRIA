@@ -1,3 +1,5 @@
+// Modified for Atria: apply current extension policy to replayed messages.
+// Modified for Local AI Desktop: move repaired messages through merge and cap.
 // Modified for Local AI Desktop: session inference settings.
 // Modified for Local AI Desktop: filter historical browser pixels using current chat policy.
 use anyhow::Result;
@@ -57,79 +59,118 @@ async fn enhance_model_error(
     ))
 }
 
-fn coerce_value(s: &str, schema: &Value) -> Value {
-    let type_str = schema.get("type");
+// Preserve scientific notation accepted by numeric tools without rounding
+// identifiers or tiny nonzero quantities into unrelated integers via f64.
+fn exact_integer(s: &str) -> Option<Value> {
+    let (mantissa, exponent) = match s.split_once(['e', 'E']) {
+        Some((base, power)) => (base, power.parse::<i32>().ok()?),
+        None => (s, 0),
+    };
+    let (whole, fraction) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    if !fraction.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let fraction = fraction.trim_end_matches('0');
+    let digits = if fraction.is_empty() {
+        whole.parse::<i128>().ok()?
+    } else {
+        format!("{whole}{fraction}").parse::<i128>().ok()?
+    };
+    if digits == 0 {
+        return Some(json!(0));
+    }
+    let shift = exponent.checked_sub(i32::try_from(fraction.len()).ok()?)?;
+    let scale = 10_i128.checked_pow(shift.unsigned_abs())?;
+    let value = if shift >= 0 {
+        digits.checked_mul(scale)?
+    } else if digits % scale == 0 {
+        digits / scale
+    } else {
+        return None;
+    };
+    serde_json::Number::from_i128(value).map(Value::Number)
+}
 
-    match type_str {
-        Some(Value::String(t)) => match t.as_str() {
-            "number" | "integer" => try_coerce_number(s),
-            "boolean" => try_coerce_boolean(s),
-            _ => Value::String(s.to_string()),
-        },
-        Some(Value::Array(types)) => {
-            // Try each type in order
-            for t in types {
-                if let Value::String(type_name) = t {
-                    match type_name.as_str() {
-                        "number" | "integer" if s.parse::<f64>().is_ok() => {
-                            return try_coerce_number(s)
-                        }
-                        "boolean" if matches!(s.to_lowercase().as_str(), "true" | "false") => {
-                            return try_coerce_boolean(s)
-                        }
-                        _ => continue,
-                    }
+fn coerce_value(s: &str, schema: &Value) -> Value {
+    let accepts = |ty: &str| match schema.get("type") {
+        Some(Value::String(t)) => t == ty,
+        Some(Value::Array(types)) => types.iter().any(|v| v.as_str() == Some(ty)),
+        _ => false,
+    };
+    // A string is already valid in a union. Never turn identifiers into
+    // numbers or lose precision by round-tripping integral arguments via f64.
+    if accepts("string") {
+        return Value::String(s.to_owned());
+    }
+    if accepts("boolean") {
+        if s.eq_ignore_ascii_case("true") {
+            return Value::Bool(true);
+        }
+        if s.eq_ignore_ascii_case("false") {
+            return Value::Bool(false);
+        }
+    }
+    if accepts("integer") || accepts("number") {
+        if let Some(n) = exact_integer(s) {
+            return n;
+        }
+        if accepts("number") && s.contains(['.', 'e', 'E']) {
+            if let Ok(n) = s.parse::<f64>() {
+                if n.is_finite() && n.fract() != 0.0 {
+                    return json!(n);
                 }
             }
-            Value::String(s.to_string())
         }
-        _ => Value::String(s.to_string()),
     }
-}
-
-fn try_coerce_number(s: &str) -> Value {
-    if let Ok(n) = s.parse::<f64>() {
-        if n.fract() == 0.0 && n >= i64::MIN as f64 && n <= i64::MAX as f64 {
-            json!(n as i64)
-        } else {
-            json!(n)
-        }
-    } else {
-        Value::String(s.to_string())
-    }
-}
-
-fn try_coerce_boolean(s: &str) -> Value {
-    match s.to_lowercase().as_str() {
-        "true" => json!(true),
-        "false" => json!(false),
-        _ => Value::String(s.to_string()),
-    }
+    Value::String(s.to_owned())
 }
 
 pub(crate) fn coerce_tool_arguments(
     arguments: Option<serde_json::Map<String, Value>>,
     tool_schema: &Value,
 ) -> Option<serde_json::Map<String, Value>> {
-    let args = arguments?;
-
-    let Some(properties) = tool_schema.get("properties").and_then(|p| p.as_object()) else {
-        return Some(args);
-    };
-
-    let mut coerced = serde_json::Map::new();
-
-    for (key, value) in args.iter() {
-        let coerced_value =
-            if let (Value::String(s), Some(prop_schema)) = (value, properties.get(key)) {
-                coerce_value(s, prop_schema)
-            } else {
-                value.clone()
-            };
-        coerced.insert(key.clone(), coerced_value);
+    let mut args = arguments?;
+    if let Some(properties) = tool_schema.get("properties").and_then(Value::as_object) {
+        for (key, value) in &mut args {
+            if let (Value::String(s), Some(schema)) = (&*value, properties.get(key)) {
+                *value = coerce_value(s, schema);
+            }
+        }
     }
+    Some(args)
+}
 
-    Some(coerced)
+#[cfg(test)]
+#[test]
+fn tool_coercion_preserves_identifiers_and_invalid_numbers() {
+    let integer = json!({"type":"integer"});
+    assert_eq!(
+        coerce_value("9007199254740993", &integer),
+        json!(9007199254740993_i64)
+    );
+    assert_eq!(
+        coerce_value("18446744073709551615", &integer),
+        json!(u64::MAX)
+    );
+    assert_eq!(coerce_value("1.2e2", &integer), json!(120));
+    assert_eq!(coerce_value("-120E-1", &integer), json!(-12));
+    assert_eq!(coerce_value("0e0", &integer), json!(0));
+    for value in [
+        "1.5",
+        "inf",
+        "NaN",
+        "1e999",
+        "1e-999",
+        "1.00000000000000001",
+        "18446744073709551616",
+    ] {
+        assert_eq!(coerce_value(value, &integer), json!(value));
+    }
+    assert_eq!(
+        coerce_value("0012", &json!({"type":["integer","string"]})),
+        json!("0012")
+    );
+    assert_eq!(coerce_value("2.5", &json!({"type":"number"})), json!(2.5));
 }
 
 pub(crate) async fn toolshim_postprocess(
@@ -262,16 +303,27 @@ pub(crate) async fn stream_response_from_provider(
 ) -> Result<MessageStream, ProviderError> {
     let config = model_config.clone();
 
-    let browser_messages = crate::agents::browser_vision::project(
-        messages,
-        crate::agents::browser_vision::allowed(session_id).await,
-    );
-    let projected_messages =
-        Conversation::new_unvalidated(browser_messages).agent_visible_messages();
+    let filtered;
+    let (vision, browser, native) = crate::agents::browser_vision::policy(session_id).await;
+    let messages = if vision {
+        messages
+    } else {
+        filtered = crate::agents::browser_vision::project(messages, false);
+        &filtered
+    };
+    let mut projected_messages: Vec<_> = messages
+        .iter()
+        .filter(|m| m.is_agent_visible())
+        .map(Message::agent_visible_content)
+        .collect();
+    crate::agents::browser_vision::filter_history(&mut projected_messages, browser, native);
+    let projected_messages = projected_messages
+        .into_iter()
+        .filter(|m| !m.content.is_empty());
     let (filtered_messages, _) =
         fix_conversation(Conversation::new_unvalidated(projected_messages));
     let filtered_messages = Conversation::new_unvalidated(merge_consecutive_messages_for_request(
-        filtered_messages.messages().clone(),
+        filtered_messages.into_iter().collect(),
     ));
 
     // Convert tool messages to text if toolshim is enabled
@@ -286,7 +338,7 @@ pub(crate) async fn stream_response_from_provider(
     // past it even when auto-compaction has not kicked in, so trim the
     // oldest history instead of failing the whole request.
     let messages_for_provider = Conversation::new_unvalidated(cap_provider_messages(
-        messages_for_provider.messages().clone(),
+        messages_for_provider.into_iter().collect(),
         MAX_PROVIDER_REQUEST_MESSAGES,
     ));
     let span = tracing::Span::current();

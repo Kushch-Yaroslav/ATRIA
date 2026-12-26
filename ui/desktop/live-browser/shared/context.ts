@@ -1,3 +1,4 @@
+// Modified for Atria: neutral browser context.
 /**
  * Agent context builder for passed Live Browser areas.
  *
@@ -92,7 +93,7 @@ export function buildAreaContextText(input: LadContextInput): string {
       lines.push(`  Workflow: ${area.workflow.state}; completion is separate from verification.`);
     if (first?.projectRoot)
       lines.push(
-        `  Historical selection project: ${first.projectRoot}; compare with the current bound Goose scope before editing.`
+        `  Historical selection project: ${first.projectRoot}; compare with the current bound project scope before editing.`
       );
     if (area.description) lines.push(`  Task: ${area.description}`);
     if (first) {
@@ -169,11 +170,11 @@ export function buildAreaContextText(input: LadContextInput): string {
 
   if (input.project?.root) {
     lines.push(
-      `Project: ${input.project.name ? `"${input.project.name}" ` : ''}${input.project.root} — root directory for source investigation; Goose file permissions still apply.`
+      `Project: ${input.project.name ? `"${input.project.name}" ` : ''}${input.project.root} — root directory for source investigation; file permissions still apply.`
     );
   } else {
     lines.push(
-      'Project: consult the bound Goose session scope. Browser metadata alone does not establish a filesystem root or grant filesystem access.'
+      'Project: consult the bound session scope. Browser metadata alone does not establish a filesystem root or grant filesystem access.'
     );
   }
 

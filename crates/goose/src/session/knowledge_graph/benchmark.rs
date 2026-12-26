@@ -124,3 +124,97 @@ async fn knowledge_graph_vector_scale() -> Result<()> {
     println!("vectors={size} initial={initial:?} one_more={delta:?} bytes={bytes}");
     Ok(())
 }
+
+#[tokio::test]
+#[ignore = "isolated bilingual retrieval fixture"]
+async fn harness_bench_graph() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let m = SessionManager::new(dir.path().into());
+    let a = chat(&m).await;
+    let db = m.storage().pool().await?;
+    let mut tx = db.begin().await?;
+    let id = create(&mut tx, &a, "Logistics").await?;
+    let cases = [
+        (
+            "winter shipment Tallinn",
+            "Tallinn winter shipment confirmed at quay 17",
+            "quay 17",
+        ),
+        (
+            "осенний маршрут Вологда",
+            "Вологда осенний маршрут через мост 12",
+            "мост 12",
+        ),
+        ("permit_b932", "permit_b932 valid until May", "until May"),
+        (
+            "eclipse_measurement",
+            "eclipse_measurement calibrated 7",
+            "calibrated 7",
+        ),
+    ];
+    for (_, note, _) in cases {
+        sqlx::query(
+            "INSERT INTO graph_nodes(graph_id,kind,content,parents) VALUES(?,'fact',?,'[]')",
+        )
+        .bind(id)
+        .bind(note)
+        .execute(&mut *tx)
+        .await?;
+    }
+    for i in 0..96 {
+        sqlx::query(
+            "INSERT INTO graph_nodes(graph_id,kind,content,parents) VALUES(?,'fact',?,'[]')",
+        )
+        .bind(id)
+        .bind(format!("shipment маршрут {i}"))
+        .execute(&mut *tx)
+        .await?;
+    }
+    sqlx::query("INSERT INTO graph_nodes(graph_id,kind,content,parents) VALUES(?,'fact',?,'[]')")
+        .bind(id)
+        .bind(format!(
+            "{}Филиал Сургут число мест 38",
+            "Подробности поездки. ".repeat(25)
+        ))
+        .execute(&mut *tx)
+        .await?;
+    tx.commit().await?;
+    let mut times = vec![];
+    let mut ranks = vec![];
+    for (query, _, needle) in cases.into_iter().chain([("Филиал Сургут", "", "мест 38")])
+    {
+        for i in 0..7 {
+            let start = std::time::Instant::now();
+            let result = read(
+                &m,
+                &a,
+                Page {
+                    query: Some(query.into()),
+                    budget: Some(1200),
+                    ..Default::default()
+                },
+                true,
+            )
+            .await?
+            .unwrap();
+            times.push(start.elapsed().as_micros());
+            assert!(result.to_string().chars().count() <= 1200);
+            if i == 0 {
+                ranks.push(
+                    result["nodes"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .position(|n| n["content"].as_str().unwrap().contains(needle))
+                        .map(|v| v + 1),
+                );
+            }
+        }
+    }
+    times.sort();
+    println!(
+        "HARNESS {}",
+        json!({"task":"graph","ranks":ranks,"median_us":times[17],"p95_us":times[33]})
+    );
+    Ok(())
+}

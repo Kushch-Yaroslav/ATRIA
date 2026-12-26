@@ -1,3 +1,4 @@
+// Modified for Atria: respect a concurrent browser opt-out.
 // Register the app-owned Live Browser runtime with Goose MCP.
 /**
  * useLiveBrowserWiring — panel-independent wiring of the Live Browser
@@ -87,7 +88,7 @@ function ensureWired(): Promise<boolean> {
     }
     const key = `${endpoint.url}|${endpoint.token}`;
     if (registeredEndpointKey !== key) {
-      await ensureLiveBrowserExtension(endpoint);
+      if (!(await ensureLiveBrowserExtension(endpoint))) return false;
       registeredEndpointKey = key;
     }
     return true;

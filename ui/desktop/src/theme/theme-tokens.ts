@@ -1,3 +1,4 @@
+// Modified for Atria: shared editorial interface.
 /**
  * Theme tokens — the single source of truth for all MCP semantic token values.
  *
@@ -34,7 +35,7 @@ type ColorTokenKey = Exclude<McpUiStyleVariableKey, BaseTokenKey>;
 // ---------------------------------------------------------------------------
 const baseTokens: Pick<ThemeTokens, BaseTokenKey> = {
   // Typography — families
-  '--font-sans': "'Cash Sans', sans-serif",
+  '--font-sans': "Lato, 'Segoe UI', system-ui, sans-serif",
   '--font-mono': 'monospace',
 
   // Typography — weights
@@ -93,49 +94,49 @@ type ColorTokens = Pick<ThemeTokens, ColorTokenKey>;
 // ---------------------------------------------------------------------------
 const lightColorTokens: ColorTokens = {
   // Backgrounds
-  '--color-background-primary': '#ffffff',
-  '--color-background-secondary': '#f4f6f7',
-  '--color-background-tertiary': '#e3e6ea',
-  '--color-background-inverse': '#000000',
+  '--color-background-primary': '#fffef9',
+  '--color-background-secondary': '#f6f3eb',
+  '--color-background-tertiary': '#eae5d9',
+  '--color-background-inverse': '#a23e26',
   '--color-background-ghost': 'transparent',
-  '--color-background-info': '#5c98f9',
-  '--color-background-danger': '#f94b4b',
-  '--color-background-success': '#91cb80',
-  '--color-background-warning': '#fbcd44',
+  '--color-background-info': '#9d3e27',
+  '--color-background-danger': '#a92d28',
+  '--color-background-success': '#216745',
+  '--color-background-warning': '#85540c',
   '--color-background-disabled': '#e3e6ea',
 
   // Text
-  '--color-text-primary': '#3f434b',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#a7b0b9',
-  '--color-text-inverse': '#ffffff',
+  '--color-text-primary': '#302c26',
+  '--color-text-secondary': '#655e54',
+  '--color-text-tertiary': '#70685e',
+  '--color-text-inverse': '#fffaf1',
   '--color-text-ghost': '#878787',
-  '--color-text-info': '#5c98f9',
-  '--color-text-danger': '#f94b4b',
-  '--color-text-success': '#91cb80',
-  '--color-text-warning': '#fbcd44',
+  '--color-text-info': '#9d3e27',
+  '--color-text-danger': '#a92d28',
+  '--color-text-success': '#216745',
+  '--color-text-warning': '#85540c',
   '--color-text-disabled': '#cbd1d6',
 
   // Borders
-  '--color-border-primary': '#e3e6ea',
-  '--color-border-secondary': '#e3e6ea',
-  '--color-border-tertiary': '#cbd1d6',
-  '--color-border-inverse': '#000000',
+  '--color-border-primary': '#dcd6c9',
+  '--color-border-secondary': '#dcd6c9',
+  '--color-border-tertiary': '#c7bfae',
+  '--color-border-inverse': '#a23e26',
   '--color-border-ghost': 'transparent',
-  '--color-border-info': '#5c98f9',
-  '--color-border-danger': '#f94b4b',
-  '--color-border-success': '#91cb80',
-  '--color-border-warning': '#fbcd44',
+  '--color-border-info': '#9d3e27',
+  '--color-border-danger': '#a92d28',
+  '--color-border-success': '#216745',
+  '--color-border-warning': '#85540c',
   '--color-border-disabled': '#e3e6ea',
 
   // Rings
-  '--color-ring-primary': '#e3e6ea',
-  '--color-ring-secondary': '#cbd1d6',
-  '--color-ring-inverse': '#ffffff',
-  '--color-ring-info': '#5c98f9',
-  '--color-ring-danger': '#f94b4b',
-  '--color-ring-success': '#91cb80',
-  '--color-ring-warning': '#fbcd44',
+  '--color-ring-primary': '#9d3e27',
+  '--color-ring-secondary': '#9d3e27',
+  '--color-ring-inverse': '#9d3e27',
+  '--color-ring-info': '#9d3e27',
+  '--color-ring-danger': '#a92d28',
+  '--color-ring-success': '#216745',
+  '--color-ring-warning': '#85540c',
 
   // Shadows
   '--shadow-hairline': '0 0 0 1px rgba(0, 0, 0, 0.05)',
@@ -149,49 +150,49 @@ const lightColorTokens: ColorTokens = {
 // ---------------------------------------------------------------------------
 const darkColorTokens: ColorTokens = {
   // Backgrounds
-  '--color-background-primary': '#22252a',
-  '--color-background-secondary': '#3f434b',
-  '--color-background-tertiary': '#474e57',
-  '--color-background-inverse': '#cbd1d6',
+  '--color-background-primary': '#242220',
+  '--color-background-secondary': '#1d1b19',
+  '--color-background-tertiary': '#38342f',
+  '--color-background-inverse': '#eca683',
   '--color-background-ghost': 'transparent',
-  '--color-background-info': '#7cacff',
-  '--color-background-danger': '#ff6b6b',
-  '--color-background-success': '#a3d795',
-  '--color-background-warning': '#ffd966',
+  '--color-background-info': '#f2ad89',
+  '--color-background-danger': '#ff958a',
+  '--color-background-success': '#93d6ab',
+  '--color-background-warning': '#f3c682',
   '--color-background-disabled': '#474e57',
 
   // Text
-  '--color-text-primary': '#ffffff',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#606c7a',
-  '--color-text-inverse': '#000000',
+  '--color-text-primary': '#f3ecdf',
+  '--color-text-secondary': '#c8beb0',
+  '--color-text-tertiary': '#bbb0a0',
+  '--color-text-inverse': '#251a13',
   '--color-text-ghost': '#878787',
-  '--color-text-info': '#7cacff',
-  '--color-text-danger': '#ff6b6b',
-  '--color-text-success': '#a3d795',
-  '--color-text-warning': '#ffd966',
+  '--color-text-info': '#f2ad89',
+  '--color-text-danger': '#ff958a',
+  '--color-text-success': '#93d6ab',
+  '--color-text-warning': '#f3c682',
   '--color-text-disabled': '#525b68',
 
   // Borders
-  '--color-border-primary': '#3f434b',
-  '--color-border-secondary': '#525b68',
-  '--color-border-tertiary': '#474e57',
-  '--color-border-inverse': '#ffffff',
+  '--color-border-primary': '#49433c',
+  '--color-border-secondary': '#49433c',
+  '--color-border-tertiary': '#6a5e54',
+  '--color-border-inverse': '#eca683',
   '--color-border-ghost': 'transparent',
-  '--color-border-info': '#7cacff',
-  '--color-border-danger': '#ff6b6b',
-  '--color-border-success': '#a3d795',
-  '--color-border-warning': '#ffd966',
+  '--color-border-info': '#f2ad89',
+  '--color-border-danger': '#ff958a',
+  '--color-border-success': '#93d6ab',
+  '--color-border-warning': '#f3c682',
   '--color-border-disabled': '#3f434b',
 
   // Rings
-  '--color-ring-primary': '#525b68',
-  '--color-ring-secondary': '#474e57',
-  '--color-ring-inverse': '#000000',
-  '--color-ring-info': '#7cacff',
-  '--color-ring-danger': '#ff6b6b',
-  '--color-ring-success': '#a3d795',
-  '--color-ring-warning': '#ffd966',
+  '--color-ring-primary': '#f2ad89',
+  '--color-ring-secondary': '#f2ad89',
+  '--color-ring-inverse': '#f2ad89',
+  '--color-ring-info': '#f2ad89',
+  '--color-ring-danger': '#ff958a',
+  '--color-ring-success': '#93d6ab',
+  '--color-ring-warning': '#f3c682',
 
   // Shadows (darker for dark mode)
   '--shadow-hairline': '0 0 0 1px rgba(0, 0, 0, 0.2)',
@@ -260,8 +261,10 @@ const auraColorTokens: ColorTokens = {
 
 // Aura is monospace-first — override the shared sans family.
 const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
-  '--font-sans': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
-  '--font-mono': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-sans':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-mono':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
 };
 
 // ---------------------------------------------------------------------------
@@ -363,7 +366,7 @@ export function getResolvedTheme(): ThemeId {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   const stored = localStorage.getItem('theme');
-  if (stored === 'aura') return 'aura';
+  if (stored === 'aura') return 'dark';
   return stored === 'dark' ? 'dark' : 'light';
 }
 

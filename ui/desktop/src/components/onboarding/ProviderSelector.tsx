@@ -1,3 +1,4 @@
+// Modified for Atria: keyboard-accessible setup choices.
 import { ggufMessages } from '../../ggufMessages';
 // Modified for Local AI Desktop: third inference onboarding option.
 import AdvancedLocalInference from './AdvancedLocalInference';
@@ -136,16 +137,16 @@ export default function ProviderSelector({
 
   return (
     <div>
-      <div
-        className={`grid ${localInference ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'} gap-3 mb-6`}
-      >
+      <div className="atria-paths mb-6">
         {localInference && (
-          <div
+          <button
+            type="button"
+            aria-pressed={selectedPath === LOCAL_MODEL}
             onClick={handleLocalModelClick}
             className={`p-4 border rounded-xl transition-all duration-200 cursor-pointer group ${
               selectedPath === LOCAL_MODEL
-                ? 'border-blue-400 bg-background-secondary'
-                : 'border-border-primary bg-background-secondary hover:border-blue-400'
+                ? 'border-border-primary bg-background-secondary'
+                : 'border-border-primary bg-background-secondary hover:border-border-primary'
             }`}
           >
             <HardDrive size={20} className="text-text-secondary mb-2" />
@@ -155,16 +156,17 @@ export default function ProviderSelector({
             <p className="text-text-secondary text-sm mt-1">
               {intl.formatMessage(i18n.localModelDescription)}
             </p>
-          </div>
+          </button>
         )}
 
         <button
           type="button"
+          aria-pressed={selectedPath === 'advanced-local'}
           onClick={() => {
             setSelectedPath('advanced-local');
             onFirstSelection?.();
           }}
-          className={`p-4 text-left border rounded-xl bg-background-secondary ${selectedPath === 'advanced-local' ? 'border-blue-400' : 'border-border-primary hover:border-blue-400'}`}
+          className={`p-4 text-left border rounded-xl bg-background-secondary ${selectedPath === 'advanced-local' ? 'border-border-primary' : 'border-border-primary hover:border-border-primary'}`}
         >
           <HardDrive size={20} className="text-text-secondary mb-2" />
           <span className="font-medium text-text-primary text-base block">
@@ -174,12 +176,14 @@ export default function ProviderSelector({
             {intl.formatMessage(ggufMessages.advancedCard)}
           </p>
         </button>
-        <div
+        <button
+          type="button"
+          aria-pressed={selectedPath === OWN_PROVIDER}
           onClick={handleOwnProviderClick}
           className={`p-4 border rounded-xl transition-all duration-200 cursor-pointer group ${
             selectedPath === OWN_PROVIDER
-              ? 'border-blue-400 bg-background-secondary'
-              : 'border-border-primary bg-background-secondary hover:border-blue-400'
+              ? 'border-border-primary bg-background-secondary'
+              : 'border-border-primary bg-background-secondary hover:border-border-primary'
           }`}
         >
           <Key size={20} className="text-text-secondary mb-2" />
@@ -189,7 +193,7 @@ export default function ProviderSelector({
           <p className="text-text-secondary text-sm mt-1">
             {intl.formatMessage(i18n.connectProviderDescription)}
           </p>
-        </div>
+        </button>
       </div>
 
       {localInference && selectedPath === LOCAL_MODEL && (

@@ -26,4 +26,4 @@ Older runtimes without the required controls keep the compatible serialized poli
 
 ## Compaction and monitoring follow-up
 
-Legacy managed Qwen configuration is recognized before registration refresh. Structured context/KV error frames now reach native Goose reactive compaction instead of being flattened into Other. Session metadata and ACP events expose logical usage and lifecycle; the gateway's separate JSONL diagnostics expose reservation and output receipt intervals. No physical KV occupancy is inferred from token history.
+See [SUBAGENT_CONTEXT_INCIDENT_20261111.md](SUBAGENT_CONTEXT_INCIDENT_20261111.md) for the retained-session investigation. Legacy managed Qwen configuration is recognized before registration refresh. Structured context/KV error frames now reach native Goose reactive compaction instead of being flattened into Other. Session metadata and ACP events expose logical usage and lifecycle; the gateway's separate JSONL diagnostics expose reservation and output receipt intervals. No physical KV occupancy is inferred from token history.

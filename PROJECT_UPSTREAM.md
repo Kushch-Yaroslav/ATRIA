@@ -6,7 +6,7 @@
 - Exact source commit: `cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87`
 - Snapshot date: 2026-11-03 (source commit dated 2026-11-02).
 - Source license: Apache License 2.0; Goose copyright and license notices are retained in `LICENSE` and source files.
-- Product source repository/releases: https://github.com/Kushch-Yaroslav/local-ai-desktop
+- Product source repository/releases: https://github.com/Kushch-Yaroslav/ATRIA
 - This product is independent and is not affiliated with or endorsed by Goose maintainers.
 
 ## Downstream changes and updates

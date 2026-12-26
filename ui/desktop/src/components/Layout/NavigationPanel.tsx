@@ -1,4 +1,15 @@
+// Modified for Atria: shared editorial interface.
 // Modified for Local AI Desktop: show delegated sessions below their parent chat.
+import {
+  SquarePen,
+  BookOpen,
+  Library,
+  Workflow,
+  PanelsTopLeft,
+  CalendarDays,
+  Blocks,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { SubagentRows } from '../SubagentRows';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -173,7 +184,7 @@ function sameSessionIds(left: SessionListItem[], right: SessionListItem[]): bool
 const navItemClass = (active: boolean) =>
   cn(
     'flex flex-row items-center gap-3 outline-none no-drag w-full',
-    'rounded-full px-3 py-2 text-sm font-medium transition-colors',
+    'rounded-sm px-3 py-2 text-sm font-medium transition-colors',
     active
       ? 'bg-background-tertiary text-text-primary'
       : 'text-text-primary hover:bg-background-tertiary/60'
@@ -189,7 +200,11 @@ const NavRow: React.FC<NavRowProps> = ({ item, active, onClick }) => {
   const intl = useIntl();
   const Icon = item.icon;
   return (
-    <button onClick={onClick} className={navItemClass(active)}>
+    <button
+      aria-current={active ? 'page' : undefined}
+      onClick={onClick}
+      className={navItemClass(active)}
+    >
       <Icon className="w-5 h-5 flex-shrink-0 text-text-secondary" />
       <span className="text-left flex-1 truncate">{getNavItemLabel(item, intl)}</span>
     </button>
@@ -283,7 +298,7 @@ const SessionRow: React.FC<SessionRowProps> = ({
         <div
           onClick={() => !isEditing && onClick()}
           className={cn(
-            'group flex items-center gap-2 px-3 py-1.5 rounded-full cursor-pointer text-sm',
+            'group flex items-center gap-2 px-3 py-1.5 rounded-sm cursor-pointer text-sm',
             'hover:bg-background-tertiary/60 transition-colors',
             active && 'bg-background-tertiary'
           )}
@@ -570,7 +585,37 @@ export const Navigation: React.FC<{
               : '',
         });
 
-  if (!isNavExpanded) return null;
+  if (!isNavExpanded) {
+    const railIcons: Record<string, typeof SquarePen> = {
+      home: SquarePen,
+      recipes: BookOpen,
+      skills: Workflow,
+      apps: PanelsTopLeft,
+      scheduler: CalendarDays,
+      extensions: Blocks,
+      sessions: Library,
+      settings: SlidersHorizontal,
+    };
+    return (
+      <nav className="atria-rail no-drag">
+        {[...visibleItems, SETTINGS_NAV_ITEM].map((item) => {
+          const Icon = railIcons[item.id] ?? item.icon;
+          const title = getNavItemLabel(item, intl);
+          return (
+            <button
+              key={item.id}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+              title={title}
+              aria-label={title}
+              onClick={() => handleNavClick(item.path)}
+            >
+              <Icon size={19} strokeWidth={1.65} />
+            </button>
+          );
+        })}
+      </nav>
+    );
+  }
 
   return (
     <motion.div
@@ -580,10 +625,8 @@ export const Navigation: React.FC<{
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="bg-background-primary outline-none flex flex-col h-full"
+      className="atria-nav outline-none flex flex-col h-full"
     >
-      <div className="h-[48px] no-drag" />
-
       <div className="px-2 flex flex-col gap-0.5">
         {visibleItems.map((item) => (
           <NavRow

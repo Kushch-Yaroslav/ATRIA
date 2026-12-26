@@ -1,3 +1,4 @@
+/* Modified for Atria: share control states with the workspace. */
 /* Local AI Desktop Live Browser 2: quiet controls, workspace first. */
 .lb-workspace {
   container: workspace / inline-size;
@@ -26,7 +27,7 @@
 .lb2-panel button:focus-visible,
 .lb2-panel input:focus-visible,
 .lb2-panel textarea:focus-visible {
-  outline: 2px solid #6b8baf;
+  outline: 2px solid var(--atria-accent);
   outline-offset: 2px;
 }
 .lb2-header,
@@ -61,7 +62,7 @@
   background: #aaa;
 }
 .lb2-title i.connected {
-  background: #51a781;
+  background: var(--color-text-success);
 }
 .lb2-project {
   display: flex;
@@ -131,13 +132,13 @@
 }
 .lb2-choice-options button:hover,
 .lb2-choice-options button[aria-checked='true'] {
-  background: #6a8aaf1a;
+  background: var(--atria-tint);
 }
 .lb2-icon.is-active,
 .lb2-display-trigger.is-active,
 .lb2-areas-trigger.is-active {
-  background: #6a8aaf1a;
-  color: #6484a5;
+  background: var(--atria-tint);
+  color: var(--atria-accent);
 }
 .lb2-navigation {
   padding: 7px 9px;
@@ -312,7 +313,7 @@
 }
 .lb2-inspector-heading strong span {
   font-weight: 400;
-  color: #89939e;
+  color: var(--color-text-secondary);
   margin-left: 5px;
 }
 .lb2-inspector-heading .lb2-choice {
@@ -334,7 +335,7 @@
 }
 .lb2-area-row-wrap:hover,
 .lb2-area-row-wrap.selected {
-  background: #6a8aaf15;
+  background: var(--atria-tint);
 }
 .lb2-area-row {
   display: flex;
@@ -363,11 +364,11 @@
   text-overflow: ellipsis;
 }
 .lb2-area-row small {
-  color: #89939e;
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }
 .lb2-area-row .lb2-candidate-tag {
-  color: #9a7131;
+  color: var(--color-text-warning);
   background: #d69a2818;
   border-radius: 4px;
   padding: 2px 4px;
@@ -399,7 +400,7 @@
 }
 .lb2-hint {
   font-size: 11px;
-  color: #89939e;
+  color: var(--color-text-secondary);
   padding: 10px;
   line-height: 1.6;
 }
@@ -493,7 +494,7 @@
   font-size: 10px;
 }
 .lb2-findings > button:hover {
-  background: #6a8aaf15;
+  background: var(--atria-tint);
 }
 .lb2-findings > button > span:first-child {
   display: grid;
@@ -544,7 +545,7 @@
   font-size: 10px;
 }
 .lb2-clear-actions .destructive {
-  color: #b74242;
+  color: var(--color-text-danger);
   border-color: #c7585855;
 }
 .lb2-editor-row .lb2-choice {
@@ -561,12 +562,12 @@
   height: auto;
 }
 .lb2-vision span {
-  color: #89939e;
+  color: var(--color-text-secondary);
   font-size: 10px;
 }
 .lb2-area-editor details {
   font-size: 10px;
-  color: #89939e;
+  color: var(--color-text-secondary);
 }
 .lb2-evidence {
   font-size: 10px;
@@ -584,19 +585,19 @@
   justify-content: center;
   gap: 5px;
   font-size: 10px;
-  color: #89939e;
+  color: var(--color-text-secondary);
 }
 .lb2-footer {
   height: 27px;
   padding: 0 10px;
   border-top: 1px solid #8882;
   font-size: 10px;
-  color: #89939e;
+  color: var(--color-text-secondary);
   gap: 7px;
   white-space: nowrap;
 }
 .lb2-footer > .connected {
-  color: #51a781;
+  color: var(--color-text-success);
 }
 .lb2-error {
   display: flex;
@@ -604,7 +605,7 @@
   padding: 8px 12px;
   align-items: center;
   background: #dc585811;
-  color: #c35b5b;
+  color: var(--color-text-danger);
   font-size: 11px;
 }
 .lb2-error span {

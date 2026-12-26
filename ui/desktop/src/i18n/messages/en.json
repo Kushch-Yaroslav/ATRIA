@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Applications from your MCP servers and Apps built by goose itself. You can ask it to create new apps through the chat interface and they will appear here."
+    "defaultMessage": "Applications from your MCP servers and Apps built by Atria itself. You can ask it to create new apps through the chat interface and they will appear here."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Error loading apps: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Loading apps..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Open a chat and ask goose for the app you want to have. It can build one for you and that will appear here. Or if somebody shared an app, you can import it using the button above."
+    "defaultMessage": "Open a chat and ask Atria for the app you want to have. It can build one for you and that will appear here. Or if somebody shared an app, you can import it using the button above."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "No apps available"
@@ -96,7 +96,7 @@
     "defaultMessage": "Credential deleted"
   },
   "authSettings.description": {
-    "defaultMessage": "Manage provider credentials stored locally by goose."
+    "defaultMessage": "Manage provider credentials stored locally by Atria."
   },
   "authSettings.empty": {
     "defaultMessage": "No locally stored provider credentials were found."
@@ -183,10 +183,10 @@
     "defaultMessage": "Launch"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Click here to bring Goose back into focus."
+    "defaultMessage": "Click here to bring Atria back into focus."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose finished the task."
+    "defaultMessage": "Atria finished the task."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Dictation Error"
@@ -234,13 +234,13 @@
     "defaultMessage": "Waiting for images to save..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Choose the default mode Goose uses for new sessions. Existing sessions keep their current mode."
+    "defaultMessage": "Choose the default mode Atria uses for new sessions. Existing sessions keep their current mode."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Default Mode"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Choose how Goose should format and style its responses"
+    "defaultMessage": "Choose how Atria should format and style its responses"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Response Styles"
@@ -261,10 +261,10 @@
     "defaultMessage": "Configuration Editor"
   },
   "configSettings.description": {
-    "defaultMessage": "Edit your goose configuration settings"
+    "defaultMessage": "Edit your Atria configuration settings"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Edit your goose configuration settings (current settings for {provider})"
+    "defaultMessage": "Edit your Atria configuration settings (current settings for {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Done"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · {limit} token context window"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} keeps its own conversation history and only receives the latest prompt from goose, so there is no request to break down."
+    "defaultMessage": "{provider} keeps its own conversation history and only receives the latest prompt from Atria, so there is no request to break down."
   },
   "contextXray.refresh": {
     "defaultMessage": "Refresh"
@@ -393,7 +393,7 @@
     "defaultMessage": "Max Turns"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Maximum agent turns before Goose asks for user input"
+    "defaultMessage": "Maximum agent turns before Atria asks for user input"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Cost data not available for {model} ({inputTokens} input, {outputTokens} output tokens)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Edit {name} settings"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Get started with goose!"
+    "defaultMessage": "Get started with Atria!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API Host"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "Information request was cancelled."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Goose needs some information from you."
+    "defaultMessage": "Atria needs some information from you."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "This request has expired. The extension will need to ask again."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "An error occurred."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "An error occurred in Goose v{version}."
+    "defaultMessage": "An error occurred in Atria v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Extensions enabled here are used as the default for new chats. You can also toggle active extensions during chat."
   },
   "extensionsView.description": {
-    "defaultMessage": "These extensions use the Model Context Protocol (MCP). They can expand Goose's capabilities using three main components: Prompts, Resources, and Tools. {searchShortcut} to search."
+    "defaultMessage": "These extensions use the Model Context Protocol (MCP). They can expand Atria's capabilities using three main components: Prompts, Resources, and Tools. {searchShortcut} to search."
   },
   "extensionsView.heading": {
     "defaultMessage": "Extensions"
@@ -1269,13 +1269,13 @@
     "defaultMessage": "AA:BB:CC:... or sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "By default Goose starts a local backend. Use this to connect to an external ACP-compatible backend."
+    "defaultMessage": "By default Atria starts a local backend. Use this to connect to an external ACP-compatible backend."
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Changes apply to new chat windows. Restart Goose to update existing windows."
+    "defaultMessage": "Changes apply to new chat windows. Restart Atria to update existing windows."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Secret Key"
@@ -1290,7 +1290,7 @@
     "defaultMessage": "Backend Base URL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
     "defaultMessage": "External Backend (ACP)"
@@ -1319,6 +1319,177 @@
   "externalBackendSection.workingDirPlaceholder": {
     "defaultMessage": "/home/goose/workspace"
   },
+  "generation.advanced": {
+    "defaultMessage": "Advanced Settings"
+  },
+  "generation.agentic": {
+    "defaultMessage": "Agentic"
+  },
+  "generation.antiLoop": {
+    "defaultMessage": "Anti-loop"
+  },
+  "generation.applied": {
+    "defaultMessage": "Applied"
+  },
+  "generation.apply": {
+    "defaultMessage": "Apply"
+  },
+  "generation.balanced": {
+    "defaultMessage": "Balanced"
+  },
+  "generation.busy": {
+    "defaultMessage": "Generation settings saved. Current generation is unchanged. New settings apply to the next request."
+  },
+  "generation.creative": {
+    "defaultMessage": "Creative"
+  },
+  "generation.custom": {
+    "defaultMessage": "Custom"
+  },
+  "generation.default": {
+    "defaultMessage": "Model Default"
+  },
+  "generation.description": {
+    "defaultMessage": "Omits the app persona and extra environment information from the model context. Applies only to new sessions."
+  },
+  "generation.dry_allowed_length": {
+    "defaultMessage": "How many tokens may repeat without a penalty."
+  },
+  "generation.dry_base": {
+    "defaultMessage": "Higher bases penalize long repeats more sharply."
+  },
+  "generation.dry_multiplier": {
+    "defaultMessage": "Strength of repeated sequence suppression. Zero disables DRY."
+  },
+  "generation.dry_penalty_last_n": {
+    "defaultMessage": "Recent tokens checked for repeated sequences."
+  },
+  "generation.duplicate": {
+    "defaultMessage": "Duplicate"
+  },
+  "generation.exportJson": {
+    "defaultMessage": "Export JSON"
+  },
+  "generation.failure": {
+    "defaultMessage": "Could not load or save settings."
+  },
+  "generation.frequency_penalty": {
+    "defaultMessage": "Penalize tokens more each time they appear."
+  },
+  "generation.hint": {
+    "defaultMessage": "Only supported controls are shown. Blank fields use model defaults."
+  },
+  "generation.importJson": {
+    "defaultMessage": "Import JSON"
+  },
+  "generation.invalid": {
+    "defaultMessage": "Check the values and use a unique preset name."
+  },
+  "generation.label_dry_allowed_length": {
+    "defaultMessage": "DRY Allowed Length"
+  },
+  "generation.label_dry_base": {
+    "defaultMessage": "DRY Base"
+  },
+  "generation.label_dry_multiplier": {
+    "defaultMessage": "DRY Multiplier"
+  },
+  "generation.label_dry_penalty_last_n": {
+    "defaultMessage": "DRY Penalty Last N"
+  },
+  "generation.label_frequency_penalty": {
+    "defaultMessage": "Frequency Penalty"
+  },
+  "generation.label_max_tokens": {
+    "defaultMessage": "Max Output Tokens"
+  },
+  "generation.label_min_p": {
+    "defaultMessage": "Min P"
+  },
+  "generation.label_presence_penalty": {
+    "defaultMessage": "Presence Penalty"
+  },
+  "generation.label_repeat_last_n": {
+    "defaultMessage": "Repeat Last N"
+  },
+  "generation.label_repeat_penalty": {
+    "defaultMessage": "Repeat Penalty"
+  },
+  "generation.label_seed": {
+    "defaultMessage": "Seed"
+  },
+  "generation.label_temperature": {
+    "defaultMessage": "Temperature"
+  },
+  "generation.label_top_k": {
+    "defaultMessage": "Top K"
+  },
+  "generation.label_top_p": {
+    "defaultMessage": "Top P"
+  },
+  "generation.max_tokens": {
+    "defaultMessage": "Limit the response to the available context."
+  },
+  "generation.min_p": {
+    "defaultMessage": "Discard tokens below this fraction of the highest probability."
+  },
+  "generation.name": {
+    "defaultMessage": "Preset name"
+  },
+  "generation.native": {
+    "defaultMessage": "Native Model Mode"
+  },
+  "generation.precise": {
+    "defaultMessage": "Precise"
+  },
+  "generation.presence_penalty": {
+    "defaultMessage": "Penalize tokens already used at least once."
+  },
+  "generation.preset": {
+    "defaultMessage": "Preset"
+  },
+  "generation.presets": {
+    "defaultMessage": "My presets"
+  },
+  "generation.remove": {
+    "defaultMessage": "Delete"
+  },
+  "generation.repeat_last_n": {
+    "defaultMessage": "Number of recent tokens checked for repetition."
+  },
+  "generation.repeat_penalty": {
+    "defaultMessage": "Values above 1 discourage repeats."
+  },
+  "generation.reset": {
+    "defaultMessage": "Reset"
+  },
+  "generation.save": {
+    "defaultMessage": "Save"
+  },
+  "generation.saved": {
+    "defaultMessage": "Generation settings saved. They will apply to the next request."
+  },
+  "generation.seed": {
+    "defaultMessage": "Initialize randomness for repeatable sampling."
+  },
+  "generation.temperature": {
+    "defaultMessage": "Higher values increase randomness."
+  },
+  "generation.title": {
+    "defaultMessage": "Generation Settings"
+  },
+  "generation.top_k": {
+    "defaultMessage": "Keep the K most likely tokens."
+  },
+  "generation.top_p": {
+    "defaultMessage": "Keep tokens up to this cumulative probability."
+  },
+  "generation.unsupported": {
+    "defaultMessage": "Unsupported by this provider"
+  },
+  "generation.update": {
+    "defaultMessage": "Update"
+  },
   "gguf.absolutePath": {
     "defaultMessage": "An absolute file path is required."
   },
@@ -1329,7 +1500,7 @@
     "defaultMessage": "Advanced mode"
   },
   "gguf.advancedCard": {
-    "defaultMessage": "Use saved GGUF profiles with native Goose or a managed llama-server."
+    "defaultMessage": "Use saved GGUF profiles with native Atria or a managed llama-server."
   },
   "gguf.auto": {
     "defaultMessage": "Auto"
@@ -1527,19 +1698,19 @@
     "defaultMessage": "Enter a profile name (up to 120 characters)."
   },
   "gguf.native": {
-    "defaultMessage": "Native Goose inference"
+    "defaultMessage": "Native Atria inference"
   },
   "gguf.nativeDuplicatePath": {
-    "defaultMessage": "Native Goose settings are shared by model path. Edit the existing native profile or use an external profile."
+    "defaultMessage": "Native Atria settings are shared by model path. Edit the existing native profile or use an external profile."
   },
   "gguf.nativeGpuUnsupported": {
     "defaultMessage": "This native build has no verified CUDA adapter. Use the external CUDA runtime or set GPU layers to 0."
   },
   "gguf.nativeNote": {
-    "defaultMessage": "Native Goose manages loading and eviction. External runtime controls do not apply."
+    "defaultMessage": "Native Atria manages loading and eviction. External runtime controls do not apply."
   },
   "gguf.nativeUnsupported": {
-    "defaultMessage": "This setting is not supported by the native profile adapter. Use native Goose settings or an external runtime."
+    "defaultMessage": "This setting is not supported by the native profile adapter. Use native Atria settings or an external runtime."
   },
   "gguf.notGguf": {
     "defaultMessage": "The selected file is not GGUF."
@@ -1764,7 +1935,7 @@
     "defaultMessage": "Developer"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Provide additional context about your project to improve communication with Goose"
+    "defaultMessage": "Provide additional context about your project to improve communication with Atria"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Configure Project Hints (.goosehints)"
@@ -1785,7 +1956,7 @@
     "defaultMessage": ".goosehints file found at: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints is a text file used to provide additional context about your project and improve the communication with Goose."
+    "defaultMessage": ".goosehints is a text file used to provide additional context about your project and improve the communication with Atria."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Please make sure {bold} extension is enabled in the extensions page. This extension is required to use .goosehints. You'll need to restart your session for .goosehints updates to take effect."
@@ -1812,13 +1983,13 @@
     "defaultMessage": "Configure"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Configure your project's .goosehints file to provide additional context to Goose"
+    "defaultMessage": "Configure your project's .goosehints file to provide additional context to Atria"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Project Hints (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Ask goose"
+    "defaultMessage": "Ask Atria"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Collapse details"
@@ -1938,7 +2109,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose image"
+    "defaultMessage": "Atria image"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Click to collapse"
@@ -1986,7 +2157,7 @@
     "defaultMessage": "Recipe File"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Ensure you review contents of recipe files before adding them to your goose interface."
+    "defaultMessage": "Ensure you review contents of recipe files before adding them to your Atria interface."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Your YAML or JSON file should follow this structure. Required fields are: title, description, and either instructions or prompt."
@@ -2097,13 +2268,13 @@
     "defaultMessage": "Application Shortcuts"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "These shortcuts work when Goose is the active application"
+    "defaultMessage": "These shortcuts work when Atria is the active application"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Global Shortcuts"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "These shortcuts work system-wide, even when Goose is not focused"
+    "defaultMessage": "These shortcuts work system-wide, even when Atria is not focused"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Search Shortcuts"
@@ -2145,10 +2316,10 @@
     "defaultMessage": "Find Previous"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Bring Goose window to front from anywhere"
+    "defaultMessage": "Bring Atria window to front from anywhere"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Focus Goose Window"
+    "defaultMessage": "Focus Atria Window"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Loading..."
@@ -2160,7 +2331,7 @@
     "defaultMessage": "New Chat"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Open a new Goose window"
+    "defaultMessage": "Open a new Atria window"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "New Chat Window"
@@ -2199,7 +2370,7 @@
     "defaultMessage": "Reset to Defaults"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Changes to application shortcuts (like New Chat, Settings, etc.) require restarting Goose to take effect. Global shortcuts (Focus Window, Quick Launcher) work immediately."
+    "defaultMessage": "Changes to application shortcuts (like New Chat, Settings, etc.) require restarting Atria to take effect. Global shortcuts (Focus Window, Quick Launcher) work immediately."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Restart Required"
@@ -2228,8 +2399,272 @@
   "keyboardShortcuts.toggleNavigationLabel": {
     "defaultMessage": "Toggle Navigation"
   },
+  "knowledgeGraph.active": {
+    "defaultMessage": "Attached to this chat"
+  },
+  "knowledgeGraph.add": {
+    "defaultMessage": "Add note"
+  },
+  "knowledgeGraph.allKinds": {
+    "defaultMessage": "All types"
+  },
+  "knowledgeGraph.attach": {
+    "defaultMessage": "Attach to chat"
+  },
+  "knowledgeGraph.automatic": {
+    "defaultMessage": "Auto-save in this chat"
+  },
+  "knowledgeGraph.autostart": {
+    "defaultMessage": "Qwen3-Embedding-0.6B runs locally on CPU. The app starts it after you save and stops it when the last graph disables it."
+  },
+  "knowledgeGraph.back": {
+    "defaultMessage": "Back to graph"
+  },
+  "knowledgeGraph.batch": {
+    "defaultMessage": "Batch size"
+  },
+  "knowledgeGraph.budget": {
+    "defaultMessage": "Context characters"
+  },
+  "knowledgeGraph.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "knowledgeGraph.causes": {
+    "defaultMessage": "Causes"
+  },
+  "knowledgeGraph.chats": {
+    "defaultMessage": "Chats"
+  },
+  "knowledgeGraph.close": {
+    "defaultMessage": "Close details"
+  },
+  "knowledgeGraph.collapse": {
+    "defaultMessage": "Collapse branch"
+  },
+  "knowledgeGraph.conclusion": {
+    "defaultMessage": "Conclusion"
+  },
+  "knowledgeGraph.confirm": {
+    "defaultMessage": "Delete “{name}” permanently? It will disappear from all chats. Messages will be kept."
+  },
+  "knowledgeGraph.consolidate": {
+    "defaultMessage": "Suggest links in background"
+  },
+  "knowledgeGraph.contradicts": {
+    "defaultMessage": "Contradicts"
+  },
+  "knowledgeGraph.create": {
+    "defaultMessage": "Create and attach"
+  },
+  "knowledgeGraph.decision": {
+    "defaultMessage": "Decision"
+  },
+  "knowledgeGraph.delete": {
+    "defaultMessage": "Delete graph"
+  },
+  "knowledgeGraph.depends_on": {
+    "defaultMessage": "Depends on"
+  },
+  "knowledgeGraph.depth": {
+    "defaultMessage": "Neighbor depth"
+  },
+  "knowledgeGraph.derived_from": {
+    "defaultMessage": "Derived from"
+  },
+  "knowledgeGraph.detach": {
+    "defaultMessage": "Detach"
+  },
+  "knowledgeGraph.embedding": {
+    "defaultMessage": "Local embeddings"
+  },
+  "knowledgeGraph.empty": {
+    "defaultMessage": "Keep a trail of your research"
+  },
+  "knowledgeGraph.error": {
+    "defaultMessage": "Could not update the graph. Check your connection and backend version."
+  },
+  "knowledgeGraph.expand": {
+    "defaultMessage": "Expand branch"
+  },
+  "knowledgeGraph.external": {
+    "defaultMessage": "Use a separate local server"
+  },
+  "knowledgeGraph.fact": {
+    "defaultMessage": "Fact"
+  },
+  "knowledgeGraph.failure": {
+    "defaultMessage": "Failure"
+  },
+  "knowledgeGraph.fit": {
+    "defaultMessage": "Fit graph"
+  },
+  "knowledgeGraph.follows": {
+    "defaultMessage": "Follows"
+  },
+  "knowledgeGraph.from": {
+    "defaultMessage": "Follows"
+  },
+  "knowledgeGraph.gestures": {
+    "defaultMessage": "Scroll to zoom · Drag the background to pan"
+  },
+  "knowledgeGraph.goal": {
+    "defaultMessage": "Goal"
+  },
+  "knowledgeGraph.hidden": {
+    "defaultMessage": "Hidden on this page"
+  },
+  "knowledgeGraph.hint": {
+    "defaultMessage": "For multi-step work, the app saves the goal, tool milestones and a short excerpt of the answer. Graphs survive chat deletion and can be shared with other chats."
+  },
+  "knowledgeGraph.hybrid": {
+    "defaultMessage": "Search entire graph"
+  },
+  "knowledgeGraph.hypothesis": {
+    "defaultMessage": "Hypothesis"
+  },
+  "knowledgeGraph.indexed": {
+    "defaultMessage": "Indexed"
+  },
+  "knowledgeGraph.intention": {
+    "defaultMessage": "Intention"
+  },
+  "knowledgeGraph.latest": {
+    "defaultMessage": "Latest note"
+  },
+  "knowledgeGraph.library": {
+    "defaultMessage": "Library"
+  },
+  "knowledgeGraph.loading": {
+    "defaultMessage": "Loading graphs…"
+  },
+  "knowledgeGraph.manual": {
+    "defaultMessage": "Only you can add notes. The model can read an attached graph. Enable automatic writing to resume tracking."
+  },
+  "knowledgeGraph.memory": {
+    "defaultMessage": "Memory"
+  },
+  "knowledgeGraph.model": {
+    "defaultMessage": "Embedding model"
+  },
+  "knowledgeGraph.name": {
+    "defaultMessage": "Graph name"
+  },
+  "knowledgeGraph.new": {
+    "defaultMessage": "New graph"
+  },
+  "knowledgeGraph.newest": {
+    "defaultMessage": "Newest notes"
+  },
+  "knowledgeGraph.next": {
+    "defaultMessage": "Next match"
+  },
+  "knowledgeGraph.noMatches": {
+    "defaultMessage": "No matches"
+  },
+  "knowledgeGraph.noNodes": {
+    "defaultMessage": "No notes yet. Add a goal or ask the model to investigate."
+  },
+  "knowledgeGraph.nodes": {
+    "defaultMessage": "Nodes"
+  },
+  "knowledgeGraph.note": {
+    "defaultMessage": "Note text"
+  },
+  "knowledgeGraph.observation": {
+    "defaultMessage": "Observation"
+  },
+  "knowledgeGraph.offline": {
+    "defaultMessage": "Index paused. Check the server and save to retry."
+  },
+  "knowledgeGraph.older": {
+    "defaultMessage": "Older notes"
+  },
+  "knowledgeGraph.part_of": {
+    "defaultMessage": "Part of"
+  },
+  "knowledgeGraph.plan": {
+    "defaultMessage": "Plan"
+  },
+  "knowledgeGraph.preview": {
+    "defaultMessage": "Preview only. Attach to share this graph with the model."
+  },
+  "knowledgeGraph.reindex": {
+    "defaultMessage": "Rebuild index"
+  },
+  "knowledgeGraph.related_to": {
+    "defaultMessage": "Related to"
+  },
+  "knowledgeGraph.relation": {
+    "defaultMessage": "Relation to selected note"
+  },
+  "knowledgeGraph.replaced": {
+    "defaultMessage": "Replaced by"
+  },
+  "knowledgeGraph.resolves": {
+    "defaultMessage": "Resolves"
+  },
+  "knowledgeGraph.result": {
+    "defaultMessage": "Result"
+  },
+  "knowledgeGraph.retry": {
+    "defaultMessage": "Retry"
+  },
+  "knowledgeGraph.review": {
+    "defaultMessage": "Possible conflict"
+  },
+  "knowledgeGraph.revision": {
+    "defaultMessage": "Model revision"
+  },
+  "knowledgeGraph.root": {
+    "defaultMessage": "Independent node"
+  },
+  "knowledgeGraph.same_text": {
+    "defaultMessage": "Same text"
+  },
+  "knowledgeGraph.save": {
+    "defaultMessage": "Save"
+  },
+  "knowledgeGraph.search": {
+    "defaultMessage": "Find a note"
+  },
+  "knowledgeGraph.server": {
+    "defaultMessage": "When enabled, this graph and search queries are sent to the local OpenAI-compatible embedding server. Use a dedicated CPU server."
+  },
+  "knowledgeGraph.showLinks": {
+    "defaultMessage": "Cross-links"
+  },
+  "knowledgeGraph.similar": {
+    "defaultMessage": "Similar"
+  },
+  "knowledgeGraph.startupError": {
+    "defaultMessage": "Could not start the built-in CPU server. Check the model and runtime, then save again."
+  },
+  "knowledgeGraph.supersedes": {
+    "defaultMessage": "Supersedes"
+  },
+  "knowledgeGraph.supports": {
+    "defaultMessage": "Supports"
+  },
+  "knowledgeGraph.title": {
+    "defaultMessage": "Knowledge graphs"
+  },
+  "knowledgeGraph.to": {
+    "defaultMessage": "Leads to"
+  },
+  "knowledgeGraph.topic": {
+    "defaultMessage": "Suggested branch"
+  },
+  "knowledgeGraph.type": {
+    "defaultMessage": "Note type"
+  },
+  "knowledgeGraph.zoomIn": {
+    "defaultMessage": "Zoom in"
+  },
+  "knowledgeGraph.zoomOut": {
+    "defaultMessage": "Zoom out"
+  },
   "launcher.placeholder": {
-    "defaultMessage": "Ask goose anything..."
+    "defaultMessage": "Ask Atria anything..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Agent action: {detail}"
@@ -2877,16 +3312,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Have a real-time voice conversation with Goose"
+    "defaultMessage": "Have a real-time voice conversation with Atria"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Live voice"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "goose is compacting the conversation..."
+    "defaultMessage": "Atria is compacting the conversation..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "goose is working on it…"
+    "defaultMessage": "Atria is working on it…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "loading conversation..."
@@ -2895,13 +3330,13 @@
     "defaultMessage": "restarting session..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "goose is working on it…"
+    "defaultMessage": "Atria is working on it…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "goose is thinking…"
+    "defaultMessage": "Atria is thinking…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "goose is waiting…"
+    "defaultMessage": "Atria is waiting…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Delete this model? You can re-download it later."
@@ -3302,6 +3737,12 @@
   "modelAndProviderContext.modelChangedTitle": {
     "defaultMessage": "Model changed"
   },
+  "modelAndProviderContext.modelUnloadedMsg": {
+    "defaultMessage": "VRAM was released. Select a secure model profile to load it again."
+  },
+  "modelAndProviderContext.modelUnloadedTitle": {
+    "defaultMessage": "Model unloaded"
+  },
   "modelAndProviderContext.selectModel": {
     "defaultMessage": "Select Model"
   },
@@ -3663,7 +4104,7 @@
     "defaultMessage": "The server may be starting up or temporarily unavailable."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Unable to connect to Goose server"
+    "defaultMessage": "Unable to connect to Atria server"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Retry"
@@ -3672,10 +4113,10 @@
     "defaultMessage": "Your local AI agent. Connect an AI model provider to get started."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welcome to goose"
+    "defaultMessage": "Welcome to Atria"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "You're all set to start using goose."
+    "defaultMessage": "You're all set to start using Atria."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Connected to {providerName}"
@@ -3690,7 +4131,7 @@
     "defaultMessage": "Local model ready"
   },
   "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Anonymous usage data helps improve goose. We never collect your conversations, code, or personal data."
+    "defaultMessage": "Anonymous usage data helps improve Atria. We never collect your conversations, code, or personal data."
   },
   "onboardingSuccess.privacyTitle": {
     "defaultMessage": "Privacy"
@@ -3902,36 +4343,6 @@
   "placement.unavailable": {
     "defaultMessage": "Unavailable for this model/runtime or incomplete metadata."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Error types (e.g., \"rate_limit\", \"auth\" - no details)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Extensions and tool usage counts (names only)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Operating system, version, and architecture"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Provider and model used"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Session metrics (duration, interaction count, token usage)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose version and install method"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Anonymous usage data helps us understand how goose is used and identify areas for improvement."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "We never collect your conversations, code, tool arguments, error messages, or any personal data. You can change this setting anytime in Settings."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Privacy details"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "What we collect:"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "All prompts reset to defaults"
   },
@@ -3981,7 +4392,7 @@
     "defaultMessage": "Failed to save prompt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Customize the prompts that define goose's behavior in different contexts. These prompts use Jinja2 templating syntax. Be careful when modifying template variables, as incorrect changes can break functionality. Please share any improvements with the community."
+    "defaultMessage": "Customize the prompts that define Atria's behavior in different contexts. These prompts use Jinja2 templating syntax. Be careful when modifying template variables, as incorrect changes can break functionality. Please share any improvements with the community."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Prompt Editing"
@@ -4083,7 +4494,7 @@
     "defaultMessage": "Signing in..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Add your API key(s) for this provider to integrate into goose"
+    "defaultMessage": "Add your API key(s) for this provider to integrate into Atria"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "A browser window will open for you to complete the login."
@@ -4131,7 +4542,7 @@
     "defaultMessage": "Error"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "This provider is configured outside of goose. Follow these steps:"
+    "defaultMessage": "This provider is configured outside of Atria. Follow these steps:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Go Back"
@@ -4215,7 +4626,7 @@
     "defaultMessage": "Loading providers..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Select an AI model provider to get started with goose. You'll need to use API keys generated by each provider which will be encrypted and stored locally. You can change your provider at any time in settings."
+    "defaultMessage": "Select an AI model provider to get started with Atria. You'll need to use API keys generated by each provider which will be encrypted and stored locally. You can change your provider at any time in settings."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Other providers"
@@ -5183,6 +5594,9 @@
   "sessionSettings.effortHelp": {
     "defaultMessage": "Template effort setting, not a hard token limit."
   },
+  "sessionSettings.effortSelected": {
+    "defaultMessage": "Reasoning effort · {level}"
+  },
   "sessionSettings.exactContext": {
     "defaultMessage": "{tokens} tokens · {status}"
   },
@@ -5227,6 +5641,9 @@
   },
   "sessionSettings.medium": {
     "defaultMessage": "Medium"
+  },
+  "sessionSettings.minimal": {
+    "defaultMessage": "Minimal"
   },
   "sessionSettings.mixedKv": {
     "defaultMessage": "Mixed / advanced"
@@ -5297,6 +5714,27 @@
   "sessionSettings.thinkingBudget": {
     "defaultMessage": "{tokens} thinking tokens"
   },
+  "sessionSettings.thinkingBusy": {
+    "defaultMessage": "The current generation is unchanged. The next model call will use this setting."
+  },
+  "sessionSettings.thinkingDisabled": {
+    "defaultMessage": "Thinking disabled"
+  },
+  "sessionSettings.thinkingDraft": {
+    "defaultMessage": "Selected for the first request in the new chat."
+  },
+  "sessionSettings.thinkingEnabled": {
+    "defaultMessage": "Thinking enabled"
+  },
+  "sessionSettings.thinkingError": {
+    "defaultMessage": "The server did not confirm the change. Check the current selection."
+  },
+  "sessionSettings.thinkingHint": {
+    "defaultMessage": "Changes apply on the next model call, including after a tool runs."
+  },
+  "sessionSettings.thinkingNext": {
+    "defaultMessage": "Saved for the next model request."
+  },
   "sessionSettings.thinkingOn": {
     "defaultMessage": "On"
   },
@@ -5364,7 +5802,7 @@
     "defaultMessage": "Chat history"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "View and search your past conversations with Goose. {shortcut} to search."
+    "defaultMessage": "View and search your past conversations with Atria. {shortcut} to search."
   },
   "sessions.close": {
     "defaultMessage": "Close"
@@ -5547,7 +5985,7 @@
     "defaultMessage": "Agent Loop"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Configure how goose appears on your system"
+    "defaultMessage": "Configure how Atria appears on your system"
   },
   "settings.appearance.title": {
     "defaultMessage": "Appearance"
@@ -5562,13 +6000,13 @@
     "defaultMessage": "Cost Tracking"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Show goose in the dock"
+    "defaultMessage": "Show Atria in the dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock icon"
   },
   "settings.help.description": {
-    "defaultMessage": "Help us improve goose by reporting issues or requesting new features"
+    "defaultMessage": "Help us improve Atria by reporting issues or requesting new features"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Report a Bug"
@@ -5580,7 +6018,7 @@
     "defaultMessage": "Help & feedback"
   },
   "settings.language.description": {
-    "defaultMessage": "Choose the display language for goose"
+    "defaultMessage": "Choose the display language for Atria"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -5637,7 +6075,7 @@
     "defaultMessage": "Chinese (Traditional)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Show goose in the menu bar"
+    "defaultMessage": "Show Atria in the menu bar"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Menu bar icon"
@@ -5658,7 +6096,7 @@
     "defaultMessage": "Click on Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Find and select goose in the application list"
+    "defaultMessage": "Find and select Atria in the application list"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Enable notifications and adjust settings as desired"
@@ -5676,7 +6114,7 @@
     "defaultMessage": "Go to System > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Find and select goose in the application list"
+    "defaultMessage": "Find and select Atria in the application list"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Toggle notifications on and adjust settings as desired"
@@ -5685,7 +6123,7 @@
     "defaultMessage": "Open Settings"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Notify when Goose finishes a task while the window is in the background"
+    "defaultMessage": "Notify when Atria finishes a task while the window is in the background"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Task completion notifications"
@@ -5694,19 +6132,31 @@
     "defaultMessage": "Notifications"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Keep your computer awake while goose is running a task (screen can still lock)"
+    "defaultMessage": "Keep your computer awake while Atria is running a task (screen can still lock)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Prevent Sleep"
   },
   "settings.theme.description": {
-    "defaultMessage": "Customize the look and feel of goose"
+    "defaultMessage": "Customize the look and feel of Atria"
   },
   "settings.theme.title": {
     "defaultMessage": "Theme"
   },
+  "settings.torOnly.description": {
+    "defaultMessage": "Route model provider API requests from new app-managed chats through a SOCKS5h proxy."
+  },
+  "settings.torOnly.note": {
+    "defaultMessage": "Tor must already be running. If the proxy is unreachable, remote model requests fail instead of connecting directly. Local model servers on this computer remain reachable. Open chats keep their current backend; external ACP backends are not controlled here. Live voice is unavailable in Tor-only mode because its WebRTC media does not use SOCKS5h."
+  },
+  "settings.torOnly.proxyLabel": {
+    "defaultMessage": "SOCKS5h proxy address"
+  },
+  "settings.torOnly.title": {
+    "defaultMessage": "Tor-only"
+  },
   "settings.updates.description": {
-    "defaultMessage": "Check for and install updates to keep goose running at its best"
+    "defaultMessage": "Check for and install updates to keep Atria running at its best"
   },
   "settings.updates.title": {
     "defaultMessage": "Updates"
@@ -6224,45 +6674,6 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Use other provider"
   },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Would you like to share anonymous usage data to help improve goose? We never collect your conversations, code, or personal data."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Help improve goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Learn more"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Yes, share anonymous usage data"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "No thanks"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Configuration Error"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Control how your data is used"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Learn more"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Failed to load telemetry settings."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Privacy"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Help improve goose by sharing anonymous usage statistics."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Anonymous usage data"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Failed to update telemetry settings."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -6336,10 +6747,10 @@
     "defaultMessage": "Allow {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose would like to call {toolName}. Allow?"
+    "defaultMessage": "Atria would like to call {toolName}. Allow?"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Goose will download the update in the background and install it the next time you quit or restart."
+    "defaultMessage": "Atria will download the update in the background and install it the next time you quit or restart."
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "Automatic downloads are disabled via the GOOSE_DISABLE_AUTO_DOWNLOAD environment variable."
@@ -6360,7 +6771,7 @@
     "defaultMessage": "Disable automatic update downloads"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "When enabled, Goose will notify you of new versions but will not download them automatically."
+    "defaultMessage": "When enabled, Atria will notify you of new versions but will not download them automatically."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Download Now"
@@ -6466,485 +6877,5 @@
   },
   "visionQuick.reload": {
     "defaultMessage": "Apply Vision / reload model"
-  },
-  "modelAndProviderContext.modelUnloadedMsg": {
-    "defaultMessage": "VRAM was released. Select a Goose Secure model to load it again."
-  },
-  "modelAndProviderContext.modelUnloadedTitle": {
-    "defaultMessage": "Model unloaded"
-  },
-  "sessionSettings.minimal": {
-    "defaultMessage": "Minimal"
-  },
-  "settings.torOnly.description": {
-    "defaultMessage": "Route model provider API requests from new app-managed chats through a SOCKS5h proxy."
-  },
-  "settings.torOnly.note": {
-    "defaultMessage": "Tor must already be running. If the proxy is unreachable, remote model requests fail instead of connecting directly. Local model servers on this computer remain reachable. Open chats keep their current backend; external ACP backends are not controlled here. Live voice is unavailable in Tor-only mode because its WebRTC media does not use SOCKS5h."
-  },
-  "settings.torOnly.proxyLabel": {
-    "defaultMessage": "SOCKS5h proxy address"
-  },
-  "settings.torOnly.title": {
-    "defaultMessage": "Tor-only"
-  },
-  "knowledgeGraph.title": {
-    "defaultMessage": "Knowledge graphs"
-  },
-  "knowledgeGraph.library": {
-    "defaultMessage": "Library"
-  },
-  "knowledgeGraph.new": {
-    "defaultMessage": "New graph"
-  },
-  "knowledgeGraph.create": {
-    "defaultMessage": "Create and attach"
-  },
-  "knowledgeGraph.name": {
-    "defaultMessage": "Graph name"
-  },
-  "knowledgeGraph.attach": {
-    "defaultMessage": "Attach to chat"
-  },
-  "knowledgeGraph.detach": {
-    "defaultMessage": "Detach"
-  },
-  "knowledgeGraph.active": {
-    "defaultMessage": "Attached to this chat"
-  },
-  "knowledgeGraph.delete": {
-    "defaultMessage": "Delete graph"
-  },
-  "knowledgeGraph.confirm": {
-    "defaultMessage": "Delete “{name}” permanently? It will disappear from all chats. Messages will be kept."
-  },
-  "knowledgeGraph.cancel": {
-    "defaultMessage": "Cancel"
-  },
-  "knowledgeGraph.empty": {
-    "defaultMessage": "Keep a trail of your research"
-  },
-  "knowledgeGraph.manual": {
-    "defaultMessage": "Only you can add notes. The model can read an attached graph. Enable automatic writing to resume tracking."
-  },
-  "knowledgeGraph.automatic": {
-    "defaultMessage": "Auto-save in this chat"
-  },
-  "knowledgeGraph.gestures": {
-    "defaultMessage": "Scroll to zoom · Drag the background to pan"
-  },
-  "knowledgeGraph.conclusion": {
-    "defaultMessage": "Conclusion"
-  },
-  "knowledgeGraph.hint": {
-    "defaultMessage": "For multi-step work, the app saves the goal, tool milestones and a short excerpt of the answer. Graphs survive chat deletion and can be shared with other chats."
-  },
-  "knowledgeGraph.noNodes": {
-    "defaultMessage": "No notes yet. Add a goal or ask the model to investigate."
-  },
-  "knowledgeGraph.goal": {
-    "defaultMessage": "Goal"
-  },
-  "knowledgeGraph.plan": {
-    "defaultMessage": "Plan"
-  },
-  "knowledgeGraph.intention": {
-    "defaultMessage": "Intention"
-  },
-  "knowledgeGraph.fact": {
-    "defaultMessage": "Fact"
-  },
-  "knowledgeGraph.failure": {
-    "defaultMessage": "Failure"
-  },
-  "knowledgeGraph.nodes": {
-    "defaultMessage": "Nodes"
-  },
-  "knowledgeGraph.chats": {
-    "defaultMessage": "Chats"
-  },
-  "knowledgeGraph.search": {
-    "defaultMessage": "Find a note"
-  },
-  "knowledgeGraph.zoomIn": {
-    "defaultMessage": "Zoom in"
-  },
-  "knowledgeGraph.zoomOut": {
-    "defaultMessage": "Zoom out"
-  },
-  "knowledgeGraph.fit": {
-    "defaultMessage": "Fit graph"
-  },
-  "knowledgeGraph.add": {
-    "defaultMessage": "Add note"
-  },
-  "knowledgeGraph.save": {
-    "defaultMessage": "Save"
-  },
-  "knowledgeGraph.note": {
-    "defaultMessage": "Note text"
-  },
-  "knowledgeGraph.type": {
-    "defaultMessage": "Note type"
-  },
-  "knowledgeGraph.from": {
-    "defaultMessage": "Follows"
-  },
-  "knowledgeGraph.to": {
-    "defaultMessage": "Leads to"
-  },
-  "knowledgeGraph.root": {
-    "defaultMessage": "Independent node"
-  },
-  "knowledgeGraph.error": {
-    "defaultMessage": "Could not update the graph. Check your connection and backend version."
-  },
-  "knowledgeGraph.retry": {
-    "defaultMessage": "Retry"
-  },
-  "knowledgeGraph.close": {
-    "defaultMessage": "Close details"
-  },
-  "knowledgeGraph.latest": {
-    "defaultMessage": "Latest note"
-  },
-  "knowledgeGraph.loading": {
-    "defaultMessage": "Loading graphs…"
-  },
-  "knowledgeGraph.next": {
-    "defaultMessage": "Next match"
-  },
-  "knowledgeGraph.preview": {
-    "defaultMessage": "Preview only. Attach to share this graph with the model."
-  },
-  "sessionSettings.effortSelected": {
-    "defaultMessage": "Reasoning effort · {level}"
-  },
-  "sessionSettings.thinkingEnabled": {
-    "defaultMessage": "Thinking enabled"
-  },
-  "sessionSettings.thinkingDisabled": {
-    "defaultMessage": "Thinking disabled"
-  },
-  "sessionSettings.thinkingDraft": {
-    "defaultMessage": "Selected for the first request in the new chat."
-  },
-  "sessionSettings.thinkingNext": {
-    "defaultMessage": "Saved for the next model request."
-  },
-  "sessionSettings.thinkingBusy": {
-    "defaultMessage": "The current generation is unchanged. The next model call will use this setting."
-  },
-  "sessionSettings.thinkingHint": {
-    "defaultMessage": "Changes apply on the next model call, including after a tool runs."
-  },
-  "sessionSettings.thinkingError": {
-    "defaultMessage": "The server did not confirm the change. Check the current selection."
-  },
-  "generation.advanced": {
-    "defaultMessage": "Advanced Settings"
-  },
-  "generation.agentic": {
-    "defaultMessage": "Agentic"
-  },
-  "generation.antiLoop": {
-    "defaultMessage": "Anti-loop"
-  },
-  "generation.applied": {
-    "defaultMessage": "Applied"
-  },
-  "generation.apply": {
-    "defaultMessage": "Apply"
-  },
-  "generation.balanced": {
-    "defaultMessage": "Balanced"
-  },
-  "generation.busy": {
-    "defaultMessage": "Generation settings saved. Current generation is unchanged. New settings apply to the next request."
-  },
-  "generation.creative": {
-    "defaultMessage": "Creative"
-  },
-  "generation.custom": {
-    "defaultMessage": "Custom"
-  },
-  "generation.default": {
-    "defaultMessage": "Model Default"
-  },
-  "generation.description": {
-    "defaultMessage": "Omits the app persona and extra environment information from the model context. Applies only to new sessions."
-  },
-  "generation.dry_allowed_length": {
-    "defaultMessage": "How many tokens may repeat without a penalty."
-  },
-  "generation.dry_base": {
-    "defaultMessage": "Higher bases penalize long repeats more sharply."
-  },
-  "generation.dry_multiplier": {
-    "defaultMessage": "Strength of repeated sequence suppression. Zero disables DRY."
-  },
-  "generation.dry_penalty_last_n": {
-    "defaultMessage": "Recent tokens checked for repeated sequences."
-  },
-  "generation.duplicate": {
-    "defaultMessage": "Duplicate"
-  },
-  "generation.exportJson": {
-    "defaultMessage": "Export JSON"
-  },
-  "generation.failure": {
-    "defaultMessage": "Could not load or save settings."
-  },
-  "generation.frequency_penalty": {
-    "defaultMessage": "Penalize tokens more each time they appear."
-  },
-  "generation.hint": {
-    "defaultMessage": "Only supported controls are shown. Blank fields use model defaults."
-  },
-  "generation.importJson": {
-    "defaultMessage": "Import JSON"
-  },
-  "generation.invalid": {
-    "defaultMessage": "Check the values and use a unique preset name."
-  },
-  "generation.label_dry_allowed_length": {
-    "defaultMessage": "DRY Allowed Length"
-  },
-  "generation.label_dry_base": {
-    "defaultMessage": "DRY Base"
-  },
-  "generation.label_dry_multiplier": {
-    "defaultMessage": "DRY Multiplier"
-  },
-  "generation.label_dry_penalty_last_n": {
-    "defaultMessage": "DRY Penalty Last N"
-  },
-  "generation.label_frequency_penalty": {
-    "defaultMessage": "Frequency Penalty"
-  },
-  "generation.label_max_tokens": {
-    "defaultMessage": "Max Output Tokens"
-  },
-  "generation.label_min_p": {
-    "defaultMessage": "Min P"
-  },
-  "generation.label_presence_penalty": {
-    "defaultMessage": "Presence Penalty"
-  },
-  "generation.label_repeat_last_n": {
-    "defaultMessage": "Repeat Last N"
-  },
-  "generation.label_repeat_penalty": {
-    "defaultMessage": "Repeat Penalty"
-  },
-  "generation.label_seed": {
-    "defaultMessage": "Seed"
-  },
-  "generation.label_temperature": {
-    "defaultMessage": "Temperature"
-  },
-  "generation.label_top_k": {
-    "defaultMessage": "Top K"
-  },
-  "generation.label_top_p": {
-    "defaultMessage": "Top P"
-  },
-  "generation.max_tokens": {
-    "defaultMessage": "Limit the response to the available context."
-  },
-  "generation.min_p": {
-    "defaultMessage": "Discard tokens below this fraction of the highest probability."
-  },
-  "generation.name": {
-    "defaultMessage": "Preset name"
-  },
-  "generation.native": {
-    "defaultMessage": "Native Model Mode"
-  },
-  "generation.precise": {
-    "defaultMessage": "Precise"
-  },
-  "generation.presence_penalty": {
-    "defaultMessage": "Penalize tokens already used at least once."
-  },
-  "generation.preset": {
-    "defaultMessage": "Preset"
-  },
-  "generation.presets": {
-    "defaultMessage": "My presets"
-  },
-  "generation.remove": {
-    "defaultMessage": "Delete"
-  },
-  "generation.repeat_last_n": {
-    "defaultMessage": "Number of recent tokens checked for repetition."
-  },
-  "generation.repeat_penalty": {
-    "defaultMessage": "Values above 1 discourage repeats."
-  },
-  "generation.reset": {
-    "defaultMessage": "Reset"
-  },
-  "generation.save": {
-    "defaultMessage": "Save"
-  },
-  "generation.saved": {
-    "defaultMessage": "Generation settings saved. They will apply to the next request."
-  },
-  "generation.seed": {
-    "defaultMessage": "Initialize randomness for repeatable sampling."
-  },
-  "generation.temperature": {
-    "defaultMessage": "Higher values increase randomness."
-  },
-  "generation.title": {
-    "defaultMessage": "Generation Settings"
-  },
-  "generation.top_k": {
-    "defaultMessage": "Keep the K most likely tokens."
-  },
-  "generation.top_p": {
-    "defaultMessage": "Keep tokens up to this cumulative probability."
-  },
-  "generation.unsupported": {
-    "defaultMessage": "Unsupported by this provider"
-  },
-  "generation.update": {
-    "defaultMessage": "Update"
-  },
-  "knowledgeGraph.allKinds": {
-    "defaultMessage": "All types"
-  },
-  "knowledgeGraph.autostart": {
-    "defaultMessage": "Qwen3-Embedding-0.6B runs locally on CPU. The app starts it after you save and stops it when the last graph disables it."
-  },
-  "knowledgeGraph.back": {
-    "defaultMessage": "Back to graph"
-  },
-  "knowledgeGraph.batch": {
-    "defaultMessage": "Batch size"
-  },
-  "knowledgeGraph.budget": {
-    "defaultMessage": "Context characters"
-  },
-  "knowledgeGraph.causes": {
-    "defaultMessage": "Causes"
-  },
-  "knowledgeGraph.collapse": {
-    "defaultMessage": "Collapse branch"
-  },
-  "knowledgeGraph.consolidate": {
-    "defaultMessage": "Suggest links in background"
-  },
-  "knowledgeGraph.contradicts": {
-    "defaultMessage": "Contradicts"
-  },
-  "knowledgeGraph.decision": {
-    "defaultMessage": "Decision"
-  },
-  "knowledgeGraph.depends_on": {
-    "defaultMessage": "Depends on"
-  },
-  "knowledgeGraph.depth": {
-    "defaultMessage": "Neighbor depth"
-  },
-  "knowledgeGraph.derived_from": {
-    "defaultMessage": "Derived from"
-  },
-  "knowledgeGraph.embedding": {
-    "defaultMessage": "Local embeddings"
-  },
-  "knowledgeGraph.expand": {
-    "defaultMessage": "Expand branch"
-  },
-  "knowledgeGraph.external": {
-    "defaultMessage": "Use a separate local server"
-  },
-  "knowledgeGraph.follows": {
-    "defaultMessage": "Follows"
-  },
-  "knowledgeGraph.hidden": {
-    "defaultMessage": "Hidden on this page"
-  },
-  "knowledgeGraph.hybrid": {
-    "defaultMessage": "Search entire graph"
-  },
-  "knowledgeGraph.hypothesis": {
-    "defaultMessage": "Hypothesis"
-  },
-  "knowledgeGraph.indexed": {
-    "defaultMessage": "Indexed"
-  },
-  "knowledgeGraph.memory": {
-    "defaultMessage": "Memory"
-  },
-  "knowledgeGraph.model": {
-    "defaultMessage": "Embedding model"
-  },
-  "knowledgeGraph.newest": {
-    "defaultMessage": "Newest notes"
-  },
-  "knowledgeGraph.noMatches": {
-    "defaultMessage": "No matches"
-  },
-  "knowledgeGraph.observation": {
-    "defaultMessage": "Observation"
-  },
-  "knowledgeGraph.offline": {
-    "defaultMessage": "Index paused. Check the server and save to retry."
-  },
-  "knowledgeGraph.older": {
-    "defaultMessage": "Older notes"
-  },
-  "knowledgeGraph.part_of": {
-    "defaultMessage": "Part of"
-  },
-  "knowledgeGraph.reindex": {
-    "defaultMessage": "Rebuild index"
-  },
-  "knowledgeGraph.related_to": {
-    "defaultMessage": "Related to"
-  },
-  "knowledgeGraph.relation": {
-    "defaultMessage": "Relation to selected note"
-  },
-  "knowledgeGraph.replaced": {
-    "defaultMessage": "Replaced by"
-  },
-  "knowledgeGraph.resolves": {
-    "defaultMessage": "Resolves"
-  },
-  "knowledgeGraph.result": {
-    "defaultMessage": "Result"
-  },
-  "knowledgeGraph.review": {
-    "defaultMessage": "Possible conflict"
-  },
-  "knowledgeGraph.revision": {
-    "defaultMessage": "Model revision"
-  },
-  "knowledgeGraph.same_text": {
-    "defaultMessage": "Same text"
-  },
-  "knowledgeGraph.server": {
-    "defaultMessage": "When enabled, this graph and search queries are sent to the local OpenAI-compatible embedding server. Use a dedicated CPU server."
-  },
-  "knowledgeGraph.showLinks": {
-    "defaultMessage": "Cross-links"
-  },
-  "knowledgeGraph.similar": {
-    "defaultMessage": "Similar"
-  },
-  "knowledgeGraph.startupError": {
-    "defaultMessage": "Could not start the built-in CPU server. Check the model and runtime, then save again."
-  },
-  "knowledgeGraph.supersedes": {
-    "defaultMessage": "Supersedes"
-  },
-  "knowledgeGraph.supports": {
-    "defaultMessage": "Supports"
-  },
-  "knowledgeGraph.topic": {
-    "defaultMessage": "Suggested branch"
   }
 }

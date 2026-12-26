@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 //! Applies recipe commands and enforces their structured final output.
 
 use std::sync::Arc;
@@ -203,9 +204,6 @@ impl Operation<Session, GooseEffect> for RecipeOperation {
                 );
             }
         }
-
-        #[cfg(feature = "telemetry")]
-        crate::posthog::emit_custom_slash_command_used();
 
         let command_message = messages_since_kickoff(conversation)?
             .first()

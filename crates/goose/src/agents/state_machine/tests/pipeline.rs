@@ -1340,3 +1340,7 @@ async fn generation_settings_snapshot_across_tool_loop() -> Result<()> {
     }
     Ok(())
 }
+
+// Modified for Local AI Desktop: opt-in measurements with isolated test sessions.
+#[path = "harness_bench.rs"]
+mod harness_bench;

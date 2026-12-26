@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: project provider history once and move the repaired request.
 // Modified for Local AI Desktop: preserve template-specific reasoning levels.
 //! Provider inference operation for the unrolled agent loop.
 // Modified for Local AI Desktop: close unadvertised tool calls before surfacing a provider streaming failure.
@@ -37,6 +38,12 @@ pub struct PreparedInferenceRequest {
 #[cfg_attr(not(target_arch = "wasm32"), async_trait)]
 #[cfg_attr(target_arch = "wasm32", async_trait(?Send))]
 pub trait InferenceRequestPreparer<S>: MaybeSend + MaybeSync {
+    /// Filter stored operational events before consecutive user messages
+    /// are merged. Other SDK consumers retain their existing behavior.
+    fn include_turn_context(&self, _session: &S) -> bool {
+        true
+    }
+
     async fn prepare_session(&self, _session: &S) -> Result<Option<S>> {
         Ok(None)
     }
@@ -333,7 +340,9 @@ fn messages_for_provider(
     let answered: HashSet<&str> = conversation
         .messages()
         .iter()
-        .flat_map(|message| message.get_tool_response_ids())
+        .flat_map(|message| &message.content)
+        .filter_map(MessageContent::as_tool_response)
+        .map(|response| response.id.as_str())
         .collect();
     let start = conversation.len() - turn.len();
     conversation
@@ -396,14 +405,15 @@ fn ends_with_provider_turn(messages: &[Message]) -> bool {
 }
 
 fn should_infer(conversation: &Conversation, turn: &[Message]) -> bool {
-    let projected = messages_for_provider(conversation, turn, true);
-    if projected
-        .last()
-        .is_some_and(|message| message.content.is_empty())
-    {
-        return false;
+    // No earlier message can change the role of a visible non-empty tail.
+    // Tool responses retain their ID even when all nested blocks are hidden.
+    if let Some(tail) = turn.iter().rev().find(|m| m.is_agent_visible()) {
+        return tail.role == rmcp::model::Role::User
+            && (tail.is_tool_response() || !tail.agent_visible_content().content.is_empty());
     }
-    ends_with_provider_turn(&messages_for_provider(conversation, turn, false))
+    // Hidden kickoffs can expose a previous turn's unanswered requests.
+    let projected = messages_for_provider(conversation, turn, true);
+    projected.last().is_some_and(|m| !m.content.is_empty()) && ends_with_provider_turn(&projected)
 }
 
 fn inference_span(provider: &dyn Provider, model_config: &ModelConfig) -> tracing::Span {
@@ -541,6 +551,9 @@ impl<S: MachineSession, E: InferenceEffect> Inference<S, E> for InferenceRunner<
         let mut operation_logs = pending_operation_logs(messages);
         let mut messages_for_provider = messages_for_provider(conversation, messages, false);
 
+        if !self.request_preparer.include_turn_context(session) {
+            messages_for_provider.retain(|m| !m.is_turn_context());
+        }
         let mut model_config = self.model_config.clone();
         if let Some(raw) = session.template_effort() {
             model_config =
@@ -564,10 +577,14 @@ impl<S: MachineSession, E: InferenceEffect> Inference<S, E> for InferenceRunner<
                 .prepare(session, conversation, input)
                 .await?;
 
-            for message in &additional_messages {
-                messages_for_provider.push(message.clone());
-            }
-            messages_for_provider.extend(transient_context);
+            // History was projected by messages_for_provider. Only new content
+            // from the request preparer still needs an audience check.
+            messages_for_provider.extend(
+                additional_messages.iter().chain(transient_context.iter())
+                    .filter(|m| m.is_agent_visible())
+                    .map(Message::agent_visible_content)
+                    .filter(|m| !m.content.is_empty()),
+            );
             self.output().additional_messages = additional_messages;
 
             let provider_name = self.provider.get_name();
@@ -582,11 +599,10 @@ impl<S: MachineSession, E: InferenceEffect> Inference<S, E> for InferenceRunner<
                 }
             }
 
-            let projected =
-                Conversation::new_unvalidated(messages_for_provider).agent_visible_messages();
-            let (fixed, _) = fix_conversation(Conversation::new_unvalidated(projected));
+            messages_for_provider.retain(|m| !m.content.is_empty());
+            let (fixed, _) = fix_conversation(Conversation::new_unvalidated(messages_for_provider));
             let conversation_for_provider = Conversation::new_unvalidated(
-                merge_consecutive_messages_for_request(fixed.messages().clone()),
+                merge_consecutive_messages_for_request(fixed.into_iter().collect()),
             );
             let successful_tool_response =
                 ends_with_successful_tool_response(conversation.messages());
@@ -728,6 +744,34 @@ impl<S: MachineSession, E: InferenceEffect> Inference<S, E> for InferenceRunner<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn eligibility_matches_the_full_projection_for_visible_and_hidden_tails() {
+        use rmcp::model::{Annotations, CallToolResult, Role, TextContent};
+        let private = Message::user().with_content(MessageContent::Text(
+            TextContent::new("private")
+                .with_annotations(Annotations::default().with_audience(vec![Role::User])),
+        ));
+        for tail in [
+            private,
+            Message::user(),
+            Message::user().with_text("follow-up"),
+            Message::user().with_text("hidden").user_only(),
+            Message::assistant().with_text("done"),
+            Message::user().with_tool_response("1", Ok(CallToolResult::success(vec![]))),
+        ] {
+            let conversation = Conversation::new_unvalidated([
+                Message::user().with_text("objective"),
+                Message::assistant().with_text("answer"),
+                tail,
+            ]);
+            let turn = messages_since_kickoff(&conversation).unwrap();
+            let reference = messages_for_provider(&conversation, turn, true);
+            let expected = reference.last().is_some_and(|m| !m.content.is_empty())
+                && ends_with_provider_turn(&messages_for_provider(&conversation, turn, false));
+            assert_eq!(should_infer(&conversation, turn), expected);
+        }
+    }
 
     #[test]
     fn provider_session_id_comes_only_from_latest_inference() {

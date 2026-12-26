@@ -1,3 +1,4 @@
+// Modified for Atria: remove upstream usage analytics.
 // Modified for Local AI Desktop: session inference settings.
 // Modified for Local AI Desktop: persistent knowledge graphs.
 use crate::agents::Container;
@@ -1875,8 +1876,6 @@ impl SessionStorage {
             })?;
 
         tx.commit().await?;
-        #[cfg(feature = "telemetry")]
-        crate::posthog::emit_session_started();
         Ok(session)
     }
 

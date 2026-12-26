@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useCallback, useEffect, useState } from 'react';
 import { KeyRound, Loader2, LogIn, RefreshCw, Trash2 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -21,7 +22,7 @@ const i18n = defineMessages({
   },
   description: {
     id: 'authSettings.description',
-    defaultMessage: 'Manage provider credentials stored locally by goose.',
+    defaultMessage: 'Manage provider credentials stored locally by Atria.',
   },
   loading: {
     id: 'authSettings.loading',

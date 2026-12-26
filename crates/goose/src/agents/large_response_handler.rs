@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: keep audience restrictions on large responses.
 use crate::config::Config;
 use rmcp::model::{CallToolResult, ContentBlock, ErrorData};
 use std::io::Write;
@@ -17,47 +18,24 @@ pub fn process_tool_response(
     let threshold = max_tool_response_size();
     match response {
         Ok(mut result) => {
-            let mut processed_contents = Vec::new();
-
-            for content in result.content {
-                match content.as_text() {
-                    Some(text_content) => {
-                        // Check if text exceeds threshold
-                        if text_content.text.chars().count() > threshold {
-                            // Write to temp file
-                            match write_large_text_to_file(&text_content.text) {
-                                Ok(file_path) => {
-                                    // Create a new text content with reference to the file
-                                    let message = format!(
-                                        "The response returned from the tool call was larger ({} characters) and is stored in the file which you can use other tools to examine or search in: {}",
-                                        text_content.text.chars().count(),
-                                        file_path
-                                    );
-                                    processed_contents.push(ContentBlock::text(message));
-                                }
-                                Err(e) => {
-                                    // If file writing fails, include original content with warning
-                                    let warning = format!(
-                                        "Warning: Failed to write large response to file: {}. Showing full content instead.\n\n{}",
-                                        e,
-                                        text_content.text
-                                    );
-                                    processed_contents.push(ContentBlock::text(warning));
-                                }
-                            }
-                        } else {
-                            // Keep original content for smaller texts
-                            processed_contents.push(content);
-                        }
-                    }
-                    None => {
-                        // Pass through other content types unchanged
-                        processed_contents.push(content);
-                    }
+            for content in &mut result.content {
+                let ContentBlock::Text(text) = content else {
+                    continue;
+                };
+                let len = text.text.chars().count();
+                if len > threshold {
+                    // Replace only the payload. A new public block would expose
+                    // a private file reference (or the original text on error).
+                    text.text = match write_large_text_to_file(&text.text) {
+                        Ok(path) => format!(
+                            "The response returned from the tool call was larger ({len} characters) and is stored in the file which you can use other tools to examine or search in: {path}"
+                        ),
+                        Err(error) => format!(
+                            "Warning: Failed to write large response to file: {error}. Showing full content instead.\n\n{}", text.text
+                        ),
+                    };
                 }
             }
-
-            result.content = processed_contents;
             Ok(result)
         }
         Err(e) => Err(e),
@@ -108,7 +86,11 @@ mod tests {
     fn test_large_text_response_redirected_to_file() {
         // Create a text larger than the threshold
         let large_text = "a".repeat(DEFAULT_LARGE_TEXT_THRESHOLD + 1000);
-        let content = ContentBlock::text(large_text.clone());
+        let content = ContentBlock::Text(
+            rmcp::model::TextContent::new(large_text.clone()).with_annotations(
+                rmcp::model::Annotations::default().with_audience(vec![rmcp::model::Role::User]),
+            ),
+        );
 
         let response = Ok(CallToolResult::success(vec![content]));
 
@@ -123,6 +105,15 @@ mod tests {
                 .contains("The response returned from the tool call was larger"));
             assert!(text_content.text.contains("characters"));
 
+            assert_eq!(
+                text_content
+                    .annotations
+                    .as_ref()
+                    .unwrap()
+                    .audience
+                    .as_deref(),
+                Some([rmcp::model::Role::User].as_slice())
+            );
             // Extract the file path from the message
             let file_path = text_content
                 .text

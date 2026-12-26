@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 // Modified for Local AI Desktop: LAN connection and client-host tool selection.
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Copy, LoaderCircle, Plug, Radio, Server, Wifi } from 'lucide-react';
@@ -211,7 +212,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
         <DialogHeader>
           <DialogTitle>Connect</DialogTitle>
           <DialogDescription>
-            Подключите клиент к Goose на Ubuntu в той же Wi‑Fi сети. Модель и веб-поиск выполняются
+            Подключите клиент к Atria на Ubuntu в той же Wi‑Fi сети. Модель и веб-поиск выполняются
             на Ubuntu. История сессии сохраняется на подключившемся устройстве.
           </DialogDescription>
         </DialogHeader>
@@ -306,7 +307,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                     </p>
                     <p className="text-xs text-text-secondary">
                       При локальной GGUF-модели веса и KV-кэш загружаются в VRAM согласно профилю.
-                      Goose, сеть и инструменты агента используют системную RAM. Временная база
+                      Atria, сеть и инструменты агента используют системную RAM. Временная база
                       активной сессии находится в RAM-диске и удаляется при остановке сервера. В
                       режиме Windows файлы и PowerShell выполняются на подключившемся ноутбуке.
                       Веб-поиск остаётся на Ubuntu.
@@ -335,7 +336,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                       </div>
                       <p className="text-xs text-text-secondary">
                         Подключившийся агент сможет работать с файлами и инструментами Ubuntu в
-                        соответствии с настройками Goose.
+                        соответствии с настройками Atria.
                       </p>
                     </div>
                     <Button onClick={startSharing} disabled={busy || !workingDir.trim()}>

@@ -1,3 +1,4 @@
+# Modified for Atria: telemetry is an inert compatibility feature.
 [package]
 name = "goose-cli"
 version.workspace = true
@@ -96,7 +97,6 @@ default = [
     "tree-sitter",
     "local-inference",
     "aws-providers",
-    "telemetry",
     "otel",
     "rustls-tls",
     "live-voice",
@@ -119,7 +119,7 @@ aws-providers = ["goose/aws-providers"]
 cuda = ["goose/cuda", "local-inference"]
 vulkan = ["goose/vulkan", "local-inference"]
 mlx = ["goose/mlx", "local-inference"]
-telemetry = ["goose/telemetry"]
+telemetry = []
 otel = ["goose/otel"]
 system-keyring = ["goose/system-keyring"]
 update = ["dep:sigstore-verify", "dep:snap"]
@@ -133,7 +133,6 @@ portable-default = [
     "tree-sitter",
     "live-voice",
     "aws-providers",
-    "telemetry",
     "otel",
     "bundled-mcp",
     "scheduler",

@@ -1,17 +1,11 @@
-#!/bin/bash
-
-# Enable strict mode to exit on errors and unset variables
+#!/usr/bin/env bash
+# Atria desktop shim. Hermit setup may change the current directory.
 set -euo pipefail
-
-ORIGINAL_CWD="$(pwd -P)"
-
-# Get the directory where this script is located
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-# Source the common setup script
-source "${SCRIPT_DIR}/node-setup-common.sh"
-cd -- "${ORIGINAL_CWD}"
-
-# Final step: Execute node with passed arguments
-log "Executing 'node' command with arguments: ${*}"
-exec node "${@}"
+caller="$PWD"
+here="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+tool="$(basename -- "$0")"
+source "$here/node-setup-common.sh"
+cd -- "$caller"
+target="$(type -P "$tool")"
+[[ ! "$target" -ef "$0" ]] || { echo "Cannot resolve $tool outside the desktop shim" >&2; exit 127; }
+exec "$target" "$@"

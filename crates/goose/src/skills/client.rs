@@ -1,3 +1,4 @@
+// Modified for Atria: neutral skill name on the inference boundary.
 use super::discover_skills_with_config;
 use super::loaded_skill_context_with_args;
 use crate::agents::mcp_client::{Error, McpClientTrait};
@@ -138,7 +139,7 @@ impl McpClientTrait for SkillsClient {
             .unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
         let skills = self.discover_skills(&working_dir);
 
-        if let Some(skill) = skills.iter().find(|s| s.name == skill_name) {
+        if let Some(skill) = crate::skills::find_model_skill(&skills, skill_name) {
             return match loaded_skill_context_with_args(skill, args) {
                 Ok(rendered) => Ok(CallToolResult::success(vec![ContentBlock::text(rendered)])),
                 Err(e) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
@@ -258,7 +259,11 @@ impl McpClientTrait for SkillsClient {
             "\n\nYou have these skills at your disposal, when it is clear they can help you solve a problem or you are asked to use them:",
         );
         for skill in &skills {
-            instructions.push_str(&format!("\n• {} - {}", skill.name, skill.description));
+            instructions.push_str(&format!(
+                "\n• {} - {}",
+                crate::skills::model_skill_name(skill, &sources),
+                skill.description
+            ));
         }
         Some(instructions)
     }

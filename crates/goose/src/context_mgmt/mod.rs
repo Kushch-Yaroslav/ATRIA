@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: retain short user goals alongside steering after compaction.
 pub use goose_context_management::structured;
 
 use crate::conversation::message::MessageMetadata;
@@ -103,6 +104,40 @@ pub struct CompactionResult {
     pub retained_context_tokens: i32,
 }
 
+/// A steering message often only makes sense together with the request it
+/// amends. Keep the whole chain in order or fall back to the latest message.
+/// Never resurrect an archived prompt or copy private text into the replay.
+fn steering_prefix(history: &[Message], budget: usize) -> Option<Vec<MessageContent>> {
+    let mut groups = Vec::new();
+    let mut remaining = budget;
+    for message in history.iter().rev() {
+        if message.role != Role::User || message.is_turn_context() || message.is_tool_response() {
+            continue;
+        }
+        if !message.is_agent_visible() || !message.is_user_visible() {
+            return None;
+        }
+        let mut text = Vec::new();
+        for part in &message.content {
+            if let MessageContent::Text(_) = part {
+                if let Some(visible) = part.filter_for_audience(Role::Assistant) {
+                    remaining = remaining.checked_sub(visible.as_text()?.len())?;
+                    text.push(visible);
+                }
+            }
+        }
+        if text.is_empty() {
+            return None;
+        }
+        text.push(MessageContent::text("\n\n"));
+        groups.push(text);
+        if !message.metadata.steer {
+            return Some(groups.into_iter().rev().flatten().collect());
+        }
+    }
+    None
+}
+
 /// Compact messages by summarizing them
 ///
 /// This function performs the actual compaction by summarizing messages and updating
@@ -154,7 +189,7 @@ pub async fn compact_messages(
                 return None;
             }
 
-            let preserved = projected
+            let mut preserved = projected
                 .content
                 .into_iter()
                 .filter(|content| matches!(content, MessageContent::Text(_)))
@@ -162,6 +197,13 @@ pub async fn compact_messages(
                     Message::user().with_metadata(MessageMetadata::agent_only()),
                     Message::with_content,
                 );
+            if msg.metadata.steer {
+                let budget = (model_config.context_limit() / 8).min(2048);
+                if let Some(mut prefix) = steering_prefix(&messages[..idx], budget) {
+                    prefix.append(&mut preserved.content);
+                    preserved.content = prefix;
+                }
+            }
             Some((idx, preserved))
         });
 
@@ -784,6 +826,33 @@ mod tests {
             long > short,
             "the preserved user message must be part of the retained context ({short} vs {long})"
         );
+    }
+
+    #[tokio::test]
+    async fn steering_keeps_the_current_goal_and_corrections_in_order() {
+        let provider = MockProvider::new(Message::assistant().with_text("summary"), 8192);
+        let goal = Message::user()
+            .with_text("reserve a table")
+            .with_content(MessageContent::Text(
+                TextContent::new("private")
+                    .with_annotations(Annotations::default().with_audience(vec![Role::User])),
+            ));
+        let conversation = Conversation::new_unvalidated([
+            Message::user().with_text("unrelated"),
+            Message::assistant().with_text("done"),
+            goal,
+            Message::assistant().with_text("checking"),
+            Message::user().with_text("on Monday").with_steer(),
+            Message::user().with_text("actually Tuesday").with_steer(),
+        ]);
+        let compacted = compact_messages(&provider, &provider.config, "test", &conversation, false)
+            .await
+            .unwrap();
+        let replay = compacted.conversation.last().unwrap().as_concat_text();
+        assert!(replay.find("reserve a table").unwrap() < replay.find("on Monday").unwrap());
+        assert!(replay.find("on Monday").unwrap() < replay.find("actually Tuesday").unwrap());
+        assert!(!replay.contains("private") && !replay.contains("unrelated"));
+        assert!(steering_prefix(&conversation.messages()[..5], 4).is_none());
     }
 
     #[tokio::test]

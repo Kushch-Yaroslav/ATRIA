@@ -1,3 +1,4 @@
+// Modified for Atria: start with the compact navigation rail.
 import React, {
   createContext,
   ReactNode,
@@ -47,7 +48,7 @@ interface NavigationProviderProps {
 export const NavigationProvider: React.FC<NavigationProviderProps> = ({ children }) => {
   const [isNavExpanded, setIsNavExpandedState] = useState<boolean>(() => {
     const stored = localStorage.getItem('navigation_expanded');
-    return stored !== 'false';
+    return stored === 'true';
   });
 
   const setIsNavExpanded = useCallback((expanded: boolean) => {

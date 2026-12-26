@@ -1,4 +1,6 @@
+// Modified for Atria: shared editorial interface.
 import { AppEvents } from '../constants/events';
+import {AtriaMark} from './AtriaMark';
 import { ToolIconWithStatus, ToolCallStatus } from './ToolCallStatusIndicator';
 import { getToolCallIcon } from '../utils/toolIconMapping';
 import React, { useEffect, useRef, useState } from 'react';
@@ -638,7 +640,7 @@ function ToolCallView({
         extensionTooltip && 'cursor-pointer hover:opacity-80'
       )}
     >
-      <ToolIconWithStatus ToolIcon={getToolCallIcon(toolCall.name)} status={toolCallStatus} />
+       {toolCallStatus==='loading'||toolCallStatus==='error'? <AtriaMark className="size-5" phase={toolCallStatus==='error'?'error':toolCall.name.includes('graph_read')?'retrieval':'tool'}/>:<ToolIconWithStatus ToolIcon={getToolCallIcon(toolCall.name)} status={toolCallStatus} />}
       <span className="truncate flex-1 min-w-0">{getToolLabelContent()}</span>
     </span>
   );

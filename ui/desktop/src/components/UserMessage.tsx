@@ -1,8 +1,10 @@
+// Modified for Atria: pair the paper background with theme foreground.
 // Modified for Local AI Desktop: render persisted visual references as attachment cards.
 import { readBrowserAttachment, browserPageLabel } from './liveBrowser/attachments';
 import { i18n as liveBrowserI18n } from './liveBrowser/i18n';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import ImagePreview from './ImagePreview';
+import { documentDisplay } from './artifactContext';
 import MarkdownContent from './MarkdownContent';
 import {
   getTextAndImageContent,
@@ -110,6 +112,7 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
 
   const { textContent, imagePaths } = getTextAndImageContent(message);
   const timestamp = formatMessageTimestamp(message.created);
+  const shown = documentDisplay(textContent);
   const messageDir = getTextDirection(textContent) ?? undefined;
   const editDir = getTextDirection(editContent) ?? undefined;
 
@@ -326,7 +329,7 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
             </div>
           </div>
         ) : (
-          <div className="message flex justify-end w-full">
+          <div className="message atria-request flex justify-start w-full">
             <div className="flex-col max-w-[85%] w-fit">
               <div className="flex flex-col group">
                 <div className="flex flex-wrap gap-2" data-testid="browser-message-attachments">
@@ -367,14 +370,24 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
                     ) : null;
                   })}
                 </div>
+                <div className="atria-author">{intl.locale.startsWith('ru') ? 'Вы' : 'You'}</div>
                 {textContent.trim() && (
                   <div
-                    className="user-message-bubble flex bg-text-primary text-background-primary rounded-xl py-2.5 px-4"
+                    className="user-message-bubble flex bg-background-secondary text-text-primary rounded-xl py-2.5 px-4"
                     dir={messageDir}
                   >
-                    <div ref={contentRef}>
+                    <div ref={contentRef} className="min-w-0">
+                      {shown.name && (
+                        <details className="atria-file-note">
+                          <summary>
+                            {shown.name}
+                            {shown.partial ? ' …' : ''}
+                          </summary>
+                          <pre>{shown.body}</pre>
+                        </details>
+                      )}
                       <MarkdownContent
-                        content={textContent}
+                        content={shown.message}
                         className="!text-inherit prose-a:!text-inherit prose-headings:!text-inherit prose-strong:!text-inherit prose-em:!text-inherit prose-li:!text-inherit prose-p:!text-inherit user-message"
                       />
                     </div>

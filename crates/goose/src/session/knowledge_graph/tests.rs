@@ -425,3 +425,46 @@ async fn knowledge_graph_generation_settings_are_isolated() -> Result<()> {
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn old_multi_term_evidence_survives_recency_and_excerpt_limits() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let m = SessionManager::new(dir.path().into());
+    let a = chat(&m).await;
+    let db = m.storage().pool().await?;
+    let mut tx = db.begin().await?;
+    let id = create(&mut tx, &a, "Reports").await?;
+    let full = format!(
+        "{}Сургут зимний маршрут, причал 51",
+        "пример 🚂 ".repeat(60)
+    );
+    sqlx::query("INSERT INTO graph_nodes(graph_id,kind,content,parents) VALUES(?,'fact',?,'[]')")
+        .bind(id)
+        .bind(&full)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query(
+        "WITH RECURSIVE ids(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM ids WHERE i<70)
+        INSERT INTO graph_nodes(graph_id,kind,content,parents)
+        SELECT ?,'fact','маршрут '||i,'[]' FROM ids",
+    )
+    .bind(id)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    let page = || Page {
+        query: Some("зимний маршрут Сургут".into()),
+        budget: Some(900),
+        ..Default::default()
+    };
+    let brief = read(&m, &a, page(), true).await?.unwrap();
+    let snippet = brief["nodes"][0]["content"].as_str().unwrap();
+    assert!(snippet.contains("причал 51"));
+    assert!(snippet.chars().count() <= 240);
+    assert!(brief.to_string().chars().count() <= 900);
+    assert_eq!(
+        read(&m, &a, page(), false).await?.unwrap()["nodes"][0]["content"],
+        full
+    );
+    Ok(())
+}

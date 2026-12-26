@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: pass the effective context budget to tool execution.
 // Modified for Local AI Desktop: session inference settings.
 use std::num::NonZeroUsize;
 use std::sync::{Arc, Mutex as StdMutex};
@@ -88,6 +89,7 @@ pub(crate) fn build_state_machine(
             Arc::clone(&extension_manager),
             hook_manager.clone(),
             Arc::clone(&extension_lease),
+            context_limit,
         )),
         Arc::new(RemainingToolCallsOperation::new(hook_manager.clone())),
         Arc::new(

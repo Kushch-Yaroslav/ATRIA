@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Check } from '../../icons';
@@ -20,12 +21,12 @@ const i18n = defineMessages({
   dialogDescription: {
     id: 'goosehintsModal.dialogDescription',
     defaultMessage:
-      'Provide additional context about your project to improve communication with Goose',
+      'Provide additional context about your project to improve communication with Atria',
   },
   helpText1: {
     id: 'goosehintsModal.helpText1',
     defaultMessage:
-      '.goosehints is a text file used to provide additional context about your project and improve the communication with Goose.',
+      '.goosehints is a text file used to provide additional context about your project and improve the communication with Atria.',
   },
   helpText2: {
     id: 'goosehintsModal.helpText2',

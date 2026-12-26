@@ -1,27 +1,20 @@
+// Modified for Atria: desktop identity and local-first experience.
 import InterfaceLanguage from '../InterfaceLanguage';
 // Modified for Local AI Desktop: use current onboarding surface and text tokens.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useConfig } from '../ConfigContext';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 import { acpListProviderDetails, acpReadDefaults, acpSaveDefaults } from '../../acp/providers';
 import { Goose } from '../icons';
 import { Button } from '../ui/button';
 import ProviderSelector from './ProviderSelector';
 import OnboardingSuccess from './OnboardingSuccess';
-import {
-  trackOnboardingStarted,
-  trackOnboardingCompleted,
-  trackOnboardingProviderSelected,
-  trackTelemetryPreference,
-  setTelemetryEnabled as setAnalyticsTelemetryEnabled,
-} from '../../utils/analytics';
 import { defineMessages, useIntl } from '../../i18n';
 
 const i18n = defineMessages({
   welcomeTitle: {
     id: 'onboardingGuard.welcomeTitle',
-    defaultMessage: 'Welcome to goose',
+    defaultMessage: 'Welcome to Atria',
   },
   welcomeDescription: {
     id: 'onboardingGuard.welcomeDescription',
@@ -29,7 +22,7 @@ const i18n = defineMessages({
   },
   checkProviderErrorTitle: {
     id: 'onboardingGuard.checkProviderErrorTitle',
-    defaultMessage: 'Unable to connect to Goose server',
+    defaultMessage: 'Unable to connect to Atria server',
   },
   checkProviderErrorDescription: {
     id: 'onboardingGuard.checkProviderErrorDescription',
@@ -41,8 +34,6 @@ const i18n = defineMessages({
   },
 });
 
-const TELEMETRY_CONFIG_KEY = 'GOOSE_TELEMETRY_ENABLED';
-
 interface OnboardingGuardProps {
   children: React.ReactNode;
 }
@@ -50,19 +41,16 @@ interface OnboardingGuardProps {
 export default function OnboardingGuard({ children }: OnboardingGuardProps) {
   const intl = useIntl();
   const navigate = useNavigate();
-  const { upsert } = useConfig();
   const { getFallbackModelAndProvider, refreshCurrentModelAndProvider } = useModelAndProvider();
 
-  const [isCheckingProvider, setIsCheckingProvider] = useState(true);
-  const [hasProvider, setHasProvider] = useState(false);
+  const skipped = localStorage.getItem('atria.setup') === 'skipped';
+  const [isCheckingProvider, setIsCheckingProvider] = useState(!skipped);
+  const [hasProvider, setHasProvider] = useState(skipped);
   const [checkProviderError, setCheckProviderError] = useState(false);
   const [hasSelection, setHasSelection] = useState(false);
-  const [configuredProvider, setConfiguredProvider] = useState<string | null>(null);
   const [configuredProviderDisplayName, setConfiguredProviderDisplayName] = useState<string | null>(
     null
   );
-  const [configuredModel, setConfiguredModel] = useState<string | null>(null);
-  const hasTrackedOnboardingStart = useRef(false);
 
   const checkProvider = async (retries = 3, delay = 1000) => {
     setIsCheckingProvider(true);
@@ -103,50 +91,38 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
   };
 
   useEffect(() => {
-    checkProvider();
+    if (!skipped) void checkProvider();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (
-      !isCheckingProvider &&
-      !hasProvider &&
-      !checkProviderError &&
-      !hasTrackedOnboardingStart.current
-    ) {
-      trackOnboardingStarted();
-      hasTrackedOnboardingStart.current = true;
-    }
-  }, [isCheckingProvider, hasProvider, checkProviderError]);
-
   const handleConfigured = async (providerName: string, modelId?: string) => {
-    trackOnboardingProviderSelected({ provider: providerName });
     const providers = await acpListProviderDetails();
     const matchedProvider = providers.find((p) => p.name === providerName);
     const resolvedModel = modelId ?? matchedProvider?.metadata.default_model ?? null;
     await acpSaveDefaults(providerName, resolvedModel);
-    setConfiguredModel(resolvedModel);
     await refreshCurrentModelAndProvider();
-    setConfiguredProvider(providerName);
     setConfiguredProviderDisplayName(matchedProvider?.metadata.display_name || providerName);
   };
 
-  const finishOnboarding = async (telemetryEnabled: boolean) => {
-    try {
-      await upsert(TELEMETRY_CONFIG_KEY, telemetryEnabled, false);
-    } catch (error) {
-      console.error('Failed to save telemetry preference:', error);
-    }
-    trackTelemetryPreference(telemetryEnabled, 'onboarding');
-    if (configuredProvider) {
-      trackOnboardingCompleted(configuredProvider, configuredModel ?? undefined);
-    }
-    if (!telemetryEnabled) {
-      setAnalyticsTelemetryEnabled(false);
-    }
+  const finishOnboarding = () => {
+    localStorage.setItem('atria.setup', 'ready');
     navigate('/', { replace: true });
     setHasProvider(true);
   };
+
+  const skip = (
+    <Button
+      variant="outline"
+      onClick={() => {
+        localStorage.setItem('atria.setup', 'skipped');
+        setCheckProviderError(false);
+        setHasProvider(true);
+        navigate('/', { replace: true });
+      }}
+    >
+      {intl.locale.startsWith('ru') ? 'Пропустить настройку' : 'Skip setup'}
+    </Button>
+  );
 
   if (window.appConfig?.get('GOOSE_REMOTE_ARCHIVE_ONLY') === true) {
     return <>{children}</>;
@@ -169,7 +145,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
           <p className="text-text-secondary mb-6">
             {intl.formatMessage(i18n.checkProviderErrorDescription)}
           </p>
-          <Button onClick={() => checkProvider()}>{intl.formatMessage(i18n.retry)}</Button>
+          <Button onClick={() => checkProvider()}>{intl.formatMessage(i18n.retry)}</Button> {skip}
         </div>
       </div>
     );
@@ -189,19 +165,20 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
     <div className="h-screen w-full bg-background-primary text-text-primary overflow-hidden">
       <div className="h-full overflow-y-auto">
         <div
-          className={`flex flex-col items-center p-4 pb-8 transition-all duration-500 ease-in-out ${hasSelection ? 'pt-8' : 'pt-[15vh]'}`}
+          className={`flex flex-col items-center p-4 pb-8 transition-all duration-500 ease-in-out ${hasSelection ? 'pt-8' : 'pt-[9vh]'}`}
         >
           <div className="max-w-2xl w-full mx-auto">
-            <div className="flex justify-end mb-4">
+            <div className="flex items-center justify-between mb-6 border-b border-border-primary pb-4">
+              {skip}
               <InterfaceLanguage />
             </div>
             <div
               className={`text-left transition-all duration-500 ease-in-out overflow-hidden ${hasSelection ? 'max-h-0 opacity-0 mb-0' : 'max-h-60 opacity-100 mb-8'}`}
             >
               <div className="mb-4">
-                <Goose className="size-8" />
+                <Goose className="size-16 atria-mark" />
               </div>
-              <h1 className="text-2xl sm:text-4xl font-light mb-3">
+              <h1 className="atria-display text-3xl sm:text-5xl mb-3">
                 {intl.formatMessage(i18n.welcomeTitle)}
               </h1>
               <p className="text-text-secondary text-base sm:text-lg">

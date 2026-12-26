@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { getAcpClient } from './acp/acpConnection';
 // Modified for Local AI Desktop: route project revision requests to authenticated Goose ACP.
 import { useEffect, useState, useRef, type RefObject } from 'react';
@@ -15,7 +16,6 @@ import {
 } from './acp/errors';
 import { toast, ToastContainer } from 'react-toastify';
 import AnnouncementModal from './components/AnnouncementModal';
-import TelemetryConsentPrompt from './components/TelemetryConsentPrompt';
 import OnboardingGuard from './components/onboarding/OnboardingGuard';
 import { createSession } from './sessions';
 import { acpListSessions, acpDeleteSession } from './acp/sessions';
@@ -55,17 +55,11 @@ import { View, ViewOptions } from './utils/navigationUtils';
 import { useNavigation } from './hooks/useNavigation';
 import { errorMessage } from './utils/conversionUtils';
 import { getInitialWorkingDir } from './utils/workingDir';
-import { usePageViewTracking } from './hooks/useAnalytics';
 import { trackErrorWithContext } from './utils/analytics';
 import { AppEvents } from './constants/events';
 import { registerPlatformEventHandlers } from './utils/platform_events';
 import { reconnectAcpAfterSystemResume } from './acp/acpConnection';
 import { useLiveVoice, type LiveVoiceController } from './liveVoice/useLiveVoice';
-
-function PageViewTracker() {
-  usePageViewTracking();
-  return null;
-}
 
 // Route Components
 const HubRouteWrapper = ({
@@ -652,16 +646,12 @@ export function AppInner() {
 
   return (
     <>
-      <PageViewTracker />
       <ToastContainer
         aria-label="Toast notifications"
-        toastClassName={() =>
-          `relative min-h-16 mb-4 p-2 rounded-lg
-               flex justify-between overflow-hidden cursor-pointer
-               text-text-inverse bg-background-inverse
-              `
+        toastClassName={({ type } = {}) =>
+          'Toastify__toast atria-notice Toastify__toast--' + (type ?? 'default')
         }
-        style={{ width: '450px' }}
+        style={{ width: 'min(390px, calc(100vw - 28px))' }}
         className="mt-6"
         position="top-right"
         autoClose={3000}
@@ -734,7 +724,6 @@ export default function App() {
             <AppInner />
           </HashRouter>
           <AnnouncementModal />
-          <TelemetryConsentPrompt />
         </ModelAndProviderProvider>
       </FeaturesProvider>
     </ThemeProvider>

@@ -1,6 +1,5 @@
-import GooseLogo from './GooseLogo';
-import AnimatedIcons from './AnimatedIcons';
-import FlyingBird from './FlyingBird';
+// Modified for Atria: desktop identity and local-first experience.
+import { AtriaMark } from './AtriaMark';
 import { ChatState } from '../types/chatState';
 import { defineMessages, useIntl } from '../i18n';
 
@@ -16,41 +15,29 @@ const i18n = defineMessages({
   },
   thinking: {
     id: 'loadingGoose.thinking',
-    defaultMessage: 'goose is thinking…',
+    defaultMessage: 'Atria is thinking…',
   },
   streaming: {
     id: 'loadingGoose.streaming',
-    defaultMessage: 'goose is working on it…',
+    defaultMessage: 'Atria is working on it…',
   },
   waiting: {
     id: 'loadingGoose.waiting',
-    defaultMessage: 'goose is waiting…',
+    defaultMessage: 'Atria is waiting…',
   },
   compacting: {
     id: 'loadingGoose.compacting',
-    defaultMessage: 'goose is compacting the conversation...',
+    defaultMessage: 'Atria is compacting the conversation...',
   },
   idle: {
     id: 'loadingGoose.idle',
-    defaultMessage: 'goose is working on it…',
+    defaultMessage: 'Atria is working on it…',
   },
   restartingAgent: {
     id: 'loadingGoose.restartingAgent',
     defaultMessage: 'restarting session...',
   },
 });
-
-const STATE_ICONS: Record<ChatState, React.ReactNode> = {
-  [ChatState.LoadingConversation]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-  [ChatState.Thinking]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-  [ChatState.Streaming]: <FlyingBird className="flex-shrink-0" cycleInterval={150} />,
-  [ChatState.WaitingForUserInput]: (
-    <AnimatedIcons className="flex-shrink-0" cycleInterval={600} variant="waiting" />
-  ),
-  [ChatState.Compacting]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-  [ChatState.Idle]: <GooseLogo size="small" hover={false} />,
-  [ChatState.RestartingAgent]: <AnimatedIcons className="flex-shrink-0" cycleInterval={600} />,
-};
 
 const STATE_MESSAGE_KEYS: Record<ChatState, keyof typeof i18n> = {
   [ChatState.LoadingConversation]: 'loadingConversation',
@@ -65,7 +52,17 @@ const STATE_MESSAGE_KEYS: Record<ChatState, keyof typeof i18n> = {
 const LoadingGoose = ({ message, chatState = ChatState.Idle }: LoadingGooseProps) => {
   const intl = useIntl();
   const displayMessage = message || intl.formatMessage(i18n[STATE_MESSAGE_KEYS[chatState]]);
-  const icon = STATE_ICONS[chatState];
+  const phase =
+    chatState === ChatState.WaitingForUserInput
+      ? 'waiting'
+      : chatState === ChatState.Idle
+        ? 'completed'
+        : chatState === ChatState.Streaming
+          ? 'streaming'
+          : chatState === ChatState.Compacting
+            ? 'retrieval'
+            : 'thinking';
+  const icon = <AtriaMark phase={phase} className="size-10 shrink-0" />;
 
   return (
     <div className="w-full animate-fade-slide-up">

@@ -1,3 +1,4 @@
+// Modified for Atria: neutral scope text.
 /**
  * Unit tests for the Live Browser agent context builder (shared/context.ts).
  *
@@ -114,7 +115,7 @@ describe('buildAreaContextText', () => {
       regions: [makeRegion()],
       vision: 'off',
     });
-    expect(withoutProject).toContain('Project: consult the bound Goose session scope.');
+    expect(withoutProject).toContain('Project: consult the bound session scope.');
   });
 
   it('adds a VISION OFF note and a VISION ON note respectively', () => {

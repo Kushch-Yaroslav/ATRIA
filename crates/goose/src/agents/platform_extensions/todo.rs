@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: omit empty planning notes.
 use crate::agents::extension::PlatformExtensionContext;
 use crate::agents::mcp_client::{Error, McpClientTrait};
 use crate::agents::tool_execution::ToolCallContext;
@@ -175,7 +176,7 @@ impl McpClientTrait for TodoClient {
                 "Planning notes (for your reference; items need not be closed out):\n{}\n",
                 state.content
             )),
-            _ => Some("Current tasks and notes:\n(none)\n".to_string()),
+            _ => None,
         }
     }
 }

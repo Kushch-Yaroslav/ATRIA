@@ -1,18 +1,19 @@
+// Modified for Atria: accessible modal model picker.
 import LocalEngineTabs, { type LocalEngine } from '../../localInference/LocalEngineTabs';
 import MtpQuickControl from './MtpQuickControl';
 import VisionQuickControl from './VisionQuickControl';
 import { isLocalModel, useModelCategory, rememberModelCategory } from './modelCategories';
 // Modified for Local AI Desktop: unified Goose provider/model selection and owned GGUF actions.
-import { Bot, Check, LoaderCircle, Play, Square, Settings2, X } from 'lucide-react';
+import { Cpu, ChevronDown, Check, LoaderCircle, Play, Square, Settings2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useModelAndProvider } from '../../../ModelAndProviderContext';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '../../../ui/dropdown-menu';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../../ui/dialog';
+  DialogTrigger,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '../../../ui/dialog';
 import { ModelSettingsPanel } from '../../localInference/ModelSettingsPanel';
 import { acpListProviderDetails } from '../../../../acp/providers';
 import {
@@ -227,7 +228,9 @@ export default function ModelsBottomBar({
     category === 'all' || (category === 'local') === local;
   const engine = engineChoice ?? selectedProfile?.profile.engine ?? 'llama';
   const externalRows = external.filter(
-    (entry) => categoryMatches(true) && matches(entry.profile.name) &&
+    (entry) =>
+      categoryMatches(true) &&
+      matches(entry.profile.name) &&
       (category !== 'local' || (entry.profile.engine ?? 'llama') === engine)
   );
   const ordinaryRows = ordinary.filter(
@@ -238,21 +241,20 @@ export default function ModelsBottomBar({
   );
   return (
     <div ref={dropdownRef} className="flex min-w-0 items-center">
-      <DropdownMenu open={open} onOpenChange={setOpen}>
-        <DropdownMenuTrigger
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger
           type="button"
           aria-label={intl.formatMessage(messages.select)}
           className="flex max-w-[200px] items-center gap-1 truncate text-xs text-text-primary/70 hover:text-text-primary focus-visible:outline focus-visible:outline-2"
         >
-          <Bot className="h-4 w-4 shrink-0" />
-          <span className="truncate">{triggerLabel}</span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          ref={content}
-          side="top"
-          align="start"
-          collisionPadding={12}
-          className="w-[min(22rem,calc(100vw-1.5rem))]"
+          <Cpu className="h-4 w-4 shrink-0" />
+          <span className="truncate" title={triggerLabel}>
+            {triggerLabel}
+          </span>
+          <ChevronDown className="size-3 shrink-0" />
+        </DialogTrigger>
+        <DialogContent
+          className="atria-model-dialog max-h-[88vh] overflow-y-auto sm:max-w-xl gap-3"
           onCloseAutoFocus={(event) => {
             if (pendingSettings.current) {
               event.preventDefault();
@@ -262,30 +264,22 @@ export default function ModelsBottomBar({
             }
           }}
         >
+          <DialogTitle>{intl.formatMessage(messages.select)}</DialogTitle>
           <div
             role="group"
             aria-label={intl.formatMessage(messages.category)}
             className="mb-1 grid grid-cols-3 gap-1 rounded-lg bg-background-secondary p-0.5"
           >
             {(['local', 'api', 'all'] as const).map((value) => (
-              <DropdownMenuItem
+              <button
                 key={value}
-                asChild
-                onSelect={(event) => {
-                  event.preventDefault();
-                  rememberModelCategory(value);
-                }}
-                className="justify-center p-0"
+                type="button"
+                onClick={() => rememberModelCategory(value)}
+                aria-pressed={category === value}
+                className={`w-full rounded-md px-2 py-1 text-xs focus-visible:outline focus-visible:outline-2 ${category === value ? 'bg-background-primary text-text-primary' : 'text-text-secondary'}`}
               >
-                <button
-                  role="button"
-                  type="button"
-                  aria-pressed={category === value}
-                  className={`w-full rounded-md px-2 py-1 text-xs focus-visible:outline focus-visible:outline-2 ${category === value ? 'bg-background-primary text-text-primary' : 'text-text-secondary'}`}
-                >
-                  {intl.formatMessage(messages[value])}
-                </button>
-              </DropdownMenuItem>
+                {intl.formatMessage(messages[value])}
+              </button>
             ))}
           </div>
           {category === 'local' && <LocalEngineTabs engine={engine} onChange={setEngineChoice} />}
@@ -299,9 +293,7 @@ export default function ModelsBottomBar({
             onKeyDown={(event) => {
               if (event.key === 'ArrowDown') {
                 event.preventDefault();
-                content.current
-                  ?.querySelector<HTMLElement>('[role="menuitem"]:not([data-disabled])')
-                  ?.focus();
+                content.current?.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
               }
               if (event.key !== 'Escape') event.stopPropagation();
             }}
@@ -318,7 +310,8 @@ export default function ModelsBottomBar({
             </p>
           )}
           <div
-            className="max-h-[min(24rem,55vh)] overflow-y-auto space-y-1"
+            ref={content}
+            className="atria-model-list max-h-[min(24rem,55vh)] overflow-y-auto space-y-1"
             aria-label={intl.formatMessage(messages.select)}
           >
             {externalRows.map((entry) => {
@@ -342,11 +335,12 @@ export default function ModelsBottomBar({
                   key={p.id}
                   role="group"
                   aria-label={rowName}
-                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-purple-500' : loaded ? 'border-green-500' : 'border-border-primary'}`}
+                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--atria-accent)]' : loaded ? 'border-green-500' : 'border-border-primary'}`}
                 >
-                  <DropdownMenuItem
+                  <button
+                    type="button"
                     disabled={pending || !entry.available}
-                    onSelect={(event) => {
+                    onClick={(event) => {
                       event.preventDefault();
                       void choose({ name: 'local-gguf', provider: p.providerId ?? '' }, p);
                     }}
@@ -364,11 +358,12 @@ export default function ModelsBottomBar({
                     {selected && (
                       <Check
                         aria-label={intl.formatMessage(messages.selected)}
-                        className="h-3 w-3 shrink-0 text-purple-500"
+                        className="h-3 w-3 shrink-0 text-[var(--atria-accent)]"
                       />
                     )}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </button>
+                  <button
+                    type="button"
                     aria-label={`${starting ? t('cancelLoad') : loaded ? t('unload') : t('load')}: ${rowName}`}
                     title={starting ? t('cancelLoad') : loaded ? t('unload') : t('load')}
                     disabled={
@@ -376,7 +371,7 @@ export default function ModelsBottomBar({
                       (!entry.available && !loaded && !starting) ||
                       (busy && !starting)
                     }
-                    onSelect={(event) => {
+                    onClick={(event) => {
                       event.preventDefault();
                       void act(() =>
                         starting || loaded
@@ -395,23 +390,30 @@ export default function ModelsBottomBar({
                     ) : (
                       <Play className="h-3.5 w-3.5" />
                     )}
-                  </DropdownMenuItem>
-                  {p.engine !== 'strata' && <>
-                    <MtpQuickControl profile={p} runtime={runtime} act={act} />
-                    <VisionQuickControl profile={p} runtime={runtime} act={act} />
-                  </>}
-                  <DropdownMenuItem
+                  </button>
+                  {p.engine !== 'strata' && (
+                    <>
+                      <MtpQuickControl profile={p} runtime={runtime} act={act} />
+                      <VisionQuickControl profile={p} runtime={runtime} act={act} />
+                    </>
+                  )}
+                  <button
+                    type="button"
                     aria-label={`${t('modelSettings')}: ${rowName}`}
                     title={t('modelSettings')}
-                    onSelect={() =>
+                    onClick={() =>
                       openSettings(() =>
-                        setView('settings', { section: 'local-inference', ggufProfileId: p.id, localEngine: p.engine })
+                        setView('settings', {
+                          section: 'local-inference',
+                          ggufProfileId: p.id,
+                          localEngine: p.engine,
+                        })
                       )
                     }
                     className="cursor-pointer p-1.5"
                   >
                     <Settings2 className="h-3.5 w-3.5" />
-                  </DropdownMenuItem>
+                  </button>
                 </div>
               );
             })}
@@ -428,11 +430,12 @@ export default function ModelsBottomBar({
                   key={JSON.stringify([entry.provider, entry.name])}
                   role="group"
                   aria-label={entry.alias ?? entry.name}
-                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-purple-500' : 'border-border-primary'}`}
+                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--atria-accent)]' : 'border-border-primary'}`}
                 >
-                  <DropdownMenuItem
+                  <button
+                    type="button"
                     disabled={pending}
-                    onSelect={(event) => {
+                    onClick={(event) => {
                       event.preventDefault();
                       void choose(entry);
                     }}
@@ -445,14 +448,15 @@ export default function ModelsBottomBar({
                     {selected && (
                       <Check
                         aria-label={intl.formatMessage(messages.selected)}
-                        className="h-3 w-3 text-purple-500"
+                        className="h-3 w-3 text-[var(--atria-accent)]"
                       />
                     )}
-                  </DropdownMenuItem>
+                  </button>
                   {entry.provider === 'local' && (
-                    <DropdownMenuItem
+                    <button
+                      type="button"
                       aria-label={`${t('modelSettings')}: ${entry.alias ?? entry.name}`}
-                      onSelect={() =>
+                      onClick={() =>
                         openSettings(() =>
                           savedNative
                             ? setView('settings', {
@@ -465,7 +469,7 @@ export default function ModelsBottomBar({
                       className="p-1.5"
                     >
                       <Settings2 className="h-3.5 w-3.5" />
-                    </DropdownMenuItem>
+                    </button>
                   )}
                 </div>
               );
@@ -496,14 +500,15 @@ export default function ModelsBottomBar({
               </pre>
             </details>
           )}
-          <DropdownMenuItem
-            onSelect={() => openSettings(() => setView('settings', { section: 'models' }))}
+          <button
+            type="button"
+            onClick={() => openSettings(() => setView('settings', { section: 'models' }))}
             className="text-xs"
           >
             {intl.formatMessage(messages.providers)}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </button>
+        </DialogContent>
+      </Dialog>
       <Dialog
         open={nativeSettings !== null}
         onOpenChange={(value) => {

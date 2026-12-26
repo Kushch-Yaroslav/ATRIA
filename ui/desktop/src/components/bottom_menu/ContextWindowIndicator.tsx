@@ -1,3 +1,4 @@
+// Modified for Atria: context usage ring with exact counts in the tooltip.
 import { defineMessages, useIntl } from '../../i18n';
 import { formatTokenCount } from '../../utils/usageFormatting';
 
@@ -45,10 +46,31 @@ export function ContextWindowIndicator({
     <button
       type="button"
       aria-label={intl.formatMessage(i18n.open, { used, limit })}
-      className="flex h-full cursor-pointer items-center rounded px-1 hover:bg-background-secondary"
+      title={intl.formatMessage(i18n.open, { used, limit })}
+      className="atria-context flex cursor-pointer items-center rounded px-2 gap-2 hover:bg-background-secondary"
       onClick={onOpen}
     >
-      {content}
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="2.8"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" stroke="currentColor" opacity=".16" />
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          pathLength="100"
+          transform="rotate(-90 12 12)"
+          stroke="var(--atria-accent)"
+          strokeLinecap={percentage ? 'round' : 'butt'}
+          strokeDasharray={Math.max(0, Math.min(100, percentage)) + ' 100'}
+        />
+      </svg>
+      <span className={getTextColor(percentage)}>{percentage}%</span>
     </button>
   );
 }

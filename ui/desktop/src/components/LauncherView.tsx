@@ -1,3 +1,4 @@
+// Modified for Atria: desktop identity and local-first experience.
 import { useRef, useState } from 'react';
 import { defineMessages, useIntl } from '../i18n';
 import { getInitialWorkingDir } from '../utils/workingDir';
@@ -5,7 +6,7 @@ import { getInitialWorkingDir } from '../utils/workingDir';
 const messages = defineMessages({
   placeholder: {
     id: 'launcher.placeholder',
-    defaultMessage: 'Ask goose anything...',
+    defaultMessage: 'Ask Atria anything...',
   },
 });
 

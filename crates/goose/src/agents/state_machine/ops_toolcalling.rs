@@ -1,3 +1,5 @@
+// Modified for Atria: remove upstream usage analytics.
+// Modified for Local AI Desktop: reuse advertisement checks and avoid unused context lookups.
 //! Exposes extension capabilities and executes requests that belong to them.
 
 use std::collections::{HashMap, HashSet};
@@ -355,6 +357,7 @@ pub struct ToolExecutionOperation {
     hook_manager: HookManager,
     lease: Arc<StdMutex<Option<Arc<ExtensionLease>>>>,
     batch: Arc<StdMutex<ToolBatch>>,
+    context_limit: usize,
 }
 
 impl ToolExecutionOperation {
@@ -362,12 +365,14 @@ impl ToolExecutionOperation {
         extension_manager: Arc<ExtensionManager>,
         hook_manager: HookManager,
         lease: Arc<StdMutex<Option<Arc<ExtensionLease>>>>,
+        context_limit: usize,
     ) -> Self {
         Self {
             extension_manager,
             hook_manager,
             lease,
             batch: Arc::default(),
+            context_limit,
         }
     }
 
@@ -445,14 +450,7 @@ impl ToolExecutionOperation {
                     cancellation_token,
                 )
                 .await;
-            let result = result.unwrap_or_else(|error| {
-                #[cfg(feature = "telemetry")]
-                crate::posthog::emit_error(
-                    "tool_execution_failed",
-                    &format!("{}: {}", tool_call.name, error),
-                );
-                ToolCallResult::from(Err(error))
-            });
+            let result = result.unwrap_or_else(|error| ToolCallResult::from(Err(error)));
             let result = self
                 .extension_manager
                 .applying_mutation(result, &session.id);
@@ -741,6 +739,10 @@ pub(super) fn request_was_advertised(messages: &[Message], request: &ToolRequest
     }) else {
         return false;
     };
+    advertised_by(message, tool_call.name.as_ref())
+}
+
+pub(super) fn advertised_by(message: &Message, name: &str) -> bool {
     if message.metadata.inference.is_none() {
         return true;
     }
@@ -748,11 +750,7 @@ pub(super) fn request_was_advertised(messages: &[Message], request: &ToolRequest
         .metadata
         .operation_note(LLM_OPERATION_NAME, ADVERTISED_TOOLS_NOTE)
         .and_then(serde_json::Value::as_array)
-        .is_some_and(|tools| {
-            tools
-                .iter()
-                .any(|tool| tool.as_str() == Some(tool_call.name.as_ref()))
-        })
+        .is_some_and(|tools| tools.iter().any(|tool| tool.as_str() == Some(name)))
 }
 
 fn request_was_generated_by_operation(messages: &[Message], request: &ToolRequest) -> bool {
@@ -806,9 +804,7 @@ fn extension_prompt_parts(extensions: &[ExtensionInfo]) -> Vec<(String, String)>
     let mut parts = vec![(
         "extensions".to_string(),
         "# Extensions\n\n\
-         Extensions provide additional tools and context from different data sources and applications.\n\
-         You can dynamically enable or disable extensions as needed to help complete tasks.\n\n\
-         Because you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification."
+         Use a listed tool for a requested action or missing information. For questions about supplied content, answer directly. Do not change state just to read it. Check tool results before claiming success. Address the cause of an error before retrying."
             .to_string(),
     )];
     for extension in extensions {
@@ -877,6 +873,10 @@ impl Operation<Session, GooseEffect> for ToolExecutionOperation {
         session: &Session,
         _conversation: &Conversation,
     ) -> Result<Vec<String>> {
+        if session.native_mode() || crate::agents::moim::should_skip_moim(Some(self.context_limit))
+        {
+            return Ok(Vec::new());
+        }
         Ok(self.lease(session).await?.moim().await)
     }
 
@@ -901,6 +901,9 @@ impl Operation<Session, GooseEffect> for ToolExecutionOperation {
         }
         let mut prompt_parts = hints.load_new_hints(&session.working_dir);
 
+        if session.native_mode() || session.goose_mode == GooseMode::Chat {
+            return Ok(prompt_parts);
+        }
         let lease = self.lease(session).await?;
         #[cfg(feature = "code-mode")]
         if lease.is_enabled(crate::agents::platform_extensions::code_execution::EXTENSION_NAME) {

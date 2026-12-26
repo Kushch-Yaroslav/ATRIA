@@ -1,0 +1,82 @@
+{
+  "dense": {
+    "before": {
+      "input_tokens": 25470,
+      "output_tokens": 184,
+      "tokens": 25654,
+      "calls": 2,
+      "extra_calls": 0,
+      "repeats": 0,
+      "tool_errors": 2,
+      "elapsed_ms": 2756,
+      "goal_in_answer": 0,
+      "recovered_state": 0,
+      "passed": 2,
+      "attempts": 12,
+      "tokens_per_success_including_failures": 12827.0,
+      "source": [
+        "dense-run1-before.jsonl",
+        "dense-run2-before.jsonl"
+      ]
+    },
+    "after": {
+      "input_tokens": 23476,
+      "output_tokens": 217,
+      "tokens": 23693,
+      "calls": 2,
+      "extra_calls": 0,
+      "repeats": 0,
+      "tool_errors": 2,
+      "elapsed_ms": 2690,
+      "goal_in_answer": 2,
+      "recovered_state": 0,
+      "passed": 2,
+      "attempts": 12,
+      "tokens_per_success_including_failures": 11846.5,
+      "source": [
+        "dense-run1-after.jsonl",
+        "dense-run2-after.jsonl"
+      ]
+    }
+  },
+  "moe": {
+    "before": {
+      "input_tokens": 75170,
+      "output_tokens": 700,
+      "tokens": 75870,
+      "calls": 25,
+      "extra_calls": 15,
+      "repeats": 0,
+      "tool_errors": 5,
+      "elapsed_ms": 58323,
+      "goal_in_answer": 0,
+      "recovered_state": 2,
+      "passed": 5,
+      "attempts": 12,
+      "tokens_per_success_including_failures": 15174.0,
+      "source": [
+        "moe-run1-before.jsonl",
+        "moe-run2-before.jsonl"
+      ]
+    },
+    "after": {
+      "input_tokens": 41041,
+      "output_tokens": 369,
+      "tokens": 41410,
+      "calls": 12,
+      "extra_calls": 2,
+      "repeats": 0,
+      "tool_errors": 4,
+      "elapsed_ms": 38514,
+      "goal_in_answer": 2,
+      "recovered_state": 2,
+      "passed": 8,
+      "attempts": 12,
+      "tokens_per_success_including_failures": 5176.25,
+      "source": [
+        "moe-run1-after.jsonl",
+        "moe-run2-after.jsonl"
+      ]
+    }
+  }
+}

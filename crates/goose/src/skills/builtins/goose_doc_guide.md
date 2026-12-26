@@ -1,7 +1,8 @@
 ---
 name: goose-doc-guide
-description: Reference goose documentation to create, configure, or explain goose-specific features like recipes, extensions, sessions, and providers. You MUST read the relevant goose docs before answering. You MUST NOT rely on training data or assumptions for any goose-specific fields, values, names, syntax, or commands.
+description: Consult the runtime documentation before advising on recipes, extensions, sessions, providers or configuration. Verify syntax and field names against the reference.
 ---
+<!-- Modified for Atria: separate runtime documentation from assistant identity. -->
 
 Use this skill when working with **goose-specific features**:
 - Creating or editing recipes

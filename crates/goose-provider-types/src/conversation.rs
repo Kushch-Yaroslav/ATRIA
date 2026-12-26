@@ -1,3 +1,4 @@
+// Modified for Local AI Desktop: repair projected requests without copying every message twice.
 use crate::conversation::message::{Message, MessageContentBlock, MessageMetadata};
 use crate::mcp_utils::extract_text_from_resource;
 use rmcp::model::{ContentBlock, Role};
@@ -233,6 +234,12 @@ impl<'a> IntoIterator for &'a Conversation {
 /// Fix a conversation that we're about to send to an LLM. So the first and last
 /// messages should always be from the user.
 pub fn fix_conversation(conversation: Conversation) -> (Conversation, Vec<String>) {
+    // Requests have already been projected. Leave mixed-visibility storage
+    // repair on its existing path, including the empty conversation case.
+    if !conversation.0.is_empty() && conversation.0.iter().all(Message::is_agent_visible) {
+        let (messages, issues) = fix_messages(conversation.0);
+        return (Conversation(messages), issues);
+    }
     let all_messages = conversation.messages();
 
     // Create a shadow map: track each message as either Visible or NonVisible with its index

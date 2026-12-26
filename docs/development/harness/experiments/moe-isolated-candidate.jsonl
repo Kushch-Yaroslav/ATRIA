@@ -1,0 +1,6 @@
+{"task":"extract","success":false,"input":3293,"output":21,"calls":[["calculator__request_value",null]],"errors":1,"repeats":0,"ms":11973,"answer":"R57","total":0,"provider_errors":0}
+{"task":"sort","success":true,"input":1618,"output":7,"calls":[],"errors":0,"repeats":0,"ms":366,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":true,"input":3289,"output":31,"calls":[["calculator__add",17]],"errors":0,"repeats":0,"ms":920,"answer":"17","total":17,"provider_errors":0}
+{"task":"sequence","success":true,"input":5017,"output":57,"calls":[["calculator__add",21],["calculator__divide",3]],"errors":0,"repeats":0,"ms":1691,"answer":"7","total":7,"provider_errors":0}
+{"task":"recover","success":false,"input":5074,"output":60,"calls":[["calculator__divide",0],["calculator__add",13]],"errors":1,"repeats":0,"ms":2001,"answer":"**13**","total":13,"provider_errors":0}
+{"task":"memory","success":true,"input":2132,"output":7,"calls":[],"errors":0,"repeats":0,"ms":1256,"answer":"NARWHAL79","total":0,"provider_errors":0}

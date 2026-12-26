@@ -1,3 +1,4 @@
+// Modified for Atria: neutral skill name on the inference boundary.
 // Modified for Local AI Desktop: session inference settings.
 //! Makes filesystem skills available to inference and slash commands.
 
@@ -80,7 +81,11 @@ fn skill_instructions(working_dir: &Path) -> Option<String> {
         "# Skills\n\nYou have these skills at your disposal. Load one when it can help with the task or when the user asks for it:",
     );
     for skill in skills {
-        instructions.push_str(&format!("\n- {}: {}", skill.name, skill.description));
+        instructions.push_str(&format!(
+            "\n- {}: {}",
+            crate::skills::model_skill_name(skill, &sources),
+            skill.description
+        ));
     }
     Some(instructions)
 }
@@ -101,7 +106,7 @@ fn execute_skill(working_dir: &Path, arguments: Option<JsonObject>) -> CallToolR
     let args = params.args.as_deref();
     let skills = crate::skills::discover_skills(Some(working_dir));
 
-    if let Some(skill) = skills.iter().find(|skill| skill.name == skill_name) {
+    if let Some(skill) = crate::skills::find_model_skill(&skills, skill_name) {
         return match crate::skills::loaded_skill_context_with_args(skill, args) {
             Ok(rendered) => CallToolResult::success(vec![ContentBlock::text(rendered)]),
             Err(error) => CallToolResult::error(vec![ContentBlock::text(format!(
@@ -309,12 +314,16 @@ impl Operation<Session, GooseEffect> for SkillOperation {
         if session.native_mode() {
             let mut description =
                 String::from("Load a skill by name or a supporting file by path.");
-            for skill in crate::skills::discover_skills(Some(&session.working_dir)) {
+            let sources = crate::skills::discover_skills(Some(&session.working_dir));
+            for skill in &sources {
                 if matches!(
                     skill.source_type,
                     SourceType::Skill | SourceType::BuiltinSkill
                 ) {
-                    description.push_str(&format!("\n- {}", skill.name));
+                    description.push_str(&format!(
+                        "\n- {}",
+                        crate::skills::model_skill_name(skill, &sources)
+                    ));
                 }
             }
             tool.description = Some(description.into());
