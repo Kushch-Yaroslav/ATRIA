@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 use crate::recipes::github_recipe::GOOSE_RECIPE_GITHUB_REPO_CONFIG_KEY;
 use cliclack::spinner;
 use console::style;
@@ -161,7 +161,10 @@ pub async fn handle_configure() -> anyhow::Result<()> {
 
 async fn handle_first_time_setup(config: &Config) -> anyhow::Result<()> {
     println!();
-    println!("{}", style("Welcome to Atria! Let's get you set up.").dim());
+    println!(
+        "{}",
+        style("Welcome to AURVETRA! Let's get you set up.").dim()
+    );
     println!(
         "{}",
         style("  you can rerun this command later to update your configuration").dim()
@@ -1387,7 +1390,7 @@ pub async fn configure_settings_dialog() -> anyhow::Result<()> {
     let mut setting_select = cliclack::select("What setting would you like to configure?").item(
         "goose_mode",
         "goose mode",
-        "Configure Atria mode",
+        "Configure AURVETRA mode",
     );
     let setting_type = setting_select
         .item(
@@ -1906,7 +1909,7 @@ pub async fn handle_openrouter_auth() -> anyhow::Result<()> {
             let test_result = provider
                 .complete(
                     &model_config,
-                    "You are Atria, an AI assistant.",
+                    "You are AURVETRA, an AI assistant.",
                     &[Message::user().with_text("Say 'Configuration test successful!'")],
                     &[],
                 )

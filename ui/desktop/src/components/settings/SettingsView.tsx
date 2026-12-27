@@ -1,4 +1,4 @@
-// Modified for Atria: align navigation and settings hierarchy.
+// Modified for AURVETRA: align navigation and settings hierarchy.
 // Modified for Local AI Desktop: integrate Local AI Desktop settings sections.
 import { ScrollArea } from '../ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
@@ -172,7 +172,7 @@ export default function SettingsView({
         value={activeTab}
         onValueChange={handleTabChange}
         orientation="vertical"
-        className="atria-settings h-full min-h-0 w-full flex-row rounded-none"
+        className="aurvetra-settings h-full min-h-0 w-full flex-row rounded-none"
       >
         <div className="h-full flex-shrink-0" style={{ width: navWidth }}>
           <aside

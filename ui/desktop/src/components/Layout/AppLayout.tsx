@@ -1,11 +1,11 @@
 import { SessionToolbar } from './SessionToolbar';
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { IpcRendererEvent } from 'electron';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
 import MemoryMonitor from '../settings/localInference/MemoryMonitor';
-import { AtriaMark } from '../AtriaMark';
+import { AURVETRAMark } from '../AURVETRAMark';
 import { PanelLeft, FolderOpen } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { Button } from '../ui/button';
@@ -120,11 +120,11 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
     <div className="flex flex-1 w-full h-full relative animate-fade-in bg-background-primary flex-col">
       <div
         style={{ zIndex: Z_INDEX.HEADER, display: isOnSettingsRoute ? 'none' : undefined }}
-        className={cn('atria-masthead', headerPadding)}
+        className={cn('aurvetra-masthead', headerPadding)}
       >
-        <button className="atria-brand no-drag" onClick={() => navigate('/')}>
-          <AtriaMark className="size-7" />
-          Atria
+        <button className="aurvetra-brand no-drag" onClick={() => navigate('/')}>
+          <AURVETRAMark className="size-7" />
+          AURVETRA
         </button>
         <Button
           variant="ghost"
@@ -138,8 +138,8 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
           {isNavExpanded ? <PanelLeft /> : <FolderOpen />}
           <span>{ru ? 'Проекты' : 'Projects'}</span>
         </Button>
-        <div className="atria-resources no-drag">{showChatToolbar && <MemoryMonitor />}</div>
-        {showChatToolbar && <div ref={setToolbar} className="atria-session-tools no-drag" />}
+        <div className="aurvetra-resources no-drag">{showChatToolbar && <MemoryMonitor />}</div>
+        {showChatToolbar && <div ref={setToolbar} className="aurvetra-session-tools no-drag" />}
       </div>
       <div className="flex flex-1 w-full h-full min-h-0 flex-row">
         <motion.div

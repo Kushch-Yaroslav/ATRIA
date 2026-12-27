@@ -1,4 +1,4 @@
-// Modified for Atria: modal picker interactions.
+// Modified for AURVETRA: modal picker interactions.
 import { rememberModelCategory } from './modelCategories';
 // Local AI Desktop: interact with the real Radix dialog, not a static menu mock.
 import { describe, it, expect, vi, beforeEach } from 'vitest';

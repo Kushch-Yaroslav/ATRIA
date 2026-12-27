@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { RequestError } from '@agentclientprotocol/sdk';
 import { errorMessage } from '../utils/conversionUtils';
 
@@ -15,7 +15,7 @@ const AUTH_REQUIRED_CODE = -32000;
 const RECIPE_PARAMS_CANCELLED_REASON = 'recipe_params_cancelled';
 
 export const RECIPE_PARAMETER_SCOPES_UNSUPPORTED_MESSAGE =
-  'The connected Atria server does not support securely scoped deeplink recipe parameters. Update the server and try again.';
+  'The connected AURVETRA server does not support securely scoped deeplink recipe parameters. Update the server and try again.';
 
 export class RecipeParameterScopesUnsupportedError extends Error {
   constructor() {

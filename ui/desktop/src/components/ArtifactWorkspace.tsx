@@ -1,6 +1,8 @@
+// Modified for AURVETRA: report actionable file selection errors.
+// Modified for AURVETRA: carry open documents from a new-chat draft into its session.
 import type { ActiveDocument } from './artifactContext';
 import { useLayoutEffect, type RefObject } from 'react';
-import { memo, useState, useEffect, useRef, useMemo } from 'react';
+import { memo, useCallback, useState, useEffect, useRef, useMemo, useImperativeHandle } from 'react';
 import {
   PanelLeftClose,
   Expand,
@@ -14,12 +16,30 @@ import {
 } from 'lucide-react';
 import Markdown from 'react-markdown';
 import gfm from 'remark-gfm';
-import type { Artifact } from '../artifactFiles';
+import Papa from 'papaparse';
+import type { Artifact, ArtifactFolderOffer } from '../artifactFiles';
+import { ArtifactSourceEditor, canFormatArtifact, formatArtifact } from './ArtifactSourceEditor';
 import { getToolRequests, type Message } from '../types/message';
 import { useIntl } from '../i18n';
 import './artifacts.css';
 
 type Tab = Artifact & { draft: string; preview: boolean; conflict?: boolean; busy?: boolean };
+
+export type ArtifactDraft = {
+  scope: string;
+  root: string;
+  tabs: Tab[];
+  active: string;
+  excluded: Set<string>;
+  width: number;
+  visible: boolean;
+  full: boolean;
+};
+
+// Keep the handoff in memory. Document contents and file grants must not go in
+// router history or persistent browser storage.
+export const pendingArtifactDrafts = new Map<string, ArtifactDraft>();
+
 export function staticHtml(text: string) {
   const template = document.createElement('template');
   template.innerHTML = text;
@@ -49,8 +69,11 @@ export function staticHtml(text: string) {
     template.innerHTML
   );
 }
+const ignoreSourceChanges = () => {};
+
 const Preview = memo(function Preview({ tab }: { tab: Tab }) {
   const { ext, draft, image, name } = tab;
+  const ru = useIntl().locale.startsWith('ru');
   if (image || ext === 'svg')
     return (
       <img
@@ -76,14 +99,50 @@ const Preview = memo(function Preview({ tab }: { tab: Tab }) {
         </Markdown>
       </article>
     );
-  if (ext === 'json') {
-    try {
-      return <pre>{JSON.stringify(JSON.parse(draft), null, 2)}</pre>;
-    } catch {
-      /* Incomplete JSON remains readable. */
+  if (ext === 'csv' || ext === 'tsv') {
+    const limit = 200;
+    const columns = 32;
+    const parsed = Papa.parse<string[]>(draft, {
+      delimiter: ext === 'tsv' ? '\t' : ',',
+      preview: limit + 1,
+      skipEmptyLines: true,
+    });
+    if (!parsed.errors.length && parsed.data.length) {
+      const clipped =
+        parsed.meta.truncated ||
+        parsed.data.length > limit ||
+        parsed.data.some((row) => row.length > columns);
+      return (
+        <div className="aw-data-preview">
+          {clipped && (
+            <small>{ru ? 'Первые 200 строк и 32 столбца' : 'First 200 rows and 32 columns'}</small>
+          )}
+          <table aria-label={name}>
+            <tbody>
+              {parsed.data.slice(0, limit).map((row, index) => (
+                <tr key={index}>
+                  <th scope="row">{index + 1}</th>
+                  {row.slice(0, columns).map((cell, column) => (
+                    <td key={column}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     }
   }
-  return <pre>{draft}</pre>;
+  return (
+    <ArtifactSourceEditor
+      name={name}
+      ext={ext}
+      value={draft}
+      readOnly
+      onChange={ignoreSourceChanges}
+      onSave={ignoreSourceChanges}
+    />
+  );
 });
 function suggestions(messages: Message[]) {
   const paths = new Set<string>();
@@ -105,6 +164,52 @@ function suggestions(messages: Message[]) {
     }
   return [...paths].slice(0, 8);
 }
+export function artifactError(error: unknown, root: string, ru: boolean) {
+  const t = (en: string, rus: string) => (ru ? rus : en);
+  // Electron prefixes errors returned by the main process with the IPC channel.
+  const message = error instanceof Error ? error.message : String(error);
+  const code = message.split('Error: ').at(-1)?.trim();
+  const formats = t(
+    'Supported formats: UTF-8 text or code (TXT, MD, HTML, CSS, JS/TS, JSON, SVG, CSV/TSV, XML, YAML, TOML, LOG) up to 2 MB, and images (PNG, JPEG, GIF, WebP, AVIF) up to 16 MB.',
+    'Поддерживаются текст UTF-8 и исходный код до 2 МБ (TXT, MD, HTML, CSS, JS/TS, JSON, SVG, CSV/TSV, XML, YAML, TOML, LOG), а также изображения до 16 МБ (PNG, JPEG, GIF, WebP, AVIF).'
+  );
+  switch (code) {
+    case 'OUTSIDE_PROJECT':
+      return t(
+        `This file is outside the current project folder (${root}). Use the folder button next to the chat input to select the folder containing the file, then open it again.`,
+        `Файл находится за пределами текущей папки проекта (${root}). Нажмите кнопку с папкой у поля ввода, выберите папку с файлом и откройте его снова.`
+      );
+    case 'UNSAFE_PATH':
+    case 'UNSAFE_FILE':
+      return t(
+        'Choose an ordinary project file. Hidden files and paths with links are unavailable.',
+        'Выберите обычный файл проекта. Скрытые файлы и пути со ссылками недоступны.'
+      );
+    case 'UNSUPPORTED':
+      return (
+        t('This file format is unsupported. ', 'Этот формат файла не поддерживается. ') + formats
+      );
+    case 'TOO_LARGE':
+      return t('The file exceeds the size limit. ', 'Файл превышает допустимый размер. ') + formats;
+    case 'BINARY':
+    case 'INVALID_TEXT':
+      return t(
+        'The document must be UTF-8 text up to 2 MB.',
+        'Нужен текст в кодировке UTF-8 размером до 2 МБ.'
+      );
+    case 'TAB_LIMIT':
+      return t(
+        'Close a document before opening another one.',
+        'Закройте один из документов перед открытием нового.'
+      );
+    default:
+      return t(
+        'Could not access the file. Check that it is still in the project folder and try again.',
+        'Не удалось получить доступ к файлу. Проверьте, что он находится в папке проекта, и повторите попытку.'
+      );
+  }
+}
+
 type Props = {
   root: string;
   session: string;
@@ -112,6 +217,10 @@ type Props = {
   visible: boolean;
   full: boolean;
   selection: RefObject<ActiveDocument | null>;
+  initialDraft?: ArtifactDraft;
+  handoffRef?: RefObject<(() => ArtifactDraft | undefined) | null>;
+  requestedArtifact?: { path?: string; ticket?: string };
+  onSwitchFolder?: (offer: ArtifactFolderOffer) => Promise<void>;
   onFull: () => void;
   onClose: () => void;
 };
@@ -122,20 +231,46 @@ export default function ArtifactWorkspace({
   visible,
   full,
   selection,
+  initialDraft,
+  handoffRef,
+  requestedArtifact,
+  onSwitchFolder,
   onFull,
   onClose,
 }: Props) {
   const ru = useIntl().locale.startsWith('ru');
   const t = (en: string, rus: string) => (ru ? rus : en);
-  const [tabs, setTabs] = useState<Tab[]>([]);
-  const [active, select] = useState('');
+  const [tabs, setTabs] = useState<Tab[]>(() => initialDraft?.tabs ?? []);
+  const [active, select] = useState(initialDraft?.active ?? '');
   const [error, report] = useState('');
-  const [width, resize] = useState(65);
-  const [excluded, exclude] = useState(new Set<string>());
+  const [offer, offerFolder] = useState<ArtifactFolderOffer>();
+  const [switching, setSwitching] = useState(false);
+  const [formatting, setFormatting] = useState(false);
+  const [width, resize] = useState(initialDraft?.width ?? 65);
+  const [excluded, exclude] = useState(() => initialDraft?.excluded ?? new Set<string>());
   const [menu, setMenu] = useState(false);
   const panel = useRef<HTMLElement>(null);
-  const ids = useRef(new Set<string>());
+  const [openIds] = useState(() => new Set(initialDraft?.tabs.map((tab) => tab.id)));
   const mounted = useRef(false);
+  const transferred = useRef(false);
+  useImperativeHandle(
+    handoffRef,
+    () => () => {
+      if (!visible && !tabs.length) return;
+      transferred.current = true;
+      return {
+        scope: session,
+        root,
+        tabs: tabs.map((tab) => (tab.busy ? { ...tab, busy: false } : tab)),
+        active,
+        excluded,
+        width,
+        visible,
+        full,
+      };
+    },
+    [session, root, tabs, active, excluded, width, visible, full]
+  );
   const dirty = tabs.some((tab) => tab.draft !== tab.text);
   useEffect(() => {
     if (!dirty) return;
@@ -163,24 +298,18 @@ export default function ArtifactWorkspace({
   const bridge = useMemo(() => ({ root, session }), [root, session]);
   const patch = (id: string, change: Partial<Tab>) =>
     setTabs((all) => all.map((x) => (x.id === id ? { ...x, ...change } : x)));
-  const failure = (e: unknown) =>
-    report(
-      t(
-        'Choose a project file. UTF-8 up to 2 MiB: TXT, MD, HTML, CSS, JS/TS, JSON, SVG, CSV/TSV, XML, YAML, TOML, LOG or source code. Images up to 16 MiB: PNG, JPEG, GIF, WebP, AVIF.',
-        'Выберите файл проекта. Текст UTF-8 до 2 МиБ — TXT, MD, HTML, CSS, JS/TS, JSON, SVG, CSV/TSV, XML, YAML, TOML, LOG или исходный код. Изображения до 16 МиБ — PNG, JPEG, GIF, WebP, AVIF.'
-      ) +
-        ' ' +
-        String(e).split('Error: ').pop()
-    );
+  const failure = useCallback(
+    (error: unknown) => report(artifactError(error, root, ru)),
+    [root, ru]
+  );
   useEffect(() => {
-    const openIds = ids.current;
     mounted.current = true;
     let live = true;
     const refresh = async (id: string) => {
       if (!openIds.has(id)) return;
       try {
         const doc = await window.electron.artifact({ ...bridge, op: 'read', id });
-        if (live && doc)
+        if (live && doc && 'id' in doc)
           setTabs((all) =>
             all.map((x) =>
               x.id !== id || doc.version === x.version
@@ -195,35 +324,56 @@ export default function ArtifactWorkspace({
       }
     };
     const off = window.electron.onArtifactChange?.(refresh);
+    // Reconcile changes that arrived while the draft and session were switching.
+    for (const id of openIds) void refresh(id);
     return () => {
       mounted.current = false;
       live = false;
       off?.();
-      for (const id of openIds) void window.electron.artifact({ ...bridge, op: 'close', id });
-      openIds.clear();
+      queueMicrotask(() => {
+        if (mounted.current || transferred.current) return;
+        for (const id of openIds) void window.electron.artifact({ ...bridge, op: 'close', id });
+        openIds.clear();
+      });
     };
-  }, [bridge]);
-  async function open(hint?: string) {
-    try {
-      report('');
-      setMenu(false);
-      const doc = await window.electron.artifact({ ...bridge, op: 'open', hint });
-      if (!doc) return;
-      if (!mounted.current) {
-        void window.electron.artifact({ ...bridge, op: 'close', id: doc.id });
-        return;
+  }, [bridge, openIds]);
+  const open = useCallback(
+    async (hint?: string, ticket?: string) => {
+      try {
+        report('');
+        setMenu(false);
+        offerFolder(undefined);
+        const doc = await window.electron.artifact(
+          ticket ? { ...bridge, op: 'openPicked', ticket } : { ...bridge, op: 'open', hint }
+        );
+        if (!doc) return;
+        if ('ticket' in doc) {
+          if (mounted.current) offerFolder(doc);
+          return;
+        }
+        if (!mounted.current) {
+          void window.electron.artifact({ ...bridge, op: 'close', id: doc.id });
+          return;
+        }
+        openIds.add(doc.id);
+        setTabs((all) =>
+          all.some((x) => x.id === doc.id)
+            ? all
+            : [...all, { ...doc, draft: doc.text, preview: true }]
+        );
+        select(doc.id);
+      } catch (e) {
+        failure(e);
       }
-      ids.current.add(doc.id);
-      setTabs((all) =>
-        all.some((x) => x.id === doc.id)
-          ? all
-          : [...all, { ...doc, draft: doc.text, preview: true }]
-      );
-      select(doc.id);
-    } catch (e) {
-      failure(e);
-    }
-  }
+    },
+    [bridge, failure, openIds]
+  );
+  const openedRequest = useRef<typeof requestedArtifact>(undefined);
+  useEffect(() => {
+    if (!visible || !requestedArtifact || openedRequest.current === requestedArtifact) return;
+    openedRequest.current = requestedArtifact;
+    void open(requestedArtifact.path, requestedArtifact.ticket);
+  }, [open, requestedArtifact, visible]);
   async function update(tab: Tab, save: boolean) {
     const { id, version, draft } = tab;
     if (
@@ -238,7 +388,7 @@ export default function ArtifactWorkspace({
       const doc = await window.electron.artifact(
         save ? { ...bridge, op: 'save', id, version, text: draft } : { ...bridge, op: 'read', id }
       );
-      if (doc) patch(id, { ...doc, draft: doc.text, conflict: false });
+      if (doc && 'id' in doc) patch(id, { ...doc, draft: doc.text, conflict: false });
     } catch (e) {
       if (String(e).includes('CONFLICT')) patch(id, { conflict: true });
       else failure(e);
@@ -246,6 +396,50 @@ export default function ArtifactWorkspace({
       patch(id, { busy: false });
     }
   }
+  async function switchFolder() {
+    if (!offer || !onSwitchFolder || switching) return;
+    if (
+      dirty &&
+      !window.confirm(
+        t(
+          'Changing folders will close the open documents and discard their unsaved edits. Continue?',
+          'При смене папки открытые документы закроются, а несохранённые правки будут потеряны. Продолжить?'
+        )
+      )
+    )
+      return;
+    setSwitching(true);
+    report('');
+    try {
+      await onSwitchFolder(offer);
+    } catch {
+      report(t('Could not change the project folder.', 'Не удалось переключить папку проекта.'));
+    } finally {
+      setSwitching(false);
+    }
+  }
+  async function formatSource(tab: Tab) {
+    setFormatting(true);
+    report('');
+    try {
+      const formatted = await formatArtifact(tab.ext, tab.draft);
+      setTabs((all) =>
+        all.map((item) =>
+          item.id === tab.id && item.draft === tab.draft ? { ...item, draft: formatted } : item
+        )
+      );
+    } catch {
+      report(
+        t(
+          'Could not format the source. Check its syntax.',
+          'Не удалось отформатировать исходник. Проверьте синтаксис.'
+        )
+      );
+    } finally {
+      setFormatting(false);
+    }
+  }
+
   function close(tab: Tab) {
     if (
       tab.busy ||
@@ -253,7 +447,7 @@ export default function ArtifactWorkspace({
         !window.confirm(t('Discard unsaved edits?', 'Закрыть без сохранения?')))
     )
       return;
-    ids.current.delete(tab.id);
+    openIds.delete(tab.id);
     setTabs((all) => all.filter((x) => x.id !== tab.id));
     void window.electron.artifact({ ...bridge, op: 'close', id: tab.id });
   }
@@ -303,6 +497,39 @@ export default function ArtifactWorkspace({
           ))}
         </nav>
       )}
+      {offer && (
+        <div className="aw-folder-offer">
+          <div role="status">
+            {t(
+              'The selected file is in a different folder',
+              'Выбранный файл находится в другой папке'
+            )}
+            <div className="break-all">
+              {offer.folder} · {offer.fileName}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button disabled={!onSwitchFolder || switching} onClick={() => void switchFolder()}>
+              <FolderOpen />
+              {t(
+                'Switch to this folder and open the file',
+                'Переключиться в эту папку и открыть файл'
+              )}
+            </button>
+            <button disabled={switching} onClick={() => offerFolder(undefined)}>
+              {t('Cancel', 'Отмена')}
+            </button>
+          </div>
+          {!onSwitchFolder && (
+            <small>
+              {t(
+                'Folder changes are available when the chat is idle.',
+                'Папку можно сменить после завершения работы агента.'
+              )}
+            </small>
+          )}
+        </div>
+      )}
       {error && (
         <button role="alert" onClick={() => report('')}>
           {error} ×
@@ -310,13 +537,28 @@ export default function ArtifactWorkspace({
       )}
       {!current ? (
         <article>
-          <small>ATRIA / {t('WORKSPACE', 'МАСТЕРСКАЯ')}</small>
+          <small>AURVETRA / {t('WORKSPACE', 'МАСТЕРСКАЯ')}</small>
           <h1>{t('Project files', 'Файлы проекта')}</h1>
           <p>
             {t(
               'Open a document, image or source file to work alongside the agent.',
               'Откройте документ, изображение или исходный код для совместной работы с агентом.'
             )}
+          </p>
+          <dl className="aw-formats">
+            <dt>{t('Text and data · up to 2 MB', 'Текст и данные · до 2 МБ')}</dt>
+            <dd>TXT, LOG, MD, MARKDOWN, JSON, JSONL, CSV, TSV, XML, YAML, YML, TOML</dd>
+            <dt>{t('Web and source code · up to 2 MB', 'Веб и исходники · до 2 МБ')}</dt>
+            <dd>
+              HTML, HTM, CSS, LESS, SCSS, JS, JSX, TS, TSX, MJS, CJS, MTS, CTS, MJSX, CJSX, MTSX,
+              CTSX, VUE, SVELTE, SVG, RS, PY, RB, PHP, JAVA, KT, SH, GO, SWIFT, C, CPP, H, HPP, SQL,
+              TEX
+            </dd>
+            <dt>{t('Images · up to 16 MB', 'Изображения · до 16 МБ')}</dt>
+            <dd>PNG, JPG, JPEG, GIF, WebP, AVIF</dd>
+          </dl>
+          <p className="break-all" title={root}>
+            {t('Current project folder', 'Текущая папка проекта')} · {root}
           </p>
           <button onClick={() => open()}>
             <FolderOpen />
@@ -366,9 +608,23 @@ export default function ArtifactWorkspace({
                 <Code2 />
                 {t('Source', 'Исходник')}
               </button>
+              {!current.preview && canFormatArtifact(current.ext) && (
+                <button
+                  disabled={current.busy || current.conflict || formatting || switching}
+                  onClick={() => void formatSource(current)}
+                >
+                  {t('Format', 'Форматировать')}
+                </button>
+              )}
               <div className="flex-1" />
               <button
-                disabled={current.busy || current.conflict || current.text === current.draft}
+                disabled={
+                  current.busy ||
+                  current.conflict ||
+                  formatting ||
+                  switching ||
+                  current.text === current.draft
+                }
                 onClick={() => update(current, true)}
               >
                 <Save />
@@ -393,18 +649,21 @@ export default function ArtifactWorkspace({
             {current.preview ? (
               <Preview tab={current} />
             ) : (
-              <textarea
-                aria-label={current.name}
-                spellCheck={false}
-                readOnly={current.busy}
+              <ArtifactSourceEditor
+                name={current.name}
+                ext={current.ext}
                 value={current.draft}
-                onChange={(e) => patch(current.id, { draft: e.target.value })}
-                onKeyDown={(e) => {
-                  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-                    e.preventDefault();
-                    if (!current.conflict && !current.busy && current.draft !== current.text)
-                      void update(current, true);
-                  }
+                readOnly={!!current.busy || formatting || switching}
+                onChange={(draft) => patch(current.id, { draft })}
+                onSave={() => {
+                  if (
+                    !current.conflict &&
+                    !current.busy &&
+                    !formatting &&
+                    !switching &&
+                    current.draft !== current.text
+                  )
+                    void update(current, true);
                 }}
               />
             )}

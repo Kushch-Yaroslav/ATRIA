@@ -11,6 +11,7 @@ import { getInitialWorkingDir } from '../../utils/workingDir';
 import { defineMessages, useIntl } from '../../i18n';
 import { SearchView } from '../conversation/SearchView';
 import { getSearchShortcutText } from '../../utils/keyboardShortcuts';
+import { skillLabels } from '../../i18n/extensionLabels';
 import { listSkillSources } from '../../acp/sources';
 
 const i18n = defineMessages({
@@ -64,17 +65,20 @@ const i18n = defineMessages({
 interface SkillEntry {
   name: string;
   description: string;
+  builtin: boolean;
 }
 
 function SkillItem({ skill }: { skill: SkillEntry }) {
+  const { locale } = useIntl();
+  const labels = skillLabels(skill.name, skill.description, skill.builtin, locale);
   return (
     <Card className="py-2 px-4 mb-2 bg-background-primary border-none hover:bg-background-secondary transition-all duration-150">
       <div className="flex justify-between items-center gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <h3 className="text-base truncate">{skill.name}</h3>
+            <h3 className="text-base truncate">{labels.title}</h3>
           </div>
-          <p className="text-text-secondary text-sm line-clamp-2">{skill.description}</p>
+          <p className="text-text-secondary text-sm line-clamp-2">{labels.description}</p>
         </div>
       </div>
     </Card>
@@ -106,12 +110,13 @@ export default function SkillsView() {
   const filteredSkills = useMemo(() => {
     if (!searchTerm) return skills;
     const searchLower = searchTerm.toLowerCase();
-    return skills.filter(
-      (skill) =>
-        skill.name.toLowerCase().includes(searchLower) ||
-        skill.description.toLowerCase().includes(searchLower)
-    );
-  }, [skills, searchTerm]);
+    return skills.filter((skill) => {
+      const labels = skillLabels(skill.name, skill.description, skill.builtin, intl.locale);
+      return [skill.name, skill.description, labels.title, labels.description].some((text) =>
+        text.toLowerCase().includes(searchLower)
+      );
+    });
+  }, [skills, searchTerm, intl.locale]);
 
   const loadSkills = useCallback(async () => {
     try {
@@ -123,6 +128,7 @@ export default function SkillsView() {
       const skillEntries: SkillEntry[] = sources.map((source) => ({
         name: source.name,
         description: source.description,
+        builtin: source.type === 'builtinSkill',
       }));
       setSkills(skillEntries);
     } catch (err) {

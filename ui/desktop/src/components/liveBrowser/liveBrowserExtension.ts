@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 /**
  * Live Browser ↔ Goose wiring.
  *
@@ -23,7 +23,7 @@ import {
 export const LIVE_BROWSER_EXTENSION_NAME = 'local-ai-live-browser';
 
 const LIVE_BROWSER_EXTENSION_DESCRIPTION =
-  'Atria Live Browser: the same Chromium page the user watches in the Live Browser panel. ' +
+  'AURVETRA Live Browser: the same Chromium page the user watches in the Live Browser panel. ' +
   'Tools: browser_open (navigate to URL), browser_back/browser_forward/browser_reload, browser_state (url/title/ownership), ' +
   'browser_read (page text), browser_inspect (element info incl. CSS/selector/a11y), browser_click, browser_fill, browser_scroll, ' +
   'browser_set_viewport, browser_screenshot (full or region crop), browser_list_areas, browser_describe_area (bounded context of a user selection), ' +
@@ -105,7 +105,7 @@ export async function ensureLiveBrowserExtension(endpoint: { url: string; token:
           name.toLowerCase()==='authorization' && value===`Bearer ${endpoint.token}`)) {
       return true;
     }
-    // Atria: configExtensionsAdd upserts the canonical key. Removing it
+    // AURVETRA: configExtensionsAdd upserts the canonical key. Removing it
     // first lets concurrent session loads see a temporarily missing browser.
     if (entry.configKey && entry.configKey !== LIVE_BROWSER_EXTENSION_NAME) {
       await removeConfigExtension(entry.configKey);

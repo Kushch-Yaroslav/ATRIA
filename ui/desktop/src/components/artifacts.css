@@ -5,7 +5,7 @@
   flex: none;
   min-width: 0;
   min-height: 0;
-  border-right: 1px solid var(--atria-line);
+  border-right: 1px solid var(--aurvetra-line);
   padding-top: 32px;
   background: var(--color-background-primary);
   overflow: hidden;
@@ -24,7 +24,7 @@
 .aw-tabs,
 .artifacts footer {
   padding: 5px 12px;
-  border-bottom: 1px solid var(--atria-line);
+  border-bottom: 1px solid var(--aurvetra-line);
   overflow: auto;
 }
 .artifacts[data-full='true'] header:first-child {
@@ -43,8 +43,8 @@
 .artifacts button:hover,
 .artifacts [aria-pressed='true'],
 .artifacts [role='alert'] {
-  color: var(--atria-accent);
-  background: var(--atria-tint);
+  color: var(--aurvetra-accent);
+  background: var(--aurvetra-tint);
 }
 .artifacts [role='alert'],
 .artifacts nav {
@@ -91,11 +91,11 @@
   padding-inline-start: 2em;
 }
 .artifacts article blockquote {
-  border-left: 2px solid var(--atria-accent);
+  border-left: 2px solid var(--aurvetra-accent);
   padding-left: 1em;
 }
 .artifacts article :is(td, th) {
-  border: 1px solid var(--atria-line);
+  border: 1px solid var(--aurvetra-line);
   padding: 0.4em;
 }
 .artifacts article small,
@@ -109,7 +109,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  border-top: 1px solid var(--atria-line);
+  border-top: 1px solid var(--aurvetra-line);
 }
 .artifacts textarea,
 .artifacts pre {
@@ -117,7 +117,7 @@
   padding: 20px;
   overflow: auto;
   tab-size: 2;
-  background: var(--atria-wash);
+  background: var(--aurvetra-wash);
 }
 .artifacts textarea,
 .artifacts iframe {
@@ -145,14 +145,14 @@
   touch-action: none;
 }
 .aw-resize:hover {
-  background: var(--atria-tint);
+  background: var(--aurvetra-tint);
 }
 .artifacts > input {
   position: absolute;
   right: 15px;
   bottom: 6px;
   width: 80px;
-  accent-color: var(--atria-accent);
+  accent-color: var(--aurvetra-accent);
 }
 @container workspace (width < 820px) {
   .artifacts:not([hidden]) {
@@ -168,7 +168,7 @@
 }
 .artifacts:not([hidden]) {
   padding-top: 0;
-  background: var(--atria-wash);
+  background: var(--aurvetra-wash);
 }
 .artifacts header:first-child {
   min-height: 51px;
@@ -214,25 +214,25 @@
   flex: none;
 }
 .artifacts footer input {
-  accent-color: var(--atria-accent);
+  accent-color: var(--aurvetra-accent);
 }
 .artifacts .aw-sheet {
-  background: var(--atria-paper);
+  background: var(--aurvetra-paper);
 }
 .artifacts article {
-  font-family: var(--atria-display);
+  font-family: var(--aurvetra-display);
   font-size: clamp(17px, 1.25vw, 22px);
   max-width: 82ch;
   padding: 0 7%;
 }
 .artifacts article:before {
-  content: 'ATRIA    /    WORKSPACE';
+  content: 'AURVETRA    /    WORKSPACE';
   display: block;
   font: 600 10px/1.4 var(--font-sans);
   letter-spacing: 0.19em;
   padding-top: 11px;
   border-top: 2px solid var(--color-text-primary);
-  color: var(--atria-accent);
+  color: var(--aurvetra-accent);
 }
 .artifacts article h1 {
   font-size: clamp(34px, 3.7vw, 67px);
@@ -249,7 +249,7 @@
 }
 .artifacts article :is(th, td) {
   border: 0;
-  border-bottom: 1px solid var(--atria-line);
+  border-bottom: 1px solid var(--aurvetra-line);
   padding: 0.65em;
 }
 .artifacts .aw-sheet > pre {
@@ -262,7 +262,7 @@
   line-height: 1.85;
 }
 .artifacts .aw-sheet > textarea {
-  background: var(--atria-paper);
+  background: var(--aurvetra-paper);
   padding: 4% 6%;
 }
 .aw-resize {
@@ -281,10 +281,71 @@
   background: var(--color-border-tertiary);
 }
 .aw-resize:is(:hover, :focus, :active):after {
-  background: var(--atria-accent);
+  background: var(--aurvetra-accent);
 }
 @container workspace (width < 820px) {
   .artifacts:not([hidden]) {
     z-index: 75;
   }
+}
+
+/* AURVETRA project source editor and format help */
+.aw-editor {
+  height: 100%;
+  --aw-code-keyword: #8842a4;
+  --aw-code-string: #267041;
+  --aw-code-value: #265da7;
+  --aw-code-field: #9c442a;
+}
+.dark .aw-editor {
+  --aw-code-keyword: #d6a3ec;
+  --aw-code-string: #a5d3a2;
+  --aw-code-value: #a0c6ff;
+  --aw-code-field: #ffba9b;
+}
+.aw-formats {
+  margin-block: 1rem;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.aw-formats dt {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+.aw-formats dd {
+  color: var(--color-text-secondary);
+}
+.aw-folder-offer {
+  padding: 10px 14px;
+  background: var(--aurvetra-tint);
+  border-bottom: 1px solid var(--aurvetra-line);
+}
+.aw-folder-offer button {
+  margin-top: 5px;
+  border: 1px solid var(--aurvetra-line);
+  border-radius: 5px;
+}
+.aw-data-preview {
+  padding: 12px 16px;
+  overflow: auto;
+}
+.aw-data-preview table {
+  border-collapse: collapse;
+  margin-top: 6px;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+}
+.aw-data-preview :is(td, th) {
+  min-width: 2em;
+  max-width: 36ch;
+  overflow-wrap: anywhere;
+  padding: 5px 9px;
+  border: 1px solid var(--aurvetra-line);
+  white-space: pre-wrap;
+  vertical-align: top;
+}
+.aw-data-preview th {
+  color: var(--color-text-secondary);
+  background: var(--aurvetra-wash);
 }

@@ -1,8 +1,8 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import type { GooseServeExitSignal, GooseServeResult, Logger } from './gooseServe';
 
 export const GOOSE_SERVE_EXITED_USER_MESSAGE =
-  "This window's Atria backend stopped. Close this window and open a new chat to start a new backend. If this keeps happening, restart Atria Desktop.";
+  "This window's AURVETRA backend stopped. Close this window and open a new chat to start a new backend. If this keeps happening, restart AURVETRA Desktop.";
 
 export interface GooseServeLease {
   acpUrl: string;
@@ -51,7 +51,7 @@ export class GooseServeLeaseRegistry {
       }
 
       if (logUnexpected && firstExit && !lease.cleanedUp) {
-        this.logger.error('Atria ACP server exited unexpectedly', {
+        this.logger.error('AURVETRA ACP server exited unexpectedly', {
           code: lease.exitCode,
           signal: lease.exitSignal,
           windowIds: [...lease.windowIds],

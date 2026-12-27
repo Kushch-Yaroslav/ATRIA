@@ -1,4 +1,4 @@
-// Modified for Atria: neutral skill name on the inference boundary.
+// Modified for AURVETRA: neutral skill name on the inference boundary.
 use super::discover_skills_with_config;
 use super::loaded_skill_context_with_args;
 use crate::agents::mcp_client::{Error, McpClientTrait};

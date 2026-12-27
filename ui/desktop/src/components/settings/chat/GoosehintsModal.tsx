@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Check } from '../../icons';
@@ -21,12 +21,12 @@ const i18n = defineMessages({
   dialogDescription: {
     id: 'goosehintsModal.dialogDescription',
     defaultMessage:
-      'Provide additional context about your project to improve communication with Atria',
+      'Provide additional context about your project to improve communication with AURVETRA',
   },
   helpText1: {
     id: 'goosehintsModal.helpText1',
     defaultMessage:
-      '.goosehints is a text file used to provide additional context about your project and improve the communication with Atria.',
+      '.goosehints is a text file used to provide additional context about your project and improve the communication with AURVETRA.',
   },
   helpText2: {
     id: 'goosehintsModal.helpText2',

@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Aplikasi daripada pelayan MCP anda dan Apl yang dibina oleh Atria sendiri. Anda boleh memintanya mencipta apl baharu melalui antara muka sembang dan ia akan muncul di sini."
+    "defaultMessage": "Aplikasi daripada pelayan MCP anda dan Apl yang dibina oleh AURVETRA sendiri. Anda boleh memintanya mencipta apl baharu melalui antara muka sembang dan ia akan muncul di sini."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Ralat memuatkan apl: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Memuatkan apl..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Buka sembang dan minta Atria untuk apl yang anda mahukan. Ia boleh membina satu untuk anda dan ia akan muncul di sini. Atau jika seseorang berkongsi apl, anda boleh mengimportnya menggunakan butang di atas."
+    "defaultMessage": "Buka sembang dan minta AURVETRA untuk apl yang anda mahukan. Ia boleh membina satu untuk anda dan ia akan muncul di sini. Atau jika seseorang berkongsi apl, anda boleh mengimportnya menggunakan butang di atas."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Tiada apl tersedia"
@@ -96,7 +96,7 @@
     "defaultMessage": "Kelayakan dipadam"
   },
   "authSettings.description": {
-    "defaultMessage": "Urus kelayakan pembekal yang disimpan secara setempat oleh Atria."
+    "defaultMessage": "Urus kelayakan pembekal yang disimpan secara setempat oleh AURVETRA."
   },
   "authSettings.empty": {
     "defaultMessage": "Tiada kelayakan pembekal yang disimpan secara setempat ditemui."
@@ -183,10 +183,10 @@
     "defaultMessage": "Lancarkan"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Klik di sini untuk membawa Atria kembali ke fokus."
+    "defaultMessage": "Klik di sini untuk membawa AURVETRA kembali ke fokus."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Atria telah menyelesaikan tugasan."
+    "defaultMessage": "AURVETRA telah menyelesaikan tugasan."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Ralat Imlak"
@@ -234,13 +234,13 @@
     "defaultMessage": "Menunggu imej disimpan..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Pilih mod lalai yang Atria gunakan untuk sesi baharu. Sesi sedia ada mengekalkan mod semasanya."
+    "defaultMessage": "Pilih mod lalai yang AURVETRA gunakan untuk sesi baharu. Sesi sedia ada mengekalkan mod semasanya."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Mod Lalai"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Pilih cara Atria memformat dan menggaya respons"
+    "defaultMessage": "Pilih cara AURVETRA memformat dan menggaya respons"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Gaya Respons"
@@ -261,10 +261,10 @@
     "defaultMessage": "Editor Konfigurasi"
   },
   "configSettings.description": {
-    "defaultMessage": "Edit tetapan konfigurasi Atria anda"
+    "defaultMessage": "Edit tetapan konfigurasi AURVETRA anda"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Edit tetapan konfigurasi Atria anda (tetapan semasa untuk {provider})"
+    "defaultMessage": "Edit tetapan konfigurasi AURVETRA anda (tetapan semasa untuk {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Selesai"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · tetingkap konteks {limit} token"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} menyimpan sejarah perbualannya sendiri dan hanya menerima gesaan terkini daripada Atria, jadi tiada permintaan untuk dipecahkan."
+    "defaultMessage": "{provider} menyimpan sejarah perbualannya sendiri dan hanya menerima gesaan terkini daripada AURVETRA, jadi tiada permintaan untuk dipecahkan."
   },
   "contextXray.refresh": {
     "defaultMessage": "Muat semula"
@@ -393,7 +393,7 @@
     "defaultMessage": "Pusingan Maksimum"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Pusingan ejen maksimum sebelum Atria meminta input pengguna"
+    "defaultMessage": "Pusingan ejen maksimum sebelum AURVETRA meminta input pengguna"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Data kos tidak tersedia untuk {model} ({inputTokens} token input, {outputTokens} token output)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Edit tetapan {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Mulakan dengan Atria!"
+    "defaultMessage": "Mulakan dengan AURVETRA!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Hos API"
@@ -993,7 +993,7 @@
     "defaultMessage": "Working directory must be an absolute path"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
+    "defaultMessage": "Enter an absolute path (e.g. /home/user/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Gagal mengemas kini direktori kerja"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "Permintaan maklumat telah dibatalkan."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Atria memerlukan beberapa maklumat daripada anda."
+    "defaultMessage": "AURVETRA memerlukan beberapa maklumat daripada anda."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "Permintaan ini telah luput. Sambungan perlu bertanya semula."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "Satu ralat telah berlaku."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Satu ralat telah berlaku dalam Atria v{version}."
+    "defaultMessage": "Satu ralat telah berlaku dalam AURVETRA v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Sambungan yang didayakan di sini digunakan sebagai lalai untuk sembang baharu. Anda juga boleh menogol sambungan aktif semasa sembang."
   },
   "extensionsView.description": {
-    "defaultMessage": "Sambungan ini menggunakan Model Context Protocol (MCP). Ia boleh mengembangkan keupayaan Atria menggunakan tiga komponen utama: Prompts, Resources, dan Tools. {searchShortcut} untuk mencari."
+    "defaultMessage": "Sambungan ini menggunakan Model Context Protocol (MCP). Ia boleh mengembangkan keupayaan AURVETRA menggunakan tiga komponen utama: Prompts, Resources, dan Tools. {searchShortcut} untuk mencari."
   },
   "extensionsView.heading": {
     "defaultMessage": "Sambungan"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:... atau sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Secara lalai Atria melancarkan pelayan untuk anda, gunakan ini untuk menyambung ke pelayan Atria luaran"
+    "defaultMessage": "Secara lalai AURVETRA melancarkan pelayan untuk anda, gunakan ini untuk menyambung ke pelayan AURVETRA luaran"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Perubahan memerlukan memulakan semula Atria untuk berkuat kuasa. Tetingkap sembang baharu akan menyambung ke pelayan luaran."
+    "defaultMessage": "Perubahan memerlukan memulakan semula AURVETRA untuk berkuat kuasa. Tetingkap sembang baharu akan menyambung ke pelayan luaran."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Kunci Rahsia"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Kunci rahsia yang dikonfigurasikan pada pelayan Atria (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Kunci rahsia yang dikonfigurasikan pada pelayan AURVETRA (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Masukkan kunci rahsia pelayan"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "URL Pelayan"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. AURVETRA checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Pelayan Atria"
+    "defaultMessage": "Pelayan AURVETRA"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "Gunakan pelayan luaran"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Sambung ke pelayan Atria yang berjalan di tempat lain (memerlukan memulakan semula aplikasi)"
+    "defaultMessage": "Sambung ke pelayan AURVETRA yang berjalan di tempat lain (memerlukan memulakan semula aplikasi)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Direktori kerja jauh (pilihan)"
@@ -1317,7 +1317,7 @@
     "defaultMessage": "Laluan mutlak pada backend luaran. Biarkan kosong untuk menghantar direktori kerja setempat."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/user/workspace"
   },
   "generation.advanced": {
     "defaultMessage": "Tetapan lanjutan"
@@ -1521,7 +1521,7 @@
     "defaultMessage": "Pembangun"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Berikan konteks tambahan tentang projek anda untuk meningkatkan komunikasi dengan Atria"
+    "defaultMessage": "Berikan konteks tambahan tentang projek anda untuk meningkatkan komunikasi dengan AURVETRA"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Konfigurasikan Petunjuk Projek (.goosehints)"
@@ -1542,7 +1542,7 @@
     "defaultMessage": "Fail .goosehints dijumpai di: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints ialah fail teks yang digunakan untuk memberikan konteks tambahan tentang projek anda dan meningkatkan komunikasi dengan Atria."
+    "defaultMessage": ".goosehints ialah fail teks yang digunakan untuk memberikan konteks tambahan tentang projek anda dan meningkatkan komunikasi dengan AURVETRA."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Sila pastikan sambungan {bold} didayakan dalam halaman sambungan. Sambungan ini diperlukan untuk menggunakan .goosehints. Anda perlu memulakan semula sesi anda untuk kemas kini .goosehints berkuat kuasa."
@@ -1569,13 +1569,13 @@
     "defaultMessage": "Konfigurasikan"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Konfigurasikan fail .goosehints projek anda untuk memberikan konteks tambahan kepada Atria"
+    "defaultMessage": "Konfigurasikan fail .goosehints projek anda untuk memberikan konteks tambahan kepada AURVETRA"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Petunjuk Projek (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Tanya Atria"
+    "defaultMessage": "Tanya AURVETRA"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Runtuhkan butiran"
@@ -1695,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "imej Atria"
+    "defaultMessage": "imej AURVETRA"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Klik untuk meruntuhkan"
@@ -1743,7 +1743,7 @@
     "defaultMessage": "Fail Resipi"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Pastikan anda menyemak kandungan fail resipi sebelum menambahnya ke antara muka Atria anda."
+    "defaultMessage": "Pastikan anda menyemak kandungan fail resipi sebelum menambahnya ke antara muka AURVETRA anda."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Fail YAML atau JSON anda harus mengikut struktur ini. Medan yang diperlukan ialah: title, description, dan sama ada instructions atau prompt."
@@ -1854,13 +1854,13 @@
     "defaultMessage": "Pintasan Aplikasi"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Pintasan ini berfungsi apabila Atria ialah aplikasi aktif"
+    "defaultMessage": "Pintasan ini berfungsi apabila AURVETRA ialah aplikasi aktif"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Pintasan Global"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, walaupun Atria tidak difokuskan"
+    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, walaupun AURVETRA tidak difokuskan"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Pintasan Carian"
@@ -1902,10 +1902,10 @@
     "defaultMessage": "Cari Sebelumnya"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Bawa tetingkap Atria ke hadapan dari mana-mana sahaja"
+    "defaultMessage": "Bawa tetingkap AURVETRA ke hadapan dari mana-mana sahaja"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Fokus Tetingkap Atria"
+    "defaultMessage": "Fokus Tetingkap AURVETRA"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Memuatkan..."
@@ -1917,7 +1917,7 @@
     "defaultMessage": "Sembang Baharu"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Buka tetingkap Atria baharu"
+    "defaultMessage": "Buka tetingkap AURVETRA baharu"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Tetingkap Sembang Baharu"
@@ -1956,7 +1956,7 @@
     "defaultMessage": "Set Semula kepada Lalai"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Sembang Baharu, Tetapan, dll.) memerlukan Atria dimulakan semula untuk berkuat kuasa. Pintasan global (Fokus Tetingkap, Pelancar Pantas) berfungsi serta-merta."
+    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Sembang Baharu, Tetapan, dll.) memerlukan AURVETRA dimulakan semula untuk berkuat kuasa. Pintasan global (Fokus Tetingkap, Pelancar Pantas) berfungsi serta-merta."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Mula Semula Diperlukan"
@@ -1986,7 +1986,7 @@
     "defaultMessage": "Togol Navigasi"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Tanya Atria apa sahaja..."
+    "defaultMessage": "Tanya AURVETRA apa sahaja..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Tindakan ejen: {detail}"
@@ -2634,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Adakan perbualan suara masa nyata dengan Atria"
+    "defaultMessage": "Adakan perbualan suara masa nyata dengan AURVETRA"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Suara langsung"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "Atria sedang memadatkan perbualan..."
+    "defaultMessage": "AURVETRA sedang memadatkan perbualan..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "Atria sedang mengusahakannya…"
+    "defaultMessage": "AURVETRA sedang mengusahakannya…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "memuatkan perbualan..."
@@ -2652,13 +2652,13 @@
     "defaultMessage": "memulakan semula sesi..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "Atria sedang mengusahakannya…"
+    "defaultMessage": "AURVETRA sedang mengusahakannya…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "Atria sedang berfikir…"
+    "defaultMessage": "AURVETRA sedang berfikir…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "Atria sedang menunggu…"
+    "defaultMessage": "AURVETRA sedang menunggu…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Padam model ini? Anda boleh memuat turunnya semula kemudian."
@@ -3366,7 +3366,7 @@
     "defaultMessage": "Pelayan mungkin sedang dimulakan atau tidak tersedia buat sementara waktu."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Tidak dapat menyambung ke pelayan Atria"
+    "defaultMessage": "Tidak dapat menyambung ke pelayan AURVETRA"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Cuba Semula"
@@ -3375,10 +3375,10 @@
     "defaultMessage": "Ejen AI tempatan anda. Sambungkan penyedia model AI untuk bermula."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Selamat datang ke Atria"
+    "defaultMessage": "Selamat datang ke AURVETRA"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Anda sudah bersedia untuk mula menggunakan Atria."
+    "defaultMessage": "Anda sudah bersedia untuk mula menggunakan AURVETRA."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Disambungkan ke {providerName}"
@@ -3386,20 +3386,8 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Mulakan"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Ketahui lebih lanjut"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Model setempat sedia"
-  },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Data penggunaan tanpa nama membantu menambah baik Atria. Kami tidak sekali-kali mengumpul perbualan, kod atau data peribadi anda."
-  },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Privasi"
-  },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Kongsi data penggunaan tanpa nama"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Nilai Lalai"
@@ -3594,7 +3582,7 @@
     "defaultMessage": "Gagal menyimpan gesaan"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Sesuaikan gesaan yang mentakrifkan tingkah laku Atria dalam konteks yang berbeza. Gesaan ini menggunakan sintaks templat Jinja2. Berhati-hati semasa mengubah suai pemboleh ubah templat, kerana perubahan yang salah boleh merosakkan fungsi. Sila kongsikan sebarang penambahbaikan dengan komuniti."
+    "defaultMessage": "Sesuaikan gesaan yang mentakrifkan tingkah laku AURVETRA dalam konteks yang berbeza. Gesaan ini menggunakan sintaks templat Jinja2. Berhati-hati semasa mengubah suai pemboleh ubah templat, kerana perubahan yang salah boleh merosakkan fungsi. Sila kongsikan sebarang penambahbaikan dengan komuniti."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Pengeditan Gesaan"
@@ -3696,7 +3684,7 @@
     "defaultMessage": "Sedang log masuk..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Tambah kunci API anda untuk penyedia ini bagi disepadukan ke dalam Atria"
+    "defaultMessage": "Tambah kunci API anda untuk penyedia ini bagi disepadukan ke dalam AURVETRA"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Tetingkap pelayar akan dibuka untuk anda melengkapkan log masuk."
@@ -3744,7 +3732,7 @@
     "defaultMessage": "Ralat"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Penyedia ini dikonfigurasikan di luar Atria. Ikuti langkah-langkah ini:"
+    "defaultMessage": "Penyedia ini dikonfigurasikan di luar AURVETRA. Ikuti langkah-langkah ini:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Kembali"
@@ -3828,7 +3816,7 @@
     "defaultMessage": "Memuatkan penyedia..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Pilih penyedia model AI untuk bermula dengan Atria. Anda perlu menggunakan kunci API yang dijana oleh setiap penyedia yang akan disulitkan dan disimpan secara setempat. Anda boleh menukar penyedia anda pada bila-bila masa dalam tetapan."
+    "defaultMessage": "Pilih penyedia model AI untuk bermula dengan AURVETRA. Anda perlu menggunakan kunci API yang dijana oleh setiap penyedia yang akan disulitkan dan disimpan secara setempat. Anda boleh menukar penyedia anda pada bila-bila masa dalam tetapan."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Penyedia lain"
@@ -4761,7 +4749,7 @@
     "defaultMessage": "Sejarah sembang"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Lihat dan cari perbualan lepas anda dengan Atria. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat dan cari perbualan lepas anda dengan AURVETRA. {shortcut} untuk mencari."
   },
   "sessions.close": {
     "defaultMessage": "Tutup"
@@ -4944,7 +4932,7 @@
     "defaultMessage": "Gelung ejen"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Konfigurasikan cara Atria muncul pada sistem anda"
+    "defaultMessage": "Konfigurasikan cara AURVETRA muncul pada sistem anda"
   },
   "settings.appearance.title": {
     "defaultMessage": "Penampilan"
@@ -4959,13 +4947,13 @@
     "defaultMessage": "Penjejakan Kos"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Tunjukkan Atria dalam dok"
+    "defaultMessage": "Tunjukkan AURVETRA dalam dok"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Ikon dok"
   },
   "settings.help.description": {
-    "defaultMessage": "Bantu kami menambah baik Atria dengan melaporkan isu atau meminta ciri baharu"
+    "defaultMessage": "Bantu kami menambah baik AURVETRA dengan melaporkan isu atau meminta ciri baharu"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Laporkan Pepijat"
@@ -4977,7 +4965,7 @@
     "defaultMessage": "Bantuan & maklum balas"
   },
   "settings.language.description": {
-    "defaultMessage": "Pilih bahasa paparan untuk Atria"
+    "defaultMessage": "Pilih bahasa paparan untuk AURVETRA"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -5034,7 +5022,7 @@
     "defaultMessage": "Bahasa Cina (Tradisional)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Tunjukkan Atria dalam bar menu"
+    "defaultMessage": "Tunjukkan AURVETRA dalam bar menu"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Ikon bar menu"
@@ -5055,7 +5043,7 @@
     "defaultMessage": "Klik pada Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Cari dan pilih Atria dalam senarai aplikasi"
+    "defaultMessage": "Cari dan pilih AURVETRA dalam senarai aplikasi"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Dayakan pemberitahuan dan laraskan tetapan mengikut kehendak"
@@ -5073,7 +5061,7 @@
     "defaultMessage": "Pergi ke System > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Cari dan pilih Atria dalam senarai aplikasi"
+    "defaultMessage": "Cari dan pilih AURVETRA dalam senarai aplikasi"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Hidupkan pemberitahuan dan laraskan tetapan mengikut kehendak"
@@ -5082,7 +5070,7 @@
     "defaultMessage": "Buka Tetapan"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Beritahu apabila Atria menyelesaikan tugasan semasa tetingkap berada di latar belakang"
+    "defaultMessage": "Beritahu apabila AURVETRA menyelesaikan tugasan semasa tetingkap berada di latar belakang"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Pemberitahuan penyelesaian tugasan"
@@ -5091,19 +5079,19 @@
     "defaultMessage": "Pemberitahuan"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Pastikan komputer anda kekal terjaga semasa Atria sedang menjalankan tugasan (skrin masih boleh dikunci)"
+    "defaultMessage": "Pastikan komputer anda kekal terjaga semasa AURVETRA sedang menjalankan tugasan (skrin masih boleh dikunci)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Cegah Tidur"
   },
   "settings.theme.description": {
-    "defaultMessage": "Sesuaikan rupa dan rasa Atria"
+    "defaultMessage": "Sesuaikan rupa dan rasa AURVETRA"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
   },
   "settings.updates.description": {
-    "defaultMessage": "Semak dan pasang kemas kini untuk memastikan Atria berjalan dengan terbaik"
+    "defaultMessage": "Semak dan pasang kemas kini untuk memastikan AURVETRA berjalan dengan terbaik"
   },
   "settings.updates.title": {
     "defaultMessage": "Kemas Kini"
@@ -5193,7 +5181,7 @@
     "defaultMessage": "Cari kemahiran..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Lihat kemahiran terpasang yang meluaskan keupayaan Atria. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat kemahiran terpasang yang meluaskan keupayaan AURVETRA. {shortcut} untuk mencari."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Kemahiran"
@@ -5694,10 +5682,10 @@
     "defaultMessage": "Benarkan {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Atria ingin memanggil {toolName}. Benarkan?"
+    "defaultMessage": "AURVETRA ingin memanggil {toolName}. Benarkan?"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Atria akan memuat turun kemas kini di latar belakang dan memasangnya pada kali seterusnya anda keluar atau mula semula."
+    "defaultMessage": "AURVETRA akan memuat turun kemas kini di latar belakang dan memasangnya pada kali seterusnya anda keluar atau mula semula."
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "Muat turun automatik dilumpuhkan melalui pemboleh ubah persekitaran GOOSE_DISABLE_AUTO_DOWNLOAD."
@@ -5718,7 +5706,7 @@
     "defaultMessage": "Lumpuhkan muat turun kemas kini automatik"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Apabila didayakan, Atria akan memberitahu anda tentang versi baharu tetapi tidak akan memuat turunnya secara automatik."
+    "defaultMessage": "Apabila didayakan, AURVETRA akan memberitahu anda tentang versi baharu tetapi tidak akan memuat turunnya secara automatik."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Muat Turun Sekarang"

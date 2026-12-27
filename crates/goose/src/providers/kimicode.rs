@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use crate::config::paths::Paths;
 use anyhow::Result;
 use async_stream::try_stream;
@@ -388,7 +389,7 @@ impl goose_providers::base::ProviderDescriptor for KimiCodeProvider {
         .with_setup_steps(vec![
             "Run `goose configure` and select 'Kimi Code'",
             "A browser window will open — log in to kimi.com and enter the displayed code",
-            "Once authorized, Goose will save your token automatically",
+            "Once authorized, AURVETRA will save your token automatically",
         ])
     }
 }

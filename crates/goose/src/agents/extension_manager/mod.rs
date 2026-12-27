@@ -1,4 +1,4 @@
-// Modified for Atria: honor Live Browser opt-out on every new lease.
+// Modified for AURVETRA: honor Live Browser opt-out on every new lease.
 use anyhow::Result;
 use chrono::{DateTime, Utc};
 use futures::FutureExt;
@@ -857,7 +857,7 @@ impl ExtensionManager {
         };
         let extensions = selection(session)
             .into_iter()
-            // Atria: a saved binding cannot override a global Live Browser opt-out.
+            // AURVETRA: a saved binding cannot override a global Live Browser opt-out.
             .filter(|extension| {
                 extension.name() != crate::agents::browser_vision::EXTENSION
                     || !crate::agents::browser_vision::globally_disabled()

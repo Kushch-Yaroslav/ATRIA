@@ -1,4 +1,4 @@
-// Modified for Atria: remove legacy branding from model-facing context.
+// Modified for AURVETRA: remove legacy branding from model-facing context.
 use agent_client_protocol::schema::v1::{
     Annotations as AcpAnnotations, ClientCapabilities, CloseSessionRequest, ContentBlock,
     ContentChunk, EnvVariable, HttpHeader, ImageContent, InitializeRequest, InitializeResponse,
@@ -2592,7 +2592,7 @@ mod tests {
         assert_eq!(blocks.len(), 2);
         let memo = prompt_text(&blocks[0]);
         assert!(memo.starts_with(
-            "Conversation context from Atria before this ACP provider session was created:"
+            "Conversation context from AURVETRA before this ACP provider session was created:"
         ));
         assert!(memo.contains("[user]: inspect src/lib.rs"));
         assert!(memo.contains("[assistant]: I found the file"));

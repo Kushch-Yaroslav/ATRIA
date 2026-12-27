@@ -1,4 +1,5 @@
-// Modified for Atria: reuse the graph status request for the header count.
+// Modified for AURVETRA: configure and index saved graphs independently of chat bindings.
+// Modified for AURVETRA: reuse the graph status request for the header count.
 // Local AI Desktop. Only session bindings depend on the lifetime of a chat.
 mod automation;
 mod retrieval;
@@ -144,7 +145,15 @@ pub(crate) async fn manage(manager: &SessionManager, params: Value) -> Result<Va
         ensure!(result["graph_id"] == id, "Graph changed");
         return Ok(result);
     }
-    let refresh = matches!(action, Action::Configure { .. } | Action::Delete { .. });
+    let configured = match &action {
+        Action::Configure { id, .. } => Some(*id),
+        _ => None,
+    };
+    let starts_managed_worker = matches!(
+        &action,
+        Action::Configure { config, .. } if config.enabled && server::bundled(config)
+    );
+    let refresh = configured.is_some() || matches!(action, Action::Delete { .. });
     let mut tx = if matches!(action, Action::List | Action::View { .. }) {
         pool.begin().await?
     } else {
@@ -162,11 +171,10 @@ pub(crate) async fn manage(manager: &SessionManager, params: Value) -> Result<Va
         }
         Action::Search { .. } => unreachable!(),
         Action::Configure { id, config, reset } => {
-            ensure!(
-                current(&mut tx, &session).await? == Some(id),
-                "Attach this graph first"
-            );
+            // Like viewing or deleting a graph in the library, this is a UI action.
+            // The vector store validates that the selected graph still exists.
             vectors::configure(&mut tx, id, config, reset).await?;
+            view = Some(id);
         }
         Action::View { id, after, before } => {
             older = before;
@@ -238,8 +246,12 @@ pub(crate) async fn manage(manager: &SessionManager, params: Value) -> Result<Va
     if refresh {
         server::refresh(pool);
     }
-    if let Some(id) = active {
-        vectors::wake(pool, id)
+    // The managed server wakes its graphs once it is ready. Starting a batch
+    // before that would race startup and could record an offline error.
+    if !starts_managed_worker {
+        if let Some(id) = configured.or(active) {
+            vectors::wake(pool, id);
+        }
     }
     Ok(
         json!({"memory":memory,"older":has_older,"automatic":automatic,"active":active,"selected":selected,"graphs":graphs,"nodes":nodes,"after":after}),

@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 import { useState, useEffect } from 'react';
 import MarkdownContent from './MarkdownContent';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
@@ -38,7 +38,7 @@ export default function ThinkingContent({ content }: ThinkingContentProps) {
     <Collapsible
       open={expanded}
       onOpenChange={(open) => setManualToggle(open)}
-      className="atria-thinking mb-2"
+      className="aurvetra-thinking mb-2"
     >
       <CollapsibleTrigger className="flex items-center gap-1.5 text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer">
         <Expand size={3} isExpanded={expanded} />

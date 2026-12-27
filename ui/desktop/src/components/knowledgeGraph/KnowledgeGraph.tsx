@@ -1,5 +1,6 @@
-// Modified for Atria: shared editorial interface.
-import {AtriaMark} from '../AtriaMark';
+// Modified for AURVETRA: expose embedding settings in the graph library.
+// Modified for AURVETRA: shared editorial interface.
+import {AURVETRAMark} from '../AURVETRAMark';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Link2, Network, Plus, Trash2, Unlink } from 'lucide-react';
 import { getAcpClient } from '../../acp/acpConnection';
@@ -229,7 +230,7 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
         <Button
           variant="ghost"
           size="sm"
-          className="atria-memory no-drag relative h-8 px-2"
+          className="aurvetra-memory no-drag relative h-8 px-2"
           aria-label={t(m.title)}
           title={t(m.title) + (hasGraph ? ' · ' + t(m.active) : '')}
         >
@@ -431,9 +432,9 @@ export function KnowledgeGraph({ sessionId = '', idle = false, draft }: GraphPro
                       {t(data.search ? m.back : m.newest)}
                     </Button>
                   )}
-                  {data.memory && linked && !draft && (
+                  {data.memory && (
                     <Button size="sm" variant="outline" onClick={() => setForm('memory')}>
-                      {data.memory.config.enabled && !data.memory.error && data.memory.indexed<graph.count && <AtriaMark phase="embedding" className="size-5"/>}{t(m.memory)}
+                      {data.memory.config.enabled && !data.memory.error && data.memory.indexed<graph.count && <AURVETRAMark phase="embedding" className="size-5"/>}{t(m.memory)}
                       {data.memory.config.enabled &&
                         ' · ' +
                           data.memory.indexed +

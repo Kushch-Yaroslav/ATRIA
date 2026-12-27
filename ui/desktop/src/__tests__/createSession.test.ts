@@ -1,4 +1,4 @@
-// Modified for Atria: match the new product name.
+// Modified for AURVETRA: match the new product name.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSession } from '../sessions';
 import type { ExtensionConfig } from '../types/extensions';
@@ -211,7 +211,7 @@ describe('createSession ACP session extensions', () => {
     await expect(
       createSession('/tmp', { recipeDeeplink: 'goose://recipe?url=example' })
     ).rejects.toThrow(
-      'The connected Atria server does not support securely scoped deeplink recipe parameters. Update the server and try again.'
+      'The connected AURVETRA server does not support securely scoped deeplink recipe parameters. Update the server and try again.'
     );
 
     expect(mockedCreateAcpSession).not.toHaveBeenCalled();

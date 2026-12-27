@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 // Modified for Local AI Desktop: session inference settings.
 // Modified for Local AI Desktop: persistent knowledge graphs.
 use crate::agents::Container;

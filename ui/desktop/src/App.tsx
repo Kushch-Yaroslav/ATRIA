@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { getAcpClient } from './acp/acpConnection';
 // Modified for Local AI Desktop: route project revision requests to authenticated Goose ACP.
 import { useEffect, useState, useRef, type RefObject } from 'react';
@@ -649,7 +649,7 @@ export function AppInner() {
       <ToastContainer
         aria-label="Toast notifications"
         toastClassName={({ type } = {}) =>
-          'Toastify__toast atria-notice Toastify__toast--' + (type ?? 'default')
+          'Toastify__toast aurvetra-notice Toastify__toast--' + (type ?? 'default')
         }
         style={{ width: 'min(390px, calc(100vw - 28px))' }}
         className="mt-6"

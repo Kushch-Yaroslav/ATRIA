@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use crate::config::paths::Paths;
 use include_dir::{include_dir, Dir};
 use minijinja::{Environment, Error as MiniJinjaError, Value as MJValue};
@@ -25,11 +26,11 @@ static TEMPLATE_REGISTRY: &[(&str, &str)] = &[
     ),
     (
         "apps_create.md",
-        "Prompt for generating new Goose apps based on the user instructions",
+        "Prompt for generating new AURVETRA apps based on the user instructions",
     ),
     (
         "apps_iterate.md",
-        "Prompt for updating existing Goose apps based on feedback",
+        "Prompt for updating existing AURVETRA apps based on feedback",
     ),
     (
         "permission_judge.md",

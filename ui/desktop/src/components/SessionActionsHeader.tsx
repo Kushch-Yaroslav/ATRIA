@@ -1,4 +1,4 @@
-// Modified for Atria: title participates in the session toolbar layout.
+// Modified for AURVETRA: title participates in the session toolbar layout.
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import {

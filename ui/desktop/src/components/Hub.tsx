@@ -1,4 +1,5 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
+// Modified for AURVETRA: open project files before the first inference.
 // Modified for Local AI Desktop: choose shared knowledge before the first message.
 import { KnowledgeGraph, attachGraph } from './knowledgeGraph/KnowledgeGraph';
 import { isExternalBackendWindow, isRemoteArchiveOnlyWindow } from '../remoteSessionArchive';
@@ -6,6 +7,8 @@ import { acpChatSessionActions } from '../acp/chatSessionStore';
 import { browserHubId } from './liveBrowser/hubSession';
 import { consumePendingSelection, setPendingSelection } from './liveBrowser/pendingContext';
 import { PendingBrowserAttachments } from './liveBrowser/PendingBrowserAttachments';
+import ArtifactWorkspace, { pendingArtifactDrafts, type ArtifactDraft } from './ArtifactWorkspace';
+import { withDocument, type ActiveDocument } from './artifactContext';
 // Modified for Local AI Desktop: responsive Live Browser workspace.
 /**
  * Hub Component
@@ -44,7 +47,7 @@ import { useConfig } from './ConfigContext';
 import { getEffectiveWorkingDir, getInitialWorkingDir } from '../utils/workingDir';
 import { createSession } from '../sessions';
 import { acpUpdateWorkingDir } from '../acp/sessions';
-import { AtriaMark } from './AtriaMark';
+import { AURVETRAMark } from './AURVETRAMark';
 import LoadingGoose from './LoadingGoose';
 import { UserInput } from '../types/message';
 import {
@@ -59,7 +62,7 @@ import { acpGetLiveVoiceAvailability } from '../acp/liveVoice';
 import type { LiveVoiceAvailabilityResponse_unstable } from '@aaif/goose-acp-client';
 import { subscribeToAcpRecovery } from '../acp/acpConnection';
 import type { LiveVoiceController } from '../liveVoice/useLiveVoice';
-import { Globe } from 'lucide-react';
+import { Files, Globe } from 'lucide-react';
 import { Button } from './ui/button';
 import { cn } from '../utils';
 import { LiveBrowserPanel } from './liveBrowser/LiveBrowserPanel';
@@ -126,6 +129,14 @@ export default function Hub({
   // selection and prepended to the first message of the new session.
   const [browserMode, setBrowserMode] = useState<BrowserMode>('chatOnly');
   const [browserPanelWidth, setBrowserPanelWidth] = useState(520);
+  const [artifacts, setArtifacts] = useState(false);
+  const [full, setFull] = useState(false);
+  const [artifactPick, setArtifactPick] = useState<{ folder: string; ticket: string }>();
+  const selection = useRef<ActiveDocument | null>(null);
+  const handoff = useRef<(() => ArtifactDraft | undefined) | null>(null);
+  const localWindow = !isExternalBackendWindow() && !isRemoteArchiveOnlyWindow();
+  const project = localWindow ? workingDir : undefined;
+  const showArtifacts = Boolean(project && artifacts && browserMode === 'chatOnly');
   useLiveBrowserWiring(true, hubId);
 
   // The pending selection queue is global: an area sent from the Hub panel is
@@ -273,6 +284,10 @@ export default function Hub({
       preparedSession.current = null;
       settingsDrafts.delete(draftRef);
       setNextChatExtensionDraft(null);
+      if (project && project === configuredSession.working_dir) {
+        const artifactDraft = handoff.current?.();
+        if (artifactDraft) pendingArtifactDrafts.set(configuredSession.id, artifactDraft);
+      }
       return configuredSession;
     } catch (error) {
       console.error('Failed to create session:', error);
@@ -288,13 +303,22 @@ export default function Hub({
     if (!(images.length > 0 || userMessage.trim())) return;
 
     const draftAtSubmit = draftRef.current;
+    const document = showArtifacts ? selection.current : null;
     const session = await createHubSession();
     if (!session) return;
+    const initialMessage = {
+      msg: withDocument(
+        userMessage,
+        project === session.working_dir ? document : null,
+        session.model_config?.context_limit
+      ),
+      images,
+    };
 
     window.dispatchEvent(new CustomEvent(AppEvents.SESSION_CREATED));
     window.dispatchEvent(
       new CustomEvent(AppEvents.ADD_ACTIVE_SESSION, {
-        detail: { sessionId: session.id, initialMessage: { msg: userMessage, images } },
+        detail: { sessionId: session.id, initialMessage },
       })
     );
 
@@ -306,7 +330,7 @@ export default function Hub({
     setView('pair', {
       disableAnimation: true,
       resumeSessionId: session.id,
-      initialMessage: { msg: userMessage, images },
+      initialMessage,
     });
   };
 
@@ -334,9 +358,24 @@ export default function Hub({
   };
 
   const sessionTools = (
-    <div className={cn('atria-tool-group flex gap-1', !toolbar && 'absolute right-3 top-3 z-[30]')}>
-      {!isExternalBackendWindow() && !isRemoteArchiveOnlyWindow() && (
-        <KnowledgeGraph draft={{ id: graphId, select: setGraphId }} />
+    <div className={cn('aurvetra-tool-group flex gap-1', !toolbar && 'absolute right-3 top-3 z-[30]')}>
+      {localWindow && <KnowledgeGraph draft={{ id: graphId, select: setGraphId }} />}
+      {project && (
+        <Button
+          variant={showArtifacts ? 'secondary' : 'ghost'}
+          size="sm"
+          className="no-drag h-8 w-8 p-0"
+          title={intl.locale.startsWith('ru') ? 'Артефакты' : 'Artifacts'}
+          aria-label={intl.locale.startsWith('ru') ? 'Артефакты' : 'Artifacts'}
+          aria-pressed={showArtifacts}
+          data-testid="artifacts-toggle"
+          onClick={() => {
+            setArtifacts(!showArtifacts);
+            setBrowserMode('chatOnly');
+          }}
+        >
+          <Files className="size-4" />
+        </Button>
       )}
       <Button
         variant={browserMode !== 'chatOnly' ? 'secondary' : 'ghost'}
@@ -346,7 +385,10 @@ export default function Hub({
         aria-label={intl.formatMessage(liveBrowserMessages.iconTooltip)}
         data-testid="browser-toggle"
         data-mode={browserMode}
-        onClick={() => setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'))}
+        onClick={() => {
+          setArtifacts(false);
+          setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'));
+        }}
       >
         <Globe className="h-4 w-4" />
       </Button>
@@ -356,23 +398,42 @@ export default function Hub({
   return (
     <div className="lb-workspace flex h-full min-h-0 min-w-0 overflow-hidden relative">
       {toolbar && createPortal(sessionTools, toolbar)}
+      {project && (
+        <ArtifactWorkspace
+          key={project}
+          session={hubId}
+          root={project}
+          messages={[]}
+          visible={showArtifacts}
+          full={full}
+          selection={selection}
+          handoffRef={handoff}
+          requestedArtifact={artifactPick?.folder === project ? artifactPick : undefined}
+          onSwitchFolder={async ({ folder, ticket }) => {
+            setArtifactPick({ folder, ticket });
+            handleWorkingDirChange(folder);
+          }}
+          onFull={() => setFull(!full)}
+          onClose={() => setArtifacts(false)}
+        />
+      )}
       <div
         className={cn(
           'lb-chat relative flex min-h-0 min-w-0 overflow-hidden flex-1 flex-col items-center justify-center px-6',
-          browserMode === 'expanded' && 'hidden'
+          (browserMode === 'expanded' || (showArtifacts && full)) && 'hidden'
         )}
       >
         {!toolbar && sessionTools}
         <div className="w-full max-w-3xl">
-          <div className="atria-cover">
-            <AtriaMark className="size-14" />
-            Atria
+          <div className="aurvetra-cover">
+            <AURVETRAMark className="size-14" />
+            AURVETRA
           </div>
           <div className="flex items-baseline gap-2 mb-1">
             <span className="text-sm text-text-secondary tabular-nums">{time}</span>
             {meridiem ? <span className="text-sm text-text-secondary">{meridiem}</span> : null}
           </div>
-          <p className="atria-display text-4xl mb-6">{greeting}</p>
+          <p className="aurvetra-display text-4xl mb-6">{greeting}</p>
 
           <PendingBrowserAttachments conversationId={hubId} />
 

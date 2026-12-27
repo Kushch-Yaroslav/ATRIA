@@ -1,4 +1,4 @@
-// Modified for Atria: semantic graph colors.
+// Modified for AURVETRA: semantic graph colors.
 import { useMemo, useState } from 'react';
 import {
   ArrowDown,

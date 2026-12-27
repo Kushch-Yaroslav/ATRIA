@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use std::collections::HashMap;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -253,7 +254,7 @@ fn http_client(
     #[cfg(not(any(feature = "rustls-tls", feature = "native-tls")))]
     if certificate_pem.is_some() {
         return Err(ExtensionError::ConfigError(
-            "Windows-host MCP certificates require a TLS-enabled Goose build".to_string(),
+            "Windows-host MCP certificates require a TLS-enabled AURVETRA build".to_string(),
         ));
     }
 

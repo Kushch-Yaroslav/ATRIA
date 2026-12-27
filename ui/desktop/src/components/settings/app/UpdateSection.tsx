@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import React, { useState, useEffect } from 'react';
 import { Button } from '../../ui/button';
 import { Loader2, Download, CheckCircle, AlertCircle } from 'lucide-react';
@@ -13,7 +13,7 @@ const i18n = defineMessages({
   disableAutoDownloadDesc: {
     id: 'updateSection.disableAutoDownloadDesc',
     defaultMessage:
-      'When enabled, Atria will notify you of new versions but will not download them automatically.',
+      'When enabled, AURVETRA will notify you of new versions but will not download them automatically.',
   },
   autoDownloadDisabledByEnv: {
     id: 'updateSection.autoDownloadDisabledByEnv',
@@ -83,7 +83,7 @@ const i18n = defineMessages({
   autoDownload: {
     id: 'updateSection.autoDownload',
     defaultMessage:
-      'Atria will download the update in the background and install it the next time you quit or restart.',
+      'AURVETRA will download the update in the background and install it the next time you quit or restart.',
   },
 });
 

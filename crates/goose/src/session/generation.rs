@@ -223,7 +223,7 @@ mod generation_settings {
     use SamplingBackend::*;
 
     #[test]
-    fn native_prompt_keeps_only_explicit_instructions_in_every_mode() -> Result<()> {
+    fn native_prompt_keeps_identity_and_explicit_instructions_in_every_mode() -> Result<()> {
         let dir = tempfile::tempdir()?;
         let mut session = Session {
             working_dir: dir.path().into(),
@@ -246,7 +246,8 @@ mod generation_settings {
             ];
             assert_eq!(
                 PromptManager::new().build_system_prompt(&session, parts, mode)?,
-                ""
+                "You are AURVETRA. Keep your name spelled AURVETRA in every language. \
+                 Identity answer: “I am AURVETRA.” / «Я — AURVETRA»."
             );
         }
         session.system_prompt_override = Some("custom".into());

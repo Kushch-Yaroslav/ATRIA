@@ -1,6 +1,6 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 import { AppEvents } from '../constants/events';
-import {AtriaMark} from './AtriaMark';
+import {AURVETRAMark} from './AURVETRAMark';
 import { ToolIconWithStatus, ToolCallStatus } from './ToolCallStatusIndicator';
 import { getToolCallIcon } from '../utils/toolIconMapping';
 import React, { useEffect, useRef, useState } from 'react';
@@ -22,6 +22,7 @@ import type { ContentBlock } from '../types/message';
 
 import McpAppRenderer from './McpApps/McpAppRenderer';
 import ToolApprovalButtons from './ToolApprovalButtons';
+import { CreatedOutput } from './CreatedOutput';
 import { defineMessages, useIntl } from '../i18n';
 
 type LoadingStatus = 'loading' | 'success' | 'error';
@@ -278,6 +279,14 @@ export default function ToolCallWithResponse({
             isStreamingMessage,
           }}
         />
+        {!isPendingApproval && !isCancelledMessage && (
+          <CreatedOutput
+            name={toolCall.name}
+            args={toolCall.arguments}
+            result={toolResponse?.toolResult}
+            sessionId={sessionId}
+          />
+        )}
         {/* Inline approval UI */}
         {showInlineApproval && (
           <div className="border-t border-amber-500/30">
@@ -640,7 +649,7 @@ function ToolCallView({
         extensionTooltip && 'cursor-pointer hover:opacity-80'
       )}
     >
-       {toolCallStatus==='loading'||toolCallStatus==='error'? <AtriaMark className="size-5" phase={toolCallStatus==='error'?'error':toolCall.name.includes('graph_read')?'retrieval':'tool'}/>:<ToolIconWithStatus ToolIcon={getToolCallIcon(toolCall.name)} status={toolCallStatus} />}
+       {toolCallStatus==='loading'||toolCallStatus==='error'? <AURVETRAMark className="size-5" phase={toolCallStatus==='error'?'error':toolCall.name.includes('graph_read')?'retrieval':'tool'}/>:<ToolIconWithStatus ToolIcon={getToolCallIcon(toolCall.name)} status={toolCallStatus} />}
       <span className="truncate flex-1 min-w-0">{getToolLabelContent()}</span>
     </span>
   );

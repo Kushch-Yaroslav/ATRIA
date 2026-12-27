@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 import { autoUpdater, UpdateInfo } from 'electron-updater';
 import {
   BrowserWindow,
@@ -654,7 +654,7 @@ export function setupAutoUpdater() {
     // Show native notification
     const notification = new Notification({
       title: 'Update Ready',
-      body: `Version ${info.version} will be installed when you quit Atria. Click to install now.`,
+      body: `Version ${info.version} will be installed when you quit AURVETRA. Click to install now.`,
     });
     notification.show();
 
@@ -745,7 +745,7 @@ function updateTrayIcon(hasUpdate: boolean) {
     } else {
       iconPath = path.join(process.resourcesPath, 'images', 'iconTemplateUpdate.png');
     }
-    trayRef.setToolTip('Atria - Update Available');
+    trayRef.setToolTip('AURVETRA - Update Available');
   } else {
     // Use normal icon
     if (isDev) {
@@ -753,7 +753,7 @@ function updateTrayIcon(hasUpdate: boolean) {
     } else {
       iconPath = path.join(process.resourcesPath, 'images', 'iconTemplate.png');
     }
-    trayRef.setToolTip('Atria');
+    trayRef.setToolTip('AURVETRA');
   }
 
   const icon = nativeImage.createFromPath(iconPath);

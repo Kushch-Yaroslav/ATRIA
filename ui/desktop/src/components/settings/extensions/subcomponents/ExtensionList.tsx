@@ -1,3 +1,5 @@
+// Modified for AURVETRA: localize the extension catalog in the renderer.
+import { extensionLabels } from '../../../../i18n/extensionLabels';
 import ExtensionItem from './ExtensionItem';
 import builtInExtensionsData from '../../../../built-in-extensions.json';
 import type { ExtensionConfig } from '../../../../types/extensions';
@@ -41,13 +43,14 @@ export default function ExtensionList({
   disableConfiguration: _disableConfiguration,
   searchTerm,
 }: ExtensionListProps) {
+  const intl = useIntl();
   const matchesSearch = (extension: FixedExtensionEntry): boolean => {
     if (!searchTerm) return true;
 
     const searchLower = searchTerm.toLowerCase();
-    const title = getFriendlyTitle(extension).toLowerCase();
+    const title = getFriendlyTitle(extension, intl.locale).toLowerCase();
     const name = extension.name.toLowerCase();
-    const subtitle = getSubtitle(extension);
+    const subtitle = getSubtitle(extension, intl.locale);
     const description = subtitle.description?.toLowerCase() || '';
 
     return (
@@ -55,18 +58,16 @@ export default function ExtensionList({
     );
   };
 
-  const intl = useIntl();
-
   // Separate enabled and disabled extensions, then filter by search term
   const enabledExtensions = extensions.filter((ext) => ext.enabled && matchesSearch(ext));
   const disabledExtensions = extensions.filter((ext) => !ext.enabled && matchesSearch(ext));
 
   // Sort each group alphabetically by their friendly title
   const sortedEnabledExtensions = [...enabledExtensions].sort((a, b) =>
-    getFriendlyTitle(a).localeCompare(getFriendlyTitle(b))
+    getFriendlyTitle(a, intl.locale).localeCompare(getFriendlyTitle(b, intl.locale), intl.locale)
   );
   const sortedDisabledExtensions = [...disabledExtensions].sort((a, b) =>
-    getFriendlyTitle(a).localeCompare(getFriendlyTitle(b))
+    getFriendlyTitle(a, intl.locale).localeCompare(getFriendlyTitle(b, intl.locale), intl.locale)
   );
 
   return (
@@ -130,7 +131,9 @@ export function formatExtensionName(name: string): string {
     .join(' ');
 }
 
-export function getFriendlyTitle(extension: FixedExtensionEntry): string {
+export function getFriendlyTitle(extension: FixedExtensionEntry, locale = 'en'): string {
+  const translated = extensionLabels(extension.name, locale, extension.type);
+  if (translated) return translated.title;
   const name =
     ((extension.type === 'builtin' || extension.type === 'platform') && extension.display_name) ||
     extension.name;
@@ -141,20 +144,33 @@ function normalizeExtensionName(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '');
 }
 
-export function getSubtitle(config: ExtensionConfig) {
+export function getSubtitle(config: ExtensionConfig, locale = 'en') {
+  const translated = extensionLabels(config.name, locale, config.type);
+  if (translated)
+    return {
+      description: translated.description,
+      command: config.type === 'streamable_http' ? config.uri : null,
+    };
   switch (config.type) {
     case 'builtin': {
       const extensionData = builtInExtensionsData.find(
         (ext) => normalizeExtensionName(ext.name) === normalizeExtensionName(config.name)
       );
       return {
-        description: extensionData?.description || config.description || 'Built-in extension',
+        description:
+          extensionData?.description ||
+          config.description ||
+          (locale.startsWith('ru') ? 'Встроенное расширение' : 'Built-in extension'),
         command: null,
       };
     }
     case 'streamable_http': {
       return {
-        description: config.description ? `HTTP: ${config.description}` : 'HTTP extension',
+        description: config.description
+          ? `HTTP: ${config.description}`
+          : locale.startsWith('ru')
+            ? 'Расширение HTTP'
+            : 'HTTP extension',
         command: config.uri || null,
       };
     }

@@ -295,10 +295,11 @@ async fn knowledge_graph_managed_cpu_lifecycle() -> Result<()> {
     };
     let first = create_graph().await?["active"].as_i64().unwrap();
     manage(&manager,json!({"sessionId":session,"action":"add","entry":{"kind":"fact","content":"A local graph","graph_id":first}})).await?;
+    manage(&manager, json!({"sessionId":session,"action":"detach"})).await?;
     let enable = |id: i64, enabled: bool| {
         manage(
             &manager,
-            json!({"sessionId":session,"action":"configure","id":id,"config":{"enabled":enabled},"reset":false}),
+            json!({"sessionId":"","action":"configure","id":id,"config":{"enabled":enabled},"reset":false}),
         )
     };
     assert!(server::endpoint().await.is_err());
@@ -466,5 +467,58 @@ async fn old_multi_term_evidence_survives_recency_and_excerpt_limits() -> Result
         read(&m, &a, page(), false).await?.unwrap()["nodes"][0]["content"],
         full
     );
+    Ok(())
+}
+
+// Modified for AURVETRA: verify indexing can start from the library without an active chat.
+#[tokio::test]
+async fn knowledge_graph_can_index_from_the_library_before_chat() -> Result<()> {
+    use wiremock::{matchers::path, Mock, MockServer, ResponseTemplate};
+
+    let endpoint = MockServer::start().await;
+    Mock::given(path("/v1/embeddings"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"data":[{"index":0,"embedding":[1.0,0.0]}]})),
+        )
+        .expect(1)
+        .mount(&endpoint)
+        .await;
+
+    let dir = tempfile::tempdir()?;
+    let manager = SessionManager::new(dir.path().into());
+    let session = chat(&manager).await;
+    let root = append(
+        &manager,
+        &session,
+        entry(json!({"title":"Library","kind":"goal","content":"Index this before chatting"})),
+    )
+    .await?;
+    let id = root["graph_id"].as_i64().unwrap();
+    manage(&manager, json!({"sessionId":session,"action":"detach"})).await?;
+
+    let library = manage(
+        &manager,
+        json!({"sessionId":"","action":"configure","id":id,
+            "config":{"enabled":true,"external":true,"port":endpoint.address().port()},"reset":false}),
+    )
+    .await?;
+    assert_eq!(library["active"], Value::Null);
+    assert_eq!(library["selected"], id);
+    assert_eq!(library["memory"]["config"]["enabled"], true);
+
+    let pool = manager.storage().pool().await?;
+    tokio::time::timeout(std::time::Duration::from_secs(8), async {
+        loop {
+            let s = state(&mut *pool.acquire().await?, id).await?;
+            ensure!(s.error.is_none(), "Unexpected indexing error");
+            if s.indexed == 1 {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        }
+        Ok::<_, anyhow::Error>(())
+    })
+    .await??;
     Ok(())
 }

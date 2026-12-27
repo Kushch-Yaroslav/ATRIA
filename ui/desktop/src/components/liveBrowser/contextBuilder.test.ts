@@ -1,4 +1,4 @@
-// Modified for Atria: neutral scope text.
+// Modified for AURVETRA: neutral scope text.
 /**
  * Unit tests for the Live Browser agent context builder (shared/context.ts).
  *

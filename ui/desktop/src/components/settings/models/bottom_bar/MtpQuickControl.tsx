@@ -1,4 +1,4 @@
-// Modified for Atria: accessible modal model picker.
+// Modified for AURVETRA: accessible modal model picker.
 // Local AI Desktop: profile preference and effective owned runtime are separate.
 import { useEffect, useState } from 'react';
 import { Zap, RotateCw } from 'lucide-react';

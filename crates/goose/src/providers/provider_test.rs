@@ -1,4 +1,4 @@
-// Modified for Atria: use the desktop identity in the provider probe.
+// Modified for AURVETRA: use the desktop identity in the provider probe.
 use crate::{conversation::message::Message, providers::create};
 use anyhow::Result;
 use futures::StreamExt;
@@ -31,7 +31,7 @@ pub async fn test_provider_configuration(
         Some("test-session-id".to_string()),
         provider.stream(
             &model_config,
-            "You are an AI agent called Atria. You use tools of connected extensions to solve problems.",
+            "You are an AI agent called AURVETRA. You use tools of connected extensions to solve problems.",
             &messages,
             &tools.into_iter().collect::<Vec<_>>(),
         ),

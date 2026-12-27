@@ -1,4 +1,4 @@
-// Modified for Atria: pair the paper background with theme foreground.
+// Modified for AURVETRA: pair the paper background with theme foreground.
 // Modified for Local AI Desktop: render persisted visual references as attachment cards.
 import { readBrowserAttachment, browserPageLabel } from './liveBrowser/attachments';
 import { i18n as liveBrowserI18n } from './liveBrowser/i18n';
@@ -329,7 +329,7 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
             </div>
           </div>
         ) : (
-          <div className="message atria-request flex justify-start w-full">
+          <div className="message aurvetra-request flex justify-start w-full">
             <div className="flex-col max-w-[85%] w-fit">
               <div className="flex flex-col group">
                 <div className="flex flex-wrap gap-2" data-testid="browser-message-attachments">
@@ -370,7 +370,7 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
                     ) : null;
                   })}
                 </div>
-                <div className="atria-author">{intl.locale.startsWith('ru') ? 'Вы' : 'You'}</div>
+                <div className="aurvetra-author">{intl.locale.startsWith('ru') ? 'Вы' : 'You'}</div>
                 {textContent.trim() && (
                   <div
                     className="user-message-bubble flex bg-background-secondary text-text-primary rounded-xl py-2.5 px-4"
@@ -378,7 +378,7 @@ function UserMessage({ message, onMessageUpdate }: UserMessageProps) {
                   >
                     <div ref={contentRef} className="min-w-0">
                       {shown.name && (
-                        <details className="atria-file-note">
+                        <details className="aurvetra-file-note">
                           <summary>
                             {shown.name}
                             {shown.partial ? ' …' : ''}

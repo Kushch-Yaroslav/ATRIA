@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 use crate::cli::StreamableHttpOptions;
 
 use super::output;

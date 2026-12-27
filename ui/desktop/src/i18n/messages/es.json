@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Aplicaciones de tus servidores MCP y Apps creadas por Atria. Puedes pedirle que cree nuevas apps desde la interfaz de chat y aparecerán aquí."
+    "defaultMessage": "Aplicaciones de tus servidores MCP y Apps creadas por AURVETRA. Puedes pedirle que cree nuevas apps desde la interfaz de chat y aparecerán aquí."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Error al cargar las apps: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Cargando apps..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Abre un chat y pídele a Atria la app que quieras tener. Puede crearte una y aparecerá aquí. O si alguien compartió una app, puedes importarla con el botón de arriba."
+    "defaultMessage": "Abre un chat y pídele a AURVETRA la app que quieras tener. Puede crearte una y aparecerá aquí. O si alguien compartió una app, puedes importarla con el botón de arriba."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "No hay apps disponibles"
@@ -96,7 +96,7 @@
     "defaultMessage": "Credencial eliminada"
   },
   "authSettings.description": {
-    "defaultMessage": "Gestiona las credenciales de proveedores que Atria guarda localmente."
+    "defaultMessage": "Gestiona las credenciales de proveedores que AURVETRA guarda localmente."
   },
   "authSettings.empty": {
     "defaultMessage": "No se encontraron credenciales de proveedores guardadas localmente."
@@ -183,10 +183,10 @@
     "defaultMessage": "Abrir"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Haz clic aquí para volver a poner el foco en Atria."
+    "defaultMessage": "Haz clic aquí para volver a poner el foco en AURVETRA."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Atria terminó la tarea."
+    "defaultMessage": "AURVETRA terminó la tarea."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Error de dictado"
@@ -234,13 +234,13 @@
     "defaultMessage": "Esperando a que se guarden las imágenes..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Configura cómo interactúa Atria con las herramientas y las extensiones"
+    "defaultMessage": "Configura cómo interactúa AURVETRA con las herramientas y las extensiones"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Modo"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Elige cómo debe formatear y dar estilo Atria a sus respuestas"
+    "defaultMessage": "Elige cómo debe formatear y dar estilo AURVETRA a sus respuestas"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Estilos de respuesta"
@@ -261,10 +261,10 @@
     "defaultMessage": "Editor de configuración"
   },
   "configSettings.description": {
-    "defaultMessage": "Edita los ajustes de configuración de Atria"
+    "defaultMessage": "Edita los ajustes de configuración de AURVETRA"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Edita los ajustes de configuración de Atria (ajustes actuales de {provider})"
+    "defaultMessage": "Edita los ajustes de configuración de AURVETRA (ajustes actuales de {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Listo"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · ventana de contexto de {limit} tokens"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} mantiene su propio historial de conversación y solo recibe de Atria el último mensaje, así que no hay ninguna solicitud que desglosar."
+    "defaultMessage": "{provider} mantiene su propio historial de conversación y solo recibe de AURVETRA el último mensaje, así que no hay ninguna solicitud que desglosar."
   },
   "contextXray.refresh": {
     "defaultMessage": "Actualizar"
@@ -393,7 +393,7 @@
     "defaultMessage": "Turnos máximos"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Turnos máximos del agente antes de que Atria pida la intervención del usuario"
+    "defaultMessage": "Turnos máximos del agente antes de que AURVETRA pida la intervención del usuario"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Datos de costo no disponibles para {model} ({inputTokens} de entrada, {outputTokens} tokens de salida)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Editar los ajustes de {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "¡Empieza con Atria!"
+    "defaultMessage": "¡Empieza con AURVETRA!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Host de la API"
@@ -993,7 +993,7 @@
     "defaultMessage": "Working directory must be an absolute path"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
+    "defaultMessage": "Enter an absolute path (e.g. /home/user/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "No se pudo actualizar el directorio de trabajo"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "La solicitud de información fue cancelada."
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Atria necesita algo de información de tu parte."
+    "defaultMessage": "AURVETRA necesita algo de información de tu parte."
   },
   "elicitationRequest.expired": {
     "defaultMessage": "Esta solicitud ha expirado. La extensión tendrá que preguntar de nuevo."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "Ocurrió un error."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Ocurrió un error en Atria v{version}."
+    "defaultMessage": "Ocurrió un error en AURVETRA v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "¡Honk!"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "Las extensiones habilitadas aquí se usan por defecto en los chats nuevos. También puedes activar extensiones durante el chat."
   },
   "extensionsView.description": {
-    "defaultMessage": "Estas extensiones usan el Model Context Protocol (MCP). Pueden ampliar las capacidades de Atria mediante tres componentes principales: Prompts, Recursos y Herramientas. {searchShortcut} para buscar."
+    "defaultMessage": "Estas extensiones usan el Model Context Protocol (MCP). Pueden ampliar las capacidades de AURVETRA mediante tres componentes principales: Prompts, Recursos y Herramientas. {searchShortcut} para buscar."
   },
   "extensionsView.heading": {
     "defaultMessage": "Extensiones"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:... o sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Por defecto Atria lanza un servidor por ti; usa esto para conectarte a un servidor Atria externo"
+    "defaultMessage": "Por defecto AURVETRA lanza un servidor por ti; usa esto para conectarte a un servidor AURVETRA externo"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Los cambios requieren reiniciar Atria para que surtan efecto. Las nuevas ventanas de chat se conectarán al servidor externo."
+    "defaultMessage": "Los cambios requieren reiniciar AURVETRA para que surtan efecto. Las nuevas ventanas de chat se conectarán al servidor externo."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Secret Key"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "La clave secreta configurada en el servidor Atria (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "La clave secreta configurada en el servidor AURVETRA (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Introduce la secret key del servidor"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "URL del servidor"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. AURVETRA checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Atria Server"
+    "defaultMessage": "AURVETRA Server"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "Usar servidor externo"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Conéctate a un servidor Atria que se ejecuta en otro lugar (requiere reiniciar la app)"
+    "defaultMessage": "Conéctate a un servidor AURVETRA que se ejecuta en otro lugar (requiere reiniciar la app)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Directorio de trabajo remoto (opcional)"
@@ -1317,7 +1317,7 @@
     "defaultMessage": "Ruta absoluta en el backend externo. Déjelo vacío para enviar el directorio de trabajo local."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/user/workspace"
   },
   "generation.advanced": {
     "defaultMessage": "Ajustes avanzados"
@@ -1521,7 +1521,7 @@
     "defaultMessage": "Developer"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Proporciona contexto adicional sobre tu proyecto para mejorar la comunicación con Atria"
+    "defaultMessage": "Proporciona contexto adicional sobre tu proyecto para mejorar la comunicación con AURVETRA"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "Configurar pistas del proyecto (.goosehints)"
@@ -1542,7 +1542,7 @@
     "defaultMessage": "Archivo .goosehints encontrado en: {filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints es un archivo de texto usado para proporcionar contexto adicional sobre tu proyecto y mejorar la comunicación con Atria."
+    "defaultMessage": ".goosehints es un archivo de texto usado para proporcionar contexto adicional sobre tu proyecto y mejorar la comunicación con AURVETRA."
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "Asegúrate de que la extensión {bold} esté habilitada en la página de extensiones. Esta extensión es necesaria para usar .goosehints. Tendrás que reiniciar tu sesión para que las actualizaciones de .goosehints surtan efecto."
@@ -1569,13 +1569,13 @@
     "defaultMessage": "Configurar"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "Configura el archivo .goosehints de tu proyecto para proporcionar contexto adicional a Atria"
+    "defaultMessage": "Configura el archivo .goosehints de tu proyecto para proporcionar contexto adicional a AURVETRA"
   },
   "goosehintsSection.title": {
     "defaultMessage": "Pistas del proyecto (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Pregunta a Atria"
+    "defaultMessage": "Pregunta a AURVETRA"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Contraer detalles"
@@ -1695,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "imagen de Atria"
+    "defaultMessage": "imagen de AURVETRA"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Haz clic para contraer"
@@ -1743,7 +1743,7 @@
     "defaultMessage": "Archivo de receta"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Asegúrate de revisar el contenido de los archivos de receta antes de añadirlos a tu interfaz de Atria."
+    "defaultMessage": "Asegúrate de revisar el contenido de los archivos de receta antes de añadirlos a tu interfaz de AURVETRA."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Tu archivo YAML o JSON debe seguir esta estructura. Los campos obligatorios son: title, description y, o bien instructions, o bien prompt."
@@ -1854,13 +1854,13 @@
     "defaultMessage": "Atajos de la aplicación"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Estos atajos funcionan cuando Atria es la aplicación activa"
+    "defaultMessage": "Estos atajos funcionan cuando AURVETRA es la aplicación activa"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Atajos globales"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Estos atajos funcionan en todo el sistema, incluso cuando Atria no está enfocado"
+    "defaultMessage": "Estos atajos funcionan en todo el sistema, incluso cuando AURVETRA no está enfocado"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Atajos de búsqueda"
@@ -1902,10 +1902,10 @@
     "defaultMessage": "Buscar anterior"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Traer al frente la ventana de Atria desde cualquier lugar"
+    "defaultMessage": "Traer al frente la ventana de AURVETRA desde cualquier lugar"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Enfocar la ventana de Atria"
+    "defaultMessage": "Enfocar la ventana de AURVETRA"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Cargando..."
@@ -1917,7 +1917,7 @@
     "defaultMessage": "Nuevo chat"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Abrir una nueva ventana de Atria"
+    "defaultMessage": "Abrir una nueva ventana de AURVETRA"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Nueva ventana de chat"
@@ -1956,7 +1956,7 @@
     "defaultMessage": "Restablecer a los valores predeterminados"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Los cambios en los atajos de la aplicación (como Nuevo chat, Ajustes, etc.) requieren reiniciar Atria para que surtan efecto. Los atajos globales (Enfocar ventana, Lanzador rápido) funcionan de inmediato."
+    "defaultMessage": "Los cambios en los atajos de la aplicación (como Nuevo chat, Ajustes, etc.) requieren reiniciar AURVETRA para que surtan efecto. Los atajos globales (Enfocar ventana, Lanzador rápido) funcionan de inmediato."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Reinicio necesario"
@@ -1986,7 +1986,7 @@
     "defaultMessage": "Alternar navegación"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Pregúntale lo que sea a Atria..."
+    "defaultMessage": "Pregúntale lo que sea a AURVETRA..."
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "Acción del agente: {detail}"
@@ -2634,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Mantén una conversación de voz en tiempo real con Atria"
+    "defaultMessage": "Mantén una conversación de voz en tiempo real con AURVETRA"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Voz en directo"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "Atria está compactando la conversación..."
+    "defaultMessage": "AURVETRA está compactando la conversación..."
   },
   "loadingGoose.idle": {
-    "defaultMessage": "Atria está trabajando en ello…"
+    "defaultMessage": "AURVETRA está trabajando en ello…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "cargando conversación..."
@@ -2652,13 +2652,13 @@
     "defaultMessage": "reiniciando sesión..."
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "Atria está trabajando en ello…"
+    "defaultMessage": "AURVETRA está trabajando en ello…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "Atria está pensando…"
+    "defaultMessage": "AURVETRA está pensando…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "Atria está esperando…"
+    "defaultMessage": "AURVETRA está esperando…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "¿Eliminar este modelo? Podrás volver a descargarlo más tarde."
@@ -3366,7 +3366,7 @@
     "defaultMessage": "Puede que el servidor se esté iniciando o no esté disponible temporalmente."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "No se pudo conectar con el servidor de Atria"
+    "defaultMessage": "No se pudo conectar con el servidor de AURVETRA"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Reintentar"
@@ -3375,10 +3375,10 @@
     "defaultMessage": "Tu agente de IA local. Conecta un proveedor de modelos de IA para empezar."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Te damos la bienvenida a Atria"
+    "defaultMessage": "Te damos la bienvenida a AURVETRA"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Todo está listo para que empieces a usar Atria."
+    "defaultMessage": "Todo está listo para que empieces a usar AURVETRA."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Conectado a {providerName}"
@@ -3386,20 +3386,8 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Empezar"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Más información"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Modelo local listo"
-  },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Los datos de uso anónimos ayudan a mejorar Atria. Nunca recopilamos tus conversaciones, código ni datos personales."
-  },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Privacidad"
-  },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Compartir datos de uso anónimos"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Valor por defecto"
@@ -3594,7 +3582,7 @@
     "defaultMessage": "No se pudo guardar el prompt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Personaliza los prompts que definen el comportamiento de Atria en distintos contextos. Estos prompts usan la sintaxis de plantillas Jinja2. Ten cuidado al modificar las variables de plantilla, ya que los cambios incorrectos pueden romper la funcionalidad. Comparte cualquier mejora con la comunidad."
+    "defaultMessage": "Personaliza los prompts que definen el comportamiento de AURVETRA en distintos contextos. Estos prompts usan la sintaxis de plantillas Jinja2. Ten cuidado al modificar las variables de plantilla, ya que los cambios incorrectos pueden romper la funcionalidad. Comparte cualquier mejora con la comunidad."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Edición de prompts"
@@ -3696,7 +3684,7 @@
     "defaultMessage": "Iniciando sesión..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Añade tu(s) clave(s) de API de este proveedor para integrarlo en Atria"
+    "defaultMessage": "Añade tu(s) clave(s) de API de este proveedor para integrarlo en AURVETRA"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Se abrirá una ventana del navegador para que completes el inicio de sesión."
@@ -3744,7 +3732,7 @@
     "defaultMessage": "Error"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Este proveedor se configura fuera de Atria. Sigue estos pasos:"
+    "defaultMessage": "Este proveedor se configura fuera de AURVETRA. Sigue estos pasos:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Volver"
@@ -3828,7 +3816,7 @@
     "defaultMessage": "Cargando proveedores..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Selecciona un proveedor de modelos de IA para empezar con Atria. Necesitarás usar claves de API generadas por cada proveedor, que se cifrarán y se almacenarán localmente. Puedes cambiar de proveedor en cualquier momento en los ajustes."
+    "defaultMessage": "Selecciona un proveedor de modelos de IA para empezar con AURVETRA. Necesitarás usar claves de API generadas por cada proveedor, que se cifrarán y se almacenarán localmente. Puedes cambiar de proveedor en cualquier momento en los ajustes."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Otros proveedores"
@@ -4761,7 +4749,7 @@
     "defaultMessage": "Historial de chats"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Consulta y busca tus conversaciones anteriores con Atria. {shortcut} para buscar."
+    "defaultMessage": "Consulta y busca tus conversaciones anteriores con AURVETRA. {shortcut} para buscar."
   },
   "sessions.close": {
     "defaultMessage": "Cerrar"
@@ -4944,7 +4932,7 @@
     "defaultMessage": "Bucle del agente"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Configura cómo se ve Atria en tu sistema"
+    "defaultMessage": "Configura cómo se ve AURVETRA en tu sistema"
   },
   "settings.appearance.title": {
     "defaultMessage": "Apariencia"
@@ -4959,13 +4947,13 @@
     "defaultMessage": "Seguimiento de costos"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Muestra Atria en el dock"
+    "defaultMessage": "Muestra AURVETRA en el dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Icono del dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Ayúdanos a mejorar Atria reportando problemas o solicitando nuevas funciones"
+    "defaultMessage": "Ayúdanos a mejorar AURVETRA reportando problemas o solicitando nuevas funciones"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Reportar un error"
@@ -4977,7 +4965,7 @@
     "defaultMessage": "Ayuda y comentarios"
   },
   "settings.language.description": {
-    "defaultMessage": "Elige el idioma de la interfaz de Atria"
+    "defaultMessage": "Elige el idioma de la interfaz de AURVETRA"
   },
   "settings.language.english": {
     "defaultMessage": "Inglés"
@@ -5034,7 +5022,7 @@
     "defaultMessage": "Chino (tradicional)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Muestra Atria en la barra de menús"
+    "defaultMessage": "Muestra AURVETRA en la barra de menús"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Icono de la barra de menús"
@@ -5055,7 +5043,7 @@
     "defaultMessage": "Haz clic en Notificaciones"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Encuentra y selecciona Atria en la lista de aplicaciones"
+    "defaultMessage": "Encuentra y selecciona AURVETRA en la lista de aplicaciones"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Activa las notificaciones y ajusta la configuración como prefieras"
@@ -5073,7 +5061,7 @@
     "defaultMessage": "Ve a Sistema > Notificaciones"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Encuentra y selecciona Atria en la lista de aplicaciones"
+    "defaultMessage": "Encuentra y selecciona AURVETRA en la lista de aplicaciones"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Activa las notificaciones y ajusta la configuración como prefieras"
@@ -5082,7 +5070,7 @@
     "defaultMessage": "Abrir configuración"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Notifica cuando Atria termina una tarea mientras la ventana está en segundo plano"
+    "defaultMessage": "Notifica cuando AURVETRA termina una tarea mientras la ventana está en segundo plano"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Notificaciones de tareas completadas"
@@ -5091,19 +5079,19 @@
     "defaultMessage": "Notificaciones"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Mantén tu computadora despierta mientras Atria ejecuta una tarea (la pantalla aún puede bloquearse)"
+    "defaultMessage": "Mantén tu computadora despierta mientras AURVETRA ejecuta una tarea (la pantalla aún puede bloquearse)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Evitar suspensión"
   },
   "settings.theme.description": {
-    "defaultMessage": "Personaliza la apariencia de Atria"
+    "defaultMessage": "Personaliza la apariencia de AURVETRA"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
   },
   "settings.updates.description": {
-    "defaultMessage": "Busca e instala actualizaciones para mantener Atria funcionando al máximo"
+    "defaultMessage": "Busca e instala actualizaciones para mantener AURVETRA funcionando al máximo"
   },
   "settings.updates.title": {
     "defaultMessage": "Actualizaciones"
@@ -5193,7 +5181,7 @@
     "defaultMessage": "Buscar Skills..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Mira las Skills instaladas que amplían las capacidades de Atria. {shortcut} para buscar."
+    "defaultMessage": "Mira las Skills instaladas que amplían las capacidades de AURVETRA. {shortcut} para buscar."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Skills"
@@ -5694,7 +5682,7 @@
     "defaultMessage": "¿Permitir {toolName}?"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Atria quiere invocar {toolName}. ¿Permitir?"
+    "defaultMessage": "AURVETRA quiere invocar {toolName}. ¿Permitir?"
   },
   "updateSection.autoDownload": {
     "defaultMessage": "La actualización se descargará automáticamente en segundo plano."
@@ -5718,7 +5706,7 @@
     "defaultMessage": "Desactivar la descarga automática de actualizaciones"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Cuando está activado, Atria te avisará de nuevas versiones pero no las descargará automáticamente."
+    "defaultMessage": "Cuando está activado, AURVETRA te avisará de nuevas versiones pero no las descargará automáticamente."
   },
   "updateSection.downloadNow": {
     "defaultMessage": "Descargar ahora"

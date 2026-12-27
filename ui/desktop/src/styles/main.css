@@ -615,30 +615,30 @@ pre:has(> code.bg-inline-code) {
 }
 
 .dark .user-message-bubble {
-  --code-block-background: var(--atria-paper);
+  --code-block-background: var(--aurvetra-paper);
   color: var(--color-text-primary);
 }
 .dark .user-message a {
-  color: var(--atria-accent);
+  color: var(--aurvetra-accent);
 }
 .dark .agent-message-bubble {
   background: transparent;
 }
 .dark :is(.agent-message-bubble, .user-message-bubble) :not(pre) > code.bg-inline-code {
-  color: var(--atria-accent);
-  background: var(--atria-tint);
+  color: var(--aurvetra-accent);
+  background: var(--aurvetra-tint);
 }
-.atria-settings [data-slot='card'] {
+.aurvetra-settings [data-slot='card'] {
   border: 0;
-  border-top: 1px solid var(--atria-line);
+  border-top: 1px solid var(--aurvetra-line);
   border-radius: 0;
   box-shadow: none;
   background: transparent;
 }
-.atria-settings [data-slot='card-title'] {
-  font: 500 21px/1.3 var(--atria-display);
+.aurvetra-settings [data-slot='card-title'] {
+  font: 500 21px/1.3 var(--aurvetra-display);
 }
-.atria-settings [role='tab'] {
+.aurvetra-settings [role='tab'] {
   justify-content: flex-start;
 }
 .scrollbar-thin {
@@ -998,19 +998,19 @@ pre:has(> code.bg-inline-code) {
   color: #edecee;
 }
 
-/* Modified for Atria: common editorial surfaces and graph transitions. */
+/* Modified for AURVETRA: common editorial surfaces and graph transitions. */
 :root {
-  --atria-display: Georgia, 'Liberation Serif', serif;
-  --atria-accent: var(--color-text-info);
-  --atria-paper: var(--color-background-primary);
-  --atria-wash: var(--color-background-secondary);
-  --atria-line: var(--color-border-primary);
-  --atria-tint: color-mix(in srgb, var(--atria-accent) 10%, var(--atria-paper));
-  --color-inline-code: var(--atria-accent);
+  --aurvetra-display: Georgia, 'Liberation Serif', serif;
+  --aurvetra-accent: var(--color-text-info);
+  --aurvetra-paper: var(--color-background-primary);
+  --aurvetra-wash: var(--color-background-secondary);
+  --aurvetra-line: var(--color-border-primary);
+  --aurvetra-tint: color-mix(in srgb, var(--aurvetra-accent) 10%, var(--aurvetra-paper));
+  --color-inline-code: var(--aurvetra-accent);
   --radius-lg: 7px;
   --radius-xl: 9px;
   --radius-2xl: 10px;
-  --toastify-color-light: var(--atria-paper);
+  --toastify-color-light: var(--aurvetra-paper);
   --toastify-text-color-light: var(--color-text-primary);
 }
 body,
@@ -1021,73 +1021,73 @@ select {
   font-family: var(--font-sans);
 }
 body {
-  background: var(--atria-paper);
+  background: var(--aurvetra-paper);
   color: var(--color-text-primary);
   font-kerning: normal;
 }
 ::selection {
-  background: color-mix(in srgb, var(--atria-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--aurvetra-accent) 24%, transparent);
 }
-.atria-display,
-.atria-cover,
-.atria-wordmark,
-.atria-byline,
+.aurvetra-display,
+.aurvetra-cover,
+.aurvetra-wordmark,
+.aurvetra-byline,
 h1,
 [role='dialog'] h2,
 .kg h2 {
-  font-family: var(--atria-display);
+  font-family: var(--aurvetra-display);
   letter-spacing: -0.022em;
 }
-.atria-mark {
-  color: var(--atria-accent);
+.aurvetra-mark {
+  color: var(--aurvetra-accent);
   flex-shrink: 0;
 }
-.atria-nav {
-  background: var(--atria-wash);
+.aurvetra-nav {
+  background: var(--aurvetra-wash);
 }
-.atria-wordmark,
-.atria-cover,
-.atria-byline {
+.aurvetra-wordmark,
+.aurvetra-cover,
+.aurvetra-byline {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.atria-wordmark {
+.aurvetra-wordmark {
   height: 54px;
   padding-left: 62px;
   font-size: 24px;
   font-weight: 600;
   flex: none;
-  border-bottom: 1px solid var(--atria-line);
+  border-bottom: 1px solid var(--aurvetra-line);
   margin-bottom: 10px;
 }
-.atria-cover {
+.aurvetra-cover {
   font-size: clamp(40px, 5vw, 72px);
   border-top: 2px solid currentColor;
   padding: 22px 0 14px;
   line-height: 1.1;
 }
-.atria-byline {
+.aurvetra-byline {
   font-size: 17px;
   font-weight: 600;
   margin-bottom: 7px;
 }
-.atria-compose {
-  background: var(--atria-wash);
+.aurvetra-compose {
+  background: var(--aurvetra-wash);
   border: 1px solid var(--color-border-tertiary);
   border-radius: 7px;
   transition: border-color 0.2s;
 }
-.atria-compose:focus-within {
-  border-color: var(--atria-accent);
+.aurvetra-compose:focus-within {
+  border-color: var(--aurvetra-accent);
 }
-.atria-compose textarea {
+.aurvetra-compose textarea {
   line-height: 1.6;
 }
 body .user-message-bubble {
-  background: var(--atria-wash);
+  background: var(--aurvetra-wash);
   border-radius: 2px 7px 7px 2px;
-  border-inline-start: 3px solid var(--atria-accent);
+  border-inline-start: 3px solid var(--aurvetra-accent);
 }
 .agent-message-bubble {
   line-height: 1.7;
@@ -1097,79 +1097,79 @@ body .user-message-bubble {
 .agent-message-bubble table {
   max-width: 100%;
   overflow: auto;
-  border: 1px solid var(--atria-line);
+  border: 1px solid var(--aurvetra-line);
   border-radius: 4px;
 }
-.atria-thinking {
+.aurvetra-thinking {
   border-inline-start: 1px solid var(--color-border-tertiary);
   padding-inline-start: 12px;
   line-height: 1.65;
 }
 .goose-message-tool {
-  border-bottom: 1px solid var(--atria-line);
+  border-bottom: 1px solid var(--aurvetra-line);
   padding-block: 4px;
 }
-.atria-nav button[aria-current],
+.aurvetra-nav button[aria-current],
 button[data-state='active']:not([role='switch']),
 .lb2-panel button[aria-pressed='true'] {
-  color: var(--atria-accent);
-  background: var(--atria-tint);
+  color: var(--aurvetra-accent);
+  background: var(--aurvetra-tint);
 }
 .lb2-panel :focus-visible,
 .kg :focus-visible {
-  outline-color: var(--atria-accent) !important;
+  outline-color: var(--aurvetra-accent) !important;
 }
 .kg-heading {
-  color: var(--atria-accent) !important;
+  color: var(--aurvetra-accent) !important;
 }
 [role='dialog'],
 .Toastify__toast {
-  border: 1px solid var(--atria-line);
+  border: 1px solid var(--aurvetra-line);
   border-radius: 8px;
   box-shadow: 0 16px 60px #20150826;
 }
-.atria-mark[data-phase='error'] {
+.aurvetra-mark[data-phase='error'] {
   color: var(--color-text-danger);
 }
-.atria-mark[data-phase='waiting'],
-.atria-mark[data-phase='cancelled'] {
+.aurvetra-mark[data-phase='waiting'],
+.aurvetra-mark[data-phase='cancelled'] {
   color: var(--color-text-secondary);
 }
-.atria-mark .impulse {
+.aurvetra-mark .impulse {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .atria-mark[data-moving='true'] circle {
-    animation: atria-wave 3.8s ease-in-out infinite both;
+  .aurvetra-mark[data-moving='true'] circle {
+    animation: aurvetra-wave 3.8s ease-in-out infinite both;
     transform-box: fill-box;
     transform-origin: center;
   }
-  .atria-mark[data-moving='true'] path:not(.impulse) {
+  .aurvetra-mark[data-moving='true'] path:not(.impulse) {
     stroke-dasharray: 1;
-    animation: atria-thread 3.8s ease-in-out infinite both;
+    animation: aurvetra-thread 3.8s ease-in-out infinite both;
   }
-  .atria-mark[data-moving='true'] .impulse {
+  .aurvetra-mark[data-moving='true'] .impulse {
     display: block;
     stroke-dasharray: 0.09 0.91;
     stroke: var(--color-text-primary);
     stroke-width: 5;
-    animation: atria-pulse 2.1s linear infinite both;
+    animation: aurvetra-pulse 2.1s linear infinite both;
   }
-  .atria-mark[data-phase='waiting'] .impulse {
+  .aurvetra-mark[data-phase='waiting'] .impulse {
     animation-duration: 5s;
   }
-  .atria-mark[data-phase='tool'] .impulse {
+  .aurvetra-mark[data-phase='tool'] .impulse {
     animation-duration: 1.25s;
   }
-  .atria-mark:is([data-phase='embedding'], [data-phase='retrieval']) .impulse {
+  .aurvetra-mark:is([data-phase='embedding'], [data-phase='retrieval']) .impulse {
     animation-direction: reverse;
     stroke-dasharray: 0.13 0.37;
   }
-  .atria-mark.asleep * {
+  .aurvetra-mark.asleep * {
     animation-play-state: paused !important;
   }
 }
-@keyframes atria-pulse {
+@keyframes aurvetra-pulse {
   0%,
   100% {
     opacity: 0;
@@ -1185,7 +1185,7 @@ button[data-state='active']:not([role='switch']),
     stroke-dashoffset: 0;
   }
 }
-.atria-paths > button {
+.aurvetra-paths > button {
   display: grid;
   grid-template-columns: 30px 1fr auto;
   align-items: center;
@@ -1194,70 +1194,70 @@ button[data-state='active']:not([role='switch']),
   width: 100%;
   background: transparent;
   border: 0;
-  border-top: 1px solid var(--atria-line);
+  border-top: 1px solid var(--aurvetra-line);
   border-radius: 0;
   padding: 18px 10px;
 }
-.atria-paths > button:last-child {
-  border-bottom: 1px solid var(--atria-line);
+.aurvetra-paths > button:last-child {
+  border-bottom: 1px solid var(--aurvetra-line);
 }
-.atria-paths > button > svg {
+.aurvetra-paths > button > svg {
   grid-row: 1/3;
   margin: auto;
-  color: var(--atria-accent);
+  color: var(--aurvetra-accent);
 }
-.atria-paths > button > p {
+.aurvetra-paths > button > p {
   grid-column: 2;
   margin: 0;
 }
-.atria-paths > button:after {
+.aurvetra-paths > button:after {
   content: '→';
   font-size: 20px;
   grid-area: 1/3/3/4;
-  color: var(--atria-accent);
+  color: var(--aurvetra-accent);
 }
-.atria-paths > button:is(:hover, :focus-visible, [aria-pressed='true']) {
-  background: var(--atria-tint);
+.aurvetra-paths > button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: var(--aurvetra-tint);
 }
 
-/* Atria • persistent folio navigation and in-flow session tools */
-.atria-masthead {
+/* AURVETRA • persistent folio navigation and in-flow session tools */
+.aurvetra-masthead {
   display: flex;
   align-items: center;
   flex: none;
   min-height: 56px;
   gap: 8px;
   padding-right: 16px;
-  border-bottom: 1px solid var(--atria-line);
-  background: var(--atria-paper);
+  border-bottom: 1px solid var(--aurvetra-line);
+  background: var(--aurvetra-paper);
   position: relative;
   -webkit-app-region: drag;
 }
-.atria-masthead button {
+.aurvetra-masthead button {
   cursor: pointer;
   flex: none;
 }
-.atria-brand {
+.aurvetra-brand {
   display: flex;
   align-items: center;
   gap: 9px;
-  font: 600 24px/1 var(--atria-display);
+  font: 600 24px/1 var(--aurvetra-display);
   padding-right: 22px;
   margin-right: 4px;
-  border-right: 1px solid var(--atria-line);
+  border-right: 1px solid var(--aurvetra-line);
   letter-spacing: -0.035em;
 }
-.atria-resources {
+.aurvetra-resources {
   flex: 1;
   min-width: 0;
   max-height: 75px;
   overflow: auto;
   padding-block: 6px;
 }
-.atria-resources span {
+.aurvetra-resources span {
   white-space: nowrap;
 }
-.atria-rail {
+.aurvetra-rail {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1265,9 +1265,9 @@ button[data-state='active']:not([role='switch']),
   gap: 9px;
   padding: 15px 0;
   overflow: auto;
-  background: var(--atria-wash);
+  background: var(--aurvetra-wash);
 }
-.atria-rail button {
+.aurvetra-rail button {
   display: grid;
   place-items: center;
   height: 36px;
@@ -1277,26 +1277,26 @@ button[data-state='active']:not([role='switch']),
   cursor: pointer;
   color: var(--color-text-secondary);
 }
-.atria-rail button:last-child {
+.aurvetra-rail button:last-child {
   margin-top: auto;
 }
-.atria-rail button:is(:hover, [aria-current]) {
-  background: var(--atria-tint);
-  color: var(--atria-accent);
+.aurvetra-rail button:is(:hover, [aria-current]) {
+  background: var(--aurvetra-tint);
+  color: var(--aurvetra-accent);
 }
-.atria-nav {
+.aurvetra-nav {
   padding-top: 12px;
 }
-.atria-session-bar {
+.aurvetra-session-bar {
   flex: none;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 7px 14px;
   min-height: 51px;
-  border-bottom: 1px solid var(--atria-line);
+  border-bottom: 1px solid var(--aurvetra-line);
 }
-.atria-session-bar .atria-session-name {
+.aurvetra-session-bar .aurvetra-session-name {
   position: static;
   translate: none;
   transform: none;
@@ -1304,16 +1304,16 @@ button[data-state='active']:not([role='switch']),
   min-width: 0;
   margin-right: auto;
 }
-.atria-session-name button > span {
-  font: 600 19px/1.25 var(--atria-display);
+.aurvetra-session-name button > span {
+  font: 600 19px/1.25 var(--aurvetra-display);
   letter-spacing: -0.02em;
 }
-.atria-running {
+.aurvetra-running {
   white-space: nowrap;
   font-size: 12px;
   color: var(--color-text-success);
 }
-.atria-running:before {
+.aurvetra-running:before {
   content: '';
   display: inline-block;
   width: 6px;
@@ -1322,88 +1322,88 @@ button[data-state='active']:not([role='switch']),
   border-radius: 50%;
   margin-right: 6px;
 }
-.atria-chat {
+.aurvetra-chat {
   container: editor / inline-size;
 }
-.atria-chat > .atria-main-panel {
+.aurvetra-chat > .aurvetra-main-panel {
   flex: 1;
   min-height: 0;
   height: auto;
 }
-.atria-chat .chat-scroll-area {
+.aurvetra-chat .chat-scroll-area {
   padding-top: 18px;
 }
-.atria-progress {
+.aurvetra-progress {
   padding: 0 18px;
   flex: none;
   max-height: 95px;
   overflow: auto;
 }
-.atria-progress [data-testid='loading-indicator'] {
+.aurvetra-progress [data-testid='loading-indicator'] {
   font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.atria-request > div {
+.aurvetra-request > div {
   max-width: 95%;
   min-width: 0;
 }
-.atria-request .user-message-bubble {
+.aurvetra-request .user-message-bubble {
   padding: 5px 14px;
   background: transparent;
   border-radius: 0;
-  border-left: 2px solid var(--atria-accent);
+  border-left: 2px solid var(--aurvetra-accent);
 }
-.atria-author,
-.atria-byline {
+.aurvetra-author,
+.aurvetra-byline {
   font: 600 14px/1.5 var(--font-sans);
   letter-spacing: 0;
   margin-bottom: 8px;
 }
-.atria-file-note {
+.aurvetra-file-note {
   font-size: 12px;
-  color: var(--atria-accent);
+  color: var(--aurvetra-accent);
   margin-bottom: 6px;
 }
-.atria-file-note summary {
+.aurvetra-file-note summary {
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.atria-file-note pre {
+.aurvetra-file-note pre {
   max-height: 200px;
   overflow: auto;
   white-space: pre-wrap;
   color: var(--color-text-secondary);
 }
-.atria-compose {
+.aurvetra-compose {
   border-radius: 5px;
   box-shadow: none;
 }
 @container editor (width < 440px) {
-  .atria-running {
+  .aurvetra-running {
     font-size: 0;
   }
-  .atria-session-bar {
+  .aurvetra-session-bar {
     gap: 3px;
     padding-inline: 7px;
   }
-  .atria-session-name button > span {
+  .aurvetra-session-name button > span {
     font-size: 16px;
   }
 }
 @media (max-width: 850px) {
-  .atria-masthead button[data-slot='button'] span {
+  .aurvetra-masthead button[data-slot='button'] span {
     display: none;
   }
-  .atria-brand {
+  .aurvetra-brand {
     padding-right: 10px;
   }
-  .atria-masthead {
+  .aurvetra-masthead {
     gap: 3px;
   }
 }
 /* Quiet status notices */
-.Toastify .atria-notice {
+.Toastify .aurvetra-notice {
   position: relative;
   display: flex;
   align-items: center;
@@ -1411,9 +1411,9 @@ button[data-state='active']:not([role='switch']),
   min-height: 58px;
   padding: 15px 32px 15px 15px;
   margin-bottom: 10px;
-  border: 1px solid var(--atria-line);
-  border-inline-start: 3px solid var(--notice, var(--atria-accent));
-  background: var(--atria-paper);
+  border: 1px solid var(--aurvetra-line);
+  border-inline-start: 3px solid var(--notice, var(--aurvetra-accent));
+  background: var(--aurvetra-paper);
   color: var(--color-text-secondary);
   font: 400 13px/1.5 var(--font-sans);
   overflow-wrap: anywhere;
@@ -1421,32 +1421,32 @@ button[data-state='active']:not([role='switch']),
   box-shadow: 0 5px 24px #261a111a;
   --toastify-icon-color-success: var(--color-text-success);
   --toastify-icon-color-error: var(--color-text-danger);
-  --toastify-icon-color-info: var(--atria-accent);
+  --toastify-icon-color-info: var(--aurvetra-accent);
   --toastify-icon-color-warning: var(--color-text-warning);
 }
-.Toastify .atria-notice strong {
+.Toastify .aurvetra-notice strong {
   display: block;
   color: var(--color-text-primary);
   font-weight: 600;
   margin-bottom: 2px;
 }
-.Toastify .atria-notice .Toastify__close-button {
+.Toastify .aurvetra-notice .Toastify__close-button {
   color: var(--color-text-secondary) !important;
 }
-.Toastify .atria-notice .Toastify__progress-bar {
-  background: var(--notice, var(--atria-accent));
+.Toastify .aurvetra-notice .Toastify__progress-bar {
+  background: var(--notice, var(--aurvetra-accent));
   height: 2px;
 }
-.atria-notice.Toastify__toast--success {
+.aurvetra-notice.Toastify__toast--success {
   --notice: var(--color-text-success);
 }
-.atria-notice.Toastify__toast--error {
+.aurvetra-notice.Toastify__toast--error {
   --notice: var(--color-text-danger);
 }
-.atria-notice.Toastify__toast--warning {
+.aurvetra-notice.Toastify__toast--warning {
   --notice: var(--color-text-warning);
 }
-@keyframes atria-thread {
+@keyframes aurvetra-thread {
   0%,
   100% {
     stroke-dashoffset: 1;
@@ -1462,7 +1462,7 @@ button[data-state='active']:not([role='switch']),
     opacity: 0.2;
   }
 }
-@keyframes atria-wave {
+@keyframes aurvetra-wave {
   0%,
   100% {
     opacity: 0.2;
@@ -1479,25 +1479,25 @@ button[data-state='active']:not([role='switch']),
   }
 }
 
-/* Atria — active session tools stay available in the document and browser layouts. */
-.atria-session-tools {
+/* AURVETRA — active session tools stay available in the document and browser layouts. */
+.aurvetra-session-tools {
   display: flex;
   align-items: center;
   gap: 3px;
   flex: none;
-  border-inline-start: 1px solid var(--atria-line);
+  border-inline-start: 1px solid var(--aurvetra-line);
   padding-left: 12px;
   margin-left: 6px;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
-.atria-session-tools:empty {
+.aurvetra-session-tools:empty {
   display: none;
 }
-.atria-session-tools .atria-tool-group {
+.aurvetra-session-tools .aurvetra-tool-group {
   display: contents;
 }
-.atria-session-tools button {
+.aurvetra-session-tools button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -1506,39 +1506,39 @@ button[data-state='active']:not([role='switch']),
   color: var(--color-text-primary);
   border-radius: 7px;
 }
-.atria-session-tools button:hover,
-.atria-session-tools button[data-state='open'] {
+.aurvetra-session-tools button:hover,
+.aurvetra-session-tools button[data-state='open'] {
   background: var(--color-background-secondary);
 }
-.atria-session-tools .atria-memory {
+.aurvetra-session-tools .aurvetra-memory {
   order: 1;
 }
-.atria-model-control {
+.aurvetra-model-control {
   order: 2;
   min-width: 0;
 }
-.atria-model-control button {
+.aurvetra-model-control button {
   padding: 0 9px;
   font-weight: 550;
   max-width: clamp(128px, 18vw, 310px);
 }
-.atria-session-tools .atria-context {
+.aurvetra-session-tools .aurvetra-context {
   order: 3;
 }
-.atria-session-tools [data-testid='artifacts-toggle'] {
+.aurvetra-session-tools [data-testid='artifacts-toggle'] {
   order: 4;
 }
-.atria-session-tools [data-testid='browser-toggle'] {
+.aurvetra-session-tools [data-testid='browser-toggle'] {
   order: 5;
 }
-.atria-model-dialog [role='group'],
-.atria-model-dialog .atria-model-list {
+.aurvetra-model-dialog [role='group'],
+.aurvetra-model-dialog .aurvetra-model-list {
   min-width: 0;
 }
-.atria-model-dialog {
+.aurvetra-model-dialog {
   grid-template-columns: minmax(0, 1fr);
 }
-.atria-model-list button {
+.aurvetra-model-list button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1549,42 +1549,42 @@ button[data-state='active']:not([role='switch']),
   padding: 7px;
   cursor: pointer;
 }
-.atria-model-list button:hover:not(:disabled) {
+.aurvetra-model-list button:hover:not(:disabled) {
   background: var(--color-background-secondary);
 }
-.atria-model-list button:disabled {
+.aurvetra-model-list button:disabled {
   opacity: 0.48;
   cursor: default;
 }
 @media (max-width: 1050px) {
-  .atria-session-tools .atria-memory span:not(.absolute) {
+  .aurvetra-session-tools .aurvetra-memory span:not(.absolute) {
     display: none;
   }
-  .atria-session-tools {
+  .aurvetra-session-tools {
     padding-left: 5px;
     margin-left: 0;
   }
 }
 @media (max-width: 920px) {
-  .atria-masthead {
+  .aurvetra-masthead {
     flex-wrap: wrap;
     row-gap: 0;
     padding-block: 5px;
   }
-  .atria-masthead .atria-resources:has(span) {
+  .aurvetra-masthead .aurvetra-resources:has(span) {
     order: 10;
     flex: 0 0 100%;
     padding-block: 2px;
   }
-  .atria-session-tools {
+  .aurvetra-session-tools {
     margin-left: auto;
   }
 }
 @media (max-width: 660px) {
-  .atria-model-control button {
+  .aurvetra-model-control button {
     max-width: 100px;
   }
-  .atria-session-tools .atria-context span {
+  .aurvetra-session-tools .aurvetra-context span {
     display: none;
   }
 }

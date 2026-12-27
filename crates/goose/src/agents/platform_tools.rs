@@ -1,4 +1,4 @@
-// Modified for Atria: remove legacy branding from model-facing context.
+// Modified for AURVETRA: remove legacy branding from model-facing context.
 use indoc::indoc;
 use rmcp::model::{Tool, ToolAnnotations};
 use rmcp::object;

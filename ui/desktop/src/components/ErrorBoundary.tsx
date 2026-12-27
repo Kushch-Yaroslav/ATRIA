@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import React from 'react';
 import { Button } from './ui/button';
 import { AlertTriangle } from 'lucide-react';
@@ -13,7 +13,7 @@ const i18n = defineMessages({
   },
   errorWithVersion: {
     id: 'errorBoundary.errorWithVersion',
-    defaultMessage: 'An error occurred in Atria v{version}.',
+    defaultMessage: 'An error occurred in AURVETRA v{version}.',
   },
   errorGeneric: {
     id: 'errorBoundary.errorGeneric',

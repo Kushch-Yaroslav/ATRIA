@@ -1,4 +1,4 @@
-// Modified for Atria: remove the obsolete analytics flag.
+// Modified for AURVETRA: remove the obsolete analytics flag.
 export const UPDATES_ENABLED = false;
 export const COST_TRACKING_ENABLED = true;
 export const ANNOUNCEMENTS_ENABLED = false;

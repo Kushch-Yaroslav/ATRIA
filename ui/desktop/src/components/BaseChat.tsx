@@ -7,9 +7,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 // Modified for Local AI Desktop: open the local knowledge graph library.
 import { KnowledgeGraph } from './knowledgeGraph/KnowledgeGraph';
 import { isExternalBackendWindow, isRemoteArchiveOnlyWindow } from '../remoteSessionArchive';
-// Modified for Atria: keep project documents beside the live session.
-import { withDocument, type ActiveDocument } from './artifactContext';
-import ArtifactWorkspace from './ArtifactWorkspace';
+// Modified for AURVETRA: keep project documents beside the live session.
+import { OpenProjectArtifact, withDocument, type ActiveDocument } from './artifactContext';
+import ArtifactWorkspace, { pendingArtifactDrafts } from './ArtifactWorkspace';
 import { Globe, Files } from 'lucide-react';
 import { defineMessages, useIntl } from '../i18n';
 import { LiveBrowserPanel } from './liveBrowser/LiveBrowserPanel';
@@ -18,7 +18,7 @@ import { i18n as liveBrowserMessages } from './liveBrowser/i18n';
 import { useLiveBrowserWiring } from './liveBrowser/useLiveBrowserWiring';
 import { useLocation, useNavigate } from 'react-router';
 import { SearchView } from './conversation/SearchView';
-import { AtriaMark } from './AtriaMark';
+import { AURVETRAMark } from './AURVETRAMark';
 import LoadingGoose from './LoadingGoose';
 import MessageList from './MessageList';
 import { MainPanelLayout } from './Layout/MainPanelLayout';
@@ -179,8 +179,15 @@ export default function BaseChat({
   const [browserMode, setBrowserMode] = useState<BrowserMode>(
     () => loadBrowserUIState(sessionId).mode
   );
-  const [artifacts, setArtifacts] = useState(false);
-  const [full, setFull] = useState(false);
+  const [artifactDraft, setArtifactDraft] = useState(() => pendingArtifactDrafts.get(sessionId));
+  const [artifactScope] = useState(() => artifactDraft?.scope ?? sessionId);
+  const [artifacts, setArtifacts] = useState(() => artifactDraft?.visible ?? false);
+  const [requestedArtifact, requestArtifact] = useState<{
+    path?: string;
+    ticket?: string;
+    root: string;
+  }>();
+  const [full, setFull] = useState(() => artifactDraft?.full ?? false);
   const [browserPanelWidth, setBrowserPanelWidth] = useState(
     () => loadBrowserUIState(sessionId).panelWidth
   );
@@ -267,6 +274,11 @@ export default function BaseChat({
       ? session?.working_dir
       : undefined;
   const showArtifacts = !!project && artifacts && browserMode === 'chatOnly';
+  useEffect(() => {
+    if (!project || !artifactDraft) return;
+    pendingArtifactDrafts.delete(sessionId);
+    setArtifactDraft(undefined);
+  }, [project, artifactDraft, sessionId]);
   const revealedBrowser = useRef(new Set<string>());
   useEffect(() => {
     if (!isActiveSession || !sessionLoaded || isSubagentSession || !liveBrowserUsed) return;
@@ -587,8 +599,15 @@ export default function BaseChat({
     );
   }
 
+  function openProjectArtifact(path: string) {
+    if (!project) return;
+    setArtifacts(true);
+    setBrowserMode('chatOnly');
+    requestArtifact({ path, root: project });
+  }
+
   const sessionTools = !isSubagentSession && (
-    <div className="atria-tool-group flex gap-1 shrink-0">
+    <div className="aurvetra-tool-group flex gap-1 shrink-0">
       {isActiveSession &&
         sessionLoaded &&
         !isExternalBackendWindow() &&
@@ -605,6 +624,8 @@ export default function BaseChat({
           size="sm"
           className="no-drag h-8 w-8 p-0"
           title={intl.locale.startsWith('ru') ? 'Артефакты' : 'Artifacts'}
+          aria-label={intl.locale.startsWith('ru') ? 'Артефакты' : 'Artifacts'}
+          aria-pressed={showArtifacts}
           data-testid="artifacts-toggle"
           onClick={() => {
             setArtifacts(!showArtifacts);
@@ -637,31 +658,41 @@ export default function BaseChat({
         {project && (
           <ArtifactWorkspace
             selection={selection}
+            requestedArtifact={requestedArtifact?.root === project ? requestedArtifact : undefined}
             key={JSON.stringify([sessionId, project])}
-            session={sessionId}
+            session={artifactScope}
             root={project}
+            initialDraft={artifactDraft?.root === project ? artifactDraft : undefined}
             messages={messages}
             visible={showArtifacts}
             full={full}
+            onSwitchFolder={
+              chatState === ChatState.Idle
+                ? async ({ folder, ticket }) => {
+                    await handleWorkingDirChange(folder);
+                    requestArtifact({ root: folder, ticket });
+                  }
+                : undefined
+            }
             onFull={() => setFull(!full)}
             onClose={() => setArtifacts(false)}
           />
         )}
         <div
           className={cn(
-            'lb-chat atria-chat relative flex min-w-0 flex-1 flex-col overflow-hidden',
+            'lb-chat aurvetra-chat relative flex min-w-0 flex-1 flex-col overflow-hidden',
             (browserMode === 'expanded' || (showArtifacts && full)) && 'hidden'
           )}
         >
           {toolbar && createPortal(sessionTools, toolbar)}
-          <div className="atria-session-bar">
+          <div className="aurvetra-session-bar">
             <SessionActionsHeader
-              className="atria-session-name"
+              className="aurvetra-session-name"
               session={session}
               onSessionChange={updateSession}
             />
             {chatState !== ChatState.Idle && (
-              <span className="atria-running">
+              <span className="aurvetra-running">
                 {intl.locale.startsWith('ru') ? 'В работе' : 'Running'}
               </span>
             )}
@@ -700,17 +731,21 @@ export default function BaseChat({
                   <>
                     <SearchView key={sessionId}>
                       <div ref={conversationRef}>
-                        <MessageList
-                          messages={messages}
-                          sessionId={sessionId}
-                          toolCallNotifications={toolCallNotifications}
-                          append={isSubagentSession ? undefined : appendToChat}
-                          isUserMessage={isUserMessage}
-                          isStreamingMessage={chatState !== ChatState.Idle}
-                          onRenderingComplete={handleRenderingComplete}
-                          onMessageUpdate={isSubagentSession ? undefined : onMessageUpdate}
-                          submitElicitationResponse={submitElicitationResponse}
-                        />
+                        <OpenProjectArtifact.Provider
+                          value={project && !isSubagentSession ? openProjectArtifact : null}
+                        >
+                          <MessageList
+                            messages={messages}
+                            sessionId={sessionId}
+                            toolCallNotifications={toolCallNotifications}
+                            append={isSubagentSession ? undefined : appendToChat}
+                            isUserMessage={isUserMessage}
+                            isStreamingMessage={chatState !== ChatState.Idle}
+                            onRenderingComplete={handleRenderingComplete}
+                            onMessageUpdate={isSubagentSession ? undefined : onMessageUpdate}
+                            submitElicitationResponse={submitElicitationResponse}
+                          />
+                        </OpenProjectArtifact.Provider>
                       </div>
                     </SearchView>
 
@@ -721,12 +756,12 @@ export default function BaseChat({
 
               {cancelled && chatState === ChatState.Idle && (
                 <div className="px-5 py-2 flex gap-2 items-center text-xs text-text-secondary">
-                  <AtriaMark phase="cancelled" className="size-5" />
+                  <AURVETRAMark phase="cancelled" className="size-5" />
                   {intl.locale.startsWith('ru') ? 'Остановлено' : 'Stopped'}
                 </div>
               )}
               {chatState !== ChatState.Idle && (
-                <div className="atria-progress">
+                <div className="aurvetra-progress">
                   <LoadingGoose chatState={chatState} message={progressMessage} />
                 </div>
               )}
@@ -771,8 +806,9 @@ export default function BaseChat({
                 role="status"
                 className="relative z-30 mx-4 mb-4 rounded-md border bg-background-primary p-3 text-sm text-text-secondary"
               >
-                Эта история сохранена на устройстве. Чтобы продолжить сессию, подключитесь к Ubuntu
-                серверу через меню Connect.
+                {intl.locale.startsWith('ru')
+                  ? 'История сохранена на этом устройстве. Чтобы продолжить сессию, подключитесь к серверу Ubuntu через меню Connect.'
+                  : 'This history is saved on this device. To resume the session, connect to the Ubuntu server from the Connect menu.'}
               </div>
             ) : (
               <ChatInputCard

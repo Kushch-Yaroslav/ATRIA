@@ -2,7 +2,7 @@
 name: goose-doc-guide
 description: Consult the runtime documentation before advising on recipes, extensions, sessions, providers or configuration. Verify syntax and field names against the reference.
 ---
-<!-- Modified for Atria: separate runtime documentation from assistant identity. -->
+<!-- Modified for AURVETRA: separate runtime documentation from assistant identity. -->
 
 Use this skill when working with **goose-specific features**:
 - Creating or editing recipes

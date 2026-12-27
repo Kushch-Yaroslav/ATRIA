@@ -1,4 +1,4 @@
-// Modified for Atria: scope memory actions to the graph dialog.
+// Modified for AURVETRA: scope memory actions to the graph dialog.
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { IntlTestWrapper } from '../../i18n/test-utils';
@@ -126,7 +126,7 @@ it('keeps a node visible through its other parent when folding a branch', () => 
   expect(visibleBranch(nodes, new Set([2])).map((n) => n.id)).toEqual([1, 2, 3, 5]);
 });
 
-it('saves a per-graph CPU endpoint only after explicit opt-in', async () => {
+it('can enable embeddings for a saved graph before creating or attaching a chat', async () => {
   const config = {
     enabled: false,
     model: 'e5',
@@ -138,14 +138,14 @@ it('saves a per-graph CPU endpoint only after explicit opt-in', async () => {
     consolidate: true,
   };
   request.mockReset().mockResolvedValue({
-    active: 4,
+    active: null,
     selected: 4,
     automatic: true,
-    graphs: [{ id: 4, title: 'Notes', count: 0, sessions: 1 }],
+    graphs: [{ id: 4, title: 'Notes', count: 0, sessions: 0 }],
     nodes: [],
     memory: { config, indexed: 0 },
   });
-  render(<KnowledgeGraph sessionId="cpu" idle={false} />, { wrapper: IntlTestWrapper });
+  render(<KnowledgeGraph draft={{ select: vi.fn() }} />, { wrapper: IntlTestWrapper });
   fireEvent.click(screen.getByRole('button', { name: 'Knowledge graphs' }));
   fireEvent.click(await within(await screen.findByRole('dialog')).findByText('Memory'));
   const toggle = screen.getByLabelText('Local embeddings');
@@ -154,7 +154,7 @@ it('saves a per-graph CPU endpoint only after explicit opt-in', async () => {
   fireEvent.click(screen.getByText('Save'));
   await within(await screen.findByRole('dialog')).findByText('Memory');
   expect(request).toHaveBeenLastCalledWith('_local_ai/knowledge_graph', {
-    sessionId: 'cpu',
+    sessionId: '',
     action: 'configure',
     id: 4,
     config: { ...config, enabled: true },

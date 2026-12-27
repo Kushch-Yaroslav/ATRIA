@@ -1,4 +1,4 @@
-// Modified for Atria: neutral skill name on the inference boundary.
+// Modified for AURVETRA: neutral skill name on the inference boundary.
 // Modified for Local AI Desktop: session inference settings.
 //! Makes filesystem skills available to inference and slash commands.
 

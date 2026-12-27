@@ -23,10 +23,10 @@ trap 'rm -f -- "$temp"' EXIT
 cat > "$temp" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Atria
-Name[ru]=Atria
-Comment=Atria — local AI workspace
-Comment[ru]=Atria — локальное рабочее пространство ИИ
+Name=AURVETRA
+Name[ru]=AURVETRA
+Comment=AURVETRA — local AI workspace
+Comment[ru]=AURVETRA — локальное рабочее пространство ИИ
 Exec=$launcher
 TryExec=$launcher
 Path=$repo

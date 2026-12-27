@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Input } from '../../ui/input';
@@ -15,7 +15,7 @@ const i18n = defineMessages({
   },
   maxTurnsDescription: {
     id: 'conversationLimitsDropdown.maxTurnsDescription',
-    defaultMessage: 'Maximum agent turns before Atria asks for user input',
+    defaultMessage: 'Maximum agent turns before AURVETRA asks for user input',
   },
 });
 

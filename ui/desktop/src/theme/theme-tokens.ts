@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 /**
  * Theme tokens — the single source of truth for all MCP semantic token values.
  *

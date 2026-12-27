@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atria desktop shim. Hermit setup may change the current directory.
+# AURVETRA desktop shim. Hermit setup may change the current directory.
 set -euo pipefail
 caller="$PWD"
 here="$(cd -- "$(dirname -- "$0")" && pwd -P)"

@@ -1,5 +1,6 @@
 // Modified for Local AI Desktop: omit instructions for absent turn context without changing overrides.
 // Modified for Local AI Desktop: session inference settings.
+// Modified for AURVETRA: use a short identity in Native Mode.
 #[cfg(test)]
 use chrono::DateTime;
 use chrono::Utc;
@@ -16,6 +17,10 @@ use crate::{
     utils::sanitize_unicode_tags,
 };
 use std::path::Path;
+
+const NATIVE_IDENTITY: &str =
+    "You are AURVETRA. Keep your name spelled AURVETRA in every language. \
+    Identity answer: “I am AURVETRA.” / «Я — AURVETRA».";
 
 pub struct PromptManager {
     current_date_timestamp: String,
@@ -250,7 +255,7 @@ impl PromptManager {
         goose_mode: GooseMode,
     ) -> anyhow::Result<SystemPromptParts> {
         if session.native_mode() {
-            // Keep explicit user instructions and structured output contracts.
+            // Keep the product identity, explicit instructions and structured output contracts.
             // Tool schemas travel separately from optional extension introductions.
             let builder = self
                 .builder()
@@ -264,7 +269,7 @@ impl PromptManager {
                 builder
                     .system_prompt_override
                     .as_deref()
-                    .unwrap_or_default(),
+                    .unwrap_or(NATIVE_IDENTITY),
             );
             let mut extras = builder.prompt_extras;
             if let Some(hints) = builder.hints {

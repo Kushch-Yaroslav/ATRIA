@@ -188,7 +188,7 @@ Add any other context about the problem here.
         labels: 'bug',
       });
 
-      window.open(`https://github.com/Kushch-Yaroslav/ATRIA/issues/new?${params.toString()}`, '_blank');
+      window.open(`https://github.com/Kushch-Yaroslav/AURVETRA/issues/new?${params.toString()}`, '_blank');
       onClose();
     } catch {
       toastError({

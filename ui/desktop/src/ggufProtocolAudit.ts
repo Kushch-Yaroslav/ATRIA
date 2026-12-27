@@ -1,4 +1,4 @@
-// Modified for Atria: recognize current and historical system prompts.
+// Modified for AURVETRA: recognize current and historical system prompts.
 // Local AI Desktop: opt-in, bounded, memory-only structural diagnostics. Never retain text/keys/IDs.
 export interface ProtocolSummary {
   roles: Record<string, number>;
@@ -57,7 +57,7 @@ export class ProtocolObservation {
         if (role === 'tool') this.summary.toolResults++;
         if ((role === 'system' || role === 'developer') && typeof message.content === 'string')
           this.summary.gooseInstructions ||=
-            /general-purpose AI agent called goose|You are (?:goose|Atria), (?:an autonomous|a general-purpose) AI agent/.test(
+            /general-purpose AI agent called goose|You are (?:goose|AURVETRA), (?:an autonomous|a general-purpose) AI agent/.test(
               message.content
             );
         this.summary.requestReasoning ||=

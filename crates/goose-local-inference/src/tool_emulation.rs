@@ -1,4 +1,4 @@
-// Modified for Atria: preserve the agent identity in fallback and voice prompts.
+// Modified for AURVETRA: preserve the agent identity in fallback and voice prompts.
 //! Shared text-based tool call emulation for local inference backends.
 //!
 //! Models that do not have native tool-calling support are prompted to emit shell commands
@@ -44,7 +44,7 @@ pub(crate) fn load_tiny_model_prompt() -> String {
 
     crate::prompt_template::render_template("tiny_model_system.md", &context).unwrap_or_else(|e| {
         tracing::warn!("Failed to load tiny_model_system.md: {:?}", e);
-        "You are Atria, an AI assistant. You can execute shell commands by starting lines with $."
+        "You are AURVETRA, an AI assistant. You can execute shell commands by starting lines with $."
             .to_string()
     })
 }

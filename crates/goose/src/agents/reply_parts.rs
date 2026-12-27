@@ -1,4 +1,4 @@
-// Modified for Atria: apply current extension policy to replayed messages.
+// Modified for AURVETRA: apply current extension policy to replayed messages.
 // Modified for Local AI Desktop: move repaired messages through merge and cap.
 // Modified for Local AI Desktop: session inference settings.
 // Modified for Local AI Desktop: filter historical browser pixels using current chat policy.

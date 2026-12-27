@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=ATRIA
+Name=AURVETRA
 Exec=/usr/bin/local-ai-desktop %U
 Icon=local-ai-desktop
 Terminal=false

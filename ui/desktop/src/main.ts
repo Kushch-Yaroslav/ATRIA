@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 // Local AI Desktop: select the maintenance process before loading normal app modules.
 import { app, dialog } from 'electron';
 import fs from 'node:fs';
@@ -71,7 +71,7 @@ if (worker) {
       void import('./desktopMain').catch(async (error) => {
         console.error('Desktop startup failed', error);
         await app.whenReady();
-        dialog.showErrorBox('Atria startup failed', String(error));
+        dialog.showErrorBox('AURVETRA startup failed', String(error));
         app.exit(1);
       });
     } catch (error) {

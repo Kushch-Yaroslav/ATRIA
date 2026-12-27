@@ -1,4 +1,4 @@
-// Modified for Atria: keyboard-accessible setup choices.
+// Modified for AURVETRA: keyboard-accessible setup choices.
 import { ggufMessages } from '../../ggufMessages';
 // Modified for Local AI Desktop: third inference onboarding option.
 import AdvancedLocalInference from './AdvancedLocalInference';
@@ -137,7 +137,7 @@ export default function ProviderSelector({
 
   return (
     <div>
-      <div className="atria-paths mb-6">
+      <div className="aurvetra-paths mb-6">
         {localInference && (
           <button
             type="button"

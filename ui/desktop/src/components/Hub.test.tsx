@@ -1,10 +1,10 @@
-// Modified for Atria: keep the empty chat controls in the window header.
+// Modified for AURVETRA: keep the empty chat controls in the window header.
 // Modified for Local AI Desktop: confirmed per-request reasoning controls.
 /**
  * @vitest-environment jsdom
  * Modified for Local AI Desktop: cover settings applied before a new chat starts.
  */
-import { act, render, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import Hub from './Hub';
@@ -15,6 +15,7 @@ import { UserInput } from '../types/message';
 import { acpGetLiveVoiceAvailability } from '../acp/liveVoice';
 import { subscribeToAcpRecovery } from '../acp/acpConnection';
 import type { LiveVoiceController } from '../liveVoice/useLiveVoice';
+import { pendingArtifactDrafts } from './ArtifactWorkspace';
 
 type ChatInputCapture = {
   toolbar?: HTMLDivElement | null;
@@ -136,8 +137,56 @@ describe('Hub', () => {
 
     expect(captured.chatInput?.toolbar).toBe(toolbar);
     expect(within(toolbar).getByRole('button', { name: 'Knowledge graphs' })).toBeTruthy();
+    expect(within(toolbar).getByRole('button', { name: 'Artifacts' })).toBeTruthy();
     expect(within(toolbar).getByTestId('browser-toggle')).toBeTruthy();
     expect(createSession).not.toHaveBeenCalled();
+  });
+
+  it.each([true, false])('opens a file before session creation and respects chat sharing (%s)', async (share) => {
+    const prior = window.electron.artifact;
+    const artifact = vi.fn().mockResolvedValue({
+      id: 'notes',
+      name: 'notes.md',
+      ext: 'md',
+      version: '1',
+      image: false,
+      text: 'Field notes from the project.',
+    });
+    window.electron.artifact = artifact;
+    vi.mocked(createSession).mockResolvedValue({
+      id: 'artifact-session',
+      working_dir: '/tmp/goose',
+    } as Session);
+    const navigate = vi.fn();
+    const hub = renderHub({ current: DRAFT }, navigate);
+    try {
+      fireEvent.click(hub.getByRole('button', { name: 'Artifacts' }));
+      fireEvent.click(hub.getByRole('button', { name: 'Choose file' }));
+      await hub.findByText('Field notes from the project.');
+      expect(createSession).not.toHaveBeenCalled();
+      expect(artifact).toHaveBeenCalledWith(
+        expect.objectContaining({ root: '/tmp/goose', op: 'open' })
+      );
+      if (!share) fireEvent.click(hub.getByRole('checkbox', { name: 'Send with message' }));
+
+      await submit();
+      const draft = pendingArtifactDrafts.get('artifact-session');
+      expect(draft?.tabs[0].name).toBe('notes.md');
+      expect(navigate).toHaveBeenCalledWith(
+        'pair',
+        expect.objectContaining({
+          resumeSessionId: 'artifact-session',
+          initialMessage: expect.objectContaining({
+            msg: share ? expect.stringContaining('Field notes from the project.') : DRAFT,
+          }),
+        })
+      );
+      hub.unmount();
+      expect(artifact.mock.calls.map(([request]) => request.op)).not.toContain('close');
+    } finally {
+      pendingArtifactDrafts.delete('artifact-session');
+      window.electron.artifact = prior;
+    }
   });
 
   it('holds the initial-message event until draft mode and effort are acknowledged', async () => {

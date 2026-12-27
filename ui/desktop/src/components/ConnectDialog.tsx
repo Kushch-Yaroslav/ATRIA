@@ -1,4 +1,6 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: bilingual connection wizard.
+import { useIntl } from '../i18n';
+// Modified for AURVETRA: desktop identity and local-first experience.
 // Modified for Local AI Desktop: LAN connection and client-host tool selection.
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Copy, LoaderCircle, Plug, Radio, Server, Wifi } from 'lucide-react';
@@ -24,6 +26,8 @@ interface ConnectDialogProps {
 }
 
 export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps) {
+  const { locale } = useIntl();
+  const t = (en: string, ru: string) => (locale.startsWith('ru') ? ru : en);
   const windowsClientAvailable = window.appConfig.get('GOOSE_PLATFORM') === 'win32';
   const [mode, setMode] = useState<Mode>('choose');
   const [share, setShare] = useState<LanShareStatus>({
@@ -76,14 +80,24 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
       setCopied(name);
       window.setTimeout(() => setCopied(null), 1500);
     } catch {
-      setError('Не удалось скопировать значение. Выделите и скопируйте его вручную.');
+      setError(
+        t(
+          'Could not copy the value. Select it and copy it manually.',
+          'Не удалось скопировать значение. Выделите и скопируйте его вручную.'
+        )
+      );
     }
   };
 
   const copyConnectionDetails = async () => {
     const url = share.urls[0];
     if (!url || !share.serverSecret || !share.certFingerprint || !share.workingDir) {
-      setError('Сначала запустите раздачу и дождитесь адреса сервера.');
+      setError(
+        t(
+          'Start the host and wait for a server address first.',
+          'Сначала запустите раздачу и дождитесь адреса сервера.'
+        )
+      );
       return;
     }
     const bundle: LanConnectionBundle = {
@@ -96,7 +110,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
       // an input on the Windows client.
       workingDir: share.workingDir,
     };
-    await copyValue('Данные для Windows', JSON.stringify(bundle));
+    await copyValue(t('Windows connection details', 'Данные для Windows'), JSON.stringify(bundle));
   };
 
   const pasteConnectionDetails = async () => {
@@ -119,9 +133,14 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
       setSecret(parsed.serverSecret);
       setFingerprint(parsed.certFingerprint);
       setRemoteWorkingDir(parsed.workingDir);
-      setCopied('Данные Ubuntu');
+      setCopied(t('Ubuntu connection details', 'Данные Ubuntu'));
     } catch {
-      setError('Скопируйте данные для Windows в окне «Раздаю» на Ubuntu и нажмите сюда.');
+      setError(
+        t(
+          'Copy the Windows connection details from the Host panel on Ubuntu, then try again.',
+          'Скопируйте данные для Windows в окне «Раздаю» на Ubuntu и нажмите сюда.'
+        )
+      );
     }
   };
 
@@ -170,7 +189,11 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
         windowsHostRoot: windowsClientAvailable ? windowsHostRoot : undefined,
       });
       if (result.connected) onOpenChange(false);
-      else setError(result.error ?? 'Не удалось открыть удалённую сессию.');
+      else
+        setError(
+          result.error ??
+            t('Could not open the remote session.', 'Не удалось открыть удалённую сессию.')
+        );
     } catch (connectError) {
       setError(errorMessage(connectError));
     } finally {
@@ -212,8 +235,10 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
         <DialogHeader>
           <DialogTitle>Connect</DialogTitle>
           <DialogDescription>
-            Подключите клиент к Atria на Ubuntu в той же Wi‑Fi сети. Модель и веб-поиск выполняются
-            на Ubuntu. История сессии сохраняется на подключившемся устройстве.
+            {t(
+              'Connect to AURVETRA on Ubuntu over the same Wi-Fi network. The model and web search run on Ubuntu. Chat history is saved on the connected device.',
+              'Подключите клиент к AURVETRA на Ubuntu в той же Wi‑Fi сети. Модель и веб-поиск выполняются на Ubuntu. История сессии сохраняется на подключившемся устройстве.'
+            )}
           </DialogDescription>
         </DialogHeader>
 
@@ -225,10 +250,13 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
               className="flex min-h-28 flex-col items-start gap-2 rounded-lg border p-4 text-left hover:bg-background-secondary"
             >
               <span className="flex items-center gap-2 font-medium">
-                <Radio className="size-4" /> Раздаю
+                <Radio className="size-4" /> {t('Host', 'Раздаю')}
               </span>
               <span className="text-xs text-text-secondary">
-                Запустить защищённый агентский сервер на Ubuntu.
+                {t(
+                  'Start a secure agent server on Ubuntu.',
+                  'Запустить защищённый агентский сервер на Ubuntu.'
+                )}
               </span>
             </button>
             <button
@@ -237,10 +265,13 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
               className="flex min-h-28 flex-col items-start gap-2 rounded-lg border p-4 text-left hover:bg-background-secondary"
             >
               <span className="flex items-center gap-2 font-medium">
-                <Plug className="size-4" /> Подключаюсь
+                <Plug className="size-4" /> {t('Connect', 'Подключаюсь')}
               </span>
               <span className="text-xs text-text-secondary">
-                Использовать модели и агентские инструменты удалённого компьютера.
+                {t(
+                  'Use the remote computer’s models and agent tools.',
+                  'Использовать модели и агентские инструменты удалённого компьютера.'
+                )}
               </span>
             </button>
           </div>
@@ -249,45 +280,52 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
         {mode !== 'choose' && (
           <div className="space-y-4">
             <Button variant="ghost" size="sm" onClick={() => setMode('choose')}>
-              <ArrowLeft /> Назад
+              <ArrowLeft /> {t('Back', 'Назад')}
             </Button>
 
             {mode === 'share' && (
               <div className="space-y-4">
                 {window.electron.platform !== 'linux' && !share.running ? (
                   <p className="rounded-md border border-border-secondary p-3 text-sm text-text-secondary">
-                    Чтобы история сессий не записывалась на диск сервера, режим раздачи сейчас
-                    запускается на Ubuntu/Linux. Windows и будущий Android могут подключаться как
-                    клиенты.
+                    {t(
+                      'Hosting is available on Ubuntu/Linux so that session history can stay off the server disk. Windows can connect as a client.',
+                      'Чтобы история сессий не записывалась на диск сервера, режим раздачи сейчас запускается на Ubuntu/Linux. Windows и будущий Android могут подключаться как клиенты.'
+                    )}
                   </p>
                 ) : share.running ? (
                   <>
                     <div className="flex items-center gap-2 text-sm font-medium">
-                      <Wifi className="size-4" /> Сервер раздаёт по локальной сети
+                      <Wifi className="size-4" />{' '}
+                      {t(
+                        'Server available on the local network',
+                        'Сервер раздаёт по локальной сети'
+                      )}
                     </div>
                     <div className="space-y-3 rounded-md border p-3">
                       <CopyField
-                        label="Wi‑Fi адрес Ubuntu"
+                        label={t('Ubuntu Wi-Fi address', 'Wi‑Fi адрес Ubuntu')}
                         values={share.urls}
                         copied={copied}
                         onCopy={copyValue}
                       />
                       <CopyField
-                        label="Секретный ключ"
+                        label={t('Secret key', 'Секретный ключ')}
                         values={share.serverSecret ? [share.serverSecret] : []}
                         copied={copied}
                         onCopy={copyValue}
                       />
                       <CopyField
-                        label="Отпечаток TLS сертификата"
+                        label={t('TLS certificate fingerprint', 'Отпечаток TLS сертификата')}
                         values={share.certFingerprint ? [share.certFingerprint] : []}
                         copied={copied}
                         onCopy={copyValue}
                       />
                       {!share.urls.length && (
                         <p className="text-sm text-text-secondary">
-                          Не найден адрес для локальной сети. Подключите Ubuntu к Wi‑Fi сети и
-                          проверьте подключение в окне Connect.
+                          {t(
+                            'No local network address found. Connect Ubuntu to Wi-Fi and check the connection in AURVETRA.',
+                            'Не найден адрес для локальной сети. Подключите Ubuntu к Wi‑Fi сети и проверьте подключение в окне Connect.'
+                          )}
                         </p>
                       )}
                     </div>
@@ -297,31 +335,32 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                       disabled={!share.urls.length || !share.serverSecret || !share.certFingerprint}
                     >
                       <Copy className="size-4" />
-                      {copied === 'Данные для Windows'
-                        ? 'Данные для Windows скопированы'
-                        : 'Скопировать данные для Windows'}
+                      {copied === t('Windows connection details', 'Данные для Windows')
+                        ? t('Windows connection details copied', 'Данные для Windows скопированы')
+                        : t('Copy Windows connection details', 'Скопировать данные для Windows')}
                     </Button>
                     <p className="text-xs text-text-secondary">
-                      На Windows введите эти три значения в одноимённые поля. Ubuntu-пути на
-                      ноутбуке вводить не нужно.
+                      {t(
+                        'On Windows, enter these three values in the corresponding fields. You can leave the Ubuntu paths blank on the laptop.',
+                        'На Windows введите эти три значения в одноимённые поля. Ubuntu-пути на ноутбуке вводить не нужно.'
+                      )}
                     </p>
                     <p className="text-xs text-text-secondary">
-                      При локальной GGUF-модели веса и KV-кэш загружаются в VRAM согласно профилю.
-                      Atria, сеть и инструменты агента используют системную RAM. Временная база
-                      активной сессии находится в RAM-диске и удаляется при остановке сервера. В
-                      режиме Windows файлы и PowerShell выполняются на подключившемся ноутбуке.
-                      Веб-поиск остаётся на Ubuntu.
+                      {t(
+                        'With a local GGUF model, the weights and KV cache use VRAM according to the profile. AURVETRA, networking and tools use system RAM. The temporary session database lives on a RAM disk and is removed when the server stops. In Windows mode, files and PowerShell run on the connected laptop. Web search runs on Ubuntu.',
+                        'При локальной GGUF-модели веса и KV-кэш загружаются в VRAM согласно профилю. AURVETRA, сеть и инструменты агента используют системную RAM. Временная база активной сессии находится в RAM-диске и удаляется при остановке сервера. В режиме Windows файлы и PowerShell выполняются на подключившемся ноутбуке. Веб-поиск остаётся на Ubuntu.'
+                      )}
                     </p>
                     <Button variant="destructive" onClick={stopSharing} disabled={busy}>
                       {busy && <LoaderCircle className="size-4 animate-spin" />}
-                      Остановить раздачу
+                      {t('Stop hosting', 'Остановить раздачу')}
                     </Button>
                   </>
                 ) : (
                   <>
                     <div className="space-y-2">
                       <label htmlFor="share-directory" className="text-sm font-medium">
-                        Рабочий каталог на Ubuntu
+                        {t('Working directory on Ubuntu', 'Рабочий каталог на Ubuntu')}
                       </label>
                       <div className="flex gap-2">
                         <Input
@@ -331,17 +370,19 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                           placeholder="/home/yaroslav/projects"
                         />
                         <Button variant="outline" onClick={chooseDirectory}>
-                          Выбрать
+                          {t('Choose', 'Выбрать')}
                         </Button>
                       </div>
                       <p className="text-xs text-text-secondary">
-                        Подключившийся агент сможет работать с файлами и инструментами Ubuntu в
-                        соответствии с настройками Atria.
+                        {t(
+                          'The connected agent can use Ubuntu files and tools according to your AURVETRA settings.',
+                          'Подключившийся агент сможет работать с файлами и инструментами Ubuntu в соответствии с настройками AURVETRA.'
+                        )}
                       </p>
                     </div>
                     <Button onClick={startSharing} disabled={busy || !workingDir.trim()}>
                       {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Server />}
-                      Запустить сервер
+                      {t('Start server', 'Запустить сервер')}
                     </Button>
                   </>
                 )}
@@ -354,19 +395,21 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                   <div className="space-y-2">
                     <Button type="button" variant="outline" onClick={pasteConnectionDetails}>
                       <Copy className="size-4" />
-                      {copied === 'Данные Ubuntu'
-                        ? 'Данные Ubuntu вставлены'
-                        : 'Вставить данные с Ubuntu'}
+                      {copied === t('Ubuntu connection details', 'Данные Ubuntu')
+                        ? t('Ubuntu connection details pasted', 'Данные Ubuntu вставлены')
+                        : t('Paste details from Ubuntu', 'Вставить данные с Ubuntu')}
                     </Button>
                     <p className="text-xs text-text-secondary">
-                      Если буфер обмена доступен на обоих устройствах, вставьте комплект. Иначе
-                      введите адрес, ключ и отпечаток из окна «Раздаю» вручную.
+                      {t(
+                        'Paste the connection details if you can share the clipboard between devices. Otherwise, enter the server address, key and fingerprint from the Host panel.',
+                        'Если буфер обмена доступен на обоих устройствах, вставьте комплект. Иначе введите адрес, ключ и отпечаток из окна «Раздаю» вручную.'
+                      )}
                     </p>
                   </div>
                 )}
                 <div className="space-y-2">
                   <label htmlFor="lan-url" className="text-sm font-medium">
-                    Адрес сервера
+                    {t('Server address', 'Адрес сервера')}
                   </label>
                   <Input
                     id="lan-url"
@@ -378,7 +421,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="lan-secret" className="text-sm font-medium">
-                    Секретный ключ
+                    {t('Secret key', 'Секретный ключ')}
                   </label>
                   <Input
                     id="lan-secret"
@@ -389,7 +432,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="lan-fingerprint" className="text-sm font-medium">
-                    Отпечаток TLS сертификата
+                    {t('TLS certificate fingerprint', 'Отпечаток TLS сертификата')}
                   </label>
                   <Input
                     id="lan-fingerprint"
@@ -402,7 +445,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                 {!windowsClientAvailable && (
                   <div className="space-y-2">
                     <label htmlFor="lan-remote-directory" className="text-sm font-medium">
-                      Рабочая папка агента на Ubuntu
+                      {t('Agent working directory on Ubuntu', 'Рабочая папка агента на Ubuntu')}
                     </label>
                     <Input
                       id="lan-remote-directory"
@@ -415,32 +458,39 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                 {windowsClientAvailable && (
                   <div className="space-y-2">
                     <label htmlFor="lan-windows-directory" className="text-sm font-medium">
-                      Папка проекта на этом ноутбуке
+                      {t('Project folder on this laptop', 'Папка проекта на этом ноутбуке')}
                     </label>
                     <div className="flex gap-2">
                       <Input
                         id="lan-windows-directory"
                         value={windowsHostRoot}
                         onChange={(event) => setWindowsHostRoot(event.target.value)}
-                        placeholder="C:\\Users\\Имя\\Projects"
+                        placeholder={t(
+                          'C:\\\\Users\\\\Name\\\\Projects',
+                          'C:\\\\Users\\\\Имя\\\\Projects'
+                        )}
                       />
                       <Button variant="outline" onClick={chooseWindowsWorkspace}>
-                        Выбрать
+                        {t('Choose', 'Выбрать')}
                       </Button>
                     </div>
                     <p className="text-xs text-text-secondary">
-                      При первом запуске разрешите приложению принимать соединения в частной сети в
-                      диалоге брандмауэра Windows.
+                      {t(
+                        'On first launch, allow the app through Windows Firewall on private networks.',
+                        'При первом запуске разрешите приложению принимать соединения в частной сети в диалоге брандмауэра Windows.'
+                      )}
                     </p>
                   </div>
                 )}
                 <p className="text-xs text-text-secondary">
-                  Модель и веб-поиск работают на Ubuntu. Файлы и PowerShell работают на этом
-                  ноутбуке в выбранной папке. История чата хранится на ноутбуке.
+                  {t(
+                    'The model and web search run on Ubuntu. Files and PowerShell run in the selected folder on this laptop. Chat history is saved on the laptop.',
+                    'Модель и веб-поиск работают на Ubuntu. Файлы и PowerShell работают на этом ноутбуке в выбранной папке. История чата хранится на ноутбуке.'
+                  )}
                 </p>
                 {externalConfig?.enabled && (
                   <Button variant="outline" onClick={disconnect} disabled={busy}>
-                    Отключиться и открыть локальный чат
+                    {t('Disconnect and open a local chat', 'Отключиться и открыть локальный чат')}
                   </Button>
                 )}
                 <Button
@@ -454,7 +504,7 @@ export default function ConnectDialog({ open, onOpenChange }: ConnectDialogProps
                   }
                 >
                   {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Plug />}
-                  Подключиться
+                  {t('Connect', 'Подключиться')}
                 </Button>
               </div>
             )}
@@ -482,6 +532,8 @@ function CopyField({
   copied: string | null;
   onCopy: (name: string, value: string) => Promise<void>;
 }) {
+  const { locale } = useIntl();
+  const t = (en: string, ru: string) => (locale.startsWith('ru') ? ru : en);
   return (
     <div className="space-y-1">
       <div className="text-xs font-medium">{label}</div>
@@ -493,10 +545,10 @@ function CopyField({
               type="button"
               variant="ghost"
               size="xs"
-              aria-label={`Скопировать: ${label}`}
+              aria-label={t('Copy:', 'Скопировать:') + ' ' + label}
               onClick={() => void onCopy(label, value)}
             >
-              <Copy /> {copied === label ? 'Скопировано' : 'Копировать'}
+              <Copy /> {copied === label ? t('Copied', 'Скопировано') : t('Copy', 'Копировать')}
             </Button>
           </div>
         ))

@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState, useEffect, useMemo } from 'react';
 import { Input } from '../../ui/input';
 import { Button } from '../../ui/button';
@@ -28,11 +28,11 @@ const i18n = defineMessages({
   },
   description: {
     id: 'configSettings.description',
-    defaultMessage: 'Edit your Atria configuration settings',
+    defaultMessage: 'Edit your AURVETRA configuration settings',
   },
   descriptionWithProvider: {
     id: 'configSettings.descriptionWithProvider',
-    defaultMessage: 'Edit your Atria configuration settings (current settings for {provider})',
+    defaultMessage: 'Edit your AURVETRA configuration settings (current settings for {provider})',
   },
   editConfiguration: {
     id: 'configSettings.editConfiguration',

@@ -1,6 +1,6 @@
-/* Modified for Atria: restrained colors for graph categories. */
+/* Modified for AURVETRA: restrained colors for graph categories. */
 .kg {
-  --kg-clay: var(--atria-accent);
+  --kg-clay: var(--aurvetra-accent);
   --kg-slate: light-dark(#486586, #9cbcdc);
   --kg-plum: light-dark(#805579, #dbabd2);
   --kg-teal: light-dark(#236c6b, #82c8c3);

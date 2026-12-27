@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 import { spawn, type ChildProcess } from 'child_process';
 import fs from 'node:fs';
 import { createServer } from 'node:net';
@@ -101,7 +102,7 @@ export const findGooseBinaryPath = (options: FindGooseBinaryOptions = {}): strin
   }
 
   throw new Error(
-    `Goose binary not found in any of the possible paths: ${possiblePaths.join(', ')}`
+    `AURVETRA backend binary not found in any of the possible paths: ${possiblePaths.join(', ')}`
   );
 };
 

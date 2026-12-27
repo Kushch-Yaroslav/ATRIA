@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState, useEffect } from 'react';
 import { Switch } from '../../ui/switch';
 import { Input } from '../../ui/input';
@@ -16,7 +16,7 @@ const i18n = defineMessages({
   description: {
     id: 'externalBackendSection.description',
     defaultMessage:
-      'By default Atria starts a local backend. Use this to connect to an external ACP-compatible backend.',
+      'By default AURVETRA starts a local backend. Use this to connect to an external ACP-compatible backend.',
   },
   useExternalServer: {
     id: 'externalBackendSection.useExternalServer',
@@ -33,7 +33,7 @@ const i18n = defineMessages({
   serverUrlHelp: {
     id: 'externalBackendSection.serverUrlHelp',
     defaultMessage:
-      'Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base.',
+      'Enter the HTTP(S) base URL. AURVETRA checks /status and connects to /acp under this base.',
   },
   workingDir: {
     id: 'externalBackendSection.workingDir',
@@ -41,7 +41,7 @@ const i18n = defineMessages({
   },
   workingDirPlaceholder: {
     id: 'externalBackendSection.workingDirPlaceholder',
-    defaultMessage: '/home/goose/workspace',
+    defaultMessage: '/home/user/workspace',
   },
   workingDirHelp: {
     id: 'externalBackendSection.workingDirHelp',
@@ -75,7 +75,7 @@ const i18n = defineMessages({
   },
   restartNote: {
     id: 'externalBackendSection.restartNote',
-    defaultMessage: 'Changes apply to new chat windows. Restart Atria to update existing windows.',
+    defaultMessage: 'Changes apply to new chat windows. Restart AURVETRA to update existing windows.',
   },
   urlProtocolError: {
     id: 'externalBackendSection.urlProtocolError',

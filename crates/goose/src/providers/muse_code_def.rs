@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use anyhow::Result;
 use async_trait::async_trait;
 use chrono::{DateTime, Duration, Utc};
@@ -587,7 +588,7 @@ impl ProviderDescriptor for MuseCodeProviderDef {
         .with_setup_steps(vec![
             "Run `goose configure` and select 'Meta Muse Code'",
             "A browser window will open — sign in to Meta and confirm the displayed code",
-            "Once authorized, Goose will save your token automatically",
+            "Once authorized, AURVETRA will save your token automatically",
         ])
         .with_setup(
             crate::providers::catalog::ProviderSetupMetadata::new(

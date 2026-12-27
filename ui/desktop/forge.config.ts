@@ -1,9 +1,9 @@
-// Modified for Atria: repair packaging configuration syntax.
+// Modified for AURVETRA: repair packaging configuration syntax.
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 const { resolve } = require('path');
 
-// Modified for Atria: include only the verified local graph model, never the whole cache.
+// Modified for AURVETRA: include only the verified local graph model, never the whole cache.
 const graphModel = resolve(__dirname, '../../.local-work/embeddings/Qwen3-Embedding-0.6B-Q8_0.gguf');
 const isLinuxVulkanBuild = process.env.GOOSE_DESKTOP_LINUX_VARIANT === 'vulkan';
 const isWindowsConnectClientBuild = process.env.ELECTRON_PLATFORM === 'win32';
@@ -42,7 +42,7 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'Atria Protocol',
+      name: 'AURVETRA Protocol',
       schemes: ['local-ai-desktop'],
     },
   ],
@@ -59,9 +59,9 @@ let cfg = {
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
     NSMicrophoneUsageDescription:
-      'Atria needs access to your microphone for voice dictation.',
+      'AURVETRA needs access to your microphone for voice dictation.',
     NSAppleEventsUsageDescription:
-      'Atria needs access to send Apple Events to control other apps on your behalf.',
+      'AURVETRA needs access to send Apple Events to control other apps on your behalf.',
   },
 };
 
@@ -110,8 +110,8 @@ module.exports = {
       config: {
         name: 'local-ai-desktop',
         bin: 'local-ai-desktop',
-        maintainer: 'Atria contributors',
-        homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
+        maintainer: 'AURVETRA contributors',
+        homepage: 'https://github.com/Kushch-Yaroslav/AURVETRA',
         categories: ['Development'],
         desktopTemplate: './forge.deb.desktop',
         options: {
@@ -126,8 +126,8 @@ module.exports = {
       config: {
         name: 'local-ai-desktop',
         bin: 'local-ai-desktop',
-        maintainer: 'Atria contributors',
-        homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
+        maintainer: 'AURVETRA contributors',
+        homepage: 'https://github.com/Kushch-Yaroslav/AURVETRA',
         categories: ['Development'],
         desktopTemplate: './forge.rpm.desktop',
         options: {
@@ -148,7 +148,7 @@ module.exports = {
             scalable: 'src/images/icon.svg',
             '512x512': 'src/images/icon-512.png',
           },
-          homepage: 'https://github.com/Kushch-Yaroslav/ATRIA',
+          homepage: 'https://github.com/Kushch-Yaroslav/AURVETRA',
           runtimeVersion: '25.08',
           baseVersion: '25.08',
           bin: 'local-ai-desktop',

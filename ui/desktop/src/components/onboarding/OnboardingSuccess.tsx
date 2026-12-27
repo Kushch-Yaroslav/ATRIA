@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { Button } from '../ui/button';
 import { defineMessages, useIntl } from '../../i18n';
 
@@ -15,7 +15,7 @@ const i18n = defineMessages({
   },
   allSet: {
     id: 'onboardingSuccess.allSet',
-    defaultMessage: "You're all set to start using Atria.",
+    defaultMessage: "You're all set to start using AURVETRA.",
   },
   getStarted: {
     id: 'onboardingSuccess.getStarted',

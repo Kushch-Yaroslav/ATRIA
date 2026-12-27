@@ -1,4 +1,4 @@
-// Modified for Atria: start with the compact navigation rail.
+// Modified for AURVETRA: start with the compact navigation rail.
 import React, {
   createContext,
   ReactNode,

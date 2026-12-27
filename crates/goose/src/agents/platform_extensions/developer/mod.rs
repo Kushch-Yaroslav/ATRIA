@@ -1,4 +1,4 @@
-// Modified for Atria: keep runtime configuration names out of tool descriptions.
+// Modified for AURVETRA: keep runtime configuration names out of tool descriptions.
 mod edit;
 pub mod image;
 pub mod shell;

@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use anyhow::{anyhow, Result};
 use chrono;
 use goose::config::Config;
@@ -225,7 +226,7 @@ pub async fn handle_term_init(
             let session = session_manager
                 .create_session(
                     working_dir,
-                    "Goose Term Session".to_string(),
+                    "AURVETRA Terminal Session".to_string(),
                     SessionType::Terminal,
                     Config::global().get_goose_mode().unwrap_or_default(),
                 )

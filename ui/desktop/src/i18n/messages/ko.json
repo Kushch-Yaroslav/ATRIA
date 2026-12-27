@@ -39,7 +39,7 @@
     "defaultMessage": "\"{name}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
   },
   "appsView.description": {
-    "defaultMessage": "MCP 서버의 애플리케이션과 Atria 자체에서 구축한 앱입니다. 채팅 인터페이스를 통해 새 앱을 생성하도록 요청할 수 있으며 여기에 표시됩니다."
+    "defaultMessage": "MCP 서버의 애플리케이션과 AURVETRA 자체에서 구축한 앱입니다. 채팅 인터페이스를 통해 새 앱을 생성하도록 요청할 수 있으며 여기에 표시됩니다."
   },
   "appsView.errorLoading": {
     "defaultMessage": "앱 로딩 오류: {error}"
@@ -261,10 +261,10 @@
     "defaultMessage": "구성 편집기"
   },
   "configSettings.description": {
-    "defaultMessage": "Atria 구성 설정을 편집합니다."
+    "defaultMessage": "AURVETRA 구성 설정을 편집합니다."
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Atria 구성 설정을 편집합니다 ({provider}의 현재 설정)"
+    "defaultMessage": "AURVETRA 구성 설정을 편집합니다 ({provider}의 현재 설정)"
   },
   "configSettings.done": {
     "defaultMessage": "완료"
@@ -849,7 +849,7 @@
     "defaultMessage": "{name} 설정 편집"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Atria 시작하기!"
+    "defaultMessage": "AURVETRA 시작하기!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API 호스트"
@@ -993,7 +993,7 @@
     "defaultMessage": "Working directory must be an absolute path"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
+    "defaultMessage": "Enter an absolute path (e.g. /home/user/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "작업 디렉터리를 업데이트하지 못했습니다."
@@ -1062,7 +1062,7 @@
     "defaultMessage": "오류가 발생했습니다."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Atria v{version}에서 오류가 발생했습니다."
+    "defaultMessage": "AURVETRA v{version}에서 오류가 발생했습니다."
   },
   "errorBoundary.heading": {
     "defaultMessage": "꽥!"
@@ -1317,7 +1317,7 @@
     "defaultMessage": "외부 백엔드의 절대 경로입니다. 비워 두면 로컬 작업 디렉터리를 전송합니다."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/user/workspace"
   },
   "generation.advanced": {
     "defaultMessage": "고급 설정"
@@ -1695,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "Atria 이미지"
+    "defaultMessage": "AURVETRA 이미지"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "접으려면 클릭하세요."
@@ -1743,7 +1743,7 @@
     "defaultMessage": "레시피 파일"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Atria 인터페이스에 레시피 파일을 추가하기 전에 레시피 파일의 내용을 검토하세요."
+    "defaultMessage": "AURVETRA 인터페이스에 레시피 파일을 추가하기 전에 레시피 파일의 내용을 검토하세요."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "YAML 또는 JSON 파일은 이 구조를 따라야 합니다. 필수 필드는 제목, 설명, 지침 또는 프롬프트입니다."
@@ -1902,10 +1902,10 @@
     "defaultMessage": "이전 찾기"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "어디서든 Atria 창을 앞으로 가져옵니다."
+    "defaultMessage": "어디서든 AURVETRA 창을 앞으로 가져옵니다."
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Atria 창 포커스"
+    "defaultMessage": "AURVETRA 창 포커스"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "로드 중..."
@@ -1917,7 +1917,7 @@
     "defaultMessage": "새 채팅"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "새 Atria 창을 엽니다."
+    "defaultMessage": "새 AURVETRA 창을 엽니다."
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "새 채팅 창"
@@ -3366,7 +3366,7 @@
     "defaultMessage": "서버가 시작 중이거나 일시적으로 사용할 수 없습니다."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Atria 서버에 접속할 수 없습니다"
+    "defaultMessage": "AURVETRA 서버에 접속할 수 없습니다"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "다시 시도"
@@ -3386,20 +3386,8 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "시작하기"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "자세히 알아보기"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "로컬 모델 준비됨"
-  },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "익명의 사용 데이터는 Atria 개선에 도움이 됩니다. 대화, 코드 또는 개인 데이터는 수집하지 않습니다."
-  },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "개인정보 보호"
-  },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "익명의 사용 데이터 공유"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "기본값"
@@ -3744,7 +3732,7 @@
     "defaultMessage": "오류"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "이 제공업체는 Atria 외부에 구성되어 있습니다. 다음 단계를 따르세요:"
+    "defaultMessage": "이 제공업체는 AURVETRA 외부에 구성되어 있습니다. 다음 단계를 따르세요:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "돌아가기"
@@ -4965,7 +4953,7 @@
     "defaultMessage": "Dock 아이콘"
   },
   "settings.help.description": {
-    "defaultMessage": "문제를 신고하거나 새 기능을 요청하여 Atria 개선에 도움을 주세요."
+    "defaultMessage": "문제를 신고하거나 새 기능을 요청하여 AURVETRA 개선에 도움을 주세요."
   },
   "settings.help.reportBug": {
     "defaultMessage": "버그 신고"
@@ -5193,7 +5181,7 @@
     "defaultMessage": "스킬 검색..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Atria 기능을 확장하는 스킬을 확인하세요. {shortcut}로 검색할 수 있습니다."
+    "defaultMessage": "AURVETRA 기능을 확장하는 스킬을 확인하세요. {shortcut}로 검색할 수 있습니다."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "스킬"

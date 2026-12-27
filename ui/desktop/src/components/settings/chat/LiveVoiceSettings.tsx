@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useEffect, useState } from 'react';
 import { useConfig } from '../../ConfigContext';
 import { Switch } from '../../ui/switch';
@@ -13,7 +13,7 @@ const i18n = defineMessages({
   },
   description: {
     id: 'liveVoiceSettings.description',
-    defaultMessage: 'Have a real-time voice conversation with Atria',
+    defaultMessage: 'Have a real-time voice conversation with AURVETRA',
   },
 });
 

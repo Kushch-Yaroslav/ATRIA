@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 //! Applies recipe commands and enforces their structured final output.
 
 use std::sync::Arc;

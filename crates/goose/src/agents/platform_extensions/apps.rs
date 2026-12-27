@@ -1,4 +1,4 @@
-// Modified for Atria: remove legacy branding from model-facing context.
+// Modified for AURVETRA: remove legacy branding from model-facing context.
 use crate::agents::extension::PlatformExtensionContext;
 use crate::agents::mcp_client::{Error, McpClientTrait};
 use crate::agents::reply_parts::{

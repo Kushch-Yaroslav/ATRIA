@@ -1,4 +1,4 @@
-# Modified for Atria: telemetry is an inert compatibility feature.
+# Modified for AURVETRA: telemetry is an inert compatibility feature.
 [package]
 name = "goose-cli"
 version.workspace = true

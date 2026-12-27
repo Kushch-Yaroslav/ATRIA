@@ -1,6 +1,6 @@
-# Local AI Desktop development notes
+# AURVETRA development notes
 
-This repository contains the Goose-derived Local AI Desktop application. Goose source is licensed under Apache-2.0; see `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `PROJECT_UPSTREAM.md`. Preserve upstream copyright notices and mark modified Apache-licensed files. Product issues, branches, PRs and releases belong to `Kushch-Yaroslav/ATRIA`.
+This repository contains the Goose-derived AURVETRA application. Goose source is licensed under Apache-2.0; see `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `PROJECT_UPSTREAM.md`. Preserve upstream copyright notices and mark modified Apache-licensed files. Product issues, branches, PRs and releases belong to `Kushch-Yaroslav/AURVETRA`.
 
 ## Source and updates
 
@@ -8,7 +8,7 @@ The initial snapshot is Goose commit `cfb67d72f6129ba3c9f68d4c225d8dfcaba18a87`.
 
 ## Desktop
 
-The Electron/React application is in `ui/desktop/`; shared ACP client code is in the workspace. Use the repository's pinned Node/pnpm toolchain and existing `Justfile`/Hermit instructions. Keep desktop product metadata, Linux desktop entry and links branded Local AI Desktop.
+The Electron/React application is in `ui/desktop/`; shared ACP client code is in the workspace. Use the repository's pinned Node/pnpm toolchain and existing `Justfile`/Hermit instructions. Keep desktop product metadata, Linux desktop entry and links branded AURVETRA.
 
 ## Rust
 

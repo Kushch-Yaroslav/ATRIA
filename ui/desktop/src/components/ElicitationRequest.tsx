@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState, useEffect, useRef } from 'react';
 import type { ActionRequired } from '../types/message';
 import { defineMessages, useIntl } from '../i18n';
@@ -21,7 +21,7 @@ const i18n = defineMessages({
   },
   defaultMessage: {
     id: 'elicitationRequest.defaultMessage',
-    defaultMessage: 'Atria needs some information from you.',
+    defaultMessage: 'AURVETRA needs some information from you.',
   },
   submit: {
     id: 'elicitationRequest.submit',

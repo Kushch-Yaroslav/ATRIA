@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 // Modified for Local AI Desktop: restore profile endpoints without loading weights.
 import { synchronizeLocalProfiles } from '../acp/managedLocalProfiles';
 import React, {
@@ -261,7 +261,7 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
   const refreshCurrentModelAndProvider = useCallback(async () => {
     try {
       await synchronizeLocalProfiles().catch((error) =>
-        console.warn('Local profiles unavailable; retaining other Goose providers', String(error))
+        console.warn('Local profiles unavailable; retaining other AURVETRA providers', String(error))
       );
       let { model, provider } = await getCurrentModelAndProvider();
       if (!provider || !model) {

@@ -1,4 +1,4 @@
-// Modified for Atria: remove legacy branding from model-facing context.
+// Modified for AURVETRA: remove legacy branding from model-facing context.
 // Modified for Local AI Desktop: session knowledge graphs.
 #[cfg(feature = "tree-sitter")]
 pub mod analyze;
@@ -69,8 +69,7 @@ pub static PLATFORM_EXTENSIONS: Lazy<HashMap<&'static str, PlatformExtensionDef>
             PlatformExtensionDef {
                 name: todo::EXTENSION_NAME,
                 display_name: "Todo",
-                description:
-                    "Track task progress with a todo list",
+                description: "Track task progress with a todo list",
                 default_enabled: false,
                 unprefixed_tools: false,
                 hidden: false,
@@ -172,8 +171,7 @@ pub static PLATFORM_EXTENSIONS: Lazy<HashMap<&'static str, PlatformExtensionDef>
             PlatformExtensionDef {
                 name: code_execution::EXTENSION_NAME,
                 display_name: "Code Mode",
-                description:
-                    "Make extension calls through code execution, saving tokens",
+                description: "Make extension calls through code execution, saving tokens",
                 default_enabled: false,
                 unprefixed_tools: true,
                 hidden: false,

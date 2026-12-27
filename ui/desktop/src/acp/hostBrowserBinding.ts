@@ -1,4 +1,4 @@
-// Modified for Atria: respect a concurrent browser opt-out.
+// Modified for AURVETRA: respect a concurrent browser opt-out.
 // Local AI Desktop: refresh the app-owned browser binding before session init.
 import type { GooseExtension } from '@aaif/goose-acp-client';
 import type { McpServer } from '@agentclientprotocol/sdk';

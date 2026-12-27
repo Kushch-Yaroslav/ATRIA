@@ -38,6 +38,8 @@ next_path = root / 'runtime/llama.next'
 if next_path.exists():
     raise RuntimeError('Staging already exists; refusing overwrite')
 next_path.mkdir()
+# Linux packages may be installed by root and run by an unprivileged user.
+next_path.chmod(0o755)
 for item in source.iterdir():
     if item.name == 'llama-server' or '.so' in item.name:
         if item.is_symlink():

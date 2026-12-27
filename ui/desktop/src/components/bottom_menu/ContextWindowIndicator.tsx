@@ -1,4 +1,4 @@
-// Modified for Atria: context usage ring with exact counts in the tooltip.
+// Modified for AURVETRA: context usage ring with exact counts in the tooltip.
 import { defineMessages, useIntl } from '../../i18n';
 import { formatTokenCount } from '../../utils/usageFormatting';
 
@@ -47,7 +47,7 @@ export function ContextWindowIndicator({
       type="button"
       aria-label={intl.formatMessage(i18n.open, { used, limit })}
       title={intl.formatMessage(i18n.open, { used, limit })}
-      className="atria-context flex cursor-pointer items-center rounded px-2 gap-2 hover:bg-background-secondary"
+      className="aurvetra-context flex cursor-pointer items-center rounded px-2 gap-2 hover:bg-background-secondary"
       onClick={onOpen}
     >
       <svg
@@ -65,7 +65,7 @@ export function ContextWindowIndicator({
           r="9"
           pathLength="100"
           transform="rotate(-90 12 12)"
-          stroke="var(--atria-accent)"
+          stroke="var(--aurvetra-accent)"
           strokeLinecap={percentage ? 'round' : 'butt'}
           strokeDasharray={Math.max(0, Math.min(100, percentage)) + ' 100'}
         />

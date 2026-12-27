@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 // Modified for Local AI Desktop: reuse advertisement checks and avoid unused context lookups.
 //! Exposes extension capabilities and executes requests that belong to them.
 

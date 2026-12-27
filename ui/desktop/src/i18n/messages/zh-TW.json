@@ -39,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 Atria 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
+    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 AURVETRA 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
   },
   "appsView.errorLoading": {
     "defaultMessage": "載入應用程式時發生錯誤：{error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "正在載入應用程式…"
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "開啟聊天並向 Atria 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
+    "defaultMessage": "開啟聊天並向 AURVETRA 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "沒有可用的應用程式"
@@ -96,7 +96,7 @@
     "defaultMessage": "憑證已刪除"
   },
   "authSettings.description": {
-    "defaultMessage": "管理 Atria 在本機儲存的供應商憑證。"
+    "defaultMessage": "管理 AURVETRA 在本機儲存的供應商憑證。"
   },
   "authSettings.empty": {
     "defaultMessage": "找不到本機儲存的供應商憑證。"
@@ -183,10 +183,10 @@
     "defaultMessage": "啟動"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "按一下這裡讓 Atria 重新回到焦點。"
+    "defaultMessage": "按一下這裡讓 AURVETRA 重新回到焦點。"
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Atria 已完成工作。"
+    "defaultMessage": "AURVETRA 已完成工作。"
   },
   "chatInput.dictationError": {
     "defaultMessage": "聽寫錯誤"
@@ -234,13 +234,13 @@
     "defaultMessage": "正在等待影像儲存…"
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "選擇 Atria 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
+    "defaultMessage": "選擇 AURVETRA 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "預設模式"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "選擇 Atria 設定回應格式與樣式的方式"
+    "defaultMessage": "選擇 AURVETRA 設定回應格式與樣式的方式"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "回應樣式"
@@ -261,10 +261,10 @@
     "defaultMessage": "設定編輯器"
   },
   "configSettings.description": {
-    "defaultMessage": "編輯您的 Atria 設定"
+    "defaultMessage": "編輯您的 AURVETRA 設定"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "編輯您的 Atria 設定（{provider} 的目前設定）"
+    "defaultMessage": "編輯您的 AURVETRA 設定（{provider} 的目前設定）"
   },
   "configSettings.done": {
     "defaultMessage": "完成"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · {limit} token 上下文視窗"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} 自行保存對話歷史，只從 Atria 接收最新的提示，因此沒有可拆解的請求。"
+    "defaultMessage": "{provider} 自行保存對話歷史，只從 AURVETRA 接收最新的提示，因此沒有可拆解的請求。"
   },
   "contextXray.refresh": {
     "defaultMessage": "重新整理"
@@ -393,7 +393,7 @@
     "defaultMessage": "最大回合數"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Atria 要求使用者輸入前的最大代理回合數"
+    "defaultMessage": "AURVETRA 要求使用者輸入前的最大代理回合數"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} 無可用的費用資料（輸入 {inputTokens} 個詞元，輸出 {outputTokens} 個詞元）"
@@ -849,7 +849,7 @@
     "defaultMessage": "編輯 {name} 設定"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "開始使用 Atria！"
+    "defaultMessage": "開始使用 AURVETRA！"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API 主機"
@@ -993,7 +993,7 @@
     "defaultMessage": "Working directory must be an absolute path"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
+    "defaultMessage": "Enter an absolute path (e.g. /home/user/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "無法更新工作目錄"
@@ -1017,7 +1017,7 @@
     "defaultMessage": "資訊要求已取消。"
   },
   "elicitationRequest.defaultMessage": {
-    "defaultMessage": "Atria 需要您提供一些資訊。"
+    "defaultMessage": "AURVETRA 需要您提供一些資訊。"
   },
   "elicitationRequest.expired": {
     "defaultMessage": "此要求已過期。擴充功能需要重新詢問。"
@@ -1062,7 +1062,7 @@
     "defaultMessage": "發生錯誤。"
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Atria v{version} 發生錯誤。"
+    "defaultMessage": "AURVETRA v{version} 發生錯誤。"
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk！"
@@ -1251,7 +1251,7 @@
     "defaultMessage": "在此啟用的擴充功能會作為新聊天的預設值。您也可以在聊天期間切換使用中的擴充功能。"
   },
   "extensionsView.description": {
-    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 Atria 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
+    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 AURVETRA 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
   },
   "extensionsView.heading": {
     "defaultMessage": "擴充功能"
@@ -1269,19 +1269,19 @@
     "defaultMessage": "AA:BB:CC:… 或 sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Atria 預設會為您啟動伺服器，使用此選項以連線至外部 Atria 伺服器"
+    "defaultMessage": "AURVETRA 預設會為您啟動伺服器，使用此選項以連線至外部 AURVETRA 伺服器"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "變更需要重新啟動 Atria 才會生效。新的聊天視窗將連線至外部伺服器。"
+    "defaultMessage": "變更需要重新啟動 AURVETRA 才會生效。新的聊天視窗將連線至外部伺服器。"
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "密鑰"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "在 Atria 伺服器上設定的密鑰 (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "在 AURVETRA 伺服器上設定的密鑰 (GOOSE_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "輸入伺服器的密鑰"
@@ -1290,10 +1290,10 @@
     "defaultMessage": "伺服器 URL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Atria checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. AURVETRA checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Atria 伺服器"
+    "defaultMessage": "AURVETRA 伺服器"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1308,7 +1308,7 @@
     "defaultMessage": "使用外部伺服器"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "連線至在其他位置執行的 Atria 伺服器（需要重新啟動應用程式）"
+    "defaultMessage": "連線至在其他位置執行的 AURVETRA 伺服器（需要重新啟動應用程式）"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "遠端工作目錄（選用）"
@@ -1317,7 +1317,7 @@
     "defaultMessage": "外部後端上的絕對路徑。留空時將傳送本機工作目錄。"
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/user/workspace"
   },
   "generation.advanced": {
     "defaultMessage": "進階設定"
@@ -1521,7 +1521,7 @@
     "defaultMessage": "開發者"
   },
   "goosehintsModal.dialogDescription": {
-    "defaultMessage": "提供有關您專案的額外內容，以改善與 Atria 的溝通"
+    "defaultMessage": "提供有關您專案的額外內容，以改善與 AURVETRA 的溝通"
   },
   "goosehintsModal.dialogTitle": {
     "defaultMessage": "設定專案提示 (.goosehints)"
@@ -1542,7 +1542,7 @@
     "defaultMessage": "在此處找到 .goosehints 檔案：{filePath}"
   },
   "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 Atria 的溝通。"
+    "defaultMessage": ".goosehints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 AURVETRA 的溝通。"
   },
   "goosehintsModal.helpText2": {
     "defaultMessage": "請確認擴充功能頁面中已啟用 {bold} 擴充功能。使用 .goosehints 需要此擴充功能。您需要重新啟動工作階段，.goosehints 的更新才會生效。"
@@ -1569,13 +1569,13 @@
     "defaultMessage": "設定"
   },
   "goosehintsSection.description": {
-    "defaultMessage": "設定您專案的 .goosehints 檔案，為 Atria 提供額外內容"
+    "defaultMessage": "設定您專案的 .goosehints 檔案，為 AURVETRA 提供額外內容"
   },
   "goosehintsSection.title": {
     "defaultMessage": "專案提示 (.goosehints)"
   },
   "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "詢問 Atria"
+    "defaultMessage": "詢問 AURVETRA"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "收合詳細資料"
@@ -1695,7 +1695,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "Atria 圖片"
+    "defaultMessage": "AURVETRA 圖片"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "按一下以收合"
@@ -1743,7 +1743,7 @@
     "defaultMessage": "食譜檔案"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "在將食譜檔案加入您的 Atria 介面之前，請務必檢閱其內容。"
+    "defaultMessage": "在將食譜檔案加入您的 AURVETRA 介面之前，請務必檢閱其內容。"
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "您的 YAML 或 JSON 檔案應遵循此結構。必填欄位為：title、description，以及 instructions 或 prompt 其中之一。"
@@ -1854,13 +1854,13 @@
     "defaultMessage": "應用程式快速鍵"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "這些快速鍵在 Atria 為使用中的應用程式時生效"
+    "defaultMessage": "這些快速鍵在 AURVETRA 為使用中的應用程式時生效"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "全域快速鍵"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 Atria 並非焦點視窗"
+    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 AURVETRA 並非焦點視窗"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "搜尋快速鍵"
@@ -1902,10 +1902,10 @@
     "defaultMessage": "尋找上一個"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "從任何位置將 Atria 視窗帶到前景"
+    "defaultMessage": "從任何位置將 AURVETRA 視窗帶到前景"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "聚焦 Atria 視窗"
+    "defaultMessage": "聚焦 AURVETRA 視窗"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "載入中…"
@@ -1917,7 +1917,7 @@
     "defaultMessage": "新對話"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "開啟新的 Atria 視窗"
+    "defaultMessage": "開啟新的 AURVETRA 視窗"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "新對話視窗"
@@ -1956,7 +1956,7 @@
     "defaultMessage": "重設為預設值"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 Atria 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
+    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 AURVETRA 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "需要重新啟動"
@@ -1986,7 +1986,7 @@
     "defaultMessage": "切換導覽"
   },
   "launcher.placeholder": {
-    "defaultMessage": "向 Atria 詢問任何問題…"
+    "defaultMessage": "向 AURVETRA 詢問任何問題…"
   },
   "liveBrowser.agentAction": {
     "defaultMessage": "代理動作：{detail}"
@@ -2634,16 +2634,16 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "與 Atria 進行即時語音對話"
+    "defaultMessage": "與 AURVETRA 進行即時語音對話"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "即時語音"
   },
   "loadingGoose.compacting": {
-    "defaultMessage": "Atria 正在壓縮對話…"
+    "defaultMessage": "AURVETRA 正在壓縮對話…"
   },
   "loadingGoose.idle": {
-    "defaultMessage": "Atria 正在處理…"
+    "defaultMessage": "AURVETRA 正在處理…"
   },
   "loadingGoose.loadingConversation": {
     "defaultMessage": "正在載入對話…"
@@ -2652,13 +2652,13 @@
     "defaultMessage": "正在重新啟動工作階段…"
   },
   "loadingGoose.streaming": {
-    "defaultMessage": "Atria 正在處理…"
+    "defaultMessage": "AURVETRA 正在處理…"
   },
   "loadingGoose.thinking": {
-    "defaultMessage": "Atria 正在思考…"
+    "defaultMessage": "AURVETRA 正在思考…"
   },
   "loadingGoose.waiting": {
-    "defaultMessage": "Atria 正在等待…"
+    "defaultMessage": "AURVETRA 正在等待…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "要刪除此模型嗎？您之後可以重新下載。"
@@ -3366,7 +3366,7 @@
     "defaultMessage": "伺服器可能正在啟動或暫時無法使用。"
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "無法連線到 Atria 伺服器"
+    "defaultMessage": "無法連線到 AURVETRA 伺服器"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "重試"
@@ -3375,10 +3375,10 @@
     "defaultMessage": "您的本機 AI 代理。連線 AI 模型供應商即可開始使用。"
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "歡迎使用 Atria"
+    "defaultMessage": "歡迎使用 AURVETRA"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "一切就緒，您可以開始使用 Atria 了。"
+    "defaultMessage": "一切就緒，您可以開始使用 AURVETRA 了。"
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "已連線到 {providerName}"
@@ -3386,20 +3386,8 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "開始使用"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "瞭解更多"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "本機模型已就緒"
-  },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "匿名使用資料有助於改善 Atria。我們絕不會收集您的對話、程式碼或個人資料。"
-  },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "隱私權"
-  },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "分享匿名使用資料"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "預設值"
@@ -3594,7 +3582,7 @@
     "defaultMessage": "無法儲存提示"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "自訂在不同情境中定義 Atria 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
+    "defaultMessage": "自訂在不同情境中定義 AURVETRA 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "提示編輯"
@@ -3696,7 +3684,7 @@
     "defaultMessage": "正在登入..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "新增此提供者的 API 金鑰以整合至 Atria"
+    "defaultMessage": "新增此提供者的 API 金鑰以整合至 AURVETRA"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "將開啟瀏覽器視窗供您完成登入。"
@@ -3744,7 +3732,7 @@
     "defaultMessage": "錯誤"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "此提供者是在 Atria 之外設定的。請依照下列步驟操作："
+    "defaultMessage": "此提供者是在 AURVETRA 之外設定的。請依照下列步驟操作："
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "返回"
@@ -3828,7 +3816,7 @@
     "defaultMessage": "正在載入提供者..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "選取一個 AI 模型提供者以開始使用 Atria。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
+    "defaultMessage": "選取一個 AI 模型提供者以開始使用 AURVETRA。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "其他提供者"
@@ -4761,7 +4749,7 @@
     "defaultMessage": "聊天記錄"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "檢視並搜尋您與 Atria 過去的對話。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視並搜尋您與 AURVETRA 過去的對話。{shortcut} 即可搜尋。"
   },
   "sessions.close": {
     "defaultMessage": "關閉"
@@ -4944,7 +4932,7 @@
     "defaultMessage": "代理程式迴圈"
   },
   "settings.appearance.description": {
-    "defaultMessage": "設定 Atria 在您系統上的顯示方式"
+    "defaultMessage": "設定 AURVETRA 在您系統上的顯示方式"
   },
   "settings.appearance.title": {
     "defaultMessage": "外觀"
@@ -4959,13 +4947,13 @@
     "defaultMessage": "費用追蹤"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "在 Dock 中顯示 Atria"
+    "defaultMessage": "在 Dock 中顯示 AURVETRA"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock 圖示"
   },
   "settings.help.description": {
-    "defaultMessage": "回報問題或申請新功能，協助我們改善 Atria"
+    "defaultMessage": "回報問題或申請新功能，協助我們改善 AURVETRA"
   },
   "settings.help.reportBug": {
     "defaultMessage": "回報錯誤"
@@ -4977,7 +4965,7 @@
     "defaultMessage": "說明與意見回饋"
   },
   "settings.language.description": {
-    "defaultMessage": "選擇 Atria 的顯示語言"
+    "defaultMessage": "選擇 AURVETRA 的顯示語言"
   },
   "settings.language.english": {
     "defaultMessage": "English"
@@ -5034,7 +5022,7 @@
     "defaultMessage": "中文（繁體）"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "在選單列中顯示 Atria"
+    "defaultMessage": "在選單列中顯示 AURVETRA"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "選單列圖示"
@@ -5055,7 +5043,7 @@
     "defaultMessage": "點選「通知」"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 Atria"
+    "defaultMessage": "在應用程式清單中找到並選取 AURVETRA"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "啟用通知並依需求調整設定"
@@ -5073,7 +5061,7 @@
     "defaultMessage": "前往「系統」>「通知」"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 Atria"
+    "defaultMessage": "在應用程式清單中找到並選取 AURVETRA"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "開啟通知並依需求調整設定"
@@ -5082,7 +5070,7 @@
     "defaultMessage": "開啟設定"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "當視窗在背景執行時，Atria 完成工作後發出通知"
+    "defaultMessage": "當視窗在背景執行時，AURVETRA 完成工作後發出通知"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "工作完成通知"
@@ -5091,19 +5079,19 @@
     "defaultMessage": "通知"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "在 Atria 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
+    "defaultMessage": "在 AURVETRA 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "防止睡眠"
   },
   "settings.theme.description": {
-    "defaultMessage": "自訂 Atria 的外觀與風格"
+    "defaultMessage": "自訂 AURVETRA 的外觀與風格"
   },
   "settings.theme.title": {
     "defaultMessage": "佈景主題"
   },
   "settings.updates.description": {
-    "defaultMessage": "檢查並安裝更新，讓 Atria 保持最佳運作狀態"
+    "defaultMessage": "檢查並安裝更新，讓 AURVETRA 保持最佳運作狀態"
   },
   "settings.updates.title": {
     "defaultMessage": "更新"
@@ -5193,7 +5181,7 @@
     "defaultMessage": "搜尋技能..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "檢視可擴充 Atria 功能的已安裝技能。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視可擴充 AURVETRA 功能的已安裝技能。{shortcut} 即可搜尋。"
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "技能"
@@ -5694,10 +5682,10 @@
     "defaultMessage": "允許 {toolName}？"
   },
   "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Atria 想要呼叫 {toolName}。要允許嗎？"
+    "defaultMessage": "AURVETRA 想要呼叫 {toolName}。要允許嗎？"
   },
   "updateSection.autoDownload": {
-    "defaultMessage": "Atria 會在背景下載更新，並於您下次結束或重新啟動時安裝。"
+    "defaultMessage": "AURVETRA 會在背景下載更新，並於您下次結束或重新啟動時安裝。"
   },
   "updateSection.autoDownloadDisabledByEnv": {
     "defaultMessage": "已透過 GOOSE_DISABLE_AUTO_DOWNLOAD 環境變數停用自動下載。"
@@ -5718,7 +5706,7 @@
     "defaultMessage": "停用自動下載更新"
   },
   "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "啟用後，Atria 會通知您有新版本，但不會自動下載。"
+    "defaultMessage": "啟用後，AURVETRA 會通知您有新版本，但不會自動下載。"
   },
   "updateSection.downloadNow": {
     "defaultMessage": "立即下載"

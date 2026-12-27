@@ -2,14 +2,14 @@
 # electron-forge packaged (pnpm run make:win32-installer <dir>), so the ZIP output and the
 # swap updater that ZIP copies use are unchanged. electron-builder never packs or signs the app.
 
-# Modified for Atria. Keep the original Windows registry key and shortcut AppUserModelID. Updates and
+# Modified for AURVETRA. Keep the original Windows registry key and shortcut AppUserModelID. Updates and
 # uninstalls find the existing install through it, so it must never change.
 appId: com.electron.goose
 # Publisher shown by Apps & features, the same as the deb and rpm maintainer. Injected here so
 # package.json and the forge build stay unchanged.
 extraMetadata:
   author:
-    name: Atria contributors
+    name: AURVETRA contributors
 directories:
   output: out/make/nsis/win32/x64
 # release.yml generates installer.yml from the published setup executable instead.

@@ -1,4 +1,4 @@
-// Modified for Atria. Compatibility exports only. No event creation, storage or transport.
+// Modified for AURVETRA. Compatibility exports only. No event creation, storage or transport.
 const ignore = (..._args: unknown[]): void => {};
 export const trackEvent = ignore;
 export const trackPageView = ignore;

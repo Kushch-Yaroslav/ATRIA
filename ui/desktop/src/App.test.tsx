@@ -1,4 +1,4 @@
-// Modified for Atria: match the new product name.
+// Modified for AURVETRA: match the new product name.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /**
@@ -278,7 +278,7 @@ describe('App Component - Brand New State', () => {
       expect(mockElectron.reactReady).toHaveBeenCalled();
     });
 
-    expect(screen.getByText(/^Welcome to Atria/)).toBeInTheDocument();
+    expect(screen.getByText(/^Welcome to AURVETRA/)).toBeInTheDocument();
   });
 
   it('should not redirect when provider is configured', async () => {
@@ -314,7 +314,7 @@ describe('App Component - Brand New State', () => {
 
     await waitFor(() => {
       expect(mockToastError).toHaveBeenCalledWith(
-        'The connected Atria server does not support securely scoped deeplink recipe parameters. Update the server and try again.'
+        'The connected AURVETRA server does not support securely scoped deeplink recipe parameters. Update the server and try again.'
       );
     });
     expect(mockNavigate).toHaveBeenCalledWith('/');

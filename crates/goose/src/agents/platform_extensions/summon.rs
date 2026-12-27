@@ -1,4 +1,4 @@
-// Modified for Atria: keep runtime configuration names out of tool descriptions.
+// Modified for AURVETRA: keep runtime configuration names out of tool descriptions.
 use crate::agents::extension::PlatformExtensionContext;
 use crate::agents::final_output_tool::FinalOutputTool;
 use crate::agents::mcp_client::{Error, McpClientTrait};

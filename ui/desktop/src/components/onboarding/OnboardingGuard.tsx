@@ -1,11 +1,11 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import InterfaceLanguage from '../InterfaceLanguage';
 // Modified for Local AI Desktop: use current onboarding surface and text tokens.
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 import { acpListProviderDetails, acpReadDefaults, acpSaveDefaults } from '../../acp/providers';
-import { Goose } from '../icons';
+import { AurvetraIcon } from '../icons';
 import { Button } from '../ui/button';
 import ProviderSelector from './ProviderSelector';
 import OnboardingSuccess from './OnboardingSuccess';
@@ -14,7 +14,7 @@ import { defineMessages, useIntl } from '../../i18n';
 const i18n = defineMessages({
   welcomeTitle: {
     id: 'onboardingGuard.welcomeTitle',
-    defaultMessage: 'Welcome to Atria',
+    defaultMessage: 'Welcome to AURVETRA',
   },
   welcomeDescription: {
     id: 'onboardingGuard.welcomeDescription',
@@ -22,7 +22,7 @@ const i18n = defineMessages({
   },
   checkProviderErrorTitle: {
     id: 'onboardingGuard.checkProviderErrorTitle',
-    defaultMessage: 'Unable to connect to Atria server',
+    defaultMessage: 'Unable to connect to AURVETRA server',
   },
   checkProviderErrorDescription: {
     id: 'onboardingGuard.checkProviderErrorDescription',
@@ -137,7 +137,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
       <div className="h-screen w-full bg-background-primary text-text-primary flex flex-col items-center justify-center">
         <div className="text-center max-w-md">
           <div className="mb-4">
-            <Goose className="size-8 mx-auto" />
+            <AurvetraIcon className="size-8 mx-auto" />
           </div>
           <h1 className="text-xl font-light mb-3">
             {intl.formatMessage(i18n.checkProviderErrorTitle)}
@@ -176,9 +176,9 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
               className={`text-left transition-all duration-500 ease-in-out overflow-hidden ${hasSelection ? 'max-h-0 opacity-0 mb-0' : 'max-h-60 opacity-100 mb-8'}`}
             >
               <div className="mb-4">
-                <Goose className="size-16 atria-mark" />
+                <AurvetraIcon className="size-16 aurvetra-mark" />
               </div>
-              <h1 className="atria-display text-3xl sm:text-5xl mb-3">
+              <h1 className="aurvetra-display text-3xl sm:text-5xl mb-3">
                 {intl.formatMessage(i18n.welcomeTitle)}
               </h1>
               <p className="text-text-secondary text-base sm:text-lg">

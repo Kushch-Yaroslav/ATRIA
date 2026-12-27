@@ -1,3 +1,4 @@
+// Modified for AURVETRA: show localized extension metadata.
 import { useState, useEffect } from 'react';
 import kebabCase from 'lodash/kebabCase';
 import { Switch } from '../../../ui/switch';
@@ -67,7 +68,7 @@ export default function ExtensionItem({
   }, [extension.enabled, isToggling]);
 
   const renderSubtitle = () => {
-    const { description, command } = getSubtitle(extension);
+    const { description, command } = getSubtitle(extension, intl.locale);
     return (
       <>
         {description && <span>{description}</span>}
@@ -90,7 +91,7 @@ export default function ExtensionItem({
       className="transition-all duration-200 min-h-[120px] overflow-hidden"
     >
       <CardHeader>
-        <CardTitle>{getFriendlyTitle(extension)}</CardTitle>
+        <CardTitle>{getFriendlyTitle(extension, intl.locale)}</CardTitle>
 
         <CardAction>
           <div className="flex items-center justify-end gap-2">
@@ -98,7 +99,7 @@ export default function ExtensionItem({
               <button
                 className="text-text-secondary hover:text-text-primary"
                 aria-label={intl.formatMessage(i18n.configureExtension, {
-                  name: getFriendlyTitle(extension),
+                  name: getFriendlyTitle(extension, intl.locale),
                 })}
                 onClick={() => onConfigure(extension)}
               >
@@ -111,7 +112,7 @@ export default function ExtensionItem({
               disabled={isToggling}
               variant="mono"
               aria-label={intl.formatMessage(i18n.toggleExtension, {
-                name: getFriendlyTitle(extension),
+                name: getFriendlyTitle(extension, intl.locale),
               })}
             />
           </div>

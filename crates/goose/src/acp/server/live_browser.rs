@@ -1,4 +1,4 @@
-// Modified for Atria: remove legacy branding from model-facing context.
+// Modified for AURVETRA: remove legacy branding from model-facing context.
 // Local AI Desktop: durable typed visual attachments, separate from user prose.
 use super::*;
 use serde::{Deserialize, Serialize};

@@ -1,3 +1,4 @@
+// Modified for AURVETRA: distinguish project-boundary errors from unsafe paths.
 import { constants, watch } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
@@ -5,6 +6,7 @@ import { createHash, randomUUID } from 'node:crypto';
 
 export type ArtifactRequest = { session: string; root: string } & (
   | { op: 'open'; hint?: string }
+  | { op: 'openPicked'; ticket: string }
   | { op: 'read' | 'close'; id: string }
   | { op: 'save'; id: string; version: string; text: string }
 );
@@ -16,19 +18,21 @@ export type Artifact = {
   text: string;
   image: boolean;
 };
+export type ArtifactFolderOffer = { folder: string; fileName: string; ticket: string };
+export type ArtifactReply = Artifact | ArtifactFolderOffer;
 const images = /^(png|jpe?g|gif|webp|avif)$/;
 const supported =
   /^(md|markdown|txt|html?|css|less|scss|[cm]?[jt]sx?|jsonl?|svg|csv|tsv|rs|py|rb|php|java|kt|sh|go|swift|cpp|c|h|hpp|toml|ya?ml|xml|sql|log|tex|vue|svelte)$/;
 const max = 2 * 1024 * 1024;
 export async function checkedPath(root: string, file: string) {
   const relative = path.relative(root, file);
-  if (
-    !relative ||
-    path.isAbsolute(relative) ||
-    relative.split(path.sep).some((p) => p.startsWith('.')) ||
-    (await fs.realpath(file)) !== file
-  )
+  const parts = relative.split(path.sep);
+  if (!relative || path.isAbsolute(relative) || parts[0] === '..') {
     throw Error('OUTSIDE_PROJECT');
+  }
+  if (parts.some((part) => part.startsWith('.')) || (await fs.realpath(file)) !== file) {
+    throw Error('UNSAFE_PATH');
+  }
   const ext = path.extname(file).slice(1).toLowerCase();
   if (!images.test(ext) && !supported.test(ext)) throw Error('UNSUPPORTED');
   const stat = await fs.lstat(file);
@@ -92,7 +96,7 @@ export async function saveArtifact(
       Buffer.byteLength(text) > max
     )
       throw Error('INVALID_TEXT');
-    const temp = path.join(path.dirname(file), '.atria-' + randomUUID());
+    const temp = path.join(path.dirname(file), '.aurvetra-' + randomUUID());
     const fd = await fs.open(temp, 'wx', 0o600);
     try {
       try {

@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 // Modified for Local AI Desktop: show delegated sessions below their parent chat.
 import {
   SquarePen,
@@ -597,7 +597,7 @@ export const Navigation: React.FC<{
       settings: SlidersHorizontal,
     };
     return (
-      <nav className="atria-rail no-drag">
+      <nav className="aurvetra-rail no-drag">
         {[...visibleItems, SETTINGS_NAV_ITEM].map((item) => {
           const Icon = railIcons[item.id] ?? item.icon;
           const title = getNavItemLabel(item, intl);
@@ -625,7 +625,7 @@ export const Navigation: React.FC<{
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="atria-nav outline-none flex flex-col h-full"
+      className="aurvetra-nav outline-none flex flex-col h-full"
     >
       <div className="px-2 flex flex-col gap-0.5">
         {visibleItems.map((item) => (

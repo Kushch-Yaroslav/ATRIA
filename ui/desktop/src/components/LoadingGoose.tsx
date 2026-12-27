@@ -1,5 +1,5 @@
-// Modified for Atria: desktop identity and local-first experience.
-import { AtriaMark } from './AtriaMark';
+// Modified for AURVETRA: desktop identity and local-first experience.
+import { AURVETRAMark } from './AURVETRAMark';
 import { ChatState } from '../types/chatState';
 import { defineMessages, useIntl } from '../i18n';
 
@@ -15,23 +15,23 @@ const i18n = defineMessages({
   },
   thinking: {
     id: 'loadingGoose.thinking',
-    defaultMessage: 'Atria is thinking…',
+    defaultMessage: 'AURVETRA is thinking…',
   },
   streaming: {
     id: 'loadingGoose.streaming',
-    defaultMessage: 'Atria is working on it…',
+    defaultMessage: 'AURVETRA is working on it…',
   },
   waiting: {
     id: 'loadingGoose.waiting',
-    defaultMessage: 'Atria is waiting…',
+    defaultMessage: 'AURVETRA is waiting…',
   },
   compacting: {
     id: 'loadingGoose.compacting',
-    defaultMessage: 'Atria is compacting the conversation...',
+    defaultMessage: 'AURVETRA is compacting the conversation...',
   },
   idle: {
     id: 'loadingGoose.idle',
-    defaultMessage: 'Atria is working on it…',
+    defaultMessage: 'AURVETRA is working on it…',
   },
   restartingAgent: {
     id: 'loadingGoose.restartingAgent',
@@ -62,7 +62,7 @@ const LoadingGoose = ({ message, chatState = ChatState.Idle }: LoadingGooseProps
           : chatState === ChatState.Compacting
             ? 'retrieval'
             : 'thinking';
-  const icon = <AtriaMark phase={phase} className="size-10 shrink-0" />;
+  const icon = <AURVETRAMark phase={phase} className="size-10 shrink-0" />;
 
   return (
     <div className="w-full animate-fade-slide-up">

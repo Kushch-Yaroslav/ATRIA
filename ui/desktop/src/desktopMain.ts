@@ -1,6 +1,6 @@
-// Modified for Atria: project artifact bridge.
+// Modified for AURVETRA: project artifact bridge.
 import {artifactAction} from './artifactBridge';
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 // Modified for Local AI Desktop: restore reviewed v0.4.1 native choice compatibility.
 import { setImmediate } from 'node:timers';
 import { revealWindow } from './windowActivation';
@@ -148,11 +148,11 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'New Chat Window': '新建聊天窗口',
   'Open Directory...': '打开目录…',
   'Recent Directories': '最近的目录',
-  'Focus Atria Window': '聚焦 Atria 窗口',
+  'Focus AURVETRA Window': '聚焦 AURVETRA 窗口',
   'Quick Launcher': '快速启动器',
   'Always on Top': '窗口置顶',
   'Toggle Navigation': '切换导航',
-  'About Atria': '关于 Atria',
+  'About AURVETRA': '关于 AURVETRA',
   // Electron's default role-based labels we want to translate as well.
   // (The menu role itself still provides the correct behaviour; only the
   // display string is overridden.)
@@ -178,7 +178,7 @@ const MENU_TRANSLATIONS_ZH_CN: Record<string, string> = {
   'Bring All to Front': '全部置于最前',
   'Emoji & Symbols': '表情符号',
   'Start Dictation…': '开始听写…',
-  'Hide Atria': '隐藏 Atria',
+  'Hide AURVETRA': '隐藏 AURVETRA',
   'Hide Others': '隐藏其他',
   'Show All': '全部显示',
   Services: '服务',
@@ -269,7 +269,7 @@ try {
   }
 } catch (error) {
   dialog.showErrorBox(
-    'Atria — storage unavailable / диск недоступен',
+    'AURVETRA — storage unavailable / диск недоступен',
     `${String(error)}\nMount the configured disk and launch again. / Смонтируйте настроенный диск и повторите запуск. Existing data has not been opened.`
   );
   app.exit(1);
@@ -856,7 +856,7 @@ app.on('open-url', async (_event, url) => {
 app.on('will-finish-launching', () => {
   if (process.platform === 'darwin') {
     app.setAboutPanelOptions({
-      applicationName: 'Atria',
+      applicationName: 'AURVETRA',
       applicationVersion: app.getVersion(),
     });
   }
@@ -911,7 +911,7 @@ async function handleFileOpen(filePath: string) {
 
     // Show user-friendly error notification
     new Notification({
-      title: 'Atria',
+      title: 'AURVETRA',
       body: `Could not open directory: ${path.basename(filePath)}`,
     }).show();
   }
@@ -3482,7 +3482,7 @@ async function appMain() {
 
   const shortcuts = getKeyboardShortcuts(settings);
 
-  const appMenu = menu?.items.find((item) => item.label === 'Atria' || item.role === 'appMenu');
+  const appMenu = menu?.items.find((item) => item.label === 'AURVETRA' || item.role === 'appMenu');
   if (appMenu?.submenu) {
     appMenu.submenu.insert(1, new MenuItem({ type: 'separator' }));
     if (shortcuts.settings) {
@@ -3610,7 +3610,7 @@ async function appMain() {
     if (shortcuts.focusWindow) {
       fileMenu.submenu.append(
         new MenuItem({
-          label: menuT('Focus Atria Window'),
+          label: menuT('Focus AURVETRA Window'),
           accelerator: shortcuts.focusWindow,
           click() {
             focusWindow();
@@ -3729,7 +3729,7 @@ async function appMain() {
 
       // Create the About Goose menu item with a submenu
       const aboutGooseMenuItem = new MenuItem({
-        label: menuT('About Atria'),
+        label: menuT('About AURVETRA'),
         submenu: Menu.buildFromTemplate([]), // Start with an empty submenu for About
       });
 
@@ -4082,7 +4082,7 @@ app.whenReady().then(async () => {
   try {
     await appMain();
   } catch (error) {
-    dialog.showErrorBox('Atria Error', `Failed to create main window: ${error}`);
+    dialog.showErrorBox('AURVETRA Error', `Failed to create main window: ${error}`);
     app.quit();
   }
 });

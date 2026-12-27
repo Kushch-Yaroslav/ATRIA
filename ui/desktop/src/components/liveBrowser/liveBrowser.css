@@ -1,4 +1,4 @@
-/* Modified for Atria: share control states with the workspace. */
+/* Modified for AURVETRA: share control states with the workspace. */
 /* Local AI Desktop Live Browser 2: quiet controls, workspace first. */
 .lb-workspace {
   container: workspace / inline-size;
@@ -27,7 +27,7 @@
 .lb2-panel button:focus-visible,
 .lb2-panel input:focus-visible,
 .lb2-panel textarea:focus-visible {
-  outline: 2px solid var(--atria-accent);
+  outline: 2px solid var(--aurvetra-accent);
   outline-offset: 2px;
 }
 .lb2-header,
@@ -132,13 +132,13 @@
 }
 .lb2-choice-options button:hover,
 .lb2-choice-options button[aria-checked='true'] {
-  background: var(--atria-tint);
+  background: var(--aurvetra-tint);
 }
 .lb2-icon.is-active,
 .lb2-display-trigger.is-active,
 .lb2-areas-trigger.is-active {
-  background: var(--atria-tint);
-  color: var(--atria-accent);
+  background: var(--aurvetra-tint);
+  color: var(--aurvetra-accent);
 }
 .lb2-navigation {
   padding: 7px 9px;
@@ -335,7 +335,7 @@
 }
 .lb2-area-row-wrap:hover,
 .lb2-area-row-wrap.selected {
-  background: var(--atria-tint);
+  background: var(--aurvetra-tint);
 }
 .lb2-area-row {
   display: flex;
@@ -494,7 +494,7 @@
   font-size: 10px;
 }
 .lb2-findings > button:hover {
-  background: var(--atria-tint);
+  background: var(--aurvetra-tint);
 }
 .lb2-findings > button > span:first-child {
   display: grid;

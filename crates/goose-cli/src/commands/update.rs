@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 // On riscv64, update() bails early because no release artifacts are published,
 // so the implementation below (and most of this module) is cfg-disabled and
 // would otherwise trigger dead_code/unused warnings that fail clippy.
@@ -556,7 +557,7 @@ fn replace_binary(new_binary: &Path, current_exe: &Path) -> Result<()> {
         // Rename the running binary out of the way
         fs::rename(current_exe, &old_exe).with_context(|| {
             format!(
-                "Failed to rename running binary to {}. Try closing Goose Desktop if it's open.",
+                "Failed to rename running binary to {}. Try closing AURVETRA if it's open.",
                 old_exe.display()
             )
         })?;

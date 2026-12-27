@@ -1,4 +1,4 @@
-// Modified for Atria: shared editorial interface.
+// Modified for AURVETRA: shared editorial interface.
 import React from 'react';
 import { cn } from '../utils';
 
@@ -16,7 +16,7 @@ export const ChatInputCard: React.FC<{
 }> = ({ className, children }) => (
   <div
     className={cn(
-      'atria-compose overflow-hidden',
+      'aurvetra-compose overflow-hidden',
       className
     )}
   >

@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { ConfigureSettingsButton, RocketButton } from './CardButtons';
 import type { ProviderDetails } from '../../../../../types/providers';
 import { defineMessages, useIntl } from '../../../../../i18n';
@@ -18,7 +18,7 @@ const i18n = defineMessages({
   },
   getStarted: {
     id: 'defaultCardButtons.getStarted',
-    defaultMessage: 'Get started with Atria!',
+    defaultMessage: 'Get started with AURVETRA!',
   },
 });
 

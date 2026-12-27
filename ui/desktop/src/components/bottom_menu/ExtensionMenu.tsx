@@ -1,10 +1,12 @@
+// Modified for AURVETRA: use the same localized catalog in chat.
 import { useMemo, useState } from 'react';
 import { Puzzle } from 'lucide-react';
 import type { FixedExtensionEntry } from '../ConfigContext';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { Input } from '../ui/input';
 import { Switch } from '../ui/switch';
-import { formatExtensionName } from '../settings/extensions/subcomponents/ExtensionList';
+import { useIntl } from '../../i18n';
+import { getFriendlyTitle, getSubtitle } from '../settings/extensions/subcomponents/ExtensionList';
 
 interface ExtensionMenuProps {
   extensions: FixedExtensionEntry[];
@@ -35,6 +37,7 @@ export function ExtensionMenu({
   onToggle,
   onClose,
 }: ExtensionMenuProps) {
+  const { locale } = useIntl();
   const [searchQuery, setSearchQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
 
@@ -43,10 +46,11 @@ export function ExtensionMenu({
       const query = searchQuery.toLowerCase();
       return (
         extension.name.toLowerCase().includes(query) ||
-        (extension.description && extension.description.toLowerCase().includes(query))
+        getFriendlyTitle(extension, locale).toLowerCase().includes(query) ||
+        (getSubtitle(extension, locale).description ?? '').toLowerCase().includes(query)
       );
     });
-  }, [extensions, searchQuery]);
+  }, [extensions, searchQuery, locale]);
 
   const sortedExtensions = useMemo(() => {
     return [...filteredExtensions].sort((a, b) => {
@@ -117,10 +121,10 @@ export function ExtensionMenu({
                     isToggling ? 'cursor-wait opacity-70' : 'cursor-pointer'
                   }`}
                   onClick={() => !isToggling && onToggle(extension)}
-                  title={extension.description || extension.name}
+                  title={getSubtitle(extension, locale).description ?? extension.name}
                 >
                   <div className="text-sm font-medium text-text-primary">
-                    {formatExtensionName(extension.name)}
+                    {getFriendlyTitle(extension, locale)}
                   </div>
                   <div onClick={(e) => e.stopPropagation()}>
                     <Switch

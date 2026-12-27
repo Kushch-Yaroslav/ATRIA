@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 // Modified for Local AI Desktop: inspect each agent's logical context and persisted status.
 import { useSubagentFamily } from '../../acp/subagentSessions';
 import { SubagentSummary } from '../SubagentRows';
@@ -50,7 +50,7 @@ const i18n = defineMessages({
   providerManagesContext: {
     id: 'contextXray.providerManagesContext',
     defaultMessage:
-      '{provider} keeps its own conversation history and only receives the latest prompt from Atria, so there is no request to break down.',
+      '{provider} keeps its own conversation history and only receives the latest prompt from AURVETRA, so there is no request to break down.',
   },
   autoCompactionPending: {
     id: 'contextXray.autoCompactionPending',

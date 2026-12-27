@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
-// Modified for Atria: desktop identity and local-first experience.
-import { toast as atriaToast } from 'react-toastify';
+// Modified for AURVETRA: desktop identity and local-first experience.
+import { toast as aurvetraToast } from 'react-toastify';
 // Modified for Local AI Desktop: unified model access and session controls; Goose submission remains intact.
 import SessionSettingsPopover, { type NewChatSettings } from './SessionSettingsPopover';
 import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
@@ -1173,13 +1173,13 @@ export default function ChatInput({
           (localStorage.getItem('atria.setup') === 'skipped' ||
             (!sessionId && localStorage.getItem('atria.setup') === 'ready'))
         ) {
-          atriaToast.info(
+          aurvetraToast.info(
             <button onClick={() => setView('settings', { section: 'models' })}>
               {intl.locale.startsWith('ru')
                 ? 'Модель не выбрана. Открыть настройки моделей →'
                 : 'Select a model in Settings →'}
             </button>,
-            { toastId: 'atria-model-required' }
+            { toastId: 'aurvetra-model-required' }
           );
           return;
         }
@@ -1765,7 +1765,7 @@ export default function ChatInput({
           model selector + send button always stay visible. */}
       <div ref={bottomBarRef} className="flex flex-row items-center gap-2 px-3 py-2 relative">
         {toolbar
-          ? createPortal(<div className="atria-model-control">{modelSelector}</div>, toolbar)
+          ? createPortal(<div className="aurvetra-model-control">{modelSelector}</div>, toolbar)
           : modelSelector}
         {toolbar && createPortal(contextIndicator, toolbar)}
         {/* Left: working directory (leaf folder name only) */}
@@ -1952,7 +1952,7 @@ export default function ChatInput({
             size="sm"
             shape="round"
             variant="ghost"
-            aria-label="Stop"
+            aria-label={intl.locale.startsWith('ru') ? 'Остановить' : 'Stop'}
             className="bg-background-tertiary text-text-primary hover:bg-background-tertiary/70"
           >
             <Stop />

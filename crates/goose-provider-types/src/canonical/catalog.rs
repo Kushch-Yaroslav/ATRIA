@@ -1,3 +1,4 @@
+// Modified for AURVETRA: product branding.
 use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
@@ -435,10 +436,10 @@ pub fn get_setup_catalog_entries(
 ) -> Vec<ProviderSetupCatalogEntry> {
     let goose = ProviderSetupCatalogEntry {
         provider_id: "goose".to_string(),
-        display_name: "Goose".to_string(),
+        display_name: "AURVETRA".to_string(),
         category: ProviderSetupCategory::Agent,
         acp: false,
-        description: "Block's open-source coding agent".to_string(),
+        description: "Desktop agent for local models".to_string(),
         setup_method: ProviderSetupMethod::None,
         docs_url: None,
         group: ProviderSetupGroup::Default,

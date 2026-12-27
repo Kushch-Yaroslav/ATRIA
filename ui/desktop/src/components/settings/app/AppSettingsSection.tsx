@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import ApplicationStorage from './ApplicationStorage';
 import { memoryMessages, useMemoryMonitoringPreference } from '../localInference/MemoryMonitor';
 // Modified for Local AI Desktop: live persisted UI language selection.
@@ -28,7 +28,7 @@ const i18n = defineMessages({
   appearanceTitle: { id: 'settings.appearance.title', defaultMessage: 'Appearance' },
   appearanceDesc: {
     id: 'settings.appearance.description',
-    defaultMessage: 'Configure how Atria appears on your system',
+    defaultMessage: 'Configure how AURVETRA appears on your system',
   },
   notifications: { id: 'settings.notifications.title', defaultMessage: 'Notifications' },
   notificationsDesc: {
@@ -43,20 +43,20 @@ const i18n = defineMessages({
   },
   taskNotificationsDesc: {
     id: 'settings.notifications.task.description',
-    defaultMessage: 'Notify when Atria finishes a task while the window is in the background',
+    defaultMessage: 'Notify when AURVETRA finishes a task while the window is in the background',
   },
   menuBarIcon: { id: 'settings.menuBarIcon.title', defaultMessage: 'Menu bar icon' },
   menuBarIconDesc: {
     id: 'settings.menuBarIcon.description',
-    defaultMessage: 'Show Atria in the menu bar',
+    defaultMessage: 'Show AURVETRA in the menu bar',
   },
   dockIcon: { id: 'settings.dockIcon.title', defaultMessage: 'Dock icon' },
-  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show Atria in the dock' },
+  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show AURVETRA in the dock' },
   preventSleep: { id: 'settings.preventSleep.title', defaultMessage: 'Prevent Sleep' },
   preventSleepDesc: {
     id: 'settings.preventSleep.description',
     defaultMessage:
-      'Keep your computer awake while Atria is running a task (screen can still lock)',
+      'Keep your computer awake while AURVETRA is running a task (screen can still lock)',
   },
   costTracking: { id: 'settings.costTracking.title', defaultMessage: 'Cost Tracking' },
   costTrackingDesc: {
@@ -66,12 +66,12 @@ const i18n = defineMessages({
   themeTitle: { id: 'settings.theme.title', defaultMessage: 'Theme' },
   themeDesc: {
     id: 'settings.theme.description',
-    defaultMessage: 'Customize the look and feel of Atria',
+    defaultMessage: 'Customize the look and feel of AURVETRA',
   },
   languageTitle: { id: 'settings.language.title', defaultMessage: 'Language' },
   languageDesc: {
     id: 'settings.language.description',
-    defaultMessage: 'Choose the display language for Atria',
+    defaultMessage: 'Choose the display language for AURVETRA',
   },
   languageSystem: { id: 'settings.language.systemDefault', defaultMessage: 'System Default' },
   languageEnglish: { id: 'settings.language.english', defaultMessage: 'English' },
@@ -99,7 +99,7 @@ const i18n = defineMessages({
   helpTitle: { id: 'settings.help.title', defaultMessage: 'Help & feedback' },
   helpDesc: {
     id: 'settings.help.description',
-    defaultMessage: 'Help us improve Atria by reporting issues or requesting new features',
+    defaultMessage: 'Help us improve AURVETRA by reporting issues or requesting new features',
   },
   reportBug: { id: 'settings.help.reportBug', defaultMessage: 'Report a Bug' },
   requestFeature: { id: 'settings.help.requestFeature', defaultMessage: 'Request a Feature' },
@@ -107,7 +107,7 @@ const i18n = defineMessages({
   updatesTitle: { id: 'settings.updates.title', defaultMessage: 'Updates' },
   updatesDesc: {
     id: 'settings.updates.description',
-    defaultMessage: 'Check for and install updates to keep Atria running at its best',
+    defaultMessage: 'Check for and install updates to keep AURVETRA running at its best',
   },
   notificationsModalTitle: {
     id: 'settings.notifications.modal.title',
@@ -127,7 +127,7 @@ const i18n = defineMessages({
   },
   notificationsMacStep3: {
     id: 'settings.notifications.modal.macStep3',
-    defaultMessage: 'Find and select Atria in the application list',
+    defaultMessage: 'Find and select AURVETRA in the application list',
   },
   notificationsMacStep4: {
     id: 'settings.notifications.modal.macStep4',
@@ -147,7 +147,7 @@ const i18n = defineMessages({
   },
   notificationsWinStep3: {
     id: 'settings.notifications.modal.winStep3',
-    defaultMessage: 'Find and select Atria in the application list',
+    defaultMessage: 'Find and select AURVETRA in the application list',
   },
   notificationsWinStep4: {
     id: 'settings.notifications.modal.winStep4',
@@ -574,7 +574,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/Kushch-Yaroslav/ATRIA/issues/new?template=bug_report.md',
+                  'https://github.com/Kushch-Yaroslav/AURVETRA/issues/new?template=bug_report.md',
                   '_blank'
                 );
               }}
@@ -586,7 +586,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/Kushch-Yaroslav/ATRIA/issues/new?template=feature_request.md',
+                  'https://github.com/Kushch-Yaroslav/AURVETRA/issues/new?template=feature_request.md',
                   '_blank'
                 );
               }}
@@ -608,7 +608,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
           <CardContent className="pt-4 px-4">
             <div className="flex items-center gap-3">
               <span className="text-2xl font-mono text-black dark:text-white">
-                Atria {String(window.appConfig.get('GOOSE_VERSION') || 'Development')}
+                AURVETRA {String(window.appConfig.get('GOOSE_VERSION') || 'Development')}
               </span>
             </div>
           </CardContent>

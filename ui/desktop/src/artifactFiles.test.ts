@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { readArtifact, saveArtifact, watchArtifact } from './artifactFiles';
 let root: string, file: string;
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'atria-files-'));
+  root = await mkdtemp(join(tmpdir(), 'aurvetra-files-'));
   file = join(root, 'report.md');
   await writeFile(file, 'Первая версия');
 });

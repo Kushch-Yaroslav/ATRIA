@@ -1,4 +1,4 @@
-// Modified for Atria: accessible modal model picker.
+// Modified for AURVETRA: accessible modal model picker.
 import LocalEngineTabs, { type LocalEngine } from '../../localInference/LocalEngineTabs';
 import MtpQuickControl from './MtpQuickControl';
 import VisionQuickControl from './VisionQuickControl';
@@ -254,7 +254,7 @@ export default function ModelsBottomBar({
           <ChevronDown className="size-3 shrink-0" />
         </DialogTrigger>
         <DialogContent
-          className="atria-model-dialog max-h-[88vh] overflow-y-auto sm:max-w-xl gap-3"
+          className="aurvetra-model-dialog max-h-[88vh] overflow-y-auto sm:max-w-xl gap-3"
           onCloseAutoFocus={(event) => {
             if (pendingSettings.current) {
               event.preventDefault();
@@ -311,7 +311,7 @@ export default function ModelsBottomBar({
           )}
           <div
             ref={content}
-            className="atria-model-list max-h-[min(24rem,55vh)] overflow-y-auto space-y-1"
+            className="aurvetra-model-list max-h-[min(24rem,55vh)] overflow-y-auto space-y-1"
             aria-label={intl.formatMessage(messages.select)}
           >
             {externalRows.map((entry) => {
@@ -335,7 +335,7 @@ export default function ModelsBottomBar({
                   key={p.id}
                   role="group"
                   aria-label={rowName}
-                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--atria-accent)]' : loaded ? 'border-green-500' : 'border-border-primary'}`}
+                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--aurvetra-accent)]' : loaded ? 'border-green-500' : 'border-border-primary'}`}
                 >
                   <button
                     type="button"
@@ -358,7 +358,7 @@ export default function ModelsBottomBar({
                     {selected && (
                       <Check
                         aria-label={intl.formatMessage(messages.selected)}
-                        className="h-3 w-3 shrink-0 text-[var(--atria-accent)]"
+                        className="h-3 w-3 shrink-0 text-[var(--aurvetra-accent)]"
                       />
                     )}
                   </button>
@@ -430,7 +430,7 @@ export default function ModelsBottomBar({
                   key={JSON.stringify([entry.provider, entry.name])}
                   role="group"
                   aria-label={entry.alias ?? entry.name}
-                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--atria-accent)]' : 'border-border-primary'}`}
+                  className={`flex items-center rounded-lg border p-0.5 ${selected ? 'border-[var(--aurvetra-accent)]' : 'border-border-primary'}`}
                 >
                   <button
                     type="button"
@@ -448,7 +448,7 @@ export default function ModelsBottomBar({
                     {selected && (
                       <Check
                         aria-label={intl.formatMessage(messages.selected)}
-                        className="h-3 w-3 text-[var(--atria-accent)]"
+                        className="h-3 w-3 text-[var(--aurvetra-accent)]"
                       />
                     )}
                   </button>

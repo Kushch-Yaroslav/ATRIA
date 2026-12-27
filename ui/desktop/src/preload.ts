@@ -1,5 +1,5 @@
-// Modified for Atria: project artifact bridge.
-import type {Artifact, ArtifactRequest} from './artifactFiles';
+// Modified for AURVETRA: project artifact bridge.
+import type {ArtifactReply, ArtifactRequest} from './artifactFiles';
 // Modified for Local AI Desktop: native browser IPC and typed visual attachment support.
 import type { StorageChoice, StorageStatus, StoragePreview, StorageProgress } from './storageTypes';
 import type { MemorySnapshot } from './memoryTelemetryTypes';
@@ -228,7 +228,7 @@ type ElectronAPI = {
   } | null>;
   getBinaryPath: (binaryName: string) => Promise<string>;
   selectRecipeFile: () => Promise<FileResponse | null>;
-  artifact: (request:ArtifactRequest)=>Promise<Artifact|undefined>;
+  artifact: (request:ArtifactRequest)=>Promise<ArtifactReply|undefined>;
   onArtifactChange:(callback:(id:string)=>void)=>()=>void;
   readGoosehints: () => Promise<FileResponse>;
   writeGoosehints: (content: string) => Promise<boolean>;

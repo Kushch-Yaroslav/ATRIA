@@ -1,4 +1,4 @@
-// Modified for Atria: assistant name.
+// Modified for AURVETRA: assistant name.
 import { toast, ToastOptions } from 'react-toastify';
 import { Button } from './components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from './components/ui/Tooltip';
@@ -200,7 +200,7 @@ function ToastErrorContent({
       <div className="flex-none flex items-center gap-2">
         {showRecovery && (
           <Button onClick={() => startNewSession(recoverHints, setView, getInitialWorkingDir())}>
-            Ask Atria
+            Ask AURVETRA
           </Button>
         )}
         {hasBoth && (

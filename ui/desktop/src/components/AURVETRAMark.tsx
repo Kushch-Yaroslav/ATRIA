@@ -1,8 +1,8 @@
 /* global SVGSVGElement, IntersectionObserver */
-// Atria — Knowledge Emergence. No inference, timers or frame callbacks.
-import mark from '../images/atria-standard.svg?url';
+// AURVETRA — Knowledge Emergence. No inference, timers or frame callbacks.
+import mark from '../images/aurvetra-standard.svg?url';
 import { memo, useEffect, useRef } from 'react';
-import { points, edges } from './atriaGraph';
+import { points, edges } from './aurvetraGraph';
 
 type Phase =
   | 'idle'
@@ -16,7 +16,7 @@ type Phase =
   | 'completed'
   | 'cancelled';
 const clusters = points.map((_, j) => ((j * 7) % 11) * 0.065);
-export const AtriaMark = memo(function AtriaMark({
+export const AURVETRAMark = memo(function AURVETRAMark({
   phase = 'idle',
   className = 'size-8',
 }: {
@@ -47,7 +47,7 @@ export const AtriaMark = memo(function AtriaMark({
     return (
       <span
         aria-hidden="true"
-        className={'atria-mark inline-block ' + className}
+        className={'aurvetra-mark inline-block ' + className}
         data-phase={phase}
         style={{ mask: 'url("' + mark + '") center/contain no-repeat', background: 'currentColor' }}
       />
@@ -57,7 +57,7 @@ export const AtriaMark = memo(function AtriaMark({
       ref={ref}
       viewBox="0 0 100 100"
       aria-hidden="true"
-      className={'atria-mark ' + className}
+      className={'aurvetra-mark ' + className}
       data-phase={phase}
       data-moving={moving}
     >

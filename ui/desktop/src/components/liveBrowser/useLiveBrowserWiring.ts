@@ -1,4 +1,4 @@
-// Modified for Atria: respect a concurrent browser opt-out.
+// Modified for AURVETRA: respect a concurrent browser opt-out.
 // Register the app-owned Live Browser runtime with Goose MCP.
 /**
  * useLiveBrowserWiring — panel-independent wiring of the Live Browser

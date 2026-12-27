@@ -1,4 +1,4 @@
-// Atria extended mesh. Edges reference point indices and structural weight.
+// AURVETRA extended mesh. Edges reference point indices and structural weight.
 export const points = [
   [50, 9],
   [45.0, 18.88],

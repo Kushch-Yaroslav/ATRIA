@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 #![recursion_limit = "256"]
 
 #[cfg(all(feature = "rustls-tls", feature = "native-tls"))]

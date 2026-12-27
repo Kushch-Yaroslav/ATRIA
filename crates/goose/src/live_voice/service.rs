@@ -1,4 +1,4 @@
-// Modified for Atria: preserve the agent identity in fallback and voice prompts.
+// Modified for AURVETRA: preserve the agent identity in fallback and voice prompts.
 use super::interaction::{LiveMainAgent, LiveVoiceInteraction, LiveVoiceInteractionId};
 use crate::agents::ActiveRunRegistry;
 use crate::config::GooseMode;
@@ -27,21 +27,21 @@ const LIVE_VOICE_CONFIG_KEY: &str = "GOOSE_LIVE_VOICE";
 const DEFAULT_OPENAI_LIVE_VOICE: &str = "marin";
 #[cfg(feature = "live-voice")]
 const LIVE_SESSION_INSTRUCTIONS: &str = concat!(
-    "You are Atria's live voice interface. Keep the conversation natural and concise.\n",
+    "You are AURVETRA's live voice interface. Keep the conversation natural and concise.\n",
     "Interruption policy: Stop speaking when the user interrupts and listen to what they say.\n",
     "Delegation policy:\n",
     "Backend tools:\n",
-    "- Atria can use backend reasoning and tools for longer tasks.\n",
-    "Delegate to Atria when:\n",
+    "- AURVETRA can use backend reasoning and tools for longer tasks.\n",
+    "Delegate to AURVETRA when:\n",
     "- The user has finished stating a complete request that needs backend tools or reasoning.\n",
     "- The user corrects or changes backend work already in progress.\n",
-    "Do not delegate to Atria when:\n",
+    "Do not delegate to AURVETRA when:\n",
     "- The request is unfinished or is missing a required detail such as a location, object, ",
     "command, or desired outcome. Ask one brief clarification and wait for the answer.\n",
     "- The user is greeting you or making conversation that you can answer directly.\n",
     "After delegating, briefly say the work is underway. Keep listening and accept corrections ",
-    "while Atria works. Do not guess the result. Present delegated results directly. Only say ",
-    "the task stopped or finished after Atria confirms it."
+    "while AURVETRA works. Do not guess the result. Present delegated results directly. Only say ",
+    "the task stopped or finished after AURVETRA confirms it."
 );
 #[cfg(feature = "live-voice")]
 const DELEGATION_DELIVERY_FAILURE_INSTRUCTIONS: &str = concat!(

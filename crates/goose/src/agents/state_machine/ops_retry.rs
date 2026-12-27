@@ -1,4 +1,4 @@
-// Modified for Atria: remove upstream usage analytics.
+// Modified for AURVETRA: remove upstream usage analytics.
 //! Decides whether a completed response should finish, continue, or retry the turn.
 
 use anyhow::{anyhow, Result};

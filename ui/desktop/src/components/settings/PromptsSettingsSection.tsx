@@ -1,4 +1,4 @@
-// Modified for Atria: desktop identity and local-first experience.
+// Modified for AURVETRA: desktop identity and local-first experience.
 import { useState, useEffect, useCallback } from 'react';
 import {
   acpGetPrompt,
@@ -113,7 +113,7 @@ const i18n = defineMessages({
   promptEditingDescription: {
     id: 'promptsSettings.promptEditingDescription',
     defaultMessage:
-      "Customize the prompts that define Atria's behavior in different contexts. These prompts use Jinja2 templating syntax. Be careful when modifying template variables, as incorrect changes can break functionality. Please share any improvements with the community.",
+      "Customize the prompts that define AURVETRA's behavior in different contexts. These prompts use Jinja2 templating syntax. Be careful when modifying template variables, as incorrect changes can break functionality. Please share any improvements with the community.",
   },
   resetAll: {
     id: 'promptsSettings.resetAll',
