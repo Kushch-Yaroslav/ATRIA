@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { existsSync } from 'node:fs';
 import { once } from 'node:events';
 // Local AI Desktop: real process/HTTP integration without allocating model weights.
@@ -27,10 +28,11 @@ beforeEach(async () => {
   await writeFile(
     executable,
     `#!/usr/bin/env node
-if(process.argv.includes('--help')){console.log('LLAMA_API_KEY --verbose --model --host --port --gpu-layers --ctx-size --alias --api-key --list-devices --threads --batch-size --ubatch-size --parallel --slot-save-path --kv-unified --no-kv-unified --no-context-shift --cache-type-k --cache-type-v f16 q8_0 --flash-attn --mmproj --cpu-moe --n-cpu-moe --override-tensor --jinja --chat-template --spec-type none,draft-simple,draft-mtp --spec-draft-n-max --spec-draft-n-min --spec-draft-model --gpu-layers-draft');process.exit(0);}
+if(process.argv.includes('--help')){console.log('LLAMA_API_KEY --verbose --model --host --port --gpu-layers --ctx-size --alias --api-key --list-devices --threads --batch-size --ubatch-size --parallel --kv-unified-per-slot --no-kv-unified-preempt --no-cache-idle-slots --cache-ram --fit --slot-save-path --kv-unified --no-kv-unified --no-context-shift --cache-type-k --cache-type-v f16 q8_0 --flash-attn --mmproj --cpu-moe --n-cpu-moe --override-tensor --jinja --chat-template --spec-type none,draft-simple,draft-mtp --spec-draft-n-max --spec-draft-n-min --spec-draft-model --gpu-layers-draft');process.exit(0);}
 if(process.argv.includes('--version')){console.log('fixture 1');process.exit(0);}
 if(process.argv.includes('--list-devices')){console.log('Available devices: (none)');process.exit(0);}
 require('fs').appendFileSync(${JSON.stringify(marker)},'start\\n');
+if(process.argv.includes('--threads')&&process.argv[process.argv.indexOf('--threads')+1]==='7'&&process.argv[process.argv.indexOf('--parallel')+1]!=='1'){console.error('cudaMalloc failed: out of memory');process.exit(1);}
 const http=require('http');
 let active=0,maximum=0;
 const server=http.createServer((req,res)=>{
@@ -40,7 +42,7 @@ const server=http.createServer((req,res)=>{
   const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:Number(process.argv[i+1]);};
   const context=arg('--ctx-size',8192),slots=arg('--parallel',4),unified=process.argv.includes('--kv-unified');
   res.setHeader('Content-Type','application/json');
-  res.end(JSON.stringify({total_slots:slots,default_generation_settings:{n_ctx:unified?context:Math.floor(context/slots)}}));return;
+  res.end(JSON.stringify({total_slots:slots,default_generation_settings:{n_ctx:unified?arg('--kv-unified-per-slot',context):Math.floor(context/slots)}}));return;
  }
  if(req.url.startsWith('/slots/')){res.setHeader('Content-Type','application/json');res.end('{}');return;}
  if(req.url==='/apply-template'||req.url==='/tokenize'){
@@ -276,10 +278,11 @@ describe('owned lazy process', () => {
     const liveContext = await runtimeContext(endpoint);
     expect((await liveContext.json()).data[0].meta).toMatchObject({
       n_ctx: 8192,
-      total_slots: 4,
+      total_slots: 2,
       kv_unified: true,
     });
-    expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
+    await expect(access(marker)).rejects.toThrow();
+    expect(service.state.phase).toBe('idle');
     const response = await request(endpoint);
     expect(response.ok).toBe(true);
     await expect(service.unload()).rejects.toThrow('GGUF:runtimeBusy');
@@ -317,25 +320,25 @@ describe('owned lazy process', () => {
     expect(runtime.args).toContain(String(context));
     expect(runtime.args).toContain(cache);
     expect(runtime.args).toContain('--kv-unified');
-    expect(listing.data[0].meta).toMatchObject({ total_slots: 4, kv_unified: true });
+    expect(listing.data[0].meta).toMatchObject({ total_slots: 2, kv_unified: true });
     expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
   });
-  it('reports each non-unified slot context and admits up to the measured server slot count', async () => {
+  it('preserves the primary window with two additional protected slots', async () => {
     const p = await service.save({ ...base, context: 96 * 1024, parallel: 3 });
     const endpoint = await service.prepare(p.id!);
     const response = await runtimeContext(endpoint);
     const item = (await response.json()).data[0];
-    expect(item.context_window).toBe(32 * 1024);
-    expect(item.meta).toMatchObject({ n_ctx: 32 * 1024, total_slots: 3, kv_unified: false });
+    expect(item.context_window).toBe(96 * 1024);
+    expect(item.meta).toMatchObject({ n_ctx: 96 * 1024, total_slots: 3, kv_unified: true, kv_reservation_pool_tokens:104*1024 });
     const runtime = await service.activate(p.id!);
     expect(runtime.args).toContain('--parallel');
     expect(runtime.args).toContain('3');
-    expect(runtime.args).toContain('--no-kv-unified');
+    expect(runtime.args).toContain('--no-kv-unified-preempt');
 
-    const responsePromises = Array.from({ length: 4 }, () =>
+    const responsePromises = Array.from({ length: 4 }, (_,i) =>
       fetch(endpoint.url + '/v1/chat/completions', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${endpoint.key}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${endpoint.key}`, 'Content-Type': 'application/json','X-Local-AI-Agent-Role':i?'subagent':'main' },
         body: JSON.stringify({ model: 'local-gguf', messages: [], testScenario: 'slow' }),
       })
     );
@@ -352,12 +355,12 @@ describe('owned lazy process', () => {
     expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
   });
   it('generates three budgeted subagents concurrently in a 170K pool and restores the main chat limit', async () => {
-    const p = await service.save({ ...base, context: 170 * 1024, cacheK: 'q8_0', cacheV: 'q8_0', flashAttention: 'on' });
+    const p = await service.save({ ...base, context: 170 * 1024, parallel: 4, cacheK: 'q8_0', cacheV: 'q8_0', flashAttention: 'on' });
     const endpoint = await service.prepare(p.id!);
     const childHeaders = { Authorization: `Bearer ${endpoint.key}`, 'Content-Type': 'application/json', 'X-Local-AI-Agent-Role': 'subagent' };
     const budgetResponse = await fetch(endpoint.url + '/v1/models?context_limit=1', { headers: childHeaders });
     const childBudget = (await budgetResponse.json()).data[0].meta.n_ctx;
-    expect(childBudget).toBe(Math.floor(170 * 1024 / 4 / 256) * 256);
+    expect(childBudget).toBe(4096);
     const replies = await Promise.all(Array.from({ length: 3 }, () => fetch(endpoint.url + '/v1/chat/completions', {
       method: 'POST', headers: childHeaders,
       body: JSON.stringify({ model: 'local-gguf', messages: [{ role: 'user', content: 'child' }], testScenario: 'slow' }),
@@ -382,8 +385,8 @@ describe('owned lazy process', () => {
     });
     expect(response.status).toBe(413);
     const detail = (await response.json()).error;
-    expect(detail).toMatchObject({ effectiveLimit: 43520, promptTokens: 174080 });
-    expect(detail.message).toContain('effective limit: 43520, templated prompt: 174080');
+    expect(detail).toMatchObject({ effectiveLimit: 4096, promptTokens: 174080 });
+    expect(detail.message).toContain('effective limit: 4096, templated prompt: 174080');
     expect(await (await request(endpoint)).text()).toContain('LOCAL_OK');
   });
   it('keeps child compaction budgeted and releases scheduler capacity after failure and cancellation', async () => {
@@ -394,7 +397,7 @@ describe('owned lazy process', () => {
     const failed = await fetch(endpoint.url + '/v1/chat/completions', { method: 'POST', headers, body: JSON.stringify({ ...payload, testScenario: 'upstream-error' }) });
     expect(failed.status).toBe(400); await failed.text();
     const echo = await fetch(endpoint.url + '/v1/chat/completions', { method: 'POST', headers, body: JSON.stringify({ ...payload, testScenario: 'echo' }) });
-    expect((await echo.json()).max_tokens).toBe(28672 - 11);
+    expect((await echo.json()).max_tokens).toBe(4096 - 11);
     const abort = new AbortController();
     const streaming = await fetch(endpoint.url + '/v1/chat/completions', { method: 'POST', headers, signal: abort.signal, body: JSON.stringify({ ...payload, testScenario: 'slow' }) });
     abort.abort();
@@ -458,7 +461,7 @@ describe('owned lazy process', () => {
       })
     );
 
-    expect(results).toEqual(sessions);
+    expect(results).toEqual(sessions.map(session=>({...session,id_slot:0})));
     expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
   });
   it('refreshes the reported context after a profile context change and server restart', async () => {
@@ -478,7 +481,7 @@ describe('owned lazy process', () => {
     expect((await response.json()).data[0].meta.n_ctx).toBe(170 * 1024);
     const restarted = await service.activate(p.id!);
     expect(restarted.args).toContain(String(170 * 1024));
-    expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(2);
+    expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
   });
   it('shares concurrent launches and cancels startup cleanly', async () => {
     const p = await service.save({ ...base, threads: 2 });
@@ -492,6 +495,18 @@ describe('owned lazy process', () => {
     expect((await failures).every((result) => result.status === 'rejected')).toBe(true);
     expect(service.state.phase).toBe('idle');
     expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
+  });
+  it('falls back to a single sequence after allocation failure without changing the stored request',async()=>{
+    const p=await service.save({...base,parallel:3,sideContext:8192,threads:7});
+    const endpoint=await service.prepare(p.id!);
+    await service.activate(p.id!);
+    const limits=await (await runtimeContext(endpoint)).json();
+    expect(limits.data[0].context_window).toBe(base.context);
+    expect(service.state).toMatchObject({actualParallel:1,requestedParallel:3,phase:'ready'});
+    expect(service.state.concurrencyNote).toBeTruthy();
+    expect((await service.list())[0].profile).toMatchObject({parallel:3,sideContext:8192,threads:7});
+    expect(await (await request(endpoint)).text()).toContain('LOCAL_OK');
+    expect((await readFile(marker,'utf8')).trim().split('\n')).toHaveLength(2);
   });
   it('aborted chat requests cancel a pending model start without replaying messages', async () => {
     const p = await service.save({ ...base, threads: 2 });
@@ -565,7 +580,7 @@ describe('OpenAI protocol fidelity', () => {
     stream_options: { include_usage: true },
   };
   it('forwards raw request bytes, roles, tool definitions/choice/results and reasoning unchanged', async () => {
-    const p = await service.save(base);
+    const p = await service.save({...base,parallel:1});
     const endpoint = await service.prepare(p.id!);
     service.protocolAudit(true);
     const body = JSON.stringify({ ...payload, testScenario: 'echo' }, null, 2);
@@ -845,3 +860,23 @@ it.each([false, true])(
     expect(logs.size).toBe(3);
   }
 );
+
+
+it('resolves the same gateway for Side Chat without starting another server', async () => {
+  const profile = await service.save({ ...base, providerId: 'fixture' });
+  expect(await service.prepareSideChat('fixture')).toEqual(await service.prepare(profile.id!));
+  expect(existsSync(marker)).toBe(false);
+  await expect(service.prepareSideChat('unknown')).rejects.toThrow('unavailable');
+});
+
+it('only routes fixed VM model IDs to the guest bridge', async () => {
+  const { GOOSE_SECURE_MODEL_PROVIDER_ID: provider, GOOSE_SECURE_MODEL_PROFILE_IDS: profiles } =
+    await import('./secureModelProfiles');
+  for (const model of [profiles[0], profiles[1]]) {
+    expect(await service.prepareSideChat(provider, model)).toEqual({
+      url: 'http://127.0.0.1:45385', key: '', secureModel: model,
+    });
+  }
+  await expect(service.prepareSideChat(provider, profiles[2])).rejects.toThrow('unavailable');
+  expect(existsSync(marker)).toBe(false);
+});

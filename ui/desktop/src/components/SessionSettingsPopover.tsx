@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { GenerationSettings } from './GenerationSettings';
 // Modified for Local AI Desktop: acknowledge reasoning settings and explain request timing.
 import { toast } from 'react-toastify';
@@ -25,6 +26,14 @@ import { acpListProviderModels } from '../acp/providers';
 import { hasBusyManagedSession } from '../contextDiscovery/sessionActivity';
 import { resolveReasoningControls } from './reasoningControls';
 import { isExternalBackendWindow } from '../remoteSessionArchive';
+import { useModelAndProvider } from './ModelAndProviderContext';
+import {
+  GOOSE_SECURE_MODEL_LABELS,
+  GOOSE_SECURE_MODEL_PROVIDER_ID,
+  isSecureContextVariant,
+  secureContextChoices,
+  secureProfileEngine,
+} from '../secureModelProfiles';
 import {
   applyManagedGgufContext,
   acquireManagedGgufDiscovery,
@@ -236,6 +245,60 @@ function localizedDiscoveryReason(
 
 import type { NewChatSettings } from '../acp/newChatSettings';
 export type { NewChatSettings } from '../acp/newChatSettings';
+
+function SecureContextSelect({
+  model,
+  sessionId,
+  effort,
+  busy,
+}: {
+  model: string;
+  sessionId: string | null;
+  effort: ThinkingEffort;
+  busy: boolean;
+}) {
+  const intl = useIntl();
+  const { changeModel } = useModelAndProvider();
+  const [pending, setPending] = useState(false);
+  return (
+    <label className="mb-3 block text-xs text-text-secondary">
+      {intl.formatMessage(messages.context)}
+      <select
+        value={model}
+        disabled={busy || pending}
+        aria-busy={pending}
+        className="mt-1 block w-full rounded-lg border border-border-primary bg-background-primary px-2 py-1.5 text-sm"
+        onChange={async (event) => {
+          const choice = secureContextChoices(model).find(({ name }) => name === event.target.value);
+          if (!choice || choice.name === model || pending || busy) return;
+          if (acpChatSessionStore.getActivitySnapshots().some((entry) =>
+            entry.session?.provider_name === GOOSE_SECURE_MODEL_PROVIDER_ID &&
+            (entry.activePromptAttemptId || entry.activeRunId)
+          )) {
+            toast.warn(intl.formatMessage(messages.busy));
+            return;
+          }
+          setPending(true);
+          try {
+            await changeModel(sessionId, {
+              name: choice.name,
+              provider: GOOSE_SECURE_MODEL_PROVIDER_ID,
+              alias: GOOSE_SECURE_MODEL_LABELS[choice.name],
+              request_params: { thinking_effort: effort },
+            });
+          } finally {
+            setPending(false);
+          }
+        }}
+      >
+        {secureContextChoices(model).map(({ name, tokens }) => (
+          <option key={name} value={name}>{tokens / 1024}K</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export default function SessionSettingsPopover({
   sessionId,
   provider,
@@ -308,7 +371,7 @@ export default function SessionSettingsPopover({
     return index >= 0 ? activeArgs[index + 1] : undefined;
   };
   const effectiveContext = activeManaged
-    ? Number(readRuntimeArg('--ctx-size') ?? localProfile?.context)
+    ? Number(runtime.contextTokens ?? readRuntimeArg('--ctx-size') ?? localProfile?.context)
     : (catalog?.selectedContext ?? localProfile?.context);
   const runtimeKvK = activeManaged ? readRuntimeArg('--cache-type-k') : undefined;
   const runtimeKvV = activeManaged ? readRuntimeArg('--cache-type-v') : undefined;
@@ -354,6 +417,7 @@ export default function SessionSettingsPopover({
     key: string;
     loaded: boolean;
     value?: boolean;
+    secureControls?: boolean;
   }>();
   useEffect(() => {
     setListedModelReasoning({ key: capabilityKey, loaded: false });
@@ -370,6 +434,8 @@ export default function SessionSettingsPopover({
           setListedModelReasoning({
             key: capabilityKey,
             loaded: true,
+            secureControls: providerId === GOOSE_SECURE_MODEL_PROVIDER_ID &&
+              models.some(({ id }) => isSecureContextVariant(id)),
             ...(typeof reasoning === 'boolean' ? { value: reasoning } : {}),
           });
       })
@@ -398,14 +464,21 @@ export default function SessionSettingsPopover({
     listedModelReasoning?.key === capabilityKey && listedModelReasoning.loaded
       ? (listedModelReasoning.value ?? session?.model_config?.reasoning)
       : undefined;
+  const secureControls =
+    listedModelReasoning?.key === capabilityKey &&
+    listedModelReasoning.secureControls &&
+    secureContextChoices(modelName).length > 0;
+  const secureMuse = secureControls && secureProfileEngine(modelName) === 'llama';
   const reasoningControls = localProfile
     ? managedCapabilities?.key === managedCapabilityKey
       ? resolveReasoningControls({ managed: managedCapabilities })
       : resolveReasoningControls({})
     : resolveReasoningControls({
         reasoning: modelReasoning,
-        advertisedEfforts: currentConfiguration?.efforts,
+        advertisedEfforts: currentConfiguration?.efforts ??
+          (secureControls ? ['off', 'low', 'high'] : undefined),
       });
+  const thinkingToggle = reasoningControls.thinkingToggle && !secureMuse;
   const efforts = reasoningControls.effortOptions;
   const managedThinking = localProfile !== undefined && managedCapabilities?.thinking === true;
   const managedNativeEffort = managedCapabilities?.nativeEfforts === true;
@@ -416,10 +489,10 @@ export default function SessionSettingsPopover({
     : draft?.effort;
   const currentEffort =
     (configuredEffort === 'off'
-      ? 'off'
+      ? secureMuse ? 'low' : 'off'
       : efforts.includes(configuredEffort as ThinkingEffort)
       ? (configuredEffort as ThinkingEffort)
-      : managedThinking && (efforts.includes('high') || !efforts.length) ? 'high' : efforts[0] ?? 'off');
+      : (secureControls || managedThinking) && (efforts.includes('high') || !efforts.length) ? 'high' : efforts[0] ?? 'off');
   const [rememberedEffort, setRememberedEffort] = useState<ThinkingEffort>('high');
   useEffect(() => {
     setRememberedEffort('high');
@@ -564,7 +637,7 @@ export default function SessionSettingsPopover({
     intl.formatMessage(
       managedNativeQwenEffort && value === 'high'
         ? messages.xhigh
-        : strata && value === 'medium'
+        : strata && managedNativeQwenEffort && value === 'medium'
           ? messages.high
           : messages[effortLabels[value]]
     );
@@ -817,6 +890,14 @@ export default function SessionSettingsPopover({
               <p className="mb-3 text-[11px] text-text-secondary">
                 {intl.formatMessage(messages.defaultScope)}
               </p>
+              {secureControls && (
+                <SecureContextSelect
+                  sessionId={sessionId}
+                  model={modelName}
+                  effort={currentEffort}
+                  busy={!!(snapshot?.activePromptAttemptId || snapshot?.activeRunId)}
+                />
+              )}
               {sessionId ? (
                 <GenerationSettings
                   key={JSON.stringify([sessionId, providerId, model])}
@@ -835,7 +916,13 @@ export default function SessionSettingsPopover({
                   {intl.formatMessage(managedCapabilities?.reasoning?.diagnostic === 'runtime' ? messages.reasoningRuntime : managedCapabilities?.reasoning?.diagnostic === 'template' ? messages.reasoningTemplate : managedCapabilities?.reasoning?.diagnostic === 'metadata' ? messages.reasoningMetadata : messages.reasoningUnknown)}
                 </p>
               )}
-              {reasoningControls.thinkingToggle && (
+              {secureMuse && (
+                <p className="mb-2 flex justify-between text-xs text-text-secondary">
+                  <span>{intl.formatMessage(messages.thinkingToggle)}</span>
+                  <span>{intl.formatMessage(messages.thinkingOn)}</span>
+                </p>
+              )}
+              {thinkingToggle && (
                 <div className="mb-2">
                   <label htmlFor="session-thinking-toggle" className="mb-1 block text-xs">
                     {intl.formatMessage(messages.thinkingToggle)}
@@ -856,7 +943,7 @@ export default function SessionSettingsPopover({
                 </div>
               )}
               {reasoningControls.effortOptions.length > 0 &&
-                (!reasoningControls.thinkingToggle || currentEffort !== 'off') && (
+                (!thinkingToggle || currentEffort !== 'off') && (
                 <>
                   <label
                     className="mb-1 block text-xs text-text-secondary"

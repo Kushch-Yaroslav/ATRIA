@@ -1,8 +1,11 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Modified for AURVETRA: configure and index saved graphs independently of chat bindings.
 // Modified for AURVETRA: reuse the graph status request for the header count.
 // Local AI Desktop. Only session bindings depend on the lifetime of a chat.
 mod automation;
 mod retrieval;
+mod side_chat;
+pub(crate) use side_chat::side_snapshot;
 mod server;
 mod vectors;
 use super::SessionManager;
@@ -630,6 +633,48 @@ mod tests {
         .unwrap()
         .id
     }
+    #[tokio::test]
+    async fn side_chat_reads_only_current_session() -> Result<()> {
+        use crate::conversation::message::Message;
+        let dir = tempfile::tempdir()?;
+        let m = SessionManager::new(dir.path().into());
+        let a = chat(&m).await;
+        let b = chat(&m).await;
+        for (id, text) in [
+            (&a, "Initial objective"),
+            (&b, "Other chat"),
+            (&a, "Current constraint\npassword=hidden"),
+        ] {
+            m.add_message(id, &Message::user().with_text(text)).await?;
+        }
+        let pool = m.storage().pool().await?;
+        let mut tx = pool.begin().await?;
+        let graph = create(&mut tx, &a, "Shared").await?;
+        attach(&mut tx, &b, graph).await?;
+        for (id, text) in [(&a, "Compiler result"), (&b, "Compiler foreign")] {
+            write_entry(
+                &mut tx,
+                id,
+                entry(json!({"kind":"fact","content":text,"parents":[],"graph_id":graph})),
+                "user",
+            )
+            .await?;
+        }
+        tx.commit().await?;
+        let data = side_snapshot(&m, json!({"sessionId":a,"question":"Compiler"}))
+            .await?
+            .to_string();
+        assert!(
+            data.contains("Initial objective") && data.contains("Current constraint"),
+            "{data}"
+        );
+        assert!(data.contains("Compiler result"), "{data}");
+        assert!(
+            !data.contains("foreign") && !data.contains("Other chat") && !data.contains("hidden")
+        );
+        Ok(())
+    }
+
     fn entry(value: Value) -> Entry {
         serde_json::from_value(value).unwrap()
     }

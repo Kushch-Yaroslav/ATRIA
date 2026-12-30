@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { compatibleFlashAttentionDefault } from './ggufFlashAttention';
 import { speculationModes, validateSpeculation, speculativeArguments } from './ggufSpeculation';
 import { inspectGguf } from './ggufMetadata';
@@ -108,6 +109,7 @@ export async function validateProfile(
     'moeCacheMode',
     'context',
     'providerId',
+    'sideContext',
     'visionEnabled',
     'kvOffload',
     'draft',
@@ -119,6 +121,8 @@ export async function validateProfile(
   ];
   if (!profile || Object.keys(profile).some((key) => !allowed.includes(key)))
     throw runtimeError('unsupportedSetting');
+  if (profile.sideContext !== undefined && ![4096,8192,16384].includes(profile.sideContext))
+    throw runtimeError('invalidValue','sideContext');
   if (profile.moeCacheMode !== undefined && !['standard','automatic','manual'].includes(profile.moeCacheMode)) throw runtimeError('invalidValue','moeCacheMode');
   if (profile.gpuBlockIds !== undefined && (!Array.isArray(profile.gpuBlockIds) || profile.gpuBlockIds.length > 4096 || profile.gpuBlockIds.some(n => !Number.isInteger(n) || n < 0 || n >= 4096))) throw runtimeError('invalidValue','gpuBlockIds');
   if (profile.placementIdentity !== undefined && (typeof profile.placementIdentity !== 'string' || profile.placementIdentity.length > 256)) throw runtimeError('invalidValue','placementIdentity');
@@ -280,6 +284,12 @@ export async function validateProfile(
   if (profile.tensorOverride && !/^[^\r\n\0]{1,4096}$/.test(profile.tensorOverride))
     throw runtimeError('invalidValue', 'tensorOverride');
 }
+export function supportsReservedSlots(probe: RuntimeProbe) {
+  return ['--parallel','--kv-unified','--kv-unified-per-slot','--no-kv-unified-preempt',
+    '--no-cache-idle-slots','--cache-ram','--fit','--slot-save-path','--no-context-shift']
+    .every(flag => probe.flags.includes(flag));
+}
+
 export function buildArguments(
   profile: GgufProfile,
   port: number,
@@ -313,11 +323,12 @@ export function buildArguments(
     args.push(flag);
     if (value !== true) args.push(String(value));
   }
-  // Preserve llama.cpp's existing slot behavior while making its KV policy
-  // explicit whenever this runtime supports the corresponding option. Auto
-  // slots use unified KV; an explicitly selected slot count keeps independent
-  // slot contexts. The runtime's /props response remains the source of truth.
-  if (capabilities?.flags.includes('--kv-unified')) {
+  if (capabilities && (profile.parallel ?? 1) > 1 && supportsReservedSlots(capabilities)) {
+    const extra = Math.min(profile.context, profile.sideContext ?? 4096);
+    args[args.indexOf('--ctx-size') + 1] = String(profile.context + (profile.parallel! - 1) * extra);
+    args.push('--kv-unified', '--kv-unified-per-slot', String(profile.context),
+      '--no-kv-unified-preempt', '--no-cache-idle-slots', '--cache-ram', '0', '--fit', 'off');
+  } else if (capabilities?.flags.includes('--kv-unified')) {
     if (profile.parallel === undefined) args.push('--kv-unified');
     else if (capabilities.flags.includes('--no-kv-unified')) args.push('--no-kv-unified');
   }

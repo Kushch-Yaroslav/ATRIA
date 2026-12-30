@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import PlacementSettings from './PlacementSettings';
 import SpeculativeSettings from './SpeculativeSettings';
 // Local AI Desktop: reusable model manager built with Goose components and catalogs.
@@ -9,6 +10,7 @@ import { ggufMessages as messages, formatGgufError } from '../../ggufMessages';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/dialog';
+import { ConcurrencySettings } from '../ConcurrencySettings';
 import { useManagedGgufState } from '../../hooks/useManagedGgufState';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 const blank = (): GgufProfile => ({
@@ -419,7 +421,7 @@ export default function AdvancedLocalInference({
               'cpu',
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {number('threads')}
-                {present('parallel') && number('parallel')}
+                {profile.backend !== 'native' && <ConcurrencySettings profile={profile} disabled={busy} change={patch=>setProfile(p=>({...p,...patch}))}/> }
                 {profile.speculativeMode?.startsWith('mtp-') && present('draftUbatch') && number('draftUbatch')}
                 {number('batch')}
                 {present('ubatch') && number('ubatch')}

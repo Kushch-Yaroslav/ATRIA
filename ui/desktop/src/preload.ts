@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Modified for AURVETRA: project artifact bridge.
 import type {ArtifactReply, ArtifactRequest} from './artifactFiles';
 // Modified for Local AI Desktop: native browser IPC and typed visual attachment support.
@@ -156,6 +157,7 @@ type ElectronAPI = {
   ggufOnInference?: (
     callback: (event: { sessionId?: string; phase: string }) => void
   ) => () => void;
+  sideChat: (request: import('./sideChat').SideRequest) => Promise<import('./sideChat').SideState>;
   ggufList: () => Promise<ProfileEntry[]>;
   ggufSave: (profile: GgufProfile) => Promise<GgufProfile>;
   ggufDelete: (id: string) => Promise<void>;
@@ -188,6 +190,7 @@ type ElectronAPI = {
   ) => Promise<Awaited<ReturnType<typeof import('./moe/placement').placementPreview>>>;
   ggufProbe: (executable: string) => Promise<RuntimeProbe>;
   ggufPrepare: (id: string) => Promise<GgufEndpoint>;
+  ggufApplyStrata: (id:string,mode:import("./ggufTypes").StrataMode,parallel:number)=>Promise<void>;
   ggufStart: (id: string) => Promise<GgufEndpoint>;
   ggufProtocolAudit: (enabled?: boolean) => Promise<ProtocolSummary[]>;
   ggufState: () => Promise<RuntimeState>;
@@ -439,6 +442,7 @@ const electronAPI: ElectronAPI = {
     ipcRenderer.on('gguf-inference-update', listener);
     return () => ipcRenderer.removeListener('gguf-inference-update', listener);
   },
+  sideChat: (request) => ipcRenderer.invoke('side-chat',request),
   ggufList: () => ipcRenderer.invoke('gguf-list'),
   ggufSave: (profile: GgufProfile) => ipcRenderer.invoke('gguf-save', profile),
   ggufDelete: (id: string) => ipcRenderer.invoke('gguf-delete', id),
@@ -456,6 +460,7 @@ const electronAPI: ElectronAPI = {
   ggufPlacement: (profile: GgufProfile) => ipcRenderer.invoke('gguf-placement', profile),
   ggufProbe: (executable: string) => ipcRenderer.invoke('gguf-probe', executable),
   ggufPrepare: (id: string) => ipcRenderer.invoke('gguf-prepare', id),
+  ggufApplyStrata: (id:string,mode:import('./ggufTypes').StrataMode,parallel:number)=>ipcRenderer.invoke('gguf-apply-strata',id,mode,parallel),
   ggufStart: (id: string) => ipcRenderer.invoke('gguf-start', id),
   ggufProtocolAudit: (enabled?: boolean) => ipcRenderer.invoke('gguf-protocol-audit', enabled),
   ggufState: () => ipcRenderer.invoke('gguf-state'),

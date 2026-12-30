@@ -1,16 +1,18 @@
+// Modified by AURVETRA to verify on-demand loading of Secure VM models.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { IntlTestWrapper } from '../i18n/test-utils';
 import {
   GOOSE_SECURE_MODEL_PROVIDER_ID,
   GOOSE_SECURE_UNLOAD_PROFILE_ID,
+  GOOSE_SECURE_MODEL_PROFILE_IDS,
 } from '../secureModelProfiles';
 import { ModelAndProviderProvider, useModelAndProvider } from './ModelAndProviderContext';
 
 const mocks = vi.hoisted(() => ({
   defaults: {
     providerId: 'local-llama-secure',
-    modelId: 'qwen3.8-27b-q5_k_m-uncensored-80k-vision',
+    modelId: 'muse-glimmer-1.5-30b-uncensored-q5_k_m-500k-q8',
   },
   profileSwitch: vi.fn(),
   toastError: vi.fn(),
@@ -33,8 +35,22 @@ vi.mock('../toasts', () => ({
 }));
 
 function CurrentSelection() {
-  const { currentProvider, currentModel } = useModelAndProvider();
-  return <div>{`${currentProvider ?? ''}:${currentModel ?? ''}`}</div>;
+  const { currentProvider, currentModel, changeModel } = useModelAndProvider();
+  return (
+    <>
+      <div>{`${currentProvider ?? ''}:${currentModel ?? ''}`}</div>
+      <button
+        onClick={() =>
+          void changeModel(null, {
+            provider: GOOSE_SECURE_MODEL_PROVIDER_ID,
+            name: GOOSE_SECURE_MODEL_PROFILE_IDS[0],
+          })
+        }
+      >
+        Choose Muse
+      </button>
+    </>
+  );
 }
 
 function renderProvider() {
@@ -50,7 +66,7 @@ describe('persisted Goose Secure model selection', () => {
   beforeEach(() => {
     mocks.defaults = {
       providerId: GOOSE_SECURE_MODEL_PROVIDER_ID,
-      modelId: 'qwen3.8-27b-q5_k_m-uncensored-80k-vision',
+      modelId: 'muse-glimmer-1.5-30b-uncensored-q5_k_m-500k-q8',
     };
     mocks.profileSwitch.mockReset().mockResolvedValue({
       profile: mocks.defaults.modelId,
@@ -64,14 +80,31 @@ describe('persisted Goose Secure model selection', () => {
     });
   });
 
-  it('restores the saved fixed profile on app startup before publishing it as active', async () => {
-    renderProvider();
+  it.each(GOOSE_SECURE_MODEL_PROFILE_IDS.slice(0, 2))(
+    'shows the saved model %s without loading it',
+    async (modelId) => {
+      mocks.defaults.modelId = modelId;
+      renderProvider();
+      expect(
+        await screen.findByText(`${GOOSE_SECURE_MODEL_PROVIDER_ID}:${modelId}`)
+      ).toBeInTheDocument();
+      expect(mocks.profileSwitch).not.toHaveBeenCalled();
+    }
+  );
 
-    await waitFor(() => expect(mocks.profileSwitch).toHaveBeenCalledWith(mocks.defaults.modelId));
+  it('loads Muse when explicitly selected', async () => {
+    mocks.defaults.modelId = GOOSE_SECURE_MODEL_PROFILE_IDS[1];
+    renderProvider();
+    await screen.findByText(`${GOOSE_SECURE_MODEL_PROVIDER_ID}:${mocks.defaults.modelId}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Choose Muse' }));
+    await waitFor(() =>
+      expect(mocks.profileSwitch).toHaveBeenCalledExactlyOnceWith(GOOSE_SECURE_MODEL_PROFILE_IDS[0])
+    );
     expect(
-      await screen.findByText(`${GOOSE_SECURE_MODEL_PROVIDER_ID}:${mocks.defaults.modelId}`)
+      await screen.findByText(
+        `${GOOSE_SECURE_MODEL_PROVIDER_ID}:${GOOSE_SECURE_MODEL_PROFILE_IDS[0]}`
+      )
     ).toBeInTheDocument();
-    expect(mocks.toastError).not.toHaveBeenCalled();
   });
 
   it('does not reload the model when the saved choice is the unload action', async () => {
@@ -86,13 +119,15 @@ describe('persisted Goose Secure model selection', () => {
     expect(mocks.profileSwitch).not.toHaveBeenCalled();
   });
 
-  it('keeps the UI from silently claiming restoration when the secure bridge fails', async () => {
+  it('preserves the previous selection if an explicit load fails', async () => {
+    mocks.defaults.modelId = GOOSE_SECURE_MODEL_PROFILE_IDS[1];
     mocks.profileSwitch.mockRejectedValueOnce(new Error('runtime unavailable'));
     renderProvider();
-
+    const previous = await screen.findByText(
+      `${GOOSE_SECURE_MODEL_PROVIDER_ID}:${mocks.defaults.modelId}`
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Choose Muse' }));
     await waitFor(() => expect(mocks.toastError).toHaveBeenCalledOnce());
-    expect(
-      screen.queryByText(`${GOOSE_SECURE_MODEL_PROVIDER_ID}:${mocks.defaults.modelId}`)
-    ).toBeNull();
+    expect(previous).toBeInTheDocument();
   });
 });

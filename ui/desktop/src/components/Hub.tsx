@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Modified for AURVETRA: shared editorial interface.
 // Modified for AURVETRA: open project files before the first inference.
 // Modified for Local AI Desktop: choose shared knowledge before the first message.
@@ -35,6 +36,8 @@ import { useLocation } from 'react-router';
 import { defineMessages, useIntl } from '../i18n';
 import { AppEvents } from '../constants/events';
 import ChatInput from './ChatInput';
+import { useModelAndProvider } from './ModelAndProviderContext';
+import { pendingSideChats, useSideChatAvailability } from '../hooks/useSideChatAvailability';
 import type { NewChatSettings } from './SessionSettingsPopover';
 import { configureNewChatSession } from '../acp/newChatSettings';
 import { ChatInputCard } from './ChatInputCard';
@@ -62,7 +65,7 @@ import { acpGetLiveVoiceAvailability } from '../acp/liveVoice';
 import type { LiveVoiceAvailabilityResponse_unstable } from '@aaif/goose-acp-client';
 import { subscribeToAcpRecovery } from '../acp/acpConnection';
 import type { LiveVoiceController } from '../liveVoice/useLiveVoice';
-import { Files, Globe } from 'lucide-react';
+import { Files, Globe, MessageSquareMore } from 'lucide-react';
 import { Button } from './ui/button';
 import { cn } from '../utils';
 import { LiveBrowserPanel } from './liveBrowser/LiveBrowserPanel';
@@ -334,8 +337,9 @@ export default function Hub({
     });
   };
 
-  const handleStartLiveVoice = async () => {
-    if (liveVoice.activeSessionId) {
+  const startEmptySession = async (target: 'side' | 'voice') => {
+    const side = target === 'side';
+    if (!side && liveVoice.activeSessionId) {
       setView('pair', { resumeSessionId: liveVoice.activeSessionId });
       return;
     }
@@ -343,6 +347,7 @@ export default function Hub({
     const session = await createHubSession();
     if (!session) return;
 
+    if (side) pendingSideChats.add(session.id);
     window.dispatchEvent(new CustomEvent(AppEvents.SESSION_CREATED));
     window.dispatchEvent(
       new CustomEvent(AppEvents.ADD_ACTIVE_SESSION, {
@@ -353,13 +358,29 @@ export default function Hub({
     setView('pair', {
       disableAnimation: true,
       resumeSessionId: session.id,
-      startLiveVoice: true,
+      ...(!side && { startLiveVoice: true }),
     });
   };
 
+  const handleStartLiveVoice = () => startEmptySession('voice');
+  const { currentProvider, currentModel } = useModelAndProvider();
+  const canSide = useSideChatAvailability(currentProvider, currentModel);
+  const sideHint = canSide
+    ? intl.locale.startsWith('ru') ? 'Открыть Side Chat в новой сессии' : 'Open Side Chat in a new session'
+    : intl.locale.startsWith('ru')
+    ? 'Выберите локальный профиль llama.cpp или Strata'
+    : 'Select a managed llama.cpp or Strata profile';
   const sessionTools = (
     <div className={cn('aurvetra-tool-group flex gap-1', !toolbar && 'absolute right-3 top-3 z-[30]')}>
       {localWindow && <KnowledgeGraph draft={{ id: graphId, select: setGraphId }} />}
+      {localWindow && (
+        <span className="no-drag inline-flex" title={sideHint}>
+          <Button variant="ghost" size="sm" className="h-8 w-8 p-0" disabled={!canSide || isCreatingSession}
+            onClick={() => void startEmptySession('side')} data-testid="side-chat-toggle" aria-label="Side Chat" title={sideHint}>
+            <MessageSquareMore className="size-4" />
+          </Button>
+        </span>
+      )}
       {project && (
         <Button
           variant={showArtifacts ? 'secondary' : 'ghost'}

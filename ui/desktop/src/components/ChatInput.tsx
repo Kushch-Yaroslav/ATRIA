@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { createPortal } from 'react-dom';
 // Modified for AURVETRA: desktop identity and local-first experience.
 import { toast as aurvetraToast } from 'react-toastify';
@@ -367,7 +368,7 @@ export default function ChatInput({
       if (selected) {
         if (runtime.phase === 'ready' && runtime.profileId === selected.profile.id) {
           const index = runtime.args?.indexOf('--ctx-size') ?? -1;
-          limit = index >= 0 ? Number(runtime.args![index + 1]) : selected.profile.context;
+          limit = runtime.contextTokens ?? (index >= 0 ? Number(runtime.args![index + 1]) : selected.profile.context);
         } else {
           limit = (await window.electron.ggufDiscoveryCatalog(selected.profile.id!))
             .selectedContext;

@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { createPortal } from 'react-dom';
 import { SessionToolbar } from './Layout/SessionToolbar';
 // Modified for Local AI Desktop: responsive Live Browser workspace.
@@ -10,7 +11,9 @@ import { isExternalBackendWindow, isRemoteArchiveOnlyWindow } from '../remoteSes
 // Modified for AURVETRA: keep project documents beside the live session.
 import { OpenProjectArtifact, withDocument, type ActiveDocument } from './artifactContext';
 import ArtifactWorkspace, { pendingArtifactDrafts } from './ArtifactWorkspace';
-import { Globe, Files } from 'lucide-react';
+import { pendingSideChats, useSideChatAvailability } from '../hooks/useSideChatAvailability';
+import { SideChatPanel } from './SideChatPanel';
+import { Globe, Files, MessageSquareMore } from 'lucide-react';
 import { defineMessages, useIntl } from '../i18n';
 import { LiveBrowserPanel } from './liveBrowser/LiveBrowserPanel';
 import { PendingBrowserAttachments } from './liveBrowser/PendingBrowserAttachments';
@@ -181,6 +184,11 @@ export default function BaseChat({
   );
   const [artifactDraft, setArtifactDraft] = useState(() => pendingArtifactDrafts.get(sessionId));
   const [artifactScope] = useState(() => artifactDraft?.scope ?? sessionId);
+  const [sideOpen,setSideOpen] = useState(()=>localStorage.getItem('aurvetra-side-open')==='1');
+  const toggleSide = (open:boolean) => {
+    setSideOpen(open);
+    localStorage.setItem('aurvetra-side-open', open ? '1' : '0');
+  };
   const [artifacts, setArtifacts] = useState(() => artifactDraft?.visible ?? false);
   const [requestedArtifact, requestArtifact] = useState<{
     path?: string;
@@ -193,7 +201,11 @@ export default function BaseChat({
   );
 
   useEffect(() => {
-    setBrowserMode(loadBrowserUIState(sessionId).mode);
+    if (pendingSideChats.delete(sessionId)) {
+      setSideOpen(true);
+      setArtifacts(false);
+      setBrowserMode('chatOnly');
+    } else setBrowserMode(loadBrowserUIState(sessionId).mode);
     setBrowserPanelWidth(loadBrowserUIState(sessionId).panelWidth);
   }, [sessionId]);
 
@@ -606,6 +618,15 @@ export default function BaseChat({
     requestArtifact({ path, root: project });
   }
 
+  const showSideButton =
+    !isSubagentSession && isActiveSession && sessionLoaded &&
+    !isExternalBackendWindow() && !isRemoteArchiveOnlyWindow();
+  const supported = useSideChatAvailability(sessionProvider, sessionModel);
+  const canSideChat = showSideButton && supported;
+  const sideTitle = canSideChat ? 'Side Chat' : intl.locale.startsWith('ru')
+    ? 'Side Chat доступен для локальных профилей llama.cpp и Strata'
+    : 'Side Chat requires a managed llama.cpp or Strata profile';
+  const showSide = canSideChat && sideOpen && !showArtifacts && browserMode === 'chatOnly';
   const sessionTools = !isSubagentSession && (
     <div className="aurvetra-tool-group flex gap-1 shrink-0">
       {isActiveSession &&
@@ -618,6 +639,27 @@ export default function BaseChat({
             idle={chatState === ChatState.Idle}
           />
         )}
+      {showSideButton && (
+        <span className="no-drag inline-flex" title={sideTitle}>
+          <Button
+            variant={showSide ? 'secondary' : 'ghost'}
+            size="sm"
+            className="h-8 w-8 p-0"
+            disabled={!canSideChat}
+            title={sideTitle}
+            aria-label="Side Chat"
+            aria-pressed={showSide}
+            data-testid="side-chat-toggle"
+            onClick={() => {
+              setArtifacts(false);
+              setBrowserMode('chatOnly');
+              toggleSide(!showSide);
+            }}
+          >
+            <MessageSquareMore className="size-4" />
+          </Button>
+        </span>
+      )}
       {project && (
         <Button
           variant={showArtifacts ? 'secondary' : 'ghost'}
@@ -628,6 +670,7 @@ export default function BaseChat({
           aria-pressed={showArtifacts}
           data-testid="artifacts-toggle"
           onClick={() => {
+            toggleSide(false);
             setArtifacts(!showArtifacts);
             setBrowserMode('chatOnly');
           }}
@@ -645,6 +688,7 @@ export default function BaseChat({
         data-mode={browserMode}
         onClick={() => {
           setArtifacts(false);
+          toggleSide(false);
           setBrowserMode((m) => (m === 'chatOnly' ? 'split' : 'chatOnly'));
         }}
       >
@@ -877,6 +921,7 @@ export default function BaseChat({
             )}
           </MainPanelLayout>
         </div>
+        {showSide && <SideChatPanel key={sessionId} sessionId={sessionId} provider={sessionProvider!} model={sessionModel ?? undefined} close={()=>toggleSide(false)}/>}
         {browserMode !== 'chatOnly' && !isSubagentSession && (
           <LiveBrowserPanel
             sessionId={sessionId}

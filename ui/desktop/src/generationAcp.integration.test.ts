@@ -1,3 +1,4 @@
+// Modified by AURVETRA to verify read-only Side Chat during Native Mode.
 // Local AI Desktop. Opt in with LAD_GENERATION_ACP_BIN pointing at the built Goose executable.
 import { it, expect, vi } from 'vitest';
 import { spawn } from 'node:child_process';
@@ -165,9 +166,16 @@ it.skipIf(!bin)(
       expect((await apply(0.25)).native).toBe(true);
       const first = prompt(native, 'first');
       await vi.waitFor(() => expect(calls).toHaveLength(1), { timeout: 15000 });
-      expect(calls[0].messages.map((m) => m.role)).toEqual(['user']);
+      expect(calls[0].messages.map((m) => m.role)).toEqual(['system', 'user']);
+      expect(calls[0].messages[0].content).toMatch(/^You are AURVETRA\./);
       expect(calls[0].tools).toBeUndefined();
       expect(calls[0].temperature).toBe(0.25);
+      const snapshot = await rpc<{ provider: string; fragments: string[] }>(
+        '_local_ai/side_snapshot',
+        { sessionId: native, question: 'progress' }
+      );
+      expect(snapshot.provider).toBe(providerId);
+      expect(snapshot.fragments.join(' ')).toContain('first');
       expect((await apply(0.75)).applied.values.temperature).toBe(0.75);
       await prompt(ordinary, 'other');
       expect(calls[1].messages[0].role).toBe('system');
@@ -182,7 +190,7 @@ it.skipIf(!bin)(
         expect(call.messages[0].role).toBe('system');
       }
       expect(calls[2].temperature).toBe(0.75);
-      expect(calls[2].messages.map((m) => m.role)).toEqual(['user', 'assistant', 'user']);
+      expect(calls[2].messages.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'user']);
     } finally {
       release();
       child.kill();

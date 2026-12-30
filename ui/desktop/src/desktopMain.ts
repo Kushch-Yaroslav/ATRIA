@@ -2769,6 +2769,7 @@ ipcMain.handle('goose-secure-profile-switch', async (event, requestedProfile: un
       model: canonicalProfile,
       messages: [{ role: 'user', content: 'Reply with OK.' }],
       max_tokens: 1,
+      chat_template_kwargs: { enable_thinking: false },
       temperature: 0,
       stream: false,
     }),

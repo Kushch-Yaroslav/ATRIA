@@ -2,7 +2,7 @@
   "name": "local-ai-desktop-app",
   "productName": "AURVETRA",
   "desktopName": "local-ai-desktop.desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AURVETRA — independent desktop AI agent",
   "engines": {
     "node": "^24.10.0",

@@ -1,4 +1,13 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Local AI Desktop additions. External inference profiles are not agent runtimes.
+export type StrataMode = 'off' | 'mtp' | 'dflash2';
+export type StrataOptions = {
+  mode: StrataMode;
+  mtp: boolean;
+  dflash2: boolean;
+  muse: boolean;
+  qwen: boolean;
+};
 export interface GgufProfile {
   id?: string;
   name: string;
@@ -6,6 +15,9 @@ export interface GgufProfile {
   executable: string;
   backend?: 'external' | 'native';
   engine?: 'strata';
+  acceleration?: StrataMode;
+  strataResident?: number;
+  strataCpuFfn?: number;
   gpuLayers: number;
   context: number;
   providerId?: string;
@@ -25,6 +37,7 @@ export interface GgufProfile {
   kvOffload?: boolean;
   flashAttention?: 'auto' | 'on' | 'off';
   parallel?: number;
+  sideContext?: number;
   threads?: number;
   batch?: number;
   ubatch?: number;
@@ -51,6 +64,11 @@ export interface RuntimeProbe {
 }
 export type RuntimePhase = 'idle' | 'validating' | 'starting' | 'ready' | 'stopping' | 'failed';
 export interface RuntimeState {
+  contextTokens?: number;
+  requestedParallel?: number;
+  activeAcceleration?: StrataMode;
+  actualParallel?: number;
+  concurrencyNote?: string;
   phase: RuntimePhase;
   profileId?: string;
   error?: string;
@@ -58,6 +76,7 @@ export interface RuntimeState {
   logPath?: string;
 }
 export interface ProfileEntry {
+  strata?: StrataOptions;
   profile: GgufProfile;
   available: boolean;
   error?: string;
@@ -87,4 +106,5 @@ export interface GgufDiscoveryCatalog {
   options: import('./contextDiscovery/contextEstimator').ContextDiscoveryOption[];
   previous: import('./contextDiscovery/contextEstimator').ContextDiscoveryOption[];
 }
-export type GgufDiscoveryResult = import('./contextDiscovery/contextEstimator').ContextDiscoveryResult;
+export type GgufDiscoveryResult =
+  import('./contextDiscovery/contextEstimator').ContextDiscoveryResult;

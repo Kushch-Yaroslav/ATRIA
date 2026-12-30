@@ -8,6 +8,10 @@ import { act, fireEvent, render, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import Hub from './Hub';
+import { pendingSideChats } from '../hooks/useSideChatAvailability';
+vi.mock('./ModelAndProviderContext', () => ({
+  useModelAndProvider: () => ({ currentProvider:'managed', currentModel:'local-gguf' }),
+}));
 import { SessionToolbar } from './Layout/SessionToolbar';
 import { IntlTestWrapper } from '../i18n/test-utils';
 import { createSession } from '../sessions';
@@ -121,6 +125,31 @@ describe('Hub', () => {
     captured.chatInput = null;
     vi.mocked(acpGetLiveVoiceAvailability).mockRejectedValue(new Error('ACP unavailable'));
     vi.mocked(subscribeToAcpRecovery).mockReturnValue(() => undefined);
+  });
+
+  it('opens a new Side Chat without submitting the main draft or starting voice', async () => {
+    const old = window.electron;
+    window.electron = {...old, sideChat: vi.fn(), ggufList: vi.fn().mockResolvedValue([
+      {profile:{backend:'external', providerId:'managed'}},
+    ])};
+    try {
+      vi.mocked(createSession).mockResolvedValueOnce({id:'side-test'} as Session);
+      const navigate = vi.fn();
+      const draft = {current:DRAFT};
+      const hub = renderHub(draft, navigate);
+      const button = hub.getByTestId('side-chat-toggle');
+      await waitFor(() => expect(button).toBeEnabled());
+      fireEvent.click(button);
+      await waitFor(() => expect(navigate).toHaveBeenCalledWith('pair', {
+        disableAnimation:true, resumeSessionId:'side-test',
+      }));
+      expect(pendingSideChats.has('side-test')).toBe(true);
+      expect(draft.current).toBe(DRAFT);
+      hub.unmount();
+    } finally {
+      pendingSideChats.delete('side-test');
+      window.electron = old;
+    }
   });
 
   it('docks the empty chat controls before creating a session', () => {

@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Local AI Desktop. Durable cursors are the work queue. No inference inside SQLite transactions.
 use super::*;
 use sha2::{Digest, Sha256};
@@ -170,7 +171,7 @@ fn bands(v: &[f32]) -> Vec<i64> {
         })
         .collect()
 }
-async fn nearest(
+pub(super) async fn nearest(
     db: &mut SqliteConnection,
     id: i64,
     v: &[f32],

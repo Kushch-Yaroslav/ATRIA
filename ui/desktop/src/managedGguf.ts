@@ -1,4 +1,5 @@
-import { bundledStrataConfig, bundledStrataId, createStrataLaunch, readStrataConfig, strataContextLimit, strataPython } from './strataRuntime';
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
+import { bundledStrataConfig, bundledStrataId, createStrataLaunch, observedMode, validateStrata, readStrataConfig, strataContextLimit, strataWindowsPython } from './strataRuntime';
 import { ManagedSseObservation } from './managedSseObservation';
 import { classifyRuntimeFailure as classifyProbeRuntimeFailure } from './contextDiscovery/runtimeFailure';
 import { detectManagedReasoning } from './ggufReasoningCapabilities';
@@ -21,6 +22,7 @@ import { openSync, closeSync, existsSync, fstatSync, writeSync } from 'node:fs';
 import path from 'node:path';
 import {
   buildArguments,
+  supportsReservedSlots,
   inspectProfile,
   preflightLaunchProfile,
   probeRuntime,
@@ -58,7 +60,8 @@ import {
 } from './contextDiscovery/contextEstimate';
 import { vramEstimatorMarginBytes } from './contextDiscovery/vramBudget';
 import { LlamaServerReadinessTimeout, waitForLlamaServerReadiness } from './managedGgufStartup';
-import { GgufInferenceQueue } from './ggufInferenceQueue';
+import { canonicalGooseSecureModelProfileId, GOOSE_SECURE_MODEL_PROVIDER_ID, secureProfileEngine } from './secureModelProfiles';
+import { SideChat, fitSidePrompt } from './sideChat';
 import { GgufKvScheduler, GgufContextBudgetError, boundGgufGeneration } from './ggufKvScheduler';
 export type { GgufProfile } from './ggufTypes';
 function runtimeFingerprint(profile: GgufProfile) {
@@ -67,6 +70,7 @@ function runtimeFingerprint(profile: GgufProfile) {
     id: profile.id,
     backend: profile.backend,
     executable: profile.executable,
+    sideContext: profile.sideContext,
     args: buildArguments(profile, 0),
   });
 }
@@ -82,6 +86,10 @@ interface RuntimeInferenceContext {
   kvUnified: boolean | null;
   maxConcurrentRequests: number;
   upstreamModel?: string;
+  museStrata?: boolean;
+  auxiliaryTokens?: number;
+  sideTokens?: number;
+  poolTokens?: number;
 }
 
 function kvPolicyFromArguments(args: readonly string[]): boolean | null {
@@ -327,7 +335,7 @@ export class ManagedGguf {
       throw new Error('No verified active model context');
     return context.contextTokens;
   }
-  private readonly inferenceQueue = new GgufInferenceQueue();
+
   private readonly kvScheduler = new GgufKvScheduler();
   private runtimeRequestCount = 0;
   private runtimeLease?: RuntimeLease;
@@ -460,6 +468,35 @@ export class ManagedGguf {
     const file = path.join(this.root, `gguf-inference-${new Date().toISOString().slice(0, 10)}.jsonl`);
     this.telemetryWrites = this.telemetryWrites.then(() => fs.appendFile(file, record, { mode: 0o600 })).catch(() => {});
   }
+  // With only one sequence, preserve the primary prompt (including draft/checkpoints)
+  // across a Side Chat turn. The reservation stays held through restore, even on abort.
+  private async preserveSerialSlot(endpoint: GgufEndpoint) {
+    const index = endpoint.args?.indexOf('--slot-save-path') ?? -1;
+    if (index < 0) throw runtimeError('unsupportedBudget', 'Slot snapshots unavailable');
+    const filename = 'side-' + randomUUID() + '.bin';
+    const file = path.join(endpoint.args![index + 1], filename);
+    const action = async (name: string) => {
+      const response = await fetch(endpoint.url + '/slots/0?action=' + name, {
+        method: 'POST', headers: { Authorization: 'Bearer ' + endpoint.key, 'Content-Type':'application/json' },
+        body: JSON.stringify({filename}), signal: AbortSignal.timeout(120000),
+      });
+      await response.arrayBuffer();
+      if (!response.ok) throw runtimeError('serverError','KV ' + name + ' failed');
+    };
+    const slots = await fetch(endpoint.url + '/slots', {
+      headers: {Authorization:'Bearer '+endpoint.key},signal:AbortSignal.timeout(10000),
+    });
+    if (!slots.ok) throw runtimeError('unsupportedBudget','Slot inspection unavailable');
+    const [slot] = await slots.json();
+    if (!slot || slot.is_processing) throw runtimeError('runtimeBusy');
+    if (!slot.n_prompt_tokens) return async () => this.eraseKvSlot(endpoint,0);
+    try { await action('save'); }
+    catch (e) { await fs.rm(file,{force:true}); throw e; }
+    return async () => {
+      try { if (this.endpoint === endpoint) await action('restore'); }
+      finally { await fs.rm(file,{force:true}); }
+    };
+  }
   private async eraseKvSlot(endpoint: GgufEndpoint, slot: number) {
     const response = await fetch(`${endpoint.url}/slots/${slot}?action=erase`, {
       method: 'POST', headers: { Authorization: `Bearer ${endpoint.key}`, 'Content-Type': 'application/json' },
@@ -528,11 +565,11 @@ export class ManagedGguf {
         const bundled = this.profiles.find((profile) => profile.id === bundledStrataId);
         if (bundled) {
           bundled.model = bundledStrataConfig;
-          bundled.executable = strataPython;
+          bundled.executable = strataWindowsPython;
         } else if (!existsSync(path.join(this.root, 'strata-bundled-initialized'))) {
           this.profiles.push({
             id: bundledStrataId, name: 'Qwen4.0 35B Q6_K Uncensored', engine: 'strata',
-            backend: 'external', model: bundledStrataConfig, executable: strataPython,
+            backend: 'external', model: bundledStrataConfig, executable: strataWindowsPython,
             gpuLayers: 0, context: 524288, cacheK: 'q8_0', cacheV: 'q8_0',
           });
           await this.atomic('gguf-profiles.json', this.profiles);
@@ -629,7 +666,7 @@ export class ManagedGguf {
       proposed,
       runtimeContext,
       inferenceQueue: active
-        ? this.runtimeInferenceContext?.kvUnified === true && this.runtimeInferenceContext.maxConcurrentRequests > 1 ? this.kvScheduler.snapshot() : this.inferenceQueue.snapshot()
+        ? this.kvScheduler.snapshot()
         : { capacity: 0, active: 0, waiting: 0 },
       lastFailure: this.runtimeFailures.get(profileId),
     };
@@ -650,6 +687,32 @@ export class ManagedGguf {
     for (const win of BrowserWindow.getAllWindows()) win.webContents.send('gguf-profiles-changed');
     return saved;
   }
+  async applyStrata(owner:WebContents,id:string, acceleration:GgufProfile['acceleration'], parallel:number) {
+    const token=await this.acquireRuntimeLease(owner);
+    const lease=this.assertLease(token);
+    lease.inFlight=true;
+    try {
+      const stored=this.profile(id);
+      const previous=this.effectiveProfile;
+      if(stored.engine!=='strata' || this.state.phase!=='ready' || this.state.profileId!==id ||
+        !previous || !acceleration || ![1,2,3,4].includes(parallel)) throw runtimeError('runtimeBusy');
+      const next={...stored,acceleration,parallel};
+      validateStrata(next,(await readStrataConfig(next.model)).options);
+      try {
+        await this.start(this.launchProfile(next),lease.controller.signal);
+        if(this.state.activeAcceleration!==acceleration || this.state.actualParallel!==parallel)
+          throw new Error('Strata did not confirm the requested accelerator and slots');
+        if(this.profile(id)!==stored) throw runtimeError('runtimeBusy');
+        await this.save(next);
+      } catch (error) {
+        await this.start(previous,new AbortController().signal);
+        throw error;
+      }
+    } finally {
+      lease.inFlight=false;
+      this.releaseRuntimeLease(token);
+    }
+  }
   async reloadProfile(id: string, token: string) {
     const lease = this.assertLease(token);
     if (lease.inFlight || this.runtimeRequestCount) throw runtimeError('runtimeBusy');
@@ -666,9 +729,13 @@ export class ManagedGguf {
     const p = this.profile(profileId);
     if (p.engine === 'strata') {
       const config = await readStrataConfig(p.model);
-      const visionSupported = Boolean(config.vision?.mmproj);
+      const visionSupported = Boolean(config.vision?.mmproj || config.glimmerProjector);
       return { visionSupported, visionError: undefined, vision: visionSupported && p.visionEnabled !== false,
-        embeddedMtp: false, thinking: true, nativeEfforts: true };
+        embeddedMtp: false, thinking: true, nativeEfforts: true,
+        reasoning: config.muse ? {
+          thinkingSupported: true, thinkingToggleSupported: false, reasoningEffortSupported: true,
+          supportedEfforts: ['low','medium','high','xhigh'], status: 'available',
+        } as import('./ggufReasoningCapabilities').ManagedReasoningCapabilities : undefined };
     }
     const meta = await inspectGguf(p.model);
     const runtime = await probeRuntime(p.executable);
@@ -1242,7 +1309,10 @@ export class ManagedGguf {
             : stored;
         let inaccessible = profile.model;
         try {
-          if (profile.engine === 'strata') await readStrataConfig(profile.model);
+          if (profile.engine === 'strata') {
+            const { runtime, options } = await readStrataConfig(profile.model);
+            return { profile: { ...profile, executable: runtime.python }, strata: options, available: true };
+          }
           for (const file of [
             profile.model,
             profile.visionEnabled === false ? undefined : profile.projector,
@@ -1267,11 +1337,15 @@ export class ManagedGguf {
     if (this.canonicalRuntime && profile.backend !== 'native' && profile.engine !== 'strata')
       profile = { ...profile, executable: this.canonicalRuntime };
     if (profile.engine === 'strata') {
-      await readStrataConfig(profile.model);
-      if (!profile.name.trim() || !Number.isInteger(profile.context) ||
+      const source = await readStrataConfig(profile.model);
+      validateStrata(profile, source.options);
+      profile = {...profile, parallel:profile.parallel ?? 1};
+      if ((profile.parallel !== undefined && ![1,2,3,4].includes(profile.parallel)) ||
+          (profile.sideContext !== undefined && ![4096,8192,16384].includes(profile.sideContext)) ||
+          !profile.name.trim() || !Number.isInteger(profile.context) ||
           profile.context < 512 || profile.context > strataContextLimit)
         throw runtimeError('invalidValue', 'STRATA profile');
-      profile = { ...profile, backend: 'external', executable: strataPython };
+      profile = { ...profile, backend: 'external', executable: source.runtime.python };
     } else {
       if (!profile.id) profile = await resolveFlashAttentionDefault(profile);
       await validateProfile(profile);
@@ -1328,6 +1402,18 @@ export class ManagedGguf {
   private async persistRuntimeOverrides() {
     await this.atomic('gguf-context-overrides.json', Object.fromEntries(this.runtimeOverrides));
   }
+  // Only the transport matters here. Native Model Mode is a session prompt policy.
+  async prepareSideChat(provider: string, model?: string): Promise<GgufEndpoint & { secureModel?: string }> {
+    if (!provider) throw new Error('Missing session provider');
+    if (provider === GOOSE_SECURE_MODEL_PROVIDER_ID) {
+      const secureModel = canonicalGooseSecureModelProfileId(model);
+      if (!secureModel || !secureProfileEngine(secureModel)) throw new Error('Secure model unavailable');
+      return { url:'http://127.0.0.1:45385', key:'', secureModel };
+    }
+    const entry = (await this.list()).find(({profile}) => profile.providerId === provider && profile.backend !== 'native');
+    if (!entry?.available) throw new Error('Managed profile unavailable');
+    return this.prepare(entry.profile.id!);
+  }
   async prepare(id: string): Promise<GgufEndpoint> {
     // initialize calls prepare; do not recursively await initialize here.
     const profile = this.profile(id);
@@ -1358,16 +1444,19 @@ export class ManagedGguf {
   }
   private async route(id: string, req: IncomingMessage, res: ServerResponse) {
     const controller = new AbortController();
+    const role = req.headers['x-local-ai-agent-role'] ?? 'main';
+    const side = role === 'side';
     const requestId = randomUUID();
     const sessionHeader = req.headers['agent-session-id'];
     const sessionId = typeof sessionHeader === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(sessionHeader) ? sessionHeader : undefined;
-    const diagnostic = (phase: string, extra: Record<string, unknown> = {}) => this.recordInference({ requestId, sessionId, profileId: id, phase, ...extra });
+    const diagnostic = (phase: string, extra: Record<string, unknown> = {}) => !side && this.recordInference({ requestId, sessionId, profileId: id, phase, ...extra });
     let counted = false;
     let leaveRuntimeRequest: (() => void) | undefined;
-    let releaseInference: (() => void) | undefined;
+
     let kvLease: { slot: number; release: () => void } | undefined;
     let kvEndpoint: GgufEndpoint | undefined;
     let kvCleanupSlots: number[] = [];
+    let restoreSerial: (() => Promise<void>) | undefined;
     let observation: ProtocolObservation | undefined;
     const sseObservation = new ManagedSseObservation();
     let streamFailureKind: string | undefined;
@@ -1378,22 +1467,25 @@ export class ManagedGguf {
       kvLease = undefined;
       if (lease) {
         try {
+          await restoreSerial?.();
           if (kvEndpoint && this.endpoint === kvEndpoint) for (const slot of kvCleanupSlots) await this.eraseKvSlot(kvEndpoint, slot);
         } catch {
           // Never reuse a reservation while its KV might still occupy the pool.
-          if (this.endpoint === kvEndpoint) await this.stopChild();
-          this.runtimeFailures.set(id, { kind: 'kvCleanupFailed', at: new Date().toISOString() });
+          if (this.endpoint === kvEndpoint) {
+            if (lease.slot !== 0) this.kvScheduler.quarantine(lease.slot);
+            this.publish({ ...this.state, actualParallel: Math.max(1,(this.state.actualParallel ?? 2) - 1),
+              concurrencyNote: lease.slot === 0 ? 'Slot restore failed. The next turn will reprocess the saved conversation.' : 'Auxiliary KV cleanup failed. Reload to restore slots.' });
+          }
+          if (!side) this.runtimeFailures.set(id, { kind: 'kvCleanupFailed', at: new Date().toISOString() });
         } finally { lease.release(); diagnostic('released', { slot: lease.slot, ...this.kvScheduler.snapshot() }); }
       }
     };
     res.on('close', () => {
-      if (!res.writableEnded) controller.abort();
-      if (counted) {
-        counted = false;
-        this.requests.set(id, Math.max(0, (this.requests.get(id) ?? 1) - 1));
+      if (!res.writableEnded) {
+        controller.abort();
+        if (!side && this.flightId === id && this.runtimeRequestCount === 1 && !counted)
+          this.controller?.abort();
       }
-      if (!res.writableEnded && this.flightId === id && !(this.requests.get(id) ?? 0))
-        this.controller?.abort();
     });
     try {
       const gateway = this.gateways.get(id)!;
@@ -1406,18 +1498,19 @@ export class ManagedGguf {
       this.profile(id);
       const requestUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
       if (req.method === 'GET' && ['/v1/models', '/models'].includes(requestUrl.pathname)) {
-        const requiresLiveContext = requestUrl.searchParams.get('context_limit') === '1';
-        if (requiresLiveContext) {
-          leaveRuntimeRequest = await this.enterRuntimeRequest(controller.signal);
-          await this.activate(id, true, controller.signal);
-          if (controller.signal.aborted) return;
-          counted = true;
-          this.requests.set(id, (this.requests.get(id) ?? 0) + 1);
-        }
-        const runtimeContext =
-          this.runtimeInferenceContext?.profileId === id ? this.runtimeInferenceContext : undefined;
-        if (requiresLiveContext && !runtimeContext)
-          throw runtimeError('contextUnavailable', 'No live llama-server context was reported');
+        // Session restore and model discovery are metadata reads. A cold server
+        // has configured limits only. Admission always uses the live slot check.
+        const plan = this.launchProfile(this.profile(id));
+        const slots = plan.parallel ?? (plan.engine === 'strata' ? 1 : 2);
+        const auxiliary = plan.engine === 'strata' || slots === 1 ? plan.context :
+          Math.min(plan.context,plan.sideContext ?? 4096);
+        const runtimeContext = this.runtimeInferenceContext?.profileId === id
+          ? this.runtimeInferenceContext
+          : requestUrl.searchParams.get('context_limit') === '1' ? {
+            contextTokens: plan.context, auxiliaryTokens: auxiliary,
+            totalSlots: slots, kvUnified: plan.engine !== 'strata' && slots > 1,
+            poolTokens: plan.context + (slots - 1)*auxiliary,
+          } : undefined;
         res.setHeader('Content-Type', 'application/json');
         res.end(
           JSON.stringify({
@@ -1429,14 +1522,11 @@ export class ManagedGguf {
                 owned_by: 'local',
                 ...(runtimeContext
                   ? {
-                      context_window: req.headers['x-local-ai-agent-role'] === 'subagent' && runtimeContext.kvUnified === true && runtimeContext.maxConcurrentRequests > 1
-                        ? Math.floor(runtimeContext.contextTokens / runtimeContext.totalSlots / 256) * 256 : runtimeContext.contextTokens,
+                      context_window: role === 'subagent' ? runtimeContext.auxiliaryTokens : runtimeContext.contextTokens,
                       meta: {
-                        n_ctx: req.headers['x-local-ai-agent-role'] === 'subagent' && runtimeContext.kvUnified === true && runtimeContext.maxConcurrentRequests > 1
-                          ? Math.floor(runtimeContext.contextTokens / runtimeContext.totalSlots / 256) * 256 : runtimeContext.contextTokens,
-                        kv_reservation_pool_tokens: runtimeContext.kvUnified === true ? runtimeContext.contextTokens : undefined,
-                        child_context_tokens: runtimeContext.kvUnified === true && runtimeContext.maxConcurrentRequests > 1
-                          ? Math.floor(runtimeContext.contextTokens / runtimeContext.totalSlots / 256) * 256 : runtimeContext.contextTokens,
+                        n_ctx: role === 'subagent' ? runtimeContext.auxiliaryTokens : runtimeContext.contextTokens,
+                        kv_reservation_pool_tokens: runtimeContext.poolTokens,
+                        child_context_tokens: runtimeContext.auxiliaryTokens,
                         total_slots: runtimeContext.totalSlots,
                         kv_unified: runtimeContext.kvUnified,
                       },
@@ -1465,16 +1555,20 @@ export class ManagedGguf {
       if (controller.signal.aborted) return;
       leaveRuntimeRequest = await this.enterRuntimeRequest(controller.signal);
       if (controller.signal.aborted) return;
-      if (this.auditEnabled) {
+      if (side && ((this.state.profileId && this.state.profileId !== id && this.state.phase === 'ready') ||
+          (this.flightId && this.flightId !== id))) throw runtimeError('runtimeBusy');
+      if (!side && this.auditEnabled) {
         observation = new ProtocolObservation(Buffer.concat(chunks));
         this.auditRecords.push(observation.summary);
         if (this.auditRecords.length > 32) this.auditRecords.shift();
       }
       await this.activate(id, true, controller.signal);
       if (controller.signal.aborted) return;
+      counted = true;
+      this.requests.set(id, (this.requests.get(id) ?? 0) + 1);
       const context = this.runtimeInferenceContext!;
       let body = Buffer.concat(chunks);
-      if (context.upstreamModel) {
+      if (!side && context.upstreamModel) {
         const payload = JSON.parse(body.toString('utf8'));
         payload.model = context.upstreamModel;
         const template = payload.chat_template_kwargs;
@@ -1484,30 +1578,36 @@ export class ManagedGguf {
         } else if (typeof template?.reasoning_effort === 'string') {
           // Goose's existing Qwen transport uses medium for the middle preset.
           // STRATA Qwen4 calls that preset high.
-          const effort = template.reasoning_effort === 'medium' ? 'high' : template.reasoning_effort;
+          const effort = !context.museStrata && template.reasoning_effort === 'medium'
+            ? 'high' : template.reasoning_effort;
           template.reasoning_effort = effort;
           payload.reasoning_effort = effort;
         }
         body = Buffer.from(JSON.stringify(payload));
       }
-      if (context.kvUnified === true && context.maxConcurrentRequests > 1) {
-        const originalPayload = JSON.parse(body.toString('utf8'));
-        if (originalPayload.n !== undefined && originalPayload.n !== 1)
-          throw runtimeError('unsupportedBudget', 'Multiple completions require separate reservations');
-        const child = req.headers['x-local-ai-agent-role'] === 'subagent';
-        const budget = child ? Math.floor(context.contextTokens / context.totalSlots / 256) * 256 : context.contextTokens;
-        diagnostic('waiting', { role: child ? 'subagent' : 'main', effectiveLimit: budget, ...this.kvScheduler.snapshot() });
-        kvLease = await this.kvScheduler.acquire(budget, !child, controller.signal);
-        diagnostic('admitted', { slot: kvLease.slot, effectiveLimit: budget, ...this.kvScheduler.snapshot() });
-        kvEndpoint = await this.activate(id, true, controller.signal);
-        if (this.runtimeInferenceContext !== context)
-          throw runtimeError('serverError', 'Runtime changed while waiting for KV capacity');
-        kvCleanupSlots = child ? [kvLease.slot] : Array.from({ length: context.totalSlots }, (_, slot) => slot);
-        for (const slot of kvCleanupSlots) await this.eraseKvSlot(kvEndpoint, slot);
+      const child = role === 'subagent';
+      const budget = side ? context.sideTokens! : child ? context.auxiliaryTokens! : context.contextTokens;
+      diagnostic('waiting', { role, effectiveLimit: budget, ...this.kvScheduler.snapshot() });
+      kvLease = await this.kvScheduler.acquire(budget, !child && !side, controller.signal);
+      diagnostic('admitted', { slot: kvLease.slot, effectiveLimit: budget, ...this.kvScheduler.snapshot() });
+      if (this.runtimeInferenceContext !== context || !this.endpoint)
+        throw runtimeError('serverError', 'Runtime changed while waiting for KV capacity');
+      const endpoint = this.endpoint;
+      kvEndpoint = endpoint;
+      const payload = JSON.parse(body.toString('utf8'));
+      const parallel = context.maxConcurrentRequests > 1;
+      const strata = !!context.upstreamModel;
+      if (parallel && payload.n !== undefined && payload.n !== 1)
+        throw runtimeError('unsupportedBudget', 'Multiple completions require separate reservations');
+      if (parallel && !strata && (child || side)) kvCleanupSlots = [kvLease.slot];
+      if (side) {
+        const fitted = await fitSidePrompt(endpoint, context.upstreamModel, payload, budget, controller.signal);
+        if (!strata && !parallel) restoreSerial = await this.preserveSerialSlot(endpoint);
+        body = Buffer.from(JSON.stringify(strata ? fitted : { ...fitted, id_slot: kvLease.slot }));
+      } else if (parallel && !strata) {
         if (child) {
-          const payload = originalPayload;
-          const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${kvEndpoint.key}` };
-          const rendered = await fetch(kvEndpoint.url + '/apply-template', {
+          const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${endpoint.key}` };
+          const rendered = await fetch(endpoint.url + '/apply-template', {
             method: 'POST', headers, body: JSON.stringify(payload), signal: controller.signal,
           });
           if (!rendered.ok) throw runtimeError('unsupportedBudget', 'Server cannot render request for KV accounting');
@@ -1515,7 +1615,7 @@ export class ManagedGguf {
           if (typeof prompt !== 'string' || payload.messages?.some((message: { content?: unknown }) =>
             Array.isArray(message.content) && message.content.some((part: { type?: string }) => part.type !== 'text')))
             throw runtimeError('unsupportedBudget', 'Multimodal KV accounting is not supported by this runtime policy');
-          const tokenized = await fetch(kvEndpoint.url + '/tokenize', {
+          const tokenized = await fetch(endpoint.url + '/tokenize', {
             method: 'POST', headers, body: JSON.stringify({ content: prompt, add_special: true, parse_special: true }),
             signal: controller.signal,
           });
@@ -1524,14 +1624,11 @@ export class ManagedGguf {
           if (!Array.isArray(tokens)) throw runtimeError('unsupportedBudget', 'Invalid server token count');
           diagnostic('prompt_counted', { slot: kvLease.slot, promptTokens: tokens.length, effectiveLimit: budget });
           body = Buffer.from(JSON.stringify({ ...boundGgufGeneration(payload, tokens.length, budget), id_slot: kvLease.slot }));
+        } else {
+          body = Buffer.from(JSON.stringify({ ...payload, id_slot: 0 }));
         }
-      } else {
-        releaseInference = await this.inferenceQueue.acquire(controller.signal);
       }
-      const endpoint = kvEndpoint ?? await this.activate(id, true, controller.signal);
       if (controller.signal.aborted) return;
-      counted = true;
-      this.requests.set(id, (this.requests.get(id) ?? 0) + 1);
       const response = await fetch(endpoint.url + '/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${endpoint.key}` },
@@ -1543,7 +1640,7 @@ export class ManagedGguf {
       let responseErrorKind: string | undefined;
       if (!response.ok) {
         responseErrorKind = await upstreamFailureKind(response);
-        this.runtimeFailures.set(id, {
+        if (!side) this.runtimeFailures.set(id, {
           kind: responseErrorKind,
           at: new Date().toISOString(),
           httpStatus: response.status,
@@ -1561,11 +1658,11 @@ export class ManagedGguf {
             const { done, value } = await reader.read();
             if (done) break;
             observation?.chunk(value);
-            if (isEventStream) for (const event of sseObservation.feed(value)) {
+            if (!side && isEventStream) for (const event of sseObservation.feed(value)) {
               diagnostic(String(event.phase), { ...event, slot: kvLease?.slot, httpStatus: response.status });
               if (event.phase === 'stream_error') {
                 streamFailureKind = String(event.kind);
-                this.runtimeFailures.set(id, { kind: streamFailureKind, at: new Date().toISOString(), httpStatus: response.status });
+                if (!side) this.runtimeFailures.set(id, { kind: streamFailureKind, at: new Date().toISOString(), httpStatus: response.status });
               }
             }
             if (isEventStream && !streamDone) {
@@ -1583,20 +1680,20 @@ export class ManagedGguf {
           await reader.cancel().catch(() => {});
         }
       }
-      if (response.ok && isEventStream && !streamDone && !streamFailureKind && !controller.signal.aborted) {
-        this.runtimeFailures.set(id, { kind: 'streamAborted', at: new Date().toISOString() });
+      if (!side && response.ok && isEventStream && !streamDone && !streamFailureKind && !controller.signal.aborted) {
+        if (!side) this.runtimeFailures.set(id, { kind: 'streamAborted', at: new Date().toISOString() });
         res.destroy(
           new Error('GGUF:streamAborted: llama-server closed the event stream before [DONE]')
         );
         return;
       }
-      if (response.ok && !streamFailureKind) this.runtimeFailures.delete(id);
+      if (!side && response.ok && !streamFailureKind) this.runtimeFailures.delete(id);
       await cleanupKv();
       res.end();
     } catch (error) {
       if (controller.signal.aborted) {
         diagnostic('cancelled', { slot: kvLease?.slot });
-        this.runtimeFailures.set(id, { kind: 'cancelled', at: new Date().toISOString() });
+        if (!side) this.runtimeFailures.set(id, { kind: 'cancelled', at: new Date().toISOString() });
         return;
       }
       const failureCode = classifyManagedGatewayFailure(error, controller.signal, res.headersSent);
@@ -1606,7 +1703,7 @@ export class ManagedGguf {
         effectiveLimit: error.effectiveLimit, promptTokens: error.promptTokens,
       } : {};
       diagnostic('error', { kind: failureCode, slot: kvLease?.slot, streaming: res.headersSent, ...budgetDetails });
-      this.runtimeFailures.set(id, {
+      if (!side) this.runtimeFailures.set(id, {
         kind: failureCode.slice('GGUF:'.length).replace(/:$/, ''),
         at: new Date().toISOString(),
       });
@@ -1629,7 +1726,7 @@ export class ManagedGguf {
       }
     } finally {
       await cleanupKv();
-      releaseInference?.();
+
       observation?.finish();
       if (counted) {
         counted = false;
@@ -1720,8 +1817,15 @@ export class ManagedGguf {
     profile: GgufProfile,
     signal: AbortSignal,
     verboseDiagnostics = false,
-    diagnosticLogPath?: string
+    diagnosticLogPath?: string,
+    fallback?: string
   ): Promise<GgufEndpoint> {
+    const requestedProfile = profile;
+    const requested = profile.parallel ?? (profile.engine === 'strata' ? 1 : 2);
+    let note = fallback;
+    if (![1,2,3,4].includes(requested)) note = 'Unsupported slot count';
+    if (requested !== 1 && (profile.gpuBlockIds || (profile.moeCacheMode !== 'standard' && (profile.moeCacheMiB || profile.moeCacheMode === 'automatic'))))
+      note = 'Custom MoE placement requires one slot';
     const strata = profile.engine === 'strata';
     if (!strata) profile = await resolveFlashAttentionDefault(profile);
     const id = profile.id!;
@@ -1733,9 +1837,12 @@ export class ManagedGguf {
       this.publish({ phase: 'validating', profileId: id });
       const capabilities =
         strata || profile.backend === 'native' ? undefined : await probeRuntime(profile.executable);
+      if (capabilities && requested !== 1 && !supportsReservedSlots(capabilities))
+        note = 'Runtime lacks protected unified KV slots';
+      profile = { ...profile, parallel: note ? 1 : requested };
       if (!strata && !capabilities) await validateProfile(profile);
       const launchConfiguration = capabilities
-        ? await preflightLaunchProfile(profile, capabilities)
+        ? await preflightLaunchProfile(capabilities.flags.includes('--parallel') ? profile : {...profile,parallel:undefined}, capabilities)
         : profile;
       signal.throwIfAborted();
       if (profile.backend === 'native') throw runtimeError('nativeUnsupported', 'external process');
@@ -1749,7 +1856,7 @@ export class ManagedGguf {
       });
       const key = randomBytes(32).toString('hex');
       const args = strata
-        ? ['--ctx-size', String(profile.context), '--cache-type-k', profile.cacheK ?? 'q8_0',
+        ? ['--parallel', String(profile.parallel), '--ctx-size', String(profile.context), '--cache-type-k', profile.cacheK ?? 'q8_0',
            '--cache-type-v', profile.cacheK ?? 'q8_0']
         : buildArguments(launchConfiguration, port, capabilities);
       if (!profile.chatTemplate && capabilities?.flags.includes('--chat-template-file')) {
@@ -1762,11 +1869,11 @@ export class ManagedGguf {
           args.push('--chat-template-file', templatePath);
         }
       }
-      if (args.includes('--kv-unified') && capabilities?.flags.includes('--slot-save-path')) {
+      if (capabilities?.flags.includes('--slot-save-path')) {
         const slotDirectory = path.join(this.root, 'runtime-slots');
         await fs.mkdir(slotDirectory, { recursive: true, mode: 0o700 });
         args.push('--slot-save-path', slotDirectory);
-        if (capabilities.flags.includes('--no-context-shift')) args.push('--no-context-shift');
+        if (args.includes('--kv-unified') && capabilities.flags.includes('--no-context-shift')) args.push('--no-context-shift');
       }
       if (verboseDiagnostics) args.push('--verbose');
       if (
@@ -1786,6 +1893,7 @@ export class ManagedGguf {
       if (previousSize > 16 * 1024 * 1024) await fs.rename(logPath, logPath + '.1');
       if (strata) strataLaunch = await createStrataLaunch(profile, port, key, this.root, logPath);
       const childArgs = strataLaunch?.args ?? args;
+      const executable = strataLaunch?.executable ?? profile.executable;
       const fd = openSync(logPath, 'a', 0o600);
       logStart = fstatSync(fd).size;
       this.logStarts.set(id, logStart);
@@ -1794,13 +1902,14 @@ export class ManagedGguf {
         signal.throwIfAborted();
         const protectedLinux = process.platform === 'linux' && existsSync('/usr/bin/setpriv');
         child = spawn(
-          protectedLinux ? '/usr/bin/setpriv' : profile.executable,
-          protectedLinux ? ['--pdeathsig', 'KILL', profile.executable, ...childArgs] : childArgs,
+          protectedLinux ? '/usr/bin/setpriv' : executable,
+          protectedLinux ? ['--pdeathsig', 'KILL', executable, ...childArgs] : childArgs,
           {
             stdio: ['ignore', 'pipe', 'pipe'],
             windowsHide: true,
             env: {
               ...process.env,
+              ...strataLaunch?.env,
               LLAMA_API_KEY: key,
               ...(strata ? { PYTHONUTF8: '1', PYTHONNOUSERSITE: '1', PYTHONHOME: '', PYTHONPATH: '' } : {}),
               ...((profile.speculativeMode ?? 'off') === 'off' ||
@@ -1878,7 +1987,7 @@ export class ManagedGguf {
           this.currentFingerprint = undefined;
           this.effectiveProfile = undefined;
           this.runtimeInferenceContext = undefined;
-          this.inferenceQueue.setCapacity(1);
+
           if (this.state.phase !== 'stopping' && !signal.aborted)
             this.publish({
               phase: 'failed',
@@ -1928,27 +2037,43 @@ export class ManagedGguf {
       }
       signal.throwIfAborted();
       const endpoint = { url: `http://127.0.0.1:${port}`, key, args, logPath };
-      const runtimeInferenceContext = strataLaunch
-        ? { profileId: id, contextTokens: profile.context, totalSlots: 1, kvUnified: false,
-            maxConcurrentRequests: 1, upstreamModel: strataLaunch.model }
-        : await this.inspectRuntimeInferenceContext(
-        id,
-        endpoint,
-        args,
-        logPath,
-        signal
-      );
-      signal.throwIfAborted();
-      this.endpoint = endpoint;
-      if (runtimeInferenceContext.kvUnified === true && runtimeInferenceContext.maxConcurrentRequests > 1) {
-        for (let slot = 0; slot < runtimeInferenceContext.totalSlots; slot++) await this.eraseKvSlot(endpoint, slot);
-        this.kvScheduler.configure(runtimeInferenceContext.totalSlots, runtimeInferenceContext.contextTokens);
+      const slots = profile.parallel!;
+      let context: RuntimeInferenceContext;
+      if (strataLaunch) {
+        const response = await fetch(endpoint.url + '/slots', {
+          headers: { Authorization: 'Bearer ' + key },
+          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+        });
+        const live = response.ok ? await response.json() : null;
+        if (!Array.isArray(live) || !live.length || live.some(slot => slot.n_ctx < profile.context || !Number.isSafeInteger(slot.n_ctx)) ||
+            new Set(live.map(slot => slot.id)).size !== live.length)
+          throw runtimeError('contextUnavailable', 'Cannot verify STRATA slot capacity');
+        context = { profileId: id, contextTokens: profile.context, totalSlots: live.length,
+          kvUnified: false, maxConcurrentRequests: live.length, upstreamModel: strataLaunch.model,
+          museStrata: strataLaunch.muse };
+      } else {
+        context = await this.inspectRuntimeInferenceContext(id, endpoint, args, logPath, signal);
       }
-      this.runtimeInferenceContext = runtimeInferenceContext;
-      this.inferenceQueue.setCapacity(runtimeInferenceContext.maxConcurrentRequests);
-      this.currentFingerprint = runtimeFingerprint(profile);
+      signal.throwIfAborted();
+      if (context.maxConcurrentRequests !== slots || context.contextTokens < profile.context ||
+          (slots > 1 && !strata && !context.kvUnified))
+        throw runtimeError('contextUnavailable', 'Backend did not confirm requested slots and full primary context');
+      context.contextTokens = Math.min(context.contextTokens, profile.context);
+      context.sideTokens = Math.min(context.contextTokens, profile.sideContext ?? 4096);
+      context.auxiliaryTokens = strata || slots === 1 ? context.contextTokens : context.sideTokens;
+      context.poolTokens = context.contextTokens + (slots - 1) * context.auxiliaryTokens;
+      if (slots > 1 && !strata) await this.eraseKvSlot(endpoint, 1);
+      const activeAcceleration = strataLaunch ?
+        await observedMode(logPath+'.engine',strataLaunch.logOffset).catch(()=>undefined) : undefined;
+      if(strataLaunch && activeAcceleration && profile.acceleration && activeAcceleration!==strataLaunch.mode)
+        throw new Error('Strata started with a different accelerator: '+activeAcceleration);
+      this.kvScheduler.configure(slots, context.poolTokens, true);
+      this.runtimeInferenceContext = context;
+      this.endpoint = endpoint;
+      this.currentFingerprint = runtimeFingerprint(requestedProfile);
       this.effectiveProfile = { ...profile };
-      this.publish({ phase: 'ready', profileId: id, args, logPath });
+      this.publish({ phase: 'ready', profileId: id, args, logPath, contextTokens: context.contextTokens,
+        activeAcceleration, actualParallel: slots, requestedParallel: requested, concurrencyNote: note });
       return this.endpoint;
     } catch (error) {
       await strataLaunch?.cleanup().catch(() => {});
@@ -1956,6 +2081,11 @@ export class ManagedGguf {
       const failedArgs = this.state.profileId === id ? this.state.args : undefined;
       const failureCode = await classifyRuntimeFailure(failedLogPath, logStart);
       await this.stopChild();
+      if (!signal.aborted && !note && (profile.parallel ?? 1) > 1) {
+        const reason = failureCode === 'deviceMemory' ? 'Insufficient device memory' :
+          String(error).slice(0, 240);
+        return this.start(requestedProfile, signal, verboseDiagnostics, diagnosticLogPath, reason);
+      }
       this.publish(
         signal.aborted
           ? { phase: 'idle' }
@@ -1982,11 +2112,11 @@ export class ManagedGguf {
     this.currentFingerprint = undefined;
     this.effectiveProfile = undefined;
     this.runtimeInferenceContext = undefined;
-    this.inferenceQueue.setCapacity(1);
+
     if (!child) return;
     this.publish({ ...this.state, phase: 'stopping' });
     await new Promise<void>((resolve) => {
-      const timer = setTimeout(() => child.kill('SIGKILL'), 3000);
+      const timer = setTimeout(() => child.kill('SIGKILL'), strata ? 30000 : 3000);
       child.once('exit', () => {
         clearTimeout(timer);
         resolve();
@@ -2147,6 +2277,10 @@ export function registerManagedGguf(canonicalOverride?: string) {
     },
     canonical
   );
+  const side = new SideChat(app.getPath('userData'), (provider, model) =>
+    service.prepareSideChat(provider, model)
+  );
+  ipcMain.handle('side-chat', (_, request) => side.request(request));
   ipcMain.handle('gguf-runtime', () => canonical);
   ipcMain.handle('gguf-list', () => service.list());
   const profilesChanged = () => {
@@ -2199,6 +2333,10 @@ export function registerManagedGguf(canonicalOverride?: string) {
   ipcMain.handle('gguf-prepare', async (_event, id: string) => {
     await service.initialize();
     return service.prepare(id);
+  });
+  ipcMain.handle('gguf-apply-strata',async(event,id,mode,parallel)=>{
+    await service.applyStrata(event.sender,id,mode,parallel);
+    profilesChanged();
   });
   ipcMain.handle('gguf-start', (_event, id: string) => service.activate(id));
   ipcMain.handle('gguf-state', () => service.state);

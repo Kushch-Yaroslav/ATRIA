@@ -1,3 +1,4 @@
+// Modified by AURVETRA for managed inference concurrency and Side Chat.
 // Modified for Local AI Desktop: session inference settings.
 // Modified for Local AI Desktop: persistent knowledge graphs.
 // Modified for Local AI Desktop: source revision scoped to explicit chat project.
@@ -30,6 +31,14 @@ impl AcpConnection {
                     &self.services.session_manager,
                     req,
                     provider.sampling_backend(&model),
+                )
+                .await
+                .internal_err();
+            }
+            if method == "_local_ai/side_snapshot" {
+                return crate::session::knowledge_graph::side_snapshot(
+                    &self.services.session_manager,
+                    params,
                 )
                 .await
                 .internal_err();

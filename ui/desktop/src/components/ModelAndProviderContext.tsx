@@ -8,7 +8,6 @@ import React, {
   useEffect,
   useMemo,
   useCallback,
-  useRef,
 } from 'react';
 import { toastError, toastSuccess } from '../toasts';
 import Model, { getProviderMetadata } from './settings/models/modelInterface';
@@ -28,7 +27,6 @@ import {
 import { defineMessages, useIntl } from '../i18n';
 // Modified for Local AI Desktop: wait for fixed Goose Secure profiles to load before selecting them.
 import {
-  isGooseSecureModelProfileId,
   canonicalGooseSecureModelProfileId,
   GOOSE_SECURE_MODEL_PROVIDER_ID,
   GOOSE_SECURE_UNLOAD_PROFILE_ID,
@@ -113,7 +111,6 @@ function patchAcpSessionProviderModel(
 export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> = ({ children }) => {
   const [currentModel, setCurrentModel] = useState<string | null>(null);
   const [currentProvider, setCurrentProvider] = useState<string | null>(null);
-  const restoredSecureProfile = useRef<string | null>(null);
   const intl = useIntl();
 
   const changeModel = useCallback(
@@ -129,7 +126,6 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
         if (providerName === GOOSE_SECURE_MODEL_PROVIDER_ID) {
           phase = 'secure-profile';
           await window.electron.gooseSecureProfileSwitch(modelName);
-          restoredSecureProfile.current = modelName;
           if (modelName === GOOSE_SECURE_UNLOAD_PROFILE_ID) {
             toastSuccess({
               title: intl.formatMessage(i18n.modelUnloadedTitle),
@@ -276,39 +272,14 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
       }
 
 
-      // Host-side llama-server returns to its fixed default when the VM stops.
-      // Restore only a persisted, fixed Goose Secure profile through the existing
-      // authenticated inference-only IPC. The unload action intentionally stays
-      // unloaded and arbitrary provider/model values never reach this bridge.
+      // Restore the displayed preference without loading weights. Explicit model
+      // selection and inference requests use the authenticated bridge on demand.
       if (provider === GOOSE_SECURE_MODEL_PROVIDER_ID) {
-        if (model === GOOSE_SECURE_UNLOAD_PROFILE_ID) {
-          restoredSecureProfile.current = model;
-        } else if (isGooseSecureModelProfileId(model)) {
-          const canonicalModel = canonicalGooseSecureModelProfileId(model) ?? model;
-          if (canonicalModel !== model) {
-            await acpSaveDefaults(provider, canonicalModel);
-            model = canonicalModel;
-          }
-          if (restoredSecureProfile.current !== canonicalModel) {
-            restoredSecureProfile.current = canonicalModel;
-            try {
-              await window.electron.gooseSecureProfileSwitch(canonicalModel);
-            } catch (error) {
-              restoredSecureProfile.current = null;
-              toastError({
-                title: intl.formatMessage(i18n.modelChangeFailed, {
-                  provider,
-                  model,
-                }),
-                msg: `${error}`,
-                traceback: errorMessage(error),
-              });
-              throw error;
-            }
-          }
+        const canonicalModel = canonicalGooseSecureModelProfileId(model);
+        if (canonicalModel && canonicalModel !== model) {
+          await acpSaveDefaults(provider, canonicalModel);
+          model = canonicalModel;
         }
-      } else {
-        restoredSecureProfile.current = null;
       }
 
       setCurrentModel(model);

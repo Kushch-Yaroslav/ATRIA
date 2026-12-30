@@ -36,6 +36,8 @@ import { trackModelChanged } from '../../../../utils/analytics';
 import {
   GOOSE_SECURE_MODEL_PROVIDER_ID,
   GOOSE_SECURE_UNLOAD_PROFILE_ID,
+  isSecureContextVariant,
+  secureProfileEngine,
 } from '../../../../secureModelProfiles';
 
 const messages = defineMessages({
@@ -154,6 +156,8 @@ export default function ModelsBottomBar({
   const ordinary = models.filter((entry) => {
     const key = JSON.stringify([entry.provider, entry.name]);
     if (managedProviders.has(entry.provider) || seen.has(key)) return false;
+    if (entry.provider === GOOSE_SECURE_MODEL_PROVIDER_ID &&
+        isSecureContextVariant(entry.name) && entry.name !== model) return false;
     seen.add(key);
     return true;
   });
@@ -226,7 +230,9 @@ export default function ModelsBottomBar({
     categoryChoice ?? (provider && isLocalModel(provider, managedProviders) ? 'local' : 'api');
   const categoryMatches = (local: boolean) =>
     category === 'all' || (category === 'local') === local;
-  const engine = engineChoice ?? selectedProfile?.profile.engine ?? 'llama';
+  const engine = engineChoice ?? selectedProfile?.profile.engine ??
+    (provider === GOOSE_SECURE_MODEL_PROVIDER_ID ? secureProfileEngine(model) : undefined) ??
+    'llama';
   const externalRows = external.filter(
     (entry) =>
       categoryMatches(true) &&
@@ -236,7 +242,11 @@ export default function ModelsBottomBar({
   const ordinaryRows = ordinary.filter(
     (entry) =>
       categoryMatches(isLocalModel(entry.provider, managedProviders)) &&
-      !(category === 'local' && engine === 'strata') &&
+      (category !== 'local' || (
+        entry.provider === GOOSE_SECURE_MODEL_PROVIDER_ID
+          ? entry.name === GOOSE_SECURE_UNLOAD_PROFILE_ID || secureProfileEngine(entry.name) === engine
+          : engine === 'llama'
+      )) &&
       matches(entry.alias ?? entry.name, entry.provider)
   );
   return (

@@ -21,6 +21,14 @@ const { request, sessionInfo, snapshot, setSessionMetadata, activitySnapshots, r
     activitySnapshots: vi.fn().mockReturnValue([]),
   })
 );
+const { changeModel, providersList } = vi.hoisted(() => ({
+  changeModel: vi.fn().mockResolvedValue(true),
+  providersList: vi.fn().mockResolvedValue({ entries: [] }),
+}));
+vi.mock('./ModelAndProviderContext', () => ({
+  useModelAndProvider: () => ({ changeModel }),
+}));
+
 let emitDiscoveryProgress:
   | ((state: {
       busy: boolean;
@@ -44,7 +52,7 @@ vi.mock('@agentclientprotocol/sdk', () => ({
 vi.mock('../acp/acpConnection', () => ({
   getAcpClient: async () => ({
     connection: { agent: { request } },
-    goose: { sessionInfo_unstable: sessionInfo },
+    goose: { sessionInfo_unstable: sessionInfo, providersList_unstable: providersList },
   }),
 }));
 vi.mock('../acp/chatSessionStore', () => ({
@@ -152,6 +160,40 @@ describe('SessionSettingsPopover', () => {
     expect(screen.getByLabelText('Agent mode')).toHaveValue('approve');
     expect(request).not.toHaveBeenCalled();
     expect(window.electron.ggufDiscoveryAcquire).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['muse-glimmer-1.5-30b-uncensored-q5_k_m-500k-q8', '500K', '500k'],
+    ['qwen4-35b-a3b-uncensored-ad-q6_k-512k-q8', '512K', '512k'],
+  ])('offers secure generation controls before the first message for %s', async (model, label, size) => {
+    const providerId = 'local-llama-secure';
+    const smaller = model.replace(size, '256k');
+    providersList.mockResolvedValueOnce({
+      entries: [{ providerId, models: [{ id: model, reasoning: true }, { id: smaller, reasoning: true }] }],
+    });
+    snapshot.mockReturnValue(undefined);
+    function NewChat() {
+      const [draft, change] = useState<NewChatSettings>({});
+      return <SessionSettingsPopover sessionId={null} provider={providerId} model={model} draft={draft} onDraftChange={change} />;
+    }
+    const user = userEvent.setup();
+    render(<NewChat />, { wrapper: IntlTestWrapper });
+    await user.click(screen.getByRole('button', { name: 'Session settings' }));
+    expect(await screen.findByLabelText('Reasoning effort')).toHaveValue('high');
+    if (model.startsWith('qwen')) {
+      expect(screen.getByLabelText('Thinking')).toHaveValue('on');
+    } else {
+      expect(screen.queryByLabelText('Thinking')).not.toBeInTheDocument();
+    }
+    expect(screen.getByRole('option', { name: label })).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Reasoning effort'), 'low');
+    await user.selectOptions(screen.getByLabelText('Context'), smaller);
+    expect(changeModel).toHaveBeenCalledWith(null, expect.objectContaining({
+      name: smaller,
+      provider: providerId,
+      request_params: { thinking_effort: 'low' },
+    }));
+    expect(request).not.toHaveBeenCalled();
   });
 
   it('switches visible discovery maxima with KV precision without applying or loading', async () => {
