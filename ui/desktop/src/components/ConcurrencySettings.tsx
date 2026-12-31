@@ -19,6 +19,13 @@ export function ConcurrencySettings({
     !!profile.gpuBlockIds ||
     (profile.moeCacheMode !== 'standard' &&
       (!!profile.moeCacheMiB || profile.moeCacheMode === 'automatic'));
+  const slots = locked ? 1 : (profile.parallel ?? (profile.engine === 'strata' ? 1 : 2));
+  const secondary =
+    profile.engine === 'strata'
+      ? profile.context
+      : Math.min(profile.context, profile.sideContext ?? 4096);
+  const planned = profile.context + (slots - 1) * secondary;
+  const fmt = (n: number) => n.toLocaleString(ru ? 'ru' : 'en');
   const select = 'block w-full rounded border p-1.5 bg-background-primary text-text-primary';
   return (
     <div className="col-span-full grid grid-cols-2 gap-2 py-2 text-xs">
@@ -60,14 +67,26 @@ export function ConcurrencySettings({
         </select>
       </label>
       <div className="col-span-full text-text-secondary">
+        {Number.isSafeInteger(planned) && planned > 0 && (
+          <div className="font-medium text-text-primary tabular-nums mb-1">
+            {ru ? 'План по профилю' : 'Profile plan'} · {fmt(profile.context)}
+            {slots > 1 && (
+              <>
+                {' '}
+                + {slots - 1} × {fmt(secondary)} = {fmt(planned)}
+              </>
+            )}
+            {ru ? ' токенов суммарно' : ' tokens in total'}
+          </div>
+        )}
         {locked
           ? ru
             ? 'Для этого размещения MoE доступен один слот.'
             : 'Custom MoE placement requires one slot.'
           : profile.engine === 'strata'
             ? ru
-              ? 'Для каждого слота Strata может выделить полное окно.'
-              : 'Strata may allocate a full context per slot.'
+              ? 'Каждый слот Strata получает полный лимит. Память KV может расти с числом слотов.'
+              : 'Each Strata slot has the full limit. More slots can increase KV memory.'
             : ru
               ? 'Квота добавляется к окну агента для каждого дополнительного слота.'
               : 'Each additional slot adds this quota to the primary window.'}{' '}

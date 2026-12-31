@@ -27,6 +27,7 @@ import { toastError } from '../toasts';
 import MentionPopover, { DisplayItemWithMatch } from './MentionPopover';
 import { COST_TRACKING_ENABLED } from '../updates';
 import { CostTracker } from './bottom_menu/CostTracker';
+import { InferenceManager } from './InferenceManager';
 import { ContextWindowIndicator } from './bottom_menu/ContextWindowIndicator';
 import { ContextXrayDialog, DraftContextDialog } from './context_xray/ContextXrayDialog';
 import { DroppedFile, useFileDrop } from '../hooks/useFileDrop';
@@ -352,29 +353,71 @@ export default function ChatInput({
       setModelOverride(null);
     }
   }, [sessionModel, sessionProvider, configModel, configProvider, sessionId, modelOverride]);
+  const [localProfile, setLocalProfile] = useState<string>();
+  const [reservation, setReservation] = useState<{ quota: number; prompt?: number }>();
+  useEffect(() => {
+    setReservation(undefined);
+    if (!sessionId || !localProfile || !window.electron.ggufReservation) return;
+    let revision = 0;
+    const sync = () => {
+      const ticket = ++revision;
+      void window.electron
+        .ggufReservation(localProfile, sessionId)
+        .then((row) => {
+          if (ticket === revision) setReservation(row);
+        })
+        .catch(() => {
+          if (ticket === revision) setReservation(undefined);
+        });
+    };
+    sync();
+    const off = window.electron.ggufOnInference?.((event) => {
+      if (
+        event.profileId === localProfile &&
+        event.sessionId === sessionId &&
+        event.role === 'main' &&
+        ['admitted', 'prompt_counted', 'released'].includes(event.phase)
+      )
+        sync();
+    });
+    return () => {
+      revision++;
+      off?.();
+    };
+  }, [localProfile, sessionId]);
   const [managedContextLimit, setManagedContextLimit] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;
+    let attempt = 0;
+    setLocalProfile(undefined);
     const refresh = async () => {
+      const ticket = ++attempt;
       const [profiles, runtime] = await Promise.all([
         window.electron.ggufList(),
         window.electron.ggufState(),
       ]);
       const selected = profiles.find(
         (entry) =>
-          entry.profile.providerId === effectiveProvider && entry.profile.backend !== 'native'
+          !!effectiveProvider &&
+          entry.profile.providerId === effectiveProvider &&
+          entry.profile.backend !== 'native'
       );
       let limit: number | null = null;
       if (selected) {
         if (runtime.phase === 'ready' && runtime.profileId === selected.profile.id) {
           const index = runtime.args?.indexOf('--ctx-size') ?? -1;
-          limit = runtime.contextTokens ?? (index >= 0 ? Number(runtime.args![index + 1]) : selected.profile.context);
+          limit =
+            runtime.contextTokens ??
+            (index >= 0 ? Number(runtime.args![index + 1]) : selected.profile.context);
         } else {
           limit = (await window.electron.ggufDiscoveryCatalog(selected.profile.id!))
             .selectedContext;
         }
       }
-      if (alive) setManagedContextLimit(limit);
+      if (alive && ticket === attempt) {
+        setManagedContextLimit(limit);
+        setLocalProfile(selected?.profile.id);
+      }
     };
     void refresh().catch(() => {
       if (alive) setManagedContextLimit(null);
@@ -1563,13 +1606,16 @@ export default function ChatInput({
       sessionLoaded={sessionLoaded}
     />
   );
-  const effectiveContextLimit = managedContextLimit ?? tokenLimit;
+  const effectiveContextLimit = reservation?.quota ?? managedContextLimit ?? tokenLimit;
   const contextIndicator = (
-    <ContextWindowIndicator
-      totalTokens={totalTokens || 0}
-      tokenLimit={effectiveContextLimit}
-      onOpen={sessionId || toolbar ? () => setContextXrayOpen(true) : undefined}
-    />
+    <>
+      {localProfile && <InferenceManager compact />}
+      <ContextWindowIndicator
+        totalTokens={reservation?.prompt ?? (totalTokens || 0)}
+        tokenLimit={effectiveContextLimit}
+        onOpen={sessionId || toolbar ? () => setContextXrayOpen(true) : undefined}
+      />
+    </>
   );
   return (
     <div

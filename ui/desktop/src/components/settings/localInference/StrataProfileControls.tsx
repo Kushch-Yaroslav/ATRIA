@@ -139,7 +139,7 @@ export default function StrataProfileControls({
             </label>
           )}
         </div>
-        <ConcurrencySettings profile={draft} disabled={busy} change={patch} />
+        <ConcurrencySettings profile={{ ...draft, context }} disabled={busy} change={patch} />
         <details>
           <summary className="cursor-pointer py-1 font-medium">
             {t('Advanced settings', 'Расширенные настройки')}

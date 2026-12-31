@@ -1,3 +1,5 @@
+// Modified by AURVETRA for the live inference panel.
+import { InferenceManager } from '../../InferenceManager';
 import { useState } from 'react';
 import LocalEngineTabs, { type LocalEngine } from './LocalEngineTabs';
 import StrataModels from './StrataModels';
@@ -15,9 +17,14 @@ export default function LocalInferenceSection() {
   );
   return (
     <section id="local-inference" className="space-y-4 pr-4 pb-8">
-      <MemoryMonitor />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <InferenceManager />
+        <MemoryMonitor />
+      </div>
       <LocalEngineTabs engine={engine} onChange={setEngine} />
-      {engine === 'strata' ? <StrataModels /> : (
+      {engine === 'strata' ? (
+        <StrataModels />
+      ) : (
         <>
           <AdvancedLocalInference initialProfileId={profileId} />
           <LocalInferenceSettings />
