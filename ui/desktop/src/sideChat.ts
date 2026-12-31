@@ -240,6 +240,7 @@ export class SideChat {
           Authorization: 'Bearer ' + ep.key,
           'Content-Type': 'application/json',
           'x-local-ai-agent-role': 'side',
+          ...(!ep.secureModel && /^[a-zA-Z0-9_-]{1,128}$/.test(id) ? {'agent-session-id': id} : {}),
         },
         body: JSON.stringify(ep.secureModel ? {
           model: ep.secureModel,

@@ -15,7 +15,16 @@ export class GgufContextBudgetError extends Error {
 export class GgufKvScheduler {
   private slots = 1;
   private dedicated = false;
-  private consecutiveMain = 0;
+  private adaptive = false;
+  private interchangeable = false;
+  setAdaptive(enabled: boolean) {
+    this.adaptive = enabled;
+    this.drain();
+  }
+  prioritize(key: string, priority: number) {
+    for (const entry of this.waiting) if (entry.key === key) entry.priority = priority;
+    this.drain();
+  }
   private quarantined = new Set<number>();
   quarantine(slot: number) {
     this.quarantined.add(slot);
@@ -27,17 +36,22 @@ export class GgufKvScheduler {
     budget: number;
     main: boolean;
     signal: AbortSignal;
-    resolve: (lease: { slot: number; release: () => void }) => void;
+    priority: number;
+    key?: string;
+    skips: number;
+    spill?: number;
+    resolve: (lease: { budget: number; slot: number; release: () => void }) => void;
     reject: (error: Error) => void;
     abort: () => void;
   }> = [];
 
-  configure(slots: number, tokens: number, dedicated = false) {
+  configure(slots: number, tokens: number, dedicated = false, interchangeable = false) {
     if (!Number.isSafeInteger(slots) || slots < 1 || !Number.isSafeInteger(tokens) || tokens < 1)
       throw new RangeError('Invalid KV capacity');
     this.dedicated = dedicated && slots > 1;
     this.quarantined.clear();
-    this.consecutiveMain = 0;
+    this.interchangeable = interchangeable;
+    this.adaptive = true;
     this.slots = slots;
     this.tokens = tokens;
     this.waiting = this.waiting.filter((waiter) => {
@@ -52,13 +66,33 @@ export class GgufKvScheduler {
   acquire(
     budget: number,
     main: boolean,
-    signal: AbortSignal
-  ): Promise<{ slot: number; release: () => void }> {
+    signal: AbortSignal,
+    options: { key?: string; priority?: number; spill?: number } = {}
+  ): Promise<{ budget: number; slot: number; release: () => void }> {
     signal.throwIfAborted();
     if (!Number.isSafeInteger(budget) || budget < 1 || budget > this.tokens)
       return Promise.reject(new Error('GGUF:contextExceeded: reservation exceeds KV pool'));
     return new Promise((resolve, reject) => {
-      const waiter = { budget, main, signal, resolve, reject, abort: () => {} };
+      const spill = options.spill;
+      if (
+        spill !== undefined &&
+        (!main || !Number.isSafeInteger(spill) || spill < 1 || spill > budget)
+      ) {
+        reject(new RangeError('Invalid secondary reservation'));
+        return;
+      }
+      const waiter = {
+        budget,
+        main,
+        signal,
+        resolve,
+        reject,
+        spill,
+        key: options.key,
+        priority: options.priority ?? (main ? 1 : 0),
+        skips: 0,
+        abort: () => {},
+      };
       waiter.abort = () => {
         this.waiting = this.waiting.filter((entry) => entry !== waiter);
         reject(new DOMException('Cancelled while waiting for KV capacity', 'AbortError'));
@@ -81,7 +115,7 @@ export class GgufKvScheduler {
   }
 
   private drain() {
-    // Once the main agent waits, new children cannot consume the resources it needs.
+    // Age eligible waiters by admissions. After three bypasses they outrank any new request.
     while (this.waiting.length && this.used.size < this.slots) {
       if (this.dedicated && this.quarantined.size >= this.slots - 1) {
         this.waiting = this.waiting.filter((entry) => {
@@ -92,35 +126,40 @@ export class GgufKvScheduler {
         });
         if (!this.waiting.length) return;
       }
-      let index = Math.max(
-        0,
-        this.waiting.findIndex((entry) => entry.main)
+      const free = Array.from({ length: this.slots }, (_, slot) => slot).filter(
+        (slot) => !this.used.has(slot) && !this.quarantined.has(slot)
       );
-      // While serial, give a waiting auxiliary request a turn after a bounded main burst.
-      if (this.slots === 1 && this.consecutiveMain >= 3) {
-        const auxiliary = this.waiting.findIndex((entry) => !entry.main);
-        if (auxiliary >= 0) index = auxiliary;
-      }
-      if (this.dedicated && this.used.has(0)) {
-        index = this.waiting.findIndex((entry) => !entry.main);
-        if (index < 0) break;
-      }
-      const next = this.waiting[index];
-      const available = this.tokens - [...this.used.values()].reduce((a, b) => a + b, 0);
-      if (next.budget > available) break;
-      let slot = this.dedicated && !next.main ? 1 : 0;
-      while (this.used.has(slot) || this.quarantined.has(slot)) slot++;
-      if (slot >= this.slots) break;
+      const shared = !this.dedicated || (this.interchangeable && this.adaptive);
+      const eligible = this.waiting.flatMap((entry, index) => {
+        const slot = free.find(
+          (id) =>
+            shared ||
+            (entry.main ? id === 0 || (this.adaptive && entry.spill !== undefined) : id !== 0)
+        );
+        if (slot === undefined) return [];
+        const budget = slot && !shared && entry.spill ? entry.spill : entry.budget;
+        return [{ entry, index, slot, budget, rank: entry.skips >= 3 ? Infinity : entry.priority }];
+      });
+      if (!eligible.length) break;
+      const {
+        entry: next,
+        index,
+        slot,
+        budget,
+      } = eligible.reduce((a, b) => (b.rank > a.rank ? b : a));
+      // Do not let smaller reservations perpetually bypass a full-window request.
+      if (budget > this.tokens - this.snapshot().reservedTokens) break;
+      for (const { entry } of eligible) if (entry !== next) entry.skips++;
       this.waiting.splice(index, 1);
       next.signal.removeEventListener('abort', next.abort);
       if (next.signal.aborted) {
         next.reject(new DOMException('Cancelled', 'AbortError'));
         continue;
       }
-      this.consecutiveMain = next.main ? this.consecutiveMain + 1 : 0;
-      this.used.set(slot, next.budget);
+      this.used.set(slot, budget);
       let released = false;
       next.resolve({
+        budget,
         slot,
         release: () => {
           if (released) return;

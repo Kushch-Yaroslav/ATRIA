@@ -1,3 +1,4 @@
+import { inspectGguf } from './ggufMetadata';
 // Modified by AURVETRA for managed inference and versioned Strata installations.
 // Local AI Desktop: launch a STRATA model behind the managed OpenAI gateway.
 import fs from 'node:fs/promises';
@@ -521,6 +522,9 @@ export async function createStrataLaunch(
       env: source.runtime.env,
       args: [source.runtime.cli, 'serve', '--config', configPath],
       cleanup: () => fs.rm(directory, { recursive: true, force: true }),
+      version: source.options.version,
+      trainContext: await inspectGguf(flag(args, muse ? '--model' : '--native-dense-gguf') ?? '')
+        .then(m => m.context).catch(() => undefined),
       model: source.model_name as string,
       muse,
       mode,

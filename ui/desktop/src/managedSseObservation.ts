@@ -1,3 +1,4 @@
+// Modified by AURVETRA for inference counters.
 // Local AI Desktop: bounded SSE diagnostics; never emits response text or tool arguments.
 import { StringDecoder } from 'node:string_decoder';
 export class ManagedSseObservation {
@@ -41,6 +42,19 @@ export class ManagedSseObservation {
               : {}),
           });
         }
+        const { prompt_tokens: promptTokens, completion_tokens: outputTokens } = frame.usage ?? {};
+        const speed = frame.timings?.predicted_per_second;
+        if (
+          Number.isSafeInteger(promptTokens) ||
+          Number.isSafeInteger(outputTokens) ||
+          Number.isFinite(speed)
+        )
+          events.push({
+            phase: 'usage',
+            ...(Number.isSafeInteger(promptTokens) ? { promptTokens } : {}),
+            ...(Number.isSafeInteger(outputTokens) ? { outputTokens } : {}),
+            ...(Number.isFinite(speed) ? { speed } : {}),
+          });
         for (const choice of frame.choices ?? []) {
           const delta = choice.delta ?? {};
           if (

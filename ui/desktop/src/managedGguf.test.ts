@@ -323,6 +323,27 @@ describe('owned lazy process', () => {
     expect(listing.data[0].meta).toMatchObject({ total_slots: 2, kv_unified: true });
     expect((await readFile(marker, 'utf8')).trim().split('\n')).toHaveLength(1);
   });
+  it('admits a counted independent chat beside the primary and restores its next full window', async () => {
+    const p = await service.save({ ...base, context: 16384, parallel: 2 });
+    const endpoint = await service.prepare(p.id!);
+    const send = (scenario: string) =>
+      fetch(endpoint.url + '/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + endpoint.key, 'agent-session-id': scenario },
+        body: JSON.stringify({ messages: [], testScenario: scenario, max_tokens: 123 }),
+      });
+    const primary = await send('slow');
+    const second = await send('echo');
+    expect(await second.json()).toMatchObject({
+      id_slot: 1,
+      max_tokens: 123,
+      n_predict: 123,
+      cache_prompt: false,
+    });
+    await primary.text();
+    expect(await (await send('echo')).json()).toMatchObject({ id_slot: 0, max_tokens: 123 });
+    expect((await service.inferenceView())?.reservedTokens).toBe(0);
+  });
   it('preserves the primary window with two additional protected slots', async () => {
     const p = await service.save({ ...base, context: 96 * 1024, parallel: 3 });
     const endpoint = await service.prepare(p.id!);

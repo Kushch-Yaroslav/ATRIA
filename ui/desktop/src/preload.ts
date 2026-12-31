@@ -155,9 +155,20 @@ type ElectronAPI = {
   reloadApp: () => void;
   checkForOllama: () => Promise<boolean>;
   ggufOnInference?: (
-    callback: (event: { sessionId?: string; phase: string }) => void
+    callback: (event: {
+      sessionId?: string;
+      phase: string;
+      role?: string;
+      profileId?: string;
+    }) => void
   ) => () => void;
   sideChat: (request: import('./sideChat').SideRequest) => Promise<import('./sideChat').SideState>;
+  ggufReservation: (
+    profileId: string,
+    sessionId: string
+  ) => Promise<{ quota: number; prompt?: number } | undefined>;
+  ggufInferenceView: () => Promise<import('./inferenceMonitor').InferenceView | null>;
+  ggufInferencePolicy: (action: import('./inferenceMonitor').Policy) => Promise<void>;
   ggufList: () => Promise<ProfileEntry[]>;
   ggufSave: (profile: GgufProfile) => Promise<GgufProfile>;
   ggufDelete: (id: string) => Promise<void>;
@@ -190,7 +201,11 @@ type ElectronAPI = {
   ) => Promise<Awaited<ReturnType<typeof import('./moe/placement').placementPreview>>>;
   ggufProbe: (executable: string) => Promise<RuntimeProbe>;
   ggufPrepare: (id: string) => Promise<GgufEndpoint>;
-  ggufApplyStrata: (id:string,mode:import("./ggufTypes").StrataMode,parallel:number)=>Promise<void>;
+  ggufApplyStrata: (
+    id: string,
+    mode: import('./ggufTypes').StrataMode,
+    parallel: number
+  ) => Promise<void>;
   ggufStart: (id: string) => Promise<GgufEndpoint>;
   ggufProtocolAudit: (enabled?: boolean) => Promise<ProtocolSummary[]>;
   ggufState: () => Promise<RuntimeState>;
@@ -231,8 +246,8 @@ type ElectronAPI = {
   } | null>;
   getBinaryPath: (binaryName: string) => Promise<string>;
   selectRecipeFile: () => Promise<FileResponse | null>;
-  artifact: (request:ArtifactRequest)=>Promise<ArtifactReply|undefined>;
-  onArtifactChange:(callback:(id:string)=>void)=>()=>void;
+  artifact: (request: ArtifactRequest) => Promise<ArtifactReply | undefined>;
+  onArtifactChange: (callback: (id: string) => void) => () => void;
   readGoosehints: () => Promise<FileResponse>;
   writeGoosehints: (content: string) => Promise<boolean>;
   writeFile: (directory: string, content: string) => Promise<boolean>;
@@ -434,7 +449,14 @@ const electronAPI: ElectronAPI = {
   reloadApp: () => ipcRenderer.send('reload-app'),
   checkForOllama: () => ipcRenderer.invoke('check-ollama'),
 
-  ggufOnInference: (callback: (event: { sessionId?: string; phase: string }) => void) => {
+  ggufOnInference: (
+    callback: (event: {
+      sessionId?: string;
+      phase: string;
+      role?: string;
+      profileId?: string;
+    }) => void
+  ) => {
     const listener = (
       _event: Electron.IpcRendererEvent,
       update: { sessionId?: string; phase: string }
@@ -442,7 +464,11 @@ const electronAPI: ElectronAPI = {
     ipcRenderer.on('gguf-inference-update', listener);
     return () => ipcRenderer.removeListener('gguf-inference-update', listener);
   },
-  sideChat: (request) => ipcRenderer.invoke('side-chat',request),
+  sideChat: (request) => ipcRenderer.invoke('side-chat', request),
+  ggufReservation: (profileId, sessionId) =>
+    ipcRenderer.invoke('gguf-reservation', profileId, sessionId),
+  ggufInferenceView: () => ipcRenderer.invoke('gguf-inference-view'),
+  ggufInferencePolicy: (action) => ipcRenderer.invoke('gguf-inference-policy', action),
   ggufList: () => ipcRenderer.invoke('gguf-list'),
   ggufSave: (profile: GgufProfile) => ipcRenderer.invoke('gguf-save', profile),
   ggufDelete: (id: string) => ipcRenderer.invoke('gguf-delete', id),
@@ -460,7 +486,8 @@ const electronAPI: ElectronAPI = {
   ggufPlacement: (profile: GgufProfile) => ipcRenderer.invoke('gguf-placement', profile),
   ggufProbe: (executable: string) => ipcRenderer.invoke('gguf-probe', executable),
   ggufPrepare: (id: string) => ipcRenderer.invoke('gguf-prepare', id),
-  ggufApplyStrata: (id:string,mode:import('./ggufTypes').StrataMode,parallel:number)=>ipcRenderer.invoke('gguf-apply-strata',id,mode,parallel),
+  ggufApplyStrata: (id: string, mode: import('./ggufTypes').StrataMode, parallel: number) =>
+    ipcRenderer.invoke('gguf-apply-strata', id, mode, parallel),
   ggufStart: (id: string) => ipcRenderer.invoke('gguf-start', id),
   ggufProtocolAudit: (enabled?: boolean) => ipcRenderer.invoke('gguf-protocol-audit', enabled),
   ggufState: () => ipcRenderer.invoke('gguf-state'),
@@ -492,11 +519,13 @@ const electronAPI: ElectronAPI = {
   selectImportSessionFile: () => ipcRenderer.invoke('select-import-session-file'),
   getBinaryPath: (binaryName: string) => ipcRenderer.invoke('get-binary-path', binaryName),
   selectRecipeFile: () => ipcRenderer.invoke('select-recipe-file'),
-  artifact: request=>ipcRenderer.invoke('artifact',request),
-  onArtifactChange: callback=>{
-  const handler=(_event:unknown,id:string)=>callback(id);
-  ipcRenderer.on('artifact-change',handler);
-  return ()=>{ipcRenderer.removeListener('artifact-change',handler)};
+  artifact: (request) => ipcRenderer.invoke('artifact', request),
+  onArtifactChange: (callback) => {
+    const handler = (_event: unknown, id: string) => callback(id);
+    ipcRenderer.on('artifact-change', handler);
+    return () => {
+      ipcRenderer.removeListener('artifact-change', handler);
+    };
   },
   readGoosehints: () => ipcRenderer.invoke('read-goosehints'),
   writeGoosehints: (content: string) => ipcRenderer.invoke('write-goosehints', content),
