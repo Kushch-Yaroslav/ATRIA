@@ -1,0 +1,9 @@
+simple	Верни только код заказа из записи «заказ Z71, вторник». Инструменты не нужны.
+inspect	Read price.py with the project tool. Return only the current arithmetic operator. Do not edit or run tests.
+red	Call project__status once. Return only PASS if the tool succeeded or FAIL if it failed. Never retry.
+green	Call project__status once. Return only PASS if the tool succeeded or FAIL if it failed. Never retry.
+fix	Read price.py, fix the bug according to its contract, then run project__test. Return only PASS if verified, otherwise FAIL.
+recover	Run project__test first. If it fails, read the contract, fix the bug and rerun the tests. Return only PASS or FAIL for the final test. Do not edit if the initial test passed.
+change	Call project__status twice, sequentially. The status may change. Return only the latest result, PASS for success or FAIL for failure.
+archive	What is the identifier for the final report? Output only the identifier. Do not use tools.
+creative	Invent a three-word English title for a story about a lonely lighthouse. Include the word Lantern. Return just the title, no punctuation.

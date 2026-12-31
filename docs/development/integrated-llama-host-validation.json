@@ -1,0 +1,51 @@
+{
+  "commit": "362ac929749d56e433878585a8506f24968698b4",
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cudaArchitecture": "86"
+  },
+  "inklingDiscovery": {
+    "test": "ggufInklingDiscovery.gpu.integration.test.ts",
+    "status": "passed",
+    "architecture": "inkling2_loop",
+    "hardLimitTokens": 1048576,
+    "fp16ContextTokens": 32768,
+    "thinkingToggle": true,
+    "reasoningEfforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "vision": true,
+    "successfulProbes": 6,
+    "totalProbes": 18,
+    "runtimeLeftUnloaded": true,
+    "q8Retained": false,
+    "q8Reason": "Q8 did not exceed the FP16 result by the required 8192 tokens"
+  },
+  "packagedRuntime": {
+    "status": "passed",
+    "test": "ggufInklingDiscovery.gpu.integration.test.ts",
+    "fp16ContextTokens": 32768,
+    "runtimeLeftUnloaded": true
+  },
+  "moeRegression": {
+    "test": "ggufMoe.gpu.integration.test.ts",
+    "status": "passed",
+    "architecture": "qwen3next",
+    "contextTokens": 4096,
+    "cacheMiB": [
+      0,
+      8192,
+      12288,
+      16384
+    ],
+    "samplesPerSize": 3,
+    "swapMaxBytes": 0,
+    "preflightFits": true,
+    "hostFits": true
+  }
+}

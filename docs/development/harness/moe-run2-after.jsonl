@@ -1,0 +1,9 @@
+{"task":"history","median_us":897,"p95_us":923}
+{"task":"extract","success":true,"input":1626,"output":4,"calls":[],"errors":0,"repeats":0,"ms":1323,"answer":"R57","total":0,"provider_errors":0}
+{"task":"sort","success":true,"input":1626,"output":7,"calls":[],"errors":0,"repeats":0,"ms":356,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":true,"input":3305,"output":31,"calls":[["calculator__add",17]],"errors":0,"repeats":0,"ms":1078,"answer":"17","total":17,"provider_errors":0}
+{"task":"sequence","success":true,"input":5041,"output":57,"calls":[["calculator__add",21],["calculator__divide",3]],"errors":0,"repeats":0,"ms":1746,"answer":"7","total":7,"provider_errors":0}
+{"task":"recover","success":false,"input":5098,"output":60,"calls":[["calculator__divide",0],["calculator__add",13]],"errors":1,"repeats":0,"ms":2009,"answer":"**13**","total":13,"provider_errors":0}
+{"task":"memory","success":true,"input":2140,"output":7,"calls":[],"errors":0,"repeats":0,"ms":1172,"answer":"NARWHAL79","total":0,"provider_errors":0}
+{"task":"replay","ms":106,"requests":3,"wire_chars":24269,"plan":true,"feedback":true,"paired":true}
+{"task":"graph","ranks":[1,1,1,1,1],"median_us":1204,"p95_us":3341}

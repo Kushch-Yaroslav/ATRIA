@@ -1,0 +1,56 @@
+{
+  "dense-control": {
+    "before": {
+      "n": 16,
+      "answer": 16,
+      "strict": 16,
+      "tokens": 23853,
+      "ms": 13759,
+      "calls": 0
+    },
+    "after": {
+      "n": 16,
+      "answer": 16,
+      "strict": 16,
+      "tokens": 23853,
+      "ms": 13829,
+      "calls": 0
+    }
+  },
+  "dense-long": {
+    "before": {
+      "n": 4,
+      "answer": 3,
+      "strict": 0,
+      "tokens": 84289,
+      "ms": 29130,
+      "calls": 11
+    },
+    "after": {
+      "n": 4,
+      "answer": 4,
+      "strict": 4,
+      "tokens": 66115,
+      "ms": 9265,
+      "calls": 8
+    }
+  },
+  "moe-long": {
+    "before": {
+      "n": 4,
+      "answer": 4,
+      "strict": 0,
+      "tokens": 63947,
+      "ms": 18404,
+      "calls": 12
+    },
+    "after": {
+      "n": 4,
+      "answer": 4,
+      "strict": 4,
+      "tokens": 41444,
+      "ms": 6594,
+      "calls": 8
+    }
+  }
+}

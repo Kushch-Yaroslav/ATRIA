@@ -1,0 +1,9 @@
+{"task":"history","median_us":920,"p95_us":963}
+{"task":"extract","success":false,"input":1569,"output":12,"calls":[],"errors":0,"repeats":0,"ms":626,"answer":"The reservation code from the note is R57.","total":0,"provider_errors":0}
+{"task":"sort","success":true,"input":1569,"output":7,"calls":[],"errors":0,"repeats":0,"ms":55,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":false,"input":1573,"output":3,"calls":[],"errors":0,"repeats":0,"ms":43,"answer":"17","total":0,"provider_errors":0}
+{"task":"sequence","success":false,"input":1579,"output":2,"calls":[],"errors":0,"repeats":0,"ms":40,"answer":"6","total":0,"provider_errors":0}
+{"task":"recover","success":false,"input":3239,"output":72,"calls":[["calculator__divide",0]],"errors":1,"repeats":0,"ms":623,"answer":"The operation failed due to a division by zero. Let's proceed with the next step.\n\nNow, let's us","total":0,"provider_errors":0}
+{"task":"memory","success":false,"input":2009,"output":5,"calls":[],"errors":0,"repeats":0,"ms":112,"answer":"todo__todo_write","total":0,"provider_errors":0}
+{"task":"replay","ms":107,"requests":3,"wire_chars":23343,"plan":false,"feedback":false,"paired":true}
+{"task":"graph","ranks":[null,null,1,1,null],"median_us":1285,"p95_us":3414}

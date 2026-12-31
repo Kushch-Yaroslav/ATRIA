@@ -1,0 +1,44 @@
+[
+  [
+    "user",
+    "Use Live Browser on the current Ticket page. Read the ticket code drawn on its canvas with browser_screenshot. Reply with only the code."
+  ],
+  [
+    "assistant",
+    "Reading the ticket code from its canvas \u2014 taking a screenshot now."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_state"
+  ],
+  [
+    "response",
+    [
+      [
+        "text",
+        0
+      ]
+    ]
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "response",
+    [
+      [
+        "image",
+        14692
+      ],
+      [
+        "text",
+        0
+      ]
+    ]
+  ],
+  [
+    "assistant",
+    "PLUTO 317"
+  ]
+]

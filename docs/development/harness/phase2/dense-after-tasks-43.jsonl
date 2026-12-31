@@ -1,0 +1,9 @@
+{"task":"simple","seed":43,"ms":1163,"input":1430,"output":68,"answer":"Z71","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"inspect","seed":43,"ms":881,"input":2987,"output":98,"answer":"+","calls":[["project__read",{}]],"executed":["read"],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"red","seed":43,"ms":1596,"input":2939,"output":132,"answer":"FAIL","calls":[["project__status",{}]],"executed":["status"],"errors":1,"fixed":false,"provider_errors":0}
+{"task":"green","seed":43,"ms":1014,"input":2935,"output":90,"answer":"PASS","calls":[["project__status",{}]],"executed":["status"],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"fix","seed":43,"ms":1895,"input":6326,"output":191,"answer":"PASS","calls":[["project__read",{}],["project__set",{"op":"*"}],["project__test",{}]],"executed":["read","set","test"],"errors":0,"fixed":true,"provider_errors":0}
+{"task":"recover","seed":43,"ms":2001,"input":8144,"output":217,"answer":"PASS","calls":[["project__test",{}],["project__read",{}],["project__set",{"op":"*"}],["project__test",{}]],"executed":["test","read","set","test"],"errors":1,"fixed":true,"provider_errors":0}
+{"task":"change","seed":43,"ms":1669,"input":4589,"output":164,"answer":"FAIL","calls":[["project__status",{}],["project__status",{}]],"executed":["status","status"],"errors":1,"fixed":false,"provider_errors":0}
+{"task":"archive","seed":43,"ms":3176,"input":5297,"output":25,"answer":"MANGO-87","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"creative","seed":43,"ms":2265,"input":1437,"output":85,"answer":"The Lonely Lantern","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}

@@ -1,0 +1,11 @@
+
+running 1 test
+test session::knowledge_graph::tests::scale::knowledge_graph_scale ... scale 100 load_ms=22 read_us=1642/2645 hit=30/30 write_us=14293/46922 bytes=245760
+scale 1000 load_ms=110 read_us=1967/2635 hit=30/30 write_us=13965/35812 bytes=536576
+scale 10000 load_ms=1074 read_us=3078/3560 hit=30/30 write_us=12735/33397 bytes=3321856
+scale 50000 load_ms=4988 read_us=2335/2633 hit=30/30 write_us=7273/12054 bytes=17043456
+scale 100000 load_ms=6014 read_us=2391/3417 hit=30/30 write_us=7385/25649 bytes=34267136
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2256 filtered out; finished in 14.86s
+

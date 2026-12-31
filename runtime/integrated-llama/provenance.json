@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "declaredCommit": "362ac929749d56e433878585a8506f24968698b4",
+  "source": "upstream b12613 source snapshot; excluded .git, .github, .devops, tests, model data, docs, and release script",
+  "status": "CUDA build and host validation passed: Inkling 2 Mini discovery on build and packaged runtimes, plus Qwen3 Coder Next MoE cache regression",
+  "sha256": {
+    "LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "src/llama-moe-cache.cpp": "9c1debf8bdb0858887c0fa71781a6881f268f857e5873c8cbf1207d22472a790",
+    "src/llama-moe-cache.h": "b5ca00d24a3306e848e83d5e4e1ddd8827525e08f2836da91d4671c6fa3e083a",
+    "common/arg.cpp": "fa5011e85ece149298b1c08fc3233cc966baf2f0509a37d8da101cecc5ccdf50",
+    "src/llama-context.cpp": "bee08436291c30aa51709c4beb0fd26db746e5bc0b38cfd33dff61eb55902889",
+    "ggml/src/ggml-cuda/ggml-cuda.cu": "4c48e732193316500715ef10ef7db752367c9a9d9cbb0cd72dde1720f077c121"
+  },
+  "modelSupport": [
+    "ggml-org/llama.cpp PR #32694 (Inkling 2 Mini, inkling2_loop)",
+    "ggml-org/llama.cpp PR #32704 (loop KV and expert scale fix)",
+    "Host validation: Inkling 2 Mini FP16 context discovery reached 32768 tokens on build and packaged runtimes; Q8 did not exceed FP16 by the required 8K",
+    "Host validation: Qwen3 Coder Next MoE cache sizes 0, 8192, 12288, and 16384 MiB on RTX 3090"
+  ]
+}

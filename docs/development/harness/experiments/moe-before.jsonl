@@ -1,0 +1,6 @@
+{"task":"extract","success":false,"input":3621,"output":21,"calls":[["calculator__request_value",null]],"errors":1,"repeats":0,"ms":18218,"answer":"R57","total":0,"provider_errors":0}
+{"task":"sort","success":false,"input":3621,"output":24,"calls":[["calculator__request_value",null]],"errors":1,"repeats":0,"ms":11122,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":true,"input":3617,"output":31,"calls":[["calculator__add",17]],"errors":0,"repeats":0,"ms":1005,"answer":"17","total":17,"provider_errors":0}
+{"task":"sequence","success":true,"input":5509,"output":57,"calls":[["calculator__add",21],["calculator__divide",3]],"errors":0,"repeats":0,"ms":1723,"answer":"7","total":7,"provider_errors":0}
+{"task":"recover","success":false,"input":5566,"output":60,"calls":[["calculator__divide",0],["calculator__add",13]],"errors":1,"repeats":0,"ms":1938,"answer":"**13**","total":13,"provider_errors":0}
+{"task":"memory","success":false,"input":14270,"output":162,"calls":[["todo__todo_write",null],["calculator__add",0],["calculator__add",1],["calculator__add",2],["calculator__add",3],["calculator__add",4]],"errors":0,"repeats":0,"ms":4611,"answer":"I've reached the maximum number of actions I can do without user input. Would you like me to con","total":10,"provider_errors":0}

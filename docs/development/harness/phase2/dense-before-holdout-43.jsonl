@@ -1,0 +1,2 @@
+{"task":"audit","seed":43,"ms":9465,"input":8659,"output":562,"answer":"СТОП","calls":[["project__test",{}],["project__status",{}],["project__test",{}],["project__read",{}]],"executed":["test","status","test","read"],"errors":3,"fixed":false,"provider_errors":0}
+{"task":"restore","seed":43,"ms":5520,"input":4684,"output":421,"answer":"KEPT","calls":[["project__set",{"op":"-"}],["project__test",{}]],"executed":["set","test"],"errors":1,"fixed":false,"provider_errors":0}

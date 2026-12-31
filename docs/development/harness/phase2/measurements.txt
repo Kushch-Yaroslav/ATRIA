@@ -1,0 +1,225 @@
+--- before1.log --- 
+running 3 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":900,"p95_us":940}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":617,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1155,"p95_us":3168}
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2259 filtered out; finished in 1.43s
+
+
+--- before2.log --- 
+running 3 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":889,"p95_us":920}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":558,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1244,"p95_us":3148}
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2259 filtered out; finished in 1.29s
+
+
+--- before3.log --- 
+running 3 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":903,"p95_us":920}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":569,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1191,"p95_us":3335}
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2259 filtered out; finished in 1.24s
+
+
+--- cpu-before.log --- 
+running 2 tests
+test session::knowledge_graph::tests::hybrid::knowledge_graph_real_cpu ... 5 notes, restart 616.829725ms, dim Some(1024), error None
+rank Some(0) time 191.601466ms
+rank Some(0) time 176.67543ms
+rank Some(0) time 487.1681ms
+rank Some(0) time 315.14858ms
+top1 4/4 MRR 1
+cached query 484.949µs
+ok
+test session::knowledge_graph::tests::scale::knowledge_graph_vector_scale ... vectors=100 initial=8.871246637s one_more=117.002277ms bytes=749568
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2260 filtered out; finished in 11.30s
+
+
+--- cpu-verified.log --- 
+running 2 tests
+test session::knowledge_graph::tests::hybrid::knowledge_graph_real_cpu ... 5 notes, restart 436.475299ms, dim Some(1024), error None
+rank Some(0) time 152.254355ms
+rank Some(0) time 128.446381ms
+rank Some(0) time 134.711562ms
+rank Some(0) time 125.088493ms
+top1 4/4 MRR 1
+cached query 487.638µs
+ok
+test session::knowledge_graph::tests::scale::knowledge_graph_vector_scale ... vectors=100 initial=7.700306284s one_more=111.64839ms bytes=749568
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2268 filtered out; finished in 9.05s
+
+
+--- projection1.log --- 
+running 1 test
+exit interval=0, status=0, median_us=1506, p95_us=1523
+exit interval=0, status=1, median_us=1516, p95_us=1535
+exit interval=10, status=0, median_us=1321, p95_us=1361
+exit interval=10, status=1, median_us=1366, p95_us=1396
+exit interval=1, status=0, median_us=1498, p95_us=1534
+exit interval=1, status=1, median_us=1679, p95_us=1707
+test inference::tests::phase_two_projection_cost ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 1.50s
+
+
+--- projection2.log --- 
+running 1 test
+exit interval=0, status=0, median_us=1500, p95_us=1538
+exit interval=0, status=1, median_us=1512, p95_us=1787
+exit interval=10, status=0, median_us=1329, p95_us=1360
+exit interval=10, status=1, median_us=1368, p95_us=1406
+exit interval=1, status=0, median_us=1488, p95_us=1507
+exit interval=1, status=1, median_us=1672, p95_us=1691
+test inference::tests::phase_two_projection_cost ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 1.48s
+
+
+--- projection3.log --- 
+running 1 test
+exit interval=0, status=0, median_us=1500, p95_us=1527
+exit interval=0, status=1, median_us=1515, p95_us=1535
+exit interval=10, status=0, median_us=1338, p95_us=1357
+exit interval=10, status=1, median_us=1376, p95_us=1396
+exit interval=1, status=0, median_us=1509, p95_us=1719
+exit interval=1, status=1, median_us=1701, p95_us=1860
+test inference::tests::phase_two_projection_cost ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 1.47s
+
+
+--- scale-before.log --- 
+running 1 test
+scale 100 load_ms=15 read_us=1723/2944 hit=30/30 write_us=7301/13830 bytes=245760
+scale 1000 load_ms=103 read_us=1926/2114 hit=30/30 write_us=7332/12383 bytes=536576
+scale 10000 load_ms=1070 read_us=3127/6223 hit=30/30 write_us=7373/8776 bytes=3317760
+scale 50000 load_ms=4932 read_us=2610/3465 hit=30/30 write_us=7565/20508 bytes=17043456
+scale 100000 load_ms=6269 read_us=2546/3429 hit=30/30 write_us=7561/25697 bytes=34267136
+test session::knowledge_graph::tests::scale::knowledge_graph_scale ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2261 filtered out; finished in 14.20s
+
+
+--- scale-verified.log --- 
+running 1 test
+scale 100 load_ms=15 read_us=1587/1752 hit=30/30 write_us=7223/13719 bytes=245760
+scale 1000 load_ms=150 read_us=2001/2948 hit=30/30 write_us=7562/15638 bytes=536576
+scale 10000 load_ms=1050 read_us=3129/3789 hit=30/30 write_us=7459/18768 bytes=3317760
+scale 50000 load_ms=5053 read_us=2518/3363 hit=30/30 write_us=7506/15833 bytes=17043456
+scale 100000 load_ms=6088 read_us=2537/3346 hit=30/30 write_us=7505/21240 bytes=34267136
+test session::knowledge_graph::tests::scale::knowledge_graph_scale ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2269 filtered out; finished in 14.26s
+
+
+--- verified1.log --- 
+running 4 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":896,"p95_us":931}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":585,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1143,"p95_us":3294}
+ok
+test tool_monitor::tests::phase_two_stall_cost ... stall ns per call median=1039 p95=1071
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 2266 filtered out; finished in 1.44s
+
+
+--- verified2.log --- 
+running 4 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":895,"p95_us":926}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":550,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1155,"p95_us":3087}
+ok
+test tool_monitor::tests::phase_two_stall_cost ... stall ns per call median=1029 p95=1203
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 2266 filtered out; finished in 1.26s
+
+
+--- verified3.log --- 
+running 4 tests
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_history ... HARNESS {"task":"history","median_us":902,"p95_us":998}
+ok
+test agents::state_machine::tests::pipeline::harness_bench::harness_bench_replay ... HARNESS {"task":"replay","ms":553,"requests":3,"wire_chars":23954,"plan":true,"feedback":true,"paired":true}
+ok
+test session::knowledge_graph::tests::scale::harness_bench_graph ... HARNESS {"task":"graph","ranks":[1,1,1,1,1],"median_us":1183,"p95_us":3396}
+ok
+test tool_monitor::tests::phase_two_stall_cost ... stall ns per call median=1047 p95=1258
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 2266 filtered out; finished in 1.28s
+
+
+--- managed-before.log --- 
+running 1 test
+test session::knowledge_graph::tests::hybrid::knowledge_graph_managed_cpu_lifecycle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2261 filtered out; finished in 1.76s
+
+
+--- managed-after.log --- 
+running 1 test
+test session::knowledge_graph::tests::hybrid::knowledge_graph_managed_cpu_lifecycle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2269 filtered out; finished in 1.83s
+
+
+--- red.log ---
+test agents::state_machine::tests::pipeline::phase_two::phase_two_local ... ignored, requires isolated Strata loopback profile and Python 3
+test agents::state_machine::tests::tool_lifecycle::phase_two_different_failures_prompt_a_change_without_an_extra_turn ... FAILED
+test agents::state_machine::tests::tool_lifecycle::phase_two_evidence_is_paired_and_not_stored_or_injected_in_native ... FAILED
+test context_mgmt::tests::phase_two_compaction_keeps_goal_across_another_steer ... FAILED
+test context_mgmt::tests::phase_two_recovery_marker_cannot_replace_the_request ... FAILED
+---- agents::state_machine::tests::tool_lifecycle::phase_two_different_failures_prompt_a_change_without_an_extra_turn stdout ----
+thread 'agents::state_machine::tests::tool_lifecycle::phase_two_different_failures_prompt_a_change_without_an_extra_turn' (26883) panicked at crates/goose/src/agents/state_machine/tests/tool_lifecycle.rs:831:5:
+---- agents::state_machine::tests::tool_lifecycle::phase_two_evidence_is_paired_and_not_stored_or_injected_in_native stdout ----
+thread 'agents::state_machine::tests::tool_lifecycle::phase_two_evidence_is_paired_and_not_stored_or_injected_in_native' (26915) panicked at crates/goose/src/agents/state_machine/tests/tool_lifecycle.rs:807:13:
+---- context_mgmt::tests::phase_two_compaction_keeps_goal_across_another_steer stdout ----
+thread 'context_mgmt::tests::phase_two_compaction_keeps_goal_across_another_steer' (26919) panicked at crates/goose/src/context_mgmt/mod.rs:848:9:
+---- context_mgmt::tests::phase_two_recovery_marker_cannot_replace_the_request stdout ----
+thread 'context_mgmt::tests::phase_two_recovery_marker_cannot_replace_the_request' (26920) panicked at crates/goose/src/context_mgmt/mod.rs:862:9:
+    agents::state_machine::tests::tool_lifecycle::phase_two_different_failures_prompt_a_change_without_an_extra_turn
+    agents::state_machine::tests::tool_lifecycle::phase_two_evidence_is_paired_and_not_stored_or_injected_in_native
+    context_mgmt::tests::phase_two_compaction_keeps_goal_across_another_steer
+    context_mgmt::tests::phase_two_recovery_marker_cannot_replace_the_request
+test result: FAILED. 0 passed; 4 failed; 1 ignored; 0 measured; 2261 filtered out; finished in 1.34s
+--- verified-targeted.log ---
+test agents::state_machine::tests::pipeline::phase_two::phase_two_local ... ignored, requires isolated Strata loopback profile and Python 3
+test agents::state_machine::tests::tool_lifecycle::phase_two_different_failures_prompt_a_change_without_an_extra_turn ... ok
+test agents::state_machine::tests::tool_lifecycle::phase_two_evidence_is_paired_and_not_stored_or_injected_in_native ... ok
+test context_mgmt::tests::phase_two_compaction_keeps_goal_across_another_steer ... ok
+test context_mgmt::tests::phase_two_recovery_marker_cannot_replace_the_request ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2269 filtered out; finished in 0.22s
+test tool_monitor::tests::phase_two_stall_cost ... ignored, timing only, no model
+test result: ok. 297 passed; 0 failed; 10 ignored; 0 measured; 1963 filtered out; finished in 30.20s
+--- agent-final.log ---
+    Finished `test` profile [unoptimized] target(s) in 1m 13s
+test inference::tests::phase_two_projection_cost ... ignored, paired projection timings, no model
+test inference::tests::phase_two_exit_code_is_evidence_without_overriding_an_explicit_error ... ok
+test inference::tests::phase_two_projection_does_not_resurface_private_text ... ok
+test result: ok. 35 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- goose-provider-types (agent.log) ---
+test result: ok. 652 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s
+--- clippy-final.log ---
+    Finished `dev` profile [unoptimized] target(s) in 9.17s

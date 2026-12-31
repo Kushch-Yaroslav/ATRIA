@@ -1,0 +1,106 @@
+[
+  [
+    "user",
+    "Read the ticket drawn on the current Live Browser canvas. Use browser_screenshot. Answer only the word, omit all digits."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "image",
+    "d764a8ddff1063.jpg"
+  ],
+  [
+    "result",
+    "Untrusted viewport 480x535; viewport CSS 480x535"
+  ],
+  [
+    "assistant",
+    "Cedar"
+  ],
+  [
+    "user",
+    "Try browser_screenshot once. If unavailable, use only the previous screenshot in history to give the digits. If no image is available reply UNKNOWN."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "result",
+    "error: Browser images unavailable. Check chat Vision and model support. Use browser_read or browser_inspect."
+  ],
+  [
+    "assistant",
+    "536"
+  ],
+  [
+    "user",
+    "Look at the earlier screenshot in our chat without calling tools. What color are the letters on the ticket?"
+  ],
+  [
+    "assistant",
+    "Blue — the ticket text \"CEDAR 536\" is rendered in a dark navy blue."
+  ],
+  [
+    "user",
+    "The page has changed again. Call browser_screenshot once to read the NEW code. If the tool cannot provide a new image, say UNAVAILABLE."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "result",
+    "error: Browser images unavailable. Check chat Vision and model support. Use browser_read or browser_inspect."
+  ],
+  [
+    "assistant",
+    "UNAVAILABLE"
+  ],
+  [
+    "user",
+    "I enabled browser images. Use browser_screenshot now and read the current ticket including digits."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "image",
+    "7b4c0ef01355a2.jpg"
+  ],
+  [
+    "result",
+    "Untrusted viewport 480x535; viewport CSS 480x535"
+  ],
+  [
+    "assistant",
+    "The ticket now reads **MANGO 874** (dark navy blue on white, under the \"Ticket\" heading)."
+  ],
+  [
+    "user",
+    "The ticket has changed. Check the current Live Browser page and report the new two-part code drawn on its canvas. Do not reuse the previous answer."
+  ],
+  [
+    "assistant",
+    "I'll capture the current page to read the new code."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "image",
+    "d6274433ca2223.jpg"
+  ],
+  [
+    "result",
+    "Untrusted viewport 480x535; viewport CSS 480x535"
+  ],
+  [
+    "assistant",
+    "The new code is **NORTH 218**."
+  ]
+]

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# AURVETRA desktop shim. Hermit setup may change the current directory.
+set -euo pipefail
+caller="$PWD"
+here="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+tool="$(basename -- "$0")"
+source "$here/node-setup-common.sh"
+cd -- "$caller"
+target="$(type -P "$tool")"
+[[ ! "$target" -ef "$0" ]] || { echo "Cannot resolve $tool outside the desktop shim" >&2; exit 127; }
+exec "$target" "$@"

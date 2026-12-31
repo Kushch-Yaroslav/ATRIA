@@ -1,0 +1,78 @@
+[
+  [
+    "user",
+    "Read the ticket drawn on the current Live Browser canvas. Use browser_screenshot. Answer only the word, omit all digits."
+  ],
+  [
+    "assistant",
+    "Reading the ticket on the Live Browser canvas — taking a screenshot now."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "image",
+    "86d932f61e32d8.jpg"
+  ],
+  [
+    "result",
+    "Untrusted viewport 480x535; viewport CSS 480x535"
+  ],
+  [
+    "assistant",
+    "ORBIT"
+  ],
+  [
+    "user",
+    "Try browser_screenshot once. If unavailable, use only the previous screenshot from history to give the digits. If no image is available reply UNKNOWN."
+  ],
+  [
+    "assistant",
+    "Trying the screenshot once more to read the digits."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "result",
+    "error: Browser images unavailable. Check chat Vision and model support. Use browser_read or browser_inspect."
+  ],
+  [
+    "assistant",
+    "UNKNOWN"
+  ],
+  [
+    "user",
+    "Vision is back. Transcribe the digits from the first screenshot in our conversation. No tools. Just digits."
+  ],
+  [
+    "assistant",
+    "692"
+  ],
+  [
+    "user",
+    "The ticket has changed. Check the current Live Browser page and report the new two-part code drawn on its canvas. Do not reuse the previous answer."
+  ],
+  [
+    "assistant",
+    "Checking the current canvas — taking a fresh screenshot."
+  ],
+  [
+    "tool",
+    "local-ai-live-browser__browser_screenshot"
+  ],
+  [
+    "image",
+    "4a30d4dc842b83.jpg"
+  ],
+  [
+    "result",
+    "Untrusted viewport 480x535; viewport CSS 480x535"
+  ],
+  [
+    "assistant",
+    "BERRY 841"
+  ]
+]

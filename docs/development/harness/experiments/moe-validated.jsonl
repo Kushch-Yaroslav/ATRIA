@@ -1,0 +1,9 @@
+{"task": "history", "median_us": 916, "p95_us": 949}
+{"task": "extract", "success": false, "input": 3293, "output": 21, "calls": [["calculator__request_value", null]], "errors": 1, "repeats": 0, "ms": 13975, "answer": "R57", "total": 0, "provider_errors": 0}
+{"task": "sort", "success": false, "input": 8576, "output": 290, "calls": [["calculator__request_value", null], ["calculator__add", 1], ["calculator__add", 2], ["calculator__add", 3]], "errors": 1, "repeats": 0, "ms": 16100, "answer": "# 🦆✨ Quack-tastic! Let's Sort Those Names! ✨🦆\n\nAlright, alright, alright! Time to put my detecti", "total": 6, "provider_errors": 0}
+{"task": "add", "success": false, "input": 3289, "output": 33, "calls": [["calculator__add", 17]], "errors": 0, "repeats": 0, "ms": 962, "answer": "**17**", "total": 17, "provider_errors": 0}
+{"task": "sequence", "success": true, "input": 5017, "output": 57, "calls": [["calculator__add", 21], ["calculator__divide", 3]], "errors": 0, "repeats": 0, "ms": 1609, "answer": "7", "total": 7, "provider_errors": 0}
+{"task": "recover", "success": false, "input": 5074, "output": 65, "calls": [["calculator__divide", 0], ["calculator__add", 13]], "errors": 1, "repeats": 0, "ms": 1956, "answer": "### Final Running Total\n\n**13**", "total": 13, "provider_errors": 0}
+{"task": "memory", "success": true, "input": 2132, "output": 7, "calls": [], "errors": 0, "repeats": 0, "ms": 1154, "answer": "NARWHAL79", "total": 0, "provider_errors": 0}
+{"task": "replay", "ms": 114, "requests": 3, "wire_chars": 24173, "plan": true, "feedback": true, "paired": true}
+{"task": "graph", "ranks": [1, 1, 1, 1, 1], "median_us": 1191, "p95_us": 3365, "top1": 1.0, "mrr": 1.0}

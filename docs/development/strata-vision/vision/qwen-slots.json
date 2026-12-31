@@ -1,0 +1,19 @@
+{
+  "phase": "ready",
+  "profileId": "strata-qwen4-35b-q6-k",
+  "args": [
+    "--parallel",
+    "2",
+    "--ctx-size",
+    "16384",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "contextTokens": 16384,
+  "activeAcceleration": "mtp",
+  "activeVision": true,
+  "actualParallel": 2,
+  "requestedParallel": 2
+}

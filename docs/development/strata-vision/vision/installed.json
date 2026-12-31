@@ -1,0 +1,19 @@
+{
+  "phase": "ready",
+  "profileId": "4a5b3237-ffb4-48a6-882f-0bc0fc7b3efb",
+  "args": [
+    "--parallel",
+    "1",
+    "--ctx-size",
+    "262144",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "contextTokens": 262144,
+  "activeAcceleration": "dflash2",
+  "activeVision": true,
+  "actualParallel": 1,
+  "requestedParallel": 1
+}

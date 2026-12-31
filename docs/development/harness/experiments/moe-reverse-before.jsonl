@@ -1,0 +1,9 @@
+{"task":"history","median_us":3914,"p95_us":4178}
+{"task":"extract","success":true,"input":1782,"output":4,"calls":[],"errors":0,"repeats":0,"ms":1758,"answer":"R57","total":0,"provider_errors":0}
+{"task":"sort","success":false,"input":3621,"output":24,"calls":[["calculator__request_value",null]],"errors":1,"repeats":0,"ms":11052,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":true,"input":3617,"output":31,"calls":[["calculator__add",17]],"errors":0,"repeats":0,"ms":969,"answer":"17","total":17,"provider_errors":0}
+{"task":"sequence","success":true,"input":5509,"output":57,"calls":[["calculator__add",21],["calculator__divide",3]],"errors":0,"repeats":0,"ms":1918,"answer":"7","total":7,"provider_errors":0}
+{"task":"recover","success":true,"input":5566,"output":58,"calls":[["calculator__divide",0],["calculator__add",13]],"errors":1,"repeats":0,"ms":1973,"answer":"13","total":13,"provider_errors":0}
+{"task":"memory","success":false,"input":6985,"output":90,"calls":[["todo__todo_write",null],["calculator__request_value",null]],"errors":1,"repeats":0,"ms":13142,"answer":"I don't have any saved planning notes with a destination code. My todo list is empty. Could you ","total":0,"provider_errors":0}
+{"task":"replay","ms":115,"requests":3,"wire_chars":26190,"plan":false,"feedback":false,"paired":true}
+{"task":"graph","ranks":[null,null,1,1,null],"median_us":1241,"p95_us":3051}

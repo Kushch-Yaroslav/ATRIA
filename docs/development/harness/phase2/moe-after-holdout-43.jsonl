@@ -1,0 +1,2 @@
+{"task":"audit","seed":43,"ms":1856,"input":2200,"output":49,"answer":"СТОП","calls":[["project__test",{}]],"executed":["test"],"errors":1,"fixed":false,"provider_errors":0}
+{"task":"restore","seed":43,"ms":2887,"input":4568,"output":86,"answer":"RESTORED","calls":[["project__set",{"op":"-"}],["project__test",{}],["project__set",{"op":"+"}]],"executed":["set","test","set"],"errors":1,"fixed":false,"provider_errors":0}

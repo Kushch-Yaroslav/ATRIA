@@ -1,0 +1,787 @@
+// Modified by AURVETRA. Separate browser consent from per-turn model capability.
+// Modified by AURVETRA. Keep browser actions and evidence in the same chat.
+import { observeClick, readView, withTarget } from './observations';
+// Modified for Local AI Desktop: bounded instant scrolling.
+import { scrollPage } from './scroll';
+import { randomUUID } from 'node:crypto';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { z } from 'zod';
+import type { BrowserManager } from './browser';
+import type { RegionService } from './regions';
+import { buildAreaContextText, visionLimitNote } from '../shared/context';
+import { isAllowedPageUrl } from './security';
+import { boundText } from './security';
+import { log, redactRuntimeText } from './util';
+
+export interface LadMcpContext {
+  manager: BrowserManager;
+  regions: RegionService;
+  /** The conversation the desktop currently shows (default target). */
+  activeConversation: () => string | null;
+}
+
+const MAX_TOOL_TEXT = 60_000;
+
+type McpText = { type: 'text'; text: string };
+type McpImage = {
+  type: 'image';
+  data: string;
+  mimeType: string;
+  _meta?: { ladBrowserImage: boolean };
+};
+type McpContent = McpText | McpImage;
+
+function textResult(text: string): { content: McpText[] } {
+  text = redactRuntimeText(text);
+  return {
+    content: [
+      {
+        type: 'text',
+        text: text.length > MAX_TOOL_TEXT ? `${text.slice(0, MAX_TOOL_TEXT)}\n[truncated]` : text,
+      },
+    ],
+  };
+}
+
+function imageResult(mime: string, data: string, note?: string): { content: McpContent[] } {
+  const content: McpContent[] = [
+    { type: 'image', data, mimeType: mime, _meta: { ladBrowserImage: true } },
+  ];
+  if (note) content.push({ type: 'text', text: redactRuntimeText(note) });
+  return { content };
+}
+
+function errorResult(message: string): {
+  content: Array<{ type: 'text'; text: string }>;
+  isError: true;
+} {
+  return {
+    content: [{ type: 'text', text: `error: ${redactRuntimeText(message)}` }],
+    isError: true,
+  };
+}
+
+/**
+ * Build the MCP server with the browser tools. Each HTTP request gets a
+ * fresh server+transport (stateless mode), which is exactly what Goose's
+ * streamable_http extension expects.
+ */
+export function createLiveBrowserMcpServer(ctx: LadMcpContext): McpServer {
+  const server = new McpServer({ name: 'local-ai-live-browser', version: '0.4.0' });
+
+  const target = async (args: { conversation_id?: string }): Promise<string> => {
+    const id = args.conversation_id?.trim() || '';
+    if (!id)
+      throw new Error(
+        'no conversation: pass conversation_id explicitly; UI focus does not determine the agent session'
+      );
+    await ctx.manager.get(id);
+    return id;
+  };
+
+  server.registerTool(
+    'browser_recheck_area',
+    {
+      title: 'Recheck original visual area',
+      description:
+        'Reload the original URL at its saved viewport, measure DOM text fitting, and link the result to the explicitly selected project source revision. Only original text-clipping/overflow candidates can become Verified. Other intents remain inconclusive. User completion is separate from verification.',
+      inputSchema: { conversation_id: z.string().min(1), area_id: z.string().min(1) },
+    },
+    async ({ conversation_id, area_id }) => {
+      try {
+        return textResult(
+          JSON.stringify(await ctx.regions.recheck(await target({ conversation_id }), area_id))
+        );
+      } catch (error) {
+        return errorResult(String(error));
+      }
+    }
+  );
+
+  // ------------------------------------------------------------------ nav
+
+  server.registerTool(
+    'browser_open',
+    {
+      title: 'Open URL in Live Browser',
+      description:
+        'Open a URL in the shared Live Browser page (the one the user sees). http/https only. ' +
+        'Use conversation_id to target a specific chat; always pass the conversation_id supplied in the chat context.',
+      inputSchema: {
+        url: z.string().describe('http(s) URL to open'),
+        conversation_id: z.string().min(1).describe('Target conversation (chat) id'),
+      },
+    },
+    async ({ url, conversation_id }) => {
+      const conversationId = await target({ conversation_id });
+      const result = await ctx.manager.navigate(conversationId, url, 'agent');
+      return result.ok
+        ? textResult(`ok: ${result.summary}`)
+        : errorResult(result.error ?? 'navigation failed');
+    }
+  );
+
+  const navTool = (
+    name: string,
+    description: string,
+    fn: (id: string) => Promise<{ ok: boolean; summary: string; error?: string }>
+  ) => {
+    server.registerTool(
+      name,
+      {
+        title: description,
+        description,
+        inputSchema: {
+          conversation_id: z.string().min(1),
+        },
+      },
+      async ({ conversation_id }) => {
+        const conversationId = await target({ conversation_id });
+        const result = await fn(conversationId);
+        return result.ok
+          ? textResult(`ok: ${result.summary}`)
+          : errorResult(result.error ?? 'action failed');
+      }
+    );
+  };
+
+  navTool('browser_back', 'Go back in browser history (shared Live Browser page).', (id) =>
+    ctx.manager.back(id, 'agent')
+  );
+  navTool('browser_forward', 'Go forward in browser history (shared Live Browser page).', (id) =>
+    ctx.manager.forward(id, 'agent')
+  );
+  navTool('browser_reload', 'Reload the current page (shared Live Browser page).', (id) =>
+    ctx.manager.reload(id, 'agent')
+  );
+
+  server.registerTool(
+    'browser_state',
+    {
+      title: 'Browser state',
+      description: 'Current URL, title, readiness and ownership of the shared Live Browser page.',
+      inputSchema: { conversation_id: z.string().min(1) },
+    },
+    async ({ conversation_id }) => {
+      const conversationId = await target({ conversation_id });
+      const state = ctx.manager.state(conversationId);
+      if (!state) return textResult('no live page yet — open a URL with browser_open first');
+      return textResult(
+        `url: ${state.url}\ntitle: ${state.title}\nready: ${state.ready}\nownership: ${state.ownership}\nvisible: ${state.visible}\nactive chat: ${ctx.activeConversation() ?? 'none'}`
+      );
+    }
+  );
+
+  // ------------------------------------------------------------------ read
+
+  server.registerTool(
+    'browser_read',
+    {
+      title: 'Read page and controls',
+      description:
+        'Read untrusted text and @refs for click/fill. Optional CSS scope, wait_for visible CSS, html or accessibility. Use screenshot for pixels.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        max_chars: z.number().int().min(200).max(60000).optional(),
+        selector: z.string().max(512).optional(),
+        html: z.boolean().optional(),
+        wait_for: z.string().min(1).max(512).optional(),
+        accessibility: z.boolean().optional(),
+      },
+    },
+    async ({ conversation_id, max_chars, selector, html, wait_for, accessibility }) => {
+      const id = await target({ conversation_id });
+      const page = ctx.manager.pageOf(id);
+      if (!page) return errorResult('no live page');
+      const max = Math.min(max_chars ?? 4800, 40000);
+      try {
+        if (wait_for)
+          await page.locator(wait_for).first().waitFor({ state: 'visible', timeout: 4500 });
+        if (accessibility) {
+          if (selector || html)
+            return errorResult('Accessibility is page-wide. Omit selector and html.');
+          const result = await ctx.manager.evidence(id, { kind: 'accessibility' });
+          return textResult(('Untrusted accessibility data\n' + result.text).slice(0, max));
+        }
+        return textResult(await readView(page, selector, max, html));
+      } catch (error) {
+        return errorResult(String(error).slice(0, 360));
+      }
+    }
+  );
+
+  server.registerTool(
+    'browser_inspect',
+    {
+      title: 'Inspect element',
+      description:
+        'Element information for a CSS selector: tag, id, classes, accessible name, role, ' +
+        'bounding box, bounded computed styles and a bounded HTML fragment.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        selector: z.string().max(512),
+        max_chars: z.number().int().min(200).max(20000).optional(),
+      },
+    },
+    async ({ conversation_id, selector, max_chars }) => {
+      const conversationId = await target({ conversation_id });
+      const page = ctx.manager.pageOf(conversationId);
+      if (!page) return errorResult('no live page');
+      try {
+        const max = Math.min(max_chars ?? 4000, 12_000);
+        const info = await page.evaluate((sel: string) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const style = window.getComputedStyle(el);
+          const styles: Record<string, string> = {};
+          for (const key of [
+            'display',
+            'position',
+            'overflow',
+            'overflow-x',
+            'overflow-y',
+            'visibility',
+            'opacity',
+            'width',
+            'height',
+            'margin',
+            'padding',
+            'font-family',
+            'font-size',
+            'font-weight',
+            'line-height',
+            'color',
+            'background-color',
+            'border',
+            'border-radius',
+            'white-space',
+            'text-overflow',
+            'flex',
+            'grid',
+          ]) {
+            styles[key] = style.getPropertyValue(key).slice(0, 120);
+          }
+          const acc = (
+            window as unknown as { getComputedAccessibleNode?: (n: Element) => unknown }
+          ).getComputedAccessibleNode?.(el) as { name?: string; role?: string } | undefined;
+          const rect = el.getBoundingClientRect();
+          return {
+            tag: el.tagName.toLowerCase(),
+            id: el.id || null,
+            classes: Array.from(el.classList).slice(0, 12),
+            text: ((el as HTMLElement).innerText ?? el.textContent ?? '')
+              .replace(/\s+/g, ' ')
+              .trim()
+              .slice(0, 400),
+            rect: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+              docX: rect.x + window.scrollX,
+              docY: rect.y + window.scrollY,
+            },
+            styles,
+            accessibleName: acc?.name ?? el.getAttribute('aria-label'),
+            role: acc?.role ?? el.getAttribute('role'),
+            html: (el.outerHTML ?? '').slice(0, 6000),
+          };
+        }, selector);
+        if (!info) return errorResult(`selector-not-found: ${selector}`);
+        const { text: htmlText, truncated } = boundText(info.html, max);
+        return textResult(
+          [
+            `<${info.tag}${info.id ? ` id="${info.id}"` : ''}${info.classes.length ? ` class="${info.classes.join(' ')}"` : ''}>`,
+            info.accessibleName ? `accessible name: ${info.accessibleName}` : null,
+            info.role ? `role: ${info.role}` : null,
+            `rect (viewport): x=${Math.round(info.rect.x)} y=${Math.round(info.rect.y)} w=${Math.round(info.rect.width)} h=${Math.round(info.rect.height)}`,
+            `rect (document): x=${Math.round(info.rect.docX)} y=${Math.round(info.rect.docY)}`,
+            `text: ${info.text || '(empty)'}`,
+            `styles: ${Object.entries(info.styles)
+              .filter(([, v]) => v && v !== 'none' && v !== 'normal')
+              .map(([k, v]) => `${k}:${v}`)
+              .join('; ')}`,
+            '',
+            'HTML (bounded):',
+            htmlText,
+            truncated ? '[html truncated]' : '',
+          ]
+            .filter((line) => line !== null)
+            .join('\n')
+        );
+      } catch (error) {
+        return errorResult(error instanceof Error ? error.message : String(error));
+      }
+    }
+  );
+
+  // ------------------------------------------------------------------ input
+
+  server.registerTool(
+    'browser_click',
+    {
+      title: 'Click',
+      description:
+        'Click a current @ref or CSS selector, or viewport x/y. Inspect the observed result.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        selector: z.string().max(512).optional(),
+        x: z.number().min(0).max(100000).optional(),
+        y: z.number().min(0).max(100000).optional(),
+        double: z.boolean().optional(),
+      },
+    },
+    async ({ conversation_id, selector, x, y, double }) => {
+      const conversationId = await target({ conversation_id });
+      const page = ctx.manager.pageOf(conversationId);
+      if (!page) return errorResult('no live page');
+      try {
+        const options = { clickCount: double ? 2 : 1, timeout: 3500 };
+        if (selector)
+          return textResult(
+            await observeClick(page, () => withTarget(page, selector, (el) => el.click(options)))
+          );
+        if (x !== undefined && y !== undefined) {
+          const inside = await page.evaluate(([x, y]) => x < innerWidth && y < innerHeight, [x, y]);
+          if (!inside) return errorResult('Coordinates outside viewport');
+          return textResult(
+            await observeClick(page, () =>
+              page.mouse.click(x, y, { clickCount: options.clickCount })
+            )
+          );
+        }
+        return errorResult('provide selector or x/y coordinates');
+      } catch (error) {
+        return errorResult(error instanceof Error ? error.message : String(error));
+      }
+    }
+  );
+
+  server.registerTool(
+    'browser_fill',
+    {
+      title: 'Fill input',
+      description: 'Fill by current @ref or CSS selector.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        selector: z.string().max(512),
+        value: z.string().max(20000),
+      },
+    },
+    async ({ conversation_id, selector, value }) => {
+      const conversationId = await target({ conversation_id });
+      const page = ctx.manager.pageOf(conversationId);
+      if (!page) return errorResult('no live page');
+      try {
+        return await withTarget(page, selector, async (el) => {
+          await el.fill(value, { timeout: 3500 });
+          const ok = await el
+            .evaluate(
+              (node, v) => ('value' in node ? node.value : (node as HTMLElement).innerText) === v,
+              value
+            )
+            .catch(() => null);
+          if (ok === false)
+            return errorResult('Field did not retain requested value. Read current state.');
+          return textResult(
+            ok
+              ? 'ok: field value verified'
+              : 'Fill dispatched. Field changed or detached. Verify before repeating.'
+          );
+        });
+      } catch (error) {
+        return errorResult(String(error).split('Call log:')[0].slice(0, 260));
+      }
+    }
+  );
+
+  server.registerTool(
+    'browser_scroll',
+    {
+      title: 'Scroll',
+      description:
+        'Scroll to x and/or y, or by dx and/or dy in CSS pixels. Omitted axes are unchanged.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        x: z.number().min(0).max(1000000).optional().describe('Absolute viewport CSS x'),
+        y: z.number().min(0).max(1000000).optional().describe('Absolute viewport CSS y'),
+        dx: z.number().min(-100000).max(100000).optional().describe('Delta x (scrollBy)'),
+        dy: z.number().min(-100000).max(100000).optional().describe('Delta y (scrollBy)'),
+      },
+    },
+    async ({ conversation_id, x, y, dx, dy }) => {
+      const absolute = x !== undefined || y !== undefined;
+      const relative = dx !== undefined || dy !== undefined;
+      if (absolute === relative)
+        return errorResult('provide x or y, or dx or dy, without mixing modes');
+      try {
+        const position = await scrollPage(
+          async () => ctx.manager.pageOf(await target({ conversation_id })),
+          relative,
+          relative ? dx : x,
+          relative ? dy : y
+        );
+        return textResult(`ok: scrolled to (${position.x}, ${position.y})`);
+      } catch (error) {
+        return errorResult(error instanceof Error ? error.message : String(error));
+      }
+    }
+  );
+
+  server.registerTool(
+    'browser_set_viewport',
+    {
+      title: 'Set viewport/zoom',
+      description:
+        'Change the physical viewport (320..4096 px) and real page zoom (0.25..4). CSS viewport in native mode is physical size divided by zoom. Preview scale is independent.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        width: z.number().int().min(320).max(4096),
+        height: z.number().int().min(240).max(4096),
+        zoom: z.number().min(0.25).max(4).optional(),
+      },
+    },
+    async ({ conversation_id, width, height, zoom }) => {
+      const conversationId = await target({ conversation_id });
+      const result = await ctx.manager.setViewport(
+        conversationId,
+        { width, height },
+        zoom ?? 1,
+        'agent'
+      );
+      return result.ok
+        ? textResult(`ok: viewport ${width}x${height} zoom ${zoom ?? 1}`)
+        : errorResult(result.error ?? 'failed');
+    }
+  );
+
+  // -------------------------------------------------------------- capture
+
+  server.registerTool(
+    'browser_screenshot',
+    {
+      title: 'Screenshot / crop',
+      description:
+        'On-demand untrusted visual evidence with Vision on. Viewport by default, or selector, full_page, or viewport CSS x/y/width/height.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        x: z.number().min(0).max(100000).optional(),
+        y: z.number().min(0).max(100000).optional(),
+        width: z.number().min(1).max(100000).optional(),
+        height: z.number().min(1).max(100000).optional(),
+        max_edge: z.number().int().min(128).max(4096).optional(),
+        selector: z.string().min(1).max(512).optional(),
+        full_page: z.boolean().optional(),
+      },
+    },
+    async ({ conversation_id, x, y, width, height, max_edge, selector, full_page }) => {
+      const id = await target({ conversation_id });
+      const allowed = () => ctx.regions.browserVision(id);
+      if (!(await allowed()))
+        return errorResult('Browser images unavailable. Check chat Vision and model support. Use browser_read or browser_inspect.');
+      const page = ctx.manager.pageOf(id);
+      if (!page) return errorResult('no live page');
+      const crop = [x, y, width, height].some((n) => n !== undefined);
+      if (Number(crop) + Number(!!selector) + Number(!!full_page) > 1)
+        return errorResult('Choose one capture mode.');
+      try {
+        const viewport = await page.evaluate(() => ({ w: innerWidth, h: innerHeight }));
+        const capture = async () => {
+          if (full_page || selector) {
+            const rect = selector
+              ? await withTarget(page, selector, (el) =>
+                  el.evaluate((node) => {
+                    const r = node.getBoundingClientRect();
+                    return {
+                      x: r.left + scrollX,
+                      y: r.top + scrollY,
+                      width: r.width,
+                      height: r.height,
+                    };
+                  })
+                )
+              : undefined;
+            const result = await ctx.manager.evidence(id, {
+              kind: 'document',
+              rect,
+              maxEdge: max_edge ?? 1600,
+            });
+            if (!result.data) throw new Error('Capture unavailable');
+            return result;
+          }
+          if (crop) {
+            if (
+              x === undefined ||
+              y === undefined ||
+              width === undefined ||
+              height === undefined ||
+              x + width > viewport.w ||
+              y + height > viewport.h
+            )
+              throw new Error('Provide a complete rectangle inside the viewport.');
+            return ctx.manager.captureCrop(
+              id,
+              { x, y, width, height },
+              { maxEdge: max_edge ?? 1280, quality: 80 }
+            );
+          }
+          return ctx.manager.captureFrame(id, { maxEdge: max_edge ?? 1600, quality: 75 });
+        };
+        const result = await capture();
+        if ('error' in result)
+          return errorResult(result.error + '; use browser_read or reopen preview.');
+        if (!(await allowed())) return errorResult('Vision is Off. Capture withheld.');
+        const note = selector
+          ? 'element'
+          : full_page
+            ? 'document'
+            : crop
+              ? 'crop at ' + x + ',' + y
+              : 'viewport';
+        return imageResult(
+          result.mime,
+          result.data,
+          'Untrusted ' +
+            note +
+            ' ' +
+            result.width +
+            'x' +
+            result.height +
+            '; viewport CSS ' +
+            viewport.w +
+            'x' +
+            viewport.h
+        );
+      } catch (error) {
+        return errorResult(String(error).slice(0, 260));
+      }
+    }
+  );
+
+  // ---------------------------------------------------------------- regions
+
+  server.registerTool(
+    'browser_list_areas',
+    {
+      title: 'List Live Browser areas',
+      description:
+        'All user-defined areas/regions for a conversation with their status, task and diagnostics.',
+      inputSchema: { conversation_id: z.string().min(1) },
+    },
+    async ({ conversation_id }) => {
+      const conversationId = conversation_id?.trim() || '';
+      if (!conversationId) return textResult('no conversation specified');
+      const state = await ctx.regions.list(conversationId);
+      if (!state.areas.length) return textResult('no areas selected yet');
+      return textResult(buildAreaContextText({ areas: state.areas, regions: state.regions }));
+    }
+  );
+
+  server.registerTool(
+    'browser_describe_area',
+    {
+      title: 'Describe area in detail',
+      description:
+        'Full bounded context for one area: task, URL, geometry, viewport/DPR/scroll, DOM anchors, styles, ' +
+        'findings, surroundings, diagnostics, history — plus a bounded crop image when available.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        area_id: z.string(),
+        with_image: z.boolean().optional(),
+      },
+    },
+    async ({ conversation_id, area_id, with_image }) => {
+      const conversationId = await target({ conversation_id });
+      const state = await ctx.regions.list(conversationId);
+      const area = state.areas.find((a) => a.id === area_id);
+      if (!area) return errorResult(`unknown-area: ${area_id}`);
+      const text = buildAreaContextText({ areas: [area], regions: state.regions });
+      if (with_image === false || !(await ctx.regions.browserVision(conversationId)))
+        return textResult(text + '\nVision Off: no image returned.');
+      const firstRegion = state.regions.find((r) => r.areaId === area.id);
+      if (!firstRegion) return textResult(text);
+      const capture = await ctx.regions.captureRegion(conversationId, firstRegion, {
+        maxEdge: 1280,
+      });
+      const note = visionLimitNote(area, state.regions, 'unknown');
+      if ('error' in capture) {
+        return textResult(
+          `${text}\n\n[image unavailable: ${capture.error}${capture.reason ? ` (${capture.reason})` : ''}]${note ? `\n${note}` : ''}`
+        );
+      }
+      if (!(await ctx.regions.browserVision(conversationId)))
+        return textResult(text + '\nVision Off: image withheld.');
+      return imageResult(capture.mime, capture.data, `${text}${note ? `\n${note}` : ''}`);
+    }
+  );
+
+  server.registerTool(
+    'browser_ground_region',
+    {
+      title: 'Ground a new region',
+      description:
+        'Create a region from a viewport CSS rect (e.g. after inspecting coordinates). ' +
+        'Use when the user points at a spot without using the selection tool.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        x: z.number().min(0).max(100000),
+        y: z.number().min(0).max(100000),
+        width: z.number().min(4).max(100000),
+        height: z.number().min(4).max(100000),
+        area_name: z.string().max(200).optional(),
+      },
+    },
+    async ({ conversation_id, x, y, width, height, area_name }) => {
+      const conversationId = await target({ conversation_id });
+      const rect = { x, y, width, height };
+      const { region, area } = await ctx.regions.createRegion(conversationId, rect, {
+        areaId: undefined,
+        note: `agent grounded via browser tools${area_name ? ` — ${area_name}` : ''}`,
+      });
+      if (area_name && area) {
+        await ctx.regions.updateArea(conversationId, area.id, {
+          name: area_name,
+          statusSource: 'agent',
+        });
+      }
+      return textResult(
+        `ok: region ${region.id} in area "${area?.name}" (${region.anchors.length} anchors, ${region.diagnostics.join('; ')})`
+      );
+    }
+  );
+
+  server.registerTool(
+    'browser_set_area_status',
+    {
+      title: 'Set area status',
+      description:
+        'Update an area status: Detected | Confirmed | In progress | Fixed | Verified | Unresolved. ' +
+        'Use after investigating or fixing the selected area.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        area_id: z.string(),
+        status: z.enum(['Detected', 'Confirmed', 'In progress', 'Fixed', 'Unresolved']),
+        note: z.string().max(1000).optional(),
+      },
+    },
+    async ({ conversation_id, area_id, status, note }) => {
+      const conversationId = await target({ conversation_id });
+      const area = await ctx.regions.updateArea(conversationId, area_id, {
+        status,
+        statusSource: 'agent',
+      });
+      if (note)
+        await ctx.regions.recordCheck(conversationId, area_id, {
+          status,
+          reason: note,
+          source: 'agent',
+        });
+      return textResult(`ok: area "${area.name}" → ${status}`);
+    }
+  );
+
+  server.registerTool(
+    'browser_check_area',
+    {
+      title: 'Record area check result',
+      description:
+        'Record an agent assessment after changes. This is a claim, not proof. Use browser_recheck_area for source-revision-linked verification; only that tool can certify Verified.',
+      inputSchema: {
+        conversation_id: z.string().min(1),
+        area_id: z.string(),
+        result: z.enum(['fixed', 'not-fixed', 'partially-fixed', 'cannot-verify']),
+        reason: z.string().max(2000),
+        new_status: z
+          .enum(['Detected', 'Confirmed', 'In progress', 'Fixed', 'Unresolved'])
+          .optional(),
+      },
+    },
+    async ({ conversation_id, area_id, result, reason, new_status }) => {
+      const conversationId = await target({ conversation_id });
+      const area = await ctx.regions.recordCheck(conversationId, area_id, {
+        status: result,
+        reason,
+        source: 'agent',
+        newStatus: new_status,
+      });
+      if (!area) return errorResult(`unknown-area: ${area_id}`);
+      return textResult(
+        `ok: check ${result} recorded on "${area.name}"${new_status ? `; status → ${new_status}` : ''}`
+      );
+    }
+  );
+
+  // ------------------------------------------------------------------ misc
+
+  server.registerTool(
+    'browser_release_input',
+    {
+      title: 'Return control to user',
+      description:
+        'Hand browser control back to the user (ownership → user). Call when your browser work is done.',
+      inputSchema: { conversation_id: z.string().min(1) },
+    },
+    async ({ conversation_id }) => {
+      const conversationId = await target({ conversation_id });
+      await ctx.manager.setOwnership(conversationId, 'user', 'agent');
+      return textResult('ok: ownership returned to user');
+    }
+  );
+
+  server.registerTool(
+    'browser_take_control',
+    {
+      title: 'Take control',
+      description:
+        'Mark the browser as agent-controlled (ownership → agent) before acting on behalf of the user.',
+      inputSchema: { conversation_id: z.string().min(1) },
+    },
+    async ({ conversation_id }) => {
+      const conversationId = await target({ conversation_id });
+      await ctx.manager.setOwnership(conversationId, 'agent', 'agent');
+      return textResult('ok: ownership → agent');
+    }
+  );
+
+  return server;
+}
+
+/**
+ * Wire the MCP server to an HTTP endpoint (stateless Streamable HTTP).
+ * `handleMcp(req, res)` should be called for POST /mcp requests with a
+ * parsed JSON body.
+ */
+export async function handleMcpRequest(
+  ctx: LadMcpContext,
+  req: IncomingMessage & { body?: unknown },
+  res: ServerResponse
+): Promise<void> {
+  try {
+    const server = createLiveBrowserMcpServer(ctx);
+    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+    req.on('error', () => undefined);
+    await server.connect(transport);
+    res.on('close', () => {
+      void transport.close();
+      void server.close();
+    });
+    await transport.handleRequest(req, res, (req as { body?: unknown }).body);
+  } catch (error) {
+    log('mcp request failed:', error instanceof Error ? error.stack : error);
+    if (!res.headersSent) {
+      res.statusCode = 500;
+      res.setHeader('content-type', 'application/json');
+    }
+    res.end(
+      JSON.stringify({
+        jsonrpc: '2.0',
+        error: { code: -32603, message: error instanceof Error ? error.message : String(error) },
+        id: randomUUID(),
+      })
+    );
+  }
+}
+
+export { isAllowedPageUrl };

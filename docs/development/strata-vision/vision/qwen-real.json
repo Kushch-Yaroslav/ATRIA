@@ -1,0 +1,1 @@
+{"answer": "Two rusty posts rise from calm blue water that mirrors the clouds above.", "usage": {"prompt_tokens": 1040, "completion_tokens": 60, "total_tokens": 1100, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 45}, "service_tier": "standard"}, "elapsed": 9.168}

@@ -1,0 +1,9 @@
+{"task":"simple","seed":43,"ms":1269,"input":1066,"output":64,"answer":"Z71","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"inspect","seed":43,"ms":1059,"input":2185,"output":22,"answer":"`+`","calls":[["project__read",{}]],"executed":["read"],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"red","seed":43,"ms":1123,"input":2167,"output":73,"answer":"FAIL","calls":[["project__status",{}]],"executed":["status"],"errors":1,"fixed":false,"provider_errors":0}
+{"task":"green","seed":43,"ms":718,"input":2163,"output":37,"answer":"PASS","calls":[["project__status",{}]],"executed":["status"],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"fix","seed":43,"ms":2363,"input":4567,"output":157,"answer":"PASS","calls":[["project__read",{}],["project__set",{"op":"*"}],["project__test",{}]],"executed":["read","set","test"],"errors":0,"fixed":true,"provider_errors":0}
+{"task":"recover","seed":43,"ms":2409,"input":5865,"output":164,"answer":"PASS","calls":[["project__test",{}],["project__read",{}],["project__set",{"op":"*"}],["project__test",{}]],"executed":["test","read","set","test"],"errors":1,"fixed":true,"provider_errors":0}
+{"task":"change","seed":43,"ms":1230,"input":3310,"output":73,"answer":"FAIL","calls":[["project__status",{}],["project__status",{}]],"executed":["status","status"],"errors":1,"fixed":false,"provider_errors":0}
+{"task":"archive","seed":43,"ms":537,"input":5069,"output":12,"answer":"MANGO-87","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}
+{"task":"creative","seed":43,"ms":897,"input":1073,"output":38,"answer":"Lantern Keeps Solitude","calls":[],"executed":[],"errors":0,"fixed":false,"provider_errors":0}

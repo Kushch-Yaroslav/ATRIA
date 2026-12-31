@@ -1,0 +1,62 @@
+{
+  "exe": "$STRATA/releases/v0.2.47/q4_lite/strata",
+  "args": [
+    "--pack",
+    "$MODELS/Qwen4.0-35B-MoE/uncensored-AD-Q6_K-Strata/strata-pack",
+    "--native",
+    "$MODELS/Qwen4.0-35B-MoE/uncensored-AD-Q6_K-Strata/qwen4-35b-a3b-uncensored-trunk40-AD-Q6_K.gguf",
+    "--native-dense-gguf",
+    "$MODELS/Qwen4.0-35B-MoE/uncensored-AD-Q6_K-Strata/qwen4-35b-a3b-uncensored-trunk40-AD-Q6_K.gguf",
+    "--ple-gguf",
+    "$MODELS/Qwen4.0-35B-MoE/uncensored-AD-Q6_K-Strata/Qwen4-35B-A3B-Uncensored-AD-Q6_K-00001-of-00002.gguf",
+    "--ple-io",
+    "direct",
+    "--expert-profile",
+    "$MODELS/Qwen4.0-35B-MoE/Strata-ready/strata/expert-profile-40x256.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "4096",
+    "--vram-reserve-mib",
+    "512",
+    "--kv",
+    "int8",
+    "--mtp",
+    "$MODELS/Qwen4.0-35B-MoE/Strata-ready/strata/mtp-qwen-1207-c93e56b/rt",
+    "--spec",
+    "3",
+    "--spec-min-p",
+    "0.5",
+    "--max-context",
+    "8192",
+    "--conversation-cache-mib",
+    "0"
+  ],
+  "cwd": "$WORK",
+  "tokenizer": "$MODELS/Qwen4.0-35B-MoE/uncensored-AD-Q6_K-Strata/strata-pack/tokenizer",
+  "model_name": "harness",
+  "aliases": [
+    "harness"
+  ],
+  "arch": "qwen4exp_q4_lite",
+  "strict_model": true,
+  "log": "$WORK/moe.engine",
+  "lib_dirs": [
+    "$STRATA/releases/v0.2.47/q4_lite"
+  ],
+  "port": 18946,
+  "drafting": "mtp",
+  "effort": "high",
+  "thinking": "on",
+  "reasoning_effort": "high",
+  "gpu": 0,
+  "gpus_asked": true,
+  "host": "127.0.0.1",
+  "shape_title": "Qwen4-35B-A3B Uncensored AD Q6_K",
+  "allowed_hosts": [
+    "localhost",
+    "127.0.0.1"
+  ],
+  "_qwen4_split": true,
+  "parallel": 1
+}

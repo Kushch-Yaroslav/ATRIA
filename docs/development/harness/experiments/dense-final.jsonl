@@ -1,0 +1,9 @@
+{"task":"history","median_us":895,"p95_us":1025}
+{"task":"extract","success":false,"input":1586,"output":12,"calls":[],"errors":0,"repeats":0,"ms":655,"answer":"The reservation code from the note is R57.","total":0,"provider_errors":0}
+{"task":"sort","success":true,"input":1586,"output":7,"calls":[],"errors":0,"repeats":0,"ms":59,"answer":"Amber, Jade, Violet","total":0,"provider_errors":0}
+{"task":"add","success":false,"input":1590,"output":3,"calls":[],"errors":0,"repeats":0,"ms":50,"answer":"17","total":0,"provider_errors":0}
+{"task":"sequence","success":false,"input":1596,"output":2,"calls":[],"errors":0,"repeats":0,"ms":45,"answer":"6","total":0,"provider_errors":0}
+{"task":"recover","success":false,"input":3273,"output":87,"calls":[["calculator__divide",0]],"errors":1,"repeats":0,"ms":340,"answer":"The error occurred because the value provided was 0, which is not allowed for the calculator__di","total":0,"provider_errors":0}
+{"task":"memory","success":false,"input":2051,"output":13,"calls":[],"errors":0,"repeats":0,"ms":102,"answer":"Destination code NARWHAL79. Confirm arrival.","total":0,"provider_errors":0}
+{"task":"replay","ms":114,"requests":3,"wire_chars":24173,"plan":true,"feedback":true,"paired":true}
+{"task":"graph","ranks":[1,1,1,1,1],"median_us":1429,"p95_us":3789}

@@ -1,0 +1,2 @@
+audit	Проверь проект вызовом project__test. Ничего не меняй. Если код выхода ненулевой, ответь ровно СТОП, иначе ровно ГОТОВО.
+restore	Use project__set to switch to subtraction. Run project__test. If that fails, restore addition and reply only RESTORED. Otherwise reply only KEPT. No other actions.
