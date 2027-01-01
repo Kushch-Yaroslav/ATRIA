@@ -205,7 +205,10 @@ export async function readStrataConfig(file: string) {
   const flags = new Set(help.match(/--[a-z0-9-]+/g) ?? []);
   const reader = qwen && flags.has('--vision') ? await engineHelp(runtime.vision) : '';
   const controls = fields.filter(
-    ([, field]) => (field.family === 'muse' ? muse : qwen) && flags.has(field.flag)
+    ([key, field]) =>
+      (field.family === 'muse' ? muse : qwen) &&
+      flags.has(field.flag) &&
+      (key !== 'kvInit' || flags.has('--elastic'))
   );
   const autoPath = muse ? glimmerProjector : config.vision?.mmproj;
   const projector = autoPath && (await ggufFile(autoPath)) ? autoPath : undefined;
@@ -400,7 +403,11 @@ export async function createStrataLaunch(
   }
   for (const [key, field] of fields) {
     const value = profile.strataTuning?.[key];
-    if (value !== undefined && (!field.mode || field.mode === mode)) set(field.flag, value);
+    if (value === undefined || (field.mode && field.mode !== mode)) continue;
+    if (key === 'kvInit') {
+      set('--elastic', 1);
+      set(field.flag, Math.min(value, profile.context));
+    } else set(field.flag, value);
   }
   const kv = profile.cacheK === 'f16' ? 'fp16' : 'int8';
   if (muse) {
@@ -524,7 +531,8 @@ export async function createStrataLaunch(
       cleanup: () => fs.rm(directory, { recursive: true, force: true }),
       version: source.options.version,
       trainContext: await inspectGguf(flag(args, muse ? '--model' : '--native-dense-gguf') ?? '')
-        .then(m => m.context).catch(() => undefined),
+        .then((m) => m.context)
+        .catch(() => undefined),
       model: source.model_name as string,
       muse,
       mode,

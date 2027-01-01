@@ -93,5 +93,10 @@ it('keeps measured buffer sizes separate from slot state and pinned RAM', () => 
   expect(
     cacheAllocation('CPU KV buffer size = 4.00 MiB\nCUDA0 KV buffer size = 128.00 MiB')
   ).toEqual({ buffersMiB: 132 });
+  expect(
+    cacheAllocation(
+      '[glimmer] ready: arch=ampere kv_global=q8_0(res=10/13,host_mib=816.0,hm=0) ctx=524288 swa_ring=4096 draft=1'
+    )
+  ).toEqual({ hostGlobalMiB: 816, swaRing: 4096 });
   expect(cacheAllocation('private chat')).toEqual({});
 });

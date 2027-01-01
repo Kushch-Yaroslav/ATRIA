@@ -38,6 +38,18 @@ export const tuning = {
       'Чем длиннее черновик, тем дороже его отклонение.',
     ],
   },
+  kvInit: {
+    family: 'muse',
+    flag: '--kv-init',
+    min: 4096,
+    max: 32768,
+    choices: [4096, 8192, 16384, 32768],
+    label: ['Elastic KV · initial tokens', 'Эластичный KV · стартовый объём в токенах'],
+    hint: [
+      'An explicit value enables growth on demand up to the configured window. Growth may run out of VRAM. Leave blank to inherit the engine profile.',
+      'Выбор числа включает рост KV по мере заполнения окна. При росте может не хватить VRAM. Пустое поле сохраняет режим профиля.',
+    ],
+  },
   slotCache: {
     family: 'muse',
     flag: '--slot-cache-mib',

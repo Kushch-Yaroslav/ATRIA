@@ -130,7 +130,9 @@ it.skipIf(!process.env.STRATA_TEST_PROFILES)(
             executable: '',
             gpuLayers: 0,
             visionEnabled,
-            strataTuning: muse ? { chunk: 512, draftK: 4 } : { prefill: 2048, spec: 4, minP: 0.55 },
+            strataTuning: muse
+              ? { chunk: 512, draftK: 4, kvInit: 8192 }
+              : { prefill: 2048, spec: 4, minP: 0.55 },
             strataVisionDevice: 'cpu' as const,
           };
           const launch = await createStrataLaunch(
@@ -147,7 +149,13 @@ it.skipIf(!process.env.STRATA_TEST_PROFILES)(
             const opt = (key: string) => config.args[config.args.indexOf(key) + 1];
             expect(opt(muse ? '--prefill-chunk' : '--prefill')).toBe(muse ? '512' : '2048');
             expect(opt(muse ? '--draft-k' : '--spec')).toBe('4');
-            if (!muse) expect(opt('--spec-min-p')).toBe('0.55');
+            if (muse) {
+              expect(opt('--kv-init')).toBe('8192');
+              expect(opt('--elastic')).toBe('1');
+            } else {
+              expect(config.args).not.toContain('--kv-init');
+              expect(opt('--spec-min-p')).toBe('0.55');
+            }
             if (visionEnabled)
               expect(muse ? opt('--vision-mode') : config.vision.gpu).toBe(muse ? 'cpu' : false);
           } finally {

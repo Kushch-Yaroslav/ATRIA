@@ -229,6 +229,12 @@ export function InferenceManager({ compact = false }: { compact?: boolean }) {
                       {t('ячеек на слой в VRAM', 'cells per layer in VRAM')}
                     </span>
                   )}
+                  {v.allocation?.hostGlobalMiB !== undefined && (
+                    <span>
+                      {t('Глобальный KV в RAM', 'Global KV in RAM')} ·{' '}
+                      {fmt(v.allocation.hostGlobalMiB)} MiB
+                    </span>
+                  )}
                   {v.allocation?.swaRing && (
                     <span>
                       SWA · {fmt(v.allocation.swaRing)} {t('токенов на слой', 'tokens per layer')}

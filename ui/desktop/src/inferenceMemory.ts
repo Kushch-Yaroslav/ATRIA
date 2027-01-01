@@ -7,6 +7,7 @@ export type CacheAllocation = {
   perSlotMiB?: number;
   buffersMiB?: number;
   swaRing?: number;
+  hostGlobalMiB?: number;
 };
 export function cacheAllocation(log: string): CacheAllocation {
   const result: CacheAllocation = {};
@@ -21,6 +22,8 @@ export function cacheAllocation(log: string): CacheAllocation {
     /^strata generate: --batch .*?slim slot sessions on CUDA\d+ \((\d+(?:\.\d+)?) MiB each/m
   );
   if (slim) result.perSlotMiB = Number(slim[1]);
+  const globalKV = log.match(/^\[glimmer\] ready: .*? kv_global=\S+?host_mib=(\d+(?:\.\d+)?),/m);
+  if (globalKV) result.hostGlobalMiB = Number(globalKV[1]);
   const ring = log.match(/^\[glimmer\] ready: .*? swa_ring=(\d+) /m);
   if (ring) result.swaRing = Number(ring[1]);
   const buffers = [...log.matchAll(/^.*?KV buffer size\s*=\s*(\d+(?:\.\d+)?) MiB/gm)];
