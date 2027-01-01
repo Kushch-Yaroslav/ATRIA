@@ -24,7 +24,8 @@ export function ConcurrencySettings({
     profile.engine === 'strata'
       ? profile.context
       : Math.min(profile.context, profile.sideContext ?? 4096);
-  const planned = profile.context + (slots - 1) * secondary;
+  const pool = profile.engine === 'strata' && slots > 1 ? profile.strataPool : undefined;
+  const planned = pool ?? profile.context + (slots - 1) * secondary;
   const fmt = (n: number) => n.toLocaleString(ru ? 'ru' : 'en');
   const select = 'block w-full rounded border p-1.5 bg-background-primary text-text-primary';
   return (
@@ -69,8 +70,8 @@ export function ConcurrencySettings({
       <div className="col-span-full text-text-secondary">
         {Number.isSafeInteger(planned) && planned > 0 && (
           <div className="font-medium text-text-primary tabular-nums mb-1">
-            {ru ? 'План по профилю' : 'Profile plan'} · {fmt(profile.context)}
-            {slots > 1 && (
+            {ru ? 'План по профилю' : 'Profile plan'} · {fmt(pool ?? profile.context)}
+            {!pool && slots > 1 && (
               <>
                 {' '}
                 + {slots - 1} × {fmt(secondary)} = {fmt(planned)}
@@ -83,13 +84,17 @@ export function ConcurrencySettings({
           ? ru
             ? 'Для этого размещения MoE доступен один слот.'
             : 'Custom MoE placement requires one slot.'
-          : profile.engine === 'strata'
+          : pool
             ? ru
-              ? 'Каждый слот Strata получает полный лимит. Память KV может расти с числом слотов.'
-              : 'Each Strata slot has the full limit. More slots can increase KV memory.'
-            : ru
-              ? 'Квота добавляется к окну агента для каждого дополнительного слота.'
-              : 'Each additional slot adds this quota to the primary window.'}{' '}
+              ? 'Общий пул страниц KV. Лимит каждого запроса ограничен окном сессии.'
+              : 'Shared KV pages. Each request is limited to its session window.'
+            : profile.engine === 'strata'
+              ? ru
+                ? 'Каждый слот Strata получает полный лимит. Память KV может расти с числом слотов.'
+                : 'Each Strata slot has the full limit. More slots can increase KV memory.'
+              : ru
+                ? 'Квота добавляется к окну агента для каждого дополнительного слота.'
+                : 'Each additional slot adds this quota to the primary window.'}{' '}
         {ru ? 'Применяется при следующей загрузке.' : 'Applies on next load.'}
         {active && (
           <div role="status">

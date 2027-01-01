@@ -1,0 +1,70 @@
+--- a/serve/server.py
++++ b/serve/server.py
+@@ -12630,7 +12630,25 @@
+                 if force and not thinking_enabled(kw):
+                     ids = ids + svc.tok.encode(force, parse_special=True)
+                 images = images_of(messages)
+-                if images:
++                # Modified by AURVETRA for the embedded Glimmer reader. Match
++                # _prepare's native image expansion without running inference.
++                if images and getattr(svc, "muse", False) and not isinstance(svc.vision, MuseVision):
++                    info = getattr(svc.engine, "info", None) or {}
++                    if info.get("images") != 1:
++                        raise ValueError(muse_kind.NO_IMAGES_REPLY)
++                    if not all(isinstance(src, str) and src.startswith("data:image/") for src in images):
++                        raise ValueError("use inline images for native Glimmer token counts")
++                    paths = muse_kind.write_images(images, Vision.load, muse_kind.normalize_image)
++                    try:
++                        extra = muse_kind.extra_prompt_tokens(
++                            paths, patch_count=ids.count(muse_vision.PATCH), info=info)
++                        # Count the embedding rows separately. These are not text token ids.
++                        self._json(200, {"count": len(ids), "tokens": ids, "image_rows": extra,
++                                         "max_model_len": svc.reported_ctx(), "token_strs": None})
++                        return
++                    finally:
++                        svc._drop_hy4_images(paths)
++                elif images:
+                     ids, _ = svc.expand_image_tokens(images, ids, count_only=True)
+             self._json(200, {"count": len(ids), "tokens": ids,
+                              "max_model_len": svc.reported_ctx(), "token_strs": None})
+--- a/serve/muse_kind.py
++++ b/serve/muse_kind.py
+@@ -324,10 +324,35 @@
+     align = max(1, patch_size * merge_size)
+     if width is None or height is None or width <= 0 or height <= 0:
+         side = (image_size // align) * align if image_size >= align else align
++    elif width == height:
++        rounded = ((width + align - 1) // align) * align
++        side = min(image_size, max(align * 8, rounded))
+     else:
+-        req = max(width, height)
+-        rounded = ((req + align - 1) // align) * align
+-        side = max(align * 8, min(image_size, rounded))
++        # AURVETRA: mirror GlimmerVision::encode_image_bytes_traced.
++        # The native reader uses a rectangular grid and breaks ties by area.
++        import math
++        cap = max(1, image_size // align) ** 2
++        w, h = width / align, height / align
++        area = w * h
++        scale = math.sqrt(min(cap, max(64, area)) / area)
++        w, h = w * scale, h * scale
++        best, error = 0, math.inf
++        for x in (max(1, math.floor(w)), max(1, math.ceil(w))):
++            for y in (max(1, math.floor(h)), max(1, math.ceil(h))):
++                if x * y > cap:
++                    continue
++                diff = abs(math.log((x / y) / (width / height)))
++                if diff < error - 1e-12 or (abs(diff - error) <= 1e-12 and x * y > best):
++                    best, error = x * y, diff
++        if best:
++            return best
++        x, y = max(1, math.floor(w)), max(1, math.floor(h))
++        while x * y > cap:
++            if x >= y:
++                x -= 1
++            else:
++                y -= 1
++        return x * y
+     grid = side // max(1, patch_size)
+     nx = grid // max(1, merge_size)
+     return nx * nx

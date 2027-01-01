@@ -1,0 +1,92 @@
+Muse --ctx 524288 --parallel 4
+[aurvetra] global_kv cells=524288 vram=1140850688 ram=2566914048 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages retire used=301 pending=4 peak=301 alloc=344 free=43 evict=0
+
+Muse --ctx 524288 --parallel 2
+[aurvetra] global_kv cells=524288 vram=1426063360 ram=2281701376 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages retire used=429 pending=4 peak=429 alloc=581 free=152 evict=0
+
+Muse --ctx 524288 --parallel 2
+[aurvetra] global_kv cells=524288 vram=1140850688 ram=2566914048 page=64
+[aurvetra] pages admit used=6 pending=0 peak=6 alloc=7 free=1 evict=0
+[aurvetra] pages prefill used=2167 pending=2 peak=2167 alloc=2174 free=7 evict=0
+[aurvetra] pages retire used=2167 pending=5 peak=2167 alloc=2176 free=9 evict=0
+
+Muse --ctx 524288 --parallel 4
+[aurvetra] global_kv cells=524288 vram=1140850688 ram=2566914048 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages retire used=212 pending=2 peak=212 alloc=394 free=182 evict=0
+[aurvetra] pages retire used=207 pending=7 peak=212 alloc=395 free=188 evict=0
+
+Muse --ctx 147456 --parallel 2
+[aurvetra] global_kv cells=147456 vram=1042808832 ram=0 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages retire used=2169 pending=7 peak=2169 alloc=2171 free=2 evict=0
+
+Muse --ctx 147456 --parallel 2
+[aurvetra] global_kv cells=147456 vram=1042808832 ram=0 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages prefill used=2304 pending=0 peak=2304 alloc=4212 free=1908 evict=1902
+[aurvetra] pages retire used=2304 pending=257 peak=2304 alloc=4212 free=1908 evict=1902
+
+Muse --ctx 32768 --parallel 2
+[aurvetra] global_kv cells=32768 vram=231735296 ram=0 page=64
+[aurvetra] pages admit used=0 pending=0 peak=0 alloc=0 free=0 evict=0
+[aurvetra] pages retire used=471 pending=2 peak=471 alloc=559 free=88 evict=0
+[aurvetra] pages retire used=470 pending=5 peak=471 alloc=560 free=90 evict=0
+
+Qwen4 --max-context 524288 --batch 4
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 524288 cells (131072 pages, 5280.00 MiB) across main + 4 slots (per-slot 0.69 GiB vs private 5.98 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 528.0 MiB, 524288 cells, cascade attention enabled)
+
+Qwen4 --max-context 524288 --batch 4
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 524288 cells (131072 pages, 5280.00 MiB) across main + 4 slots (per-slot 0.69 GiB vs private 5.98 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 528.0 MiB, 524288 cells, cascade attention enabled)
+strata serve: WARNING: 352 MiB of VRAM free at request start is below the requested --vram-reserve-mib 512 (#10833)
+strata serve: shared KV pool stats: peak_pages=122513/131072 (93.5%), used=139, allocs=123183, frees=123044, cow_copies=16, prefix_shares=20 (188506 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=122510/131072 (93.5%), used=136, allocs=123174, frees=123038, cow_copies=11, prefix_shares=20 (188498 pages shared), evicts=0 (0 pages)
+
+Qwen4 --max-context 524288 --batch 2
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 524288 cells (131072 pages, 5280.00 MiB) across main + 2 slots (per-slot 0.69 GiB vs private 5.98 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 528.0 MiB, 524288 cells, cascade attention enabled)
+strata serve: conversation cache: 261694 tokens from slot 1 written to the SSD tier in 2532.5 ms (not parked in RAM)
+strata serve: shared_kv_pool: evicted idle slot 1 (freed 65424 pages; 114799/131072 free)
+strata serve: mtp_shared_kv_pool: evicted idle slot 1 (freed 65424 pages; 114800/131072 free)
+strata serve: shared_kv_pool: evicted idle slot 0 (freed 16273 pages; 32880/131072 free)
+strata serve: mtp_shared_kv_pool: evicted idle slot 0 (freed 16272 pages; 32880/131072 free)
+strata serve: shared_kv_pool: evicted idle slot 1 (freed 98192 pages; 131072/131072 free)
+strata serve: mtp_shared_kv_pool: evicted idle slot 1 (freed 98192 pages; 131072/131072 free)
+strata serve: shared KV pool stats: peak_pages=130961/131072 (99.9%), used=130961, allocs=318937, frees=187976, cow_copies=4, prefix_shares=6 (351580 pages shared), evicts=3 (179889 pages)
+strata serve: MTP shared KV pool stats: peak_pages=130960/131072 (99.9%), used=130960, allocs=318934, frees=187974, cow_copies=6, prefix_shares=6 (351580 pages shared), evicts=3 (179888 pages)
+
+Qwen4 --max-context 524288 --batch 2
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 524288 cells (131072 pages, 5280.00 MiB) across main + 2 slots (per-slot 0.69 GiB vs private 5.98 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 528.0 MiB, 524288 cells, cascade attention enabled)
+strata serve: shared KV pool stats: peak_pages=213/131072 (0.2%), used=210, allocs=349, frees=139, cow_copies=7, prefix_shares=10 (729 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=213/131072 (0.2%), used=211, allocs=352, frees=141, cow_copies=10, prefix_shares=10 (729 pages shared), evicts=0 (0 pages)
+
+Qwen4 --max-context 524288 --batch 4
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 524288 cells (131072 pages, 5280.00 MiB) across main + 4 slots (per-slot 0.69 GiB vs private 5.98 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 528.0 MiB, 524288 cells, cascade attention enabled)
+strata serve: shared KV pool stats: peak_pages=423/131072 (0.3%), used=420, allocs=695, frees=275, cow_copies=11, prefix_shares=20 (1455 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=423/131072 (0.3%), used=421, allocs=704, frees=283, cow_copies=20, prefix_shares=20 (1455 pages shared), evicts=0 (0 pages)
+
+Qwen4 --max-context 32768 --batch 2
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 32768 cells (8192 pages, 330.00 MiB) across main + 2 slots (per-slot 0.10 GiB vs private 0.44 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 33.0 MiB, 32768 cells, cascade attention enabled)
+strata serve: shared KV pool stats: peak_pages=6059/8192 (74.0%), used=50, allocs=9403, frees=9353, cow_copies=45, prefix_shares=62 (16580 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=6058/8192 (74.0%), used=50, allocs=9374, frees=9324, cow_copies=46, prefix_shares=62 (16575 pages shared), evicts=0 (0 pages)
+
+Qwen4 --max-context 32768 --batch 2
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 32768 cells (8192 pages, 330.00 MiB) across main + 2 slots (per-slot 0.10 GiB vs private 0.44 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 33.0 MiB, 32768 cells, cascade attention enabled)
+strata serve: shared KV pool stats: peak_pages=1731/8192 (21.1%), used=1539, allocs=2694, frees=1155, cow_copies=14, prefix_shares=16 (16395 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=1730/8192 (21.1%), used=1538, allocs=2686, frees=1148, cow_copies=11, prefix_shares=16 (16391 pages shared), evicts=0 (0 pages)
+
+Qwen4 --max-context 32768 --batch 2
+strata generate: STRATA_SHARED_KV_POOL=1 (STRATA_PREFIX_COW=1): CUDA0 shared KV pool 32768 cells (8192 pages, 330.00 MiB) across main + 2 slots (per-slot 0.10 GiB vs private 0.44 GiB)
+strata mtp: STRATA_MTP_PREFIX_CASCADE=1 active (shared 1-layer KV pool 33.0 MiB, 32768 cells, cascade attention enabled)
+strata serve: shared KV pool stats: peak_pages=2148/8192 (26.2%), used=2148, allocs=2760, frees=612, cow_copies=8, prefix_shares=9 (9217 pages shared), evicts=0 (0 pages)
+strata serve: MTP shared KV pool stats: peak_pages=2145/8192 (26.2%), used=2145, allocs=2755, frees=610, cow_copies=8, prefix_shares=9 (9216 pages shared), evicts=0 (0 pages)

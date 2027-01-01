@@ -1,6 +1,7 @@
 // Modified by AURVETRA for managed inference concurrency and Side Chat.
 import { bundledStrataConfig, bundledStrataId, createStrataLaunch, resolveProjector, observedMode, validateStrata, readStrataConfig, strataContextLimit, strataWindowsPython } from './strataRuntime';
-import { readCacheAllocation, type CacheAllocation } from './inferenceMemory';
+import { poolPlan, strataReservation, verifyPool } from './strataPool';
+import { readPageSample, readCacheAllocation, type CacheAllocation } from './inferenceMemory';
 import { InferenceMonitor, type InferenceView, type Policy, type SlotView } from './inferenceMonitor';
 import { ManagedSseObservation } from './managedSseObservation';
 import { classifyRuntimeFailure as classifyProbeRuntimeFailure } from './contextDiscovery/runtimeFailure';
@@ -92,6 +93,8 @@ interface RuntimeInferenceContext {
   auxiliaryTokens?: number;
   sideTokens?: number;
   poolTokens?: number;
+  pool?: ReturnType<typeof poolPlan>;
+  arenaLog?: { file: string; offset: number };
 }
 
 async function countTemplateTokens(
@@ -439,6 +442,9 @@ export class ManagedGguf {
       this.slotReading = { at: Date.now(), endpoint, value };
     }
     const slots = await this.slotReading.value;
+    const pages = context.arenaLog && context.pool
+      ? await readPageSample(context.arenaLog.file, context.arenaLog.offset, context.pool.cells / 64).catch(() => undefined)
+      : undefined;
     if (this.runtimeInferenceContext !== context) return null;
     return {
       ...this.kvScheduler.snapshot(),
@@ -454,6 +460,8 @@ export class ManagedGguf {
       configured: profile.context,
       quota: context.contextTokens,
       unified: context.kvUnified === true,
+      pooled: !!context.pool,
+      pages,
       adaptive: this.monitor.adaptive,
       rows: this.monitor.list(),
       slots,
@@ -1366,7 +1374,10 @@ export class ManagedGguf {
       const previous = this.effectiveProfile ? { ...this.effectiveProfile } : undefined;
       const previousOverride = this.runtimeOverrides.get(profileId);
       const loaded = this.state.phase === 'ready' && this.state.profileId === profileId;
-      if (profile.engine === 'strata') await readStrataConfig(profile.model);
+      if (profile.engine === 'strata') {
+        const { options } = await readStrataConfig(profile.model);
+        poolPlan({ ...this.launchProfile(profile), context, ...(kv === 'custom' ? {} : { cacheK: kv }) }, options);
+      }
       else await validateProfile(
         kv === 'custom'
           ? { ...this.launchProfile(profile), context }
@@ -1467,6 +1478,7 @@ export class ManagedGguf {
     if (profile.engine === 'strata') {
       const source = await readStrataConfig(profile.model);
       validateStrata(profile, source.options);
+      poolPlan(profile, source.options);
       await resolveProjector(profile, source.options);
       profile = {...profile, parallel:profile.parallel ?? 1};
       if ((profile.parallel !== undefined && ![1,2,3,4].includes(profile.parallel)) ||
@@ -1647,7 +1659,8 @@ export class ManagedGguf {
           : requestUrl.searchParams.get('context_limit') === '1' ? {
             contextTokens: plan.context, auxiliaryTokens: auxiliary,
             totalSlots: slots, kvUnified: plan.engine !== 'strata' && slots > 1,
-            poolTokens: plan.context + (slots - 1)*auxiliary,
+            poolTokens: slots > 1 && plan.engine === 'strata' && plan.strataPool !== undefined
+              ? plan.strataPool : plan.context + (slots - 1)*auxiliary,
           } : undefined;
         res.setHeader('Content-Type', 'application/json');
         res.end(
@@ -1667,6 +1680,7 @@ export class ManagedGguf {
                         child_context_tokens: runtimeContext.auxiliaryTokens,
                         total_slots: runtimeContext.totalSlots,
                         kv_unified: runtimeContext.kvUnified,
+                        ...('pool' in runtimeContext && runtimeContext.pool ? { kv_paged: true } : {}),
                       },
                     }
                   : {}),
@@ -1724,7 +1738,7 @@ export class ManagedGguf {
         body = Buffer.from(JSON.stringify(payload));
       }
       const child = role === 'subagent';
-      const quota = side
+      let quota = side
         ? context.sideTokens!
         : child
           ? context.auxiliaryTokens!
@@ -1762,8 +1776,31 @@ export class ManagedGguf {
           controller.signal.throwIfAborted();
         } // Unverifiable requests keep their full primary window.
       }
+      // Fit Side Chat to its own limit before sharing the physical arena. Count
+      // the actual OpenAI payload, including the system turn and fitted excerpts.
+      const fittedSide = context.pool && side
+        ? await fitSidePrompt(endpoint, context.upstreamModel, payload, quota, controller.signal)
+        : undefined;
+      if (context.pool) {
+        if (!side && context.pool.fallback && requested === undefined) {
+          payload.max_tokens = context.pool.fallback;
+          body = Buffer.from(JSON.stringify(payload));
+        }
+        const reservation = await strataReservation(
+          endpoint,
+          fittedSide ?? payload,
+          context.contextTokens,
+          context.pool,
+          controller.signal
+        );
+        quota = reservation.budget;
+        measured = reservation.prompt;
+        if (this.runtimeInferenceContext !== context || this.endpoint !== endpoint)
+          throw runtimeError('serverError', 'Runtime changed during tokenization');
+      }
       monitor = this.monitor;
       const options = monitor.begin(requestId, sessionId, role, quota);
+      if (context.pool && measured !== undefined) diagnostic('prompt_counted', { promptTokens: measured });
       diagnostic('waiting', { effectiveLimit: quota, ...this.kvScheduler.snapshot() });
       kvLease = await this.kvScheduler.acquire(quota, role === 'main', controller.signal, {
         ...options,
@@ -1780,7 +1817,7 @@ export class ManagedGguf {
       kvEndpoint = endpoint;
       if (parallel && !strata && kvLease.slot !== 0) kvCleanupSlots = [kvLease.slot];
       if (side) {
-        const fitted = await fitSidePrompt(
+        const fitted = fittedSide ?? await fitSidePrompt(
           endpoint,
           context.upstreamModel,
           payload,
@@ -2013,6 +2050,9 @@ export class ManagedGguf {
     fallback?: string
   ): Promise<GgufEndpoint> {
     const requestedProfile = profile;
+    // A serial retry can allocate an entire fixed window even after the pool
+    // failed its memory check. Keep the user's explicit placement contract.
+    const requiresPool = profile.engine === 'strata' && profile.strataPool !== undefined && (profile.parallel ?? 1) > 1;
     const requested = profile.parallel ?? (profile.engine === 'strata' ? 1 : 2);
     let note = fallback;
     if (![1,2,3,4].includes(requested)) note = 'Unsupported slot count';
@@ -2031,6 +2071,7 @@ export class ManagedGguf {
         strata || profile.backend === 'native' ? undefined : await probeRuntime(profile.executable);
       if (capabilities && requested !== 1 && !supportsReservedSlots(capabilities))
         note = 'Runtime lacks protected unified KV slots';
+      if (requiresPool && note) throw new Error('Strata: shared KV unavailable. ' + note);
       profile = { ...profile, parallel: note ? 1 : requested };
       if (!strata && !capabilities) await validateProfile(profile);
       const launchConfiguration = capabilities
@@ -2262,7 +2303,8 @@ export class ManagedGguf {
       context.contextTokens = Math.min(context.contextTokens, profile.context);
       context.sideTokens = Math.min(context.contextTokens, profile.sideContext ?? 4096);
       context.auxiliaryTokens = strata || slots === 1 ? context.contextTokens : context.sideTokens;
-      context.poolTokens = context.contextTokens + (slots - 1) * context.auxiliaryTokens;
+      context.pool = strataLaunch?.pool;
+      context.poolTokens = context.pool?.cells ?? (context.contextTokens + (slots - 1) * context.auxiliaryTokens);
       if (slots > 1 && !strata) await this.eraseKvSlot(endpoint, 1);
       const activeAcceleration = strataLaunch
         ? await observedMode(logPath + '.engine', strataLaunch.logOffset).catch(() => undefined)
@@ -2286,6 +2328,11 @@ export class ManagedGguf {
               .then((m) => m.context)
               .catch(() => undefined),
       };
+      if (strataLaunch?.pool) {
+        if (strataLaunch.muse)
+          context.arenaLog = { file: logPath + '.engine', offset: strataLaunch.logOffset };
+        verifyPool(this.modelInfo.allocation, strataLaunch.pool.cells, slots, strataLaunch.muse, strataLaunch.mode);
+      }
       signal.throwIfAborted();
       this.monitor = new InferenceMonitor();
       this.kvScheduler.configure(slots, context.poolTokens, true, strata);
@@ -2302,7 +2349,7 @@ export class ManagedGguf {
       const failedArgs = this.state.profileId === id ? this.state.args : undefined;
       const failureCode = await classifyRuntimeFailure(failedLogPath, logStart);
       await this.stopChild();
-      if (!signal.aborted && !note && (profile.parallel ?? 1) > 1) {
+      if (!requiresPool && !signal.aborted && !note && (profile.parallel ?? 1) > 1) {
         const reason = failureCode === 'deviceMemory' ? 'Insufficient device memory' :
           String(error).slice(0, 240);
         return this.start(requestedProfile, signal, verboseDiagnostics, diagnosticLogPath, reason);

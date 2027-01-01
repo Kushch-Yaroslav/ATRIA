@@ -34,6 +34,8 @@ export type InferenceView = {
   allocation?: import('./inferenceMemory').CacheAllocation;
   quota: number;
   unified: boolean;
+  pooled?: boolean;
+  pages?: ReturnType<typeof import('./inferenceMemory').lastPageSample>;
   capacity: number;
   active: number;
   waiting: number;

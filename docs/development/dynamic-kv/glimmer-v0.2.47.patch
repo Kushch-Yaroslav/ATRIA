@@ -1,0 +1,153 @@
+diff --git a/engine/src/glimmer/glimmer_engine.cu b/engine/src/glimmer/glimmer_engine.cu
+index 599bc26..a3afa81 100644
+--- a/engine/src/glimmer/glimmer_engine.cu
++++ b/engine/src/glimmer/glimmer_engine.cu
+@@ -3143,11 +3143,13 @@ struct GlimmerEngine::Impl {
+                     }
+                 }
+                 const uint64_t avail_for_pages = (free_b > reserve_b) ? (free_b - reserve_b) : 0ull;
+-                const int64_t max_needed_pages =
++                // Modified by AURVETRA. Only global KV is shared. SWA rings stay per slot.
++                const int pool_tokens = aurvetra_pool_tokens(max_ctx, parallel_slots);
++                const int64_t max_needed_pages = pool_tokens ? pool_tokens / 64 :
+                     static_cast<int64_t>(parallel_slots) * static_cast<int64_t>(max_pages_per_slot);
+                 const int64_t min_target_pages =
+                     std::min<int64_t>(max_needed_pages,
+-                                      std::max<int64_t>(max_pages_per_slot, static_cast<int64_t>(parallel_slots) * 64));
++                                      pool_tokens ? max_needed_pages : std::max<int64_t>(max_pages_per_slot, static_cast<int64_t>(parallel_slots) * 64));
+
+                 int res_global = std::clamp(kv_resident_layers, 0, n_global_layers);
+                 if (!can_map_host_kv) res_global = n_global_layers;
+@@ -3183,6 +3185,12 @@ struct GlimmerEngine::Impl {
+                         std::to_string(parallel_slots) + " pages, available " +
+                         std::to_string(avail_pages) + "; try --kv nvfp4 or --kv q4_1 or --kv-swa q8_0)");
+                 }
++                if (pool_tokens && total_phys_pages != max_needed_pages)
++                    throw std::runtime_error("insufficient RAM/VRAM for requested global KV pool");
++                if (pool_tokens)
++                    std::fprintf(stderr, "[aurvetra] global_kv cells=%d vram=%llu ram=%llu page=64\n",
++                                 pool_tokens, (unsigned long long)total_phys_pages * res_global * bytes_per_page_1layer,
++                                 (unsigned long long)total_phys_pages * (n_global_layers - res_global) * bytes_per_page_1layer);
+                 kv_pool.init(total_phys_pages, parallel_slots, max_pages_per_slot, 64);
+                 w.paged_global_k.assign(static_cast<size_t>(n_global_layers), nullptr);
+                 w.paged_global_v.assign(static_cast<size_t>(n_global_layers), nullptr);
+@@ -8677,6 +8685,15 @@ struct GlimmerEngine::Impl {
+         return n;
+     }
+
++    // AURVETRA: allocator counters only. Deferred pages are still physically owned.
++    void report_pool(const char* event) const {
++        if (!paged_batch_active || !std::getenv("AURVETRA_GLIMMER_KV_CELLS")) return;
++        std::fprintf(stderr, "[aurvetra] pages %s used=%lld pending=%lld peak=%lld alloc=%llu free=%llu evict=%llu\n",
++            event, (long long)kv_pool.used_pages, (long long)kv_pool.pending_release_pages,
++            (long long)kv_pool.peak_used_pages, (unsigned long long)kv_pool.alloc_ops,
++            (unsigned long long)kv_pool.free_ops, (unsigned long long)kv_pool.evicted_pages);
++    }
++
+     void batch_cancel_impl(int slot) {
+         if (slot < 0 || slot >= parallel_slots) return;
+         auto& st = batch_slots_state[static_cast<size_t>(slot)];
+@@ -8689,6 +8706,7 @@ struct GlimmerEngine::Impl {
+             GLIMMER_CUDA_CHECK(cudaSetDevice(0));
+             GLIMMER_CUDA_CHECK(cudaStreamSynchronize(ws[0].stream));
+             kv_pool.complete_release(batch_fence);
++            report_pool("cancel");
+             st.all_tokens.clear();
+             st.swa_oldest = 0;
+             st.pos = 0;
+@@ -8799,6 +8817,7 @@ struct GlimmerEngine::Impl {
+             kv_pool.complete_release(batch_fence);
+         }
+
++        report_pool("admit");
+         int reused = 0;
+         int best_src_slot = -1;
+         // Search active/retained slots for longest prefix with BOTH valid global pages and intact SWA ring.
+@@ -8913,6 +8932,7 @@ struct GlimmerEngine::Impl {
+         out_done = hit_eos || (max_tokens <= 1) || (n_prompt >= max_ctx);
+         if (!out_done) {
+             st.active = true;
++            report_pool("prefill");
+             st.pos = n_prompt;
+             st.generated = 1;
+             st.max_tokens = max_tokens;
+@@ -9192,6 +9212,7 @@ struct GlimmerEngine::Impl {
+                 step.finish_reason = hit_eos ? "stop" : "length";
+                 st.active = false;
+                 kv_pool.release_from(s, 0, batch_fence);
++                report_pool("retire");
+                 st.all_tokens.clear();
+                 st.pen_hist.clear();
+             }
+diff --git a/engine/src/glimmer/glimmer_planner.hpp b/engine/src/glimmer/glimmer_planner.hpp
+index a094601..cb18232 100644
+--- a/engine/src/glimmer/glimmer_planner.hpp
++++ b/engine/src/glimmer/glimmer_planner.hpp
+@@ -16,6 +16,8 @@
+ #include <cstddef>
+ #include <cstdint>
+ #include <cstring>
++#include <cstdlib>
++#include <stdexcept>
+ #include <string>
+
+ namespace strata::glimmer {
+@@ -381,6 +383,18 @@ struct GlimmerPlacementPlan {
+     std::string note;
+ };
+
++// Modified by AURVETRA. Cap the existing arena without shortening per-slot page tables.
++inline int aurvetra_pool_tokens(int ctx, int slots) {
++    const char* value = std::getenv("AURVETRA_GLIMMER_KV_CELLS");
++    if (!value || !*value) return 0;
++    char* end = nullptr;
++    const long cells = std::strtol(value, &end, 10);
++    if (*end || slots < 2 || cells < ctx || cells > static_cast<long>(ctx) * slots ||
++        cells > 1048576 || cells % kGlimmerGlobalPageTokens)
++        throw std::invalid_argument("invalid AURVETRA_GLIMMER_KV_CELLS");
++    return static_cast<int>(cells);
++}
++
+ inline uint64_t estimate_global_kv_bytes(int ctx, int parallel, GlimmerKvFormat fmt) noexcept {
+     // Round up per-slot context to 64-token pages.
+     const uint64_t pages_per_slot = static_cast<uint64_t>(
+@@ -408,6 +422,9 @@ inline GlimmerPlacementPlan plan_glimmer_placement(const GlimmerPlacementRequest
+     const int n_gpus = std::clamp(req.n_gpus, 1, 2);
+     plan.ctx = std::clamp(req.requested_ctx, 4096, 1048576);
+     plan.parallel = std::clamp(req.requested_parallel, 1, 64);
++    const int pool_tokens = aurvetra_pool_tokens(plan.ctx, plan.parallel);
++    const int kv_tokens = pool_tokens ? pool_tokens : plan.ctx;
++    const int kv_slots = pool_tokens ? 1 : plan.parallel;
+
+     plan.arch = (req.arch_override != GlimmerArchClass::Unknown)
+                     ? req.arch_override
+@@ -521,9 +538,9 @@ inline GlimmerPlacementPlan plan_glimmer_placement(const GlimmerPlacementRequest
+         plan.global_kv_format = req.kv_override;
+     } else {
+         const uint64_t full_need_fp16 =
+-            fixed_vram + sum_ffn + estimate_global_kv_bytes(plan.ctx, plan.parallel, GlimmerKvFormat::Fp16);
++            fixed_vram + sum_ffn + estimate_global_kv_bytes(kv_tokens, kv_slots, GlimmerKvFormat::Fp16);
+         const uint64_t full_need_q80 =
+-            fixed_vram + sum_ffn + estimate_global_kv_bytes(plan.ctx, plan.parallel, GlimmerKvFormat::Q8_0);
++            fixed_vram + sum_ffn + estimate_global_kv_bytes(kv_tokens, kv_slots, GlimmerKvFormat::Q8_0);
+         const bool fp16_fits_with_headroom =
+             (plan.parallel < 8) && (total_usable_vram >= full_need_fp16 + 4ull * kGiB);
+         const bool tight_or_long = (plan.ctx >= 131072) || (plan.parallel >= 8) ||
+@@ -538,7 +555,7 @@ inline GlimmerPlacementPlan plan_glimmer_placement(const GlimmerPlacementRequest
+             plan.global_kv_format = GlimmerKvFormat::Q4_1;
+         }
+     }
+-    plan.global_kv_total_bytes = estimate_global_kv_bytes(plan.ctx, plan.parallel, plan.global_kv_format);
++    plan.global_kv_total_bytes = estimate_global_kv_bytes(kv_tokens, kv_slots, plan.global_kv_format);
+
+     // 8b. Dynamic single-sequence prefill chunk scaling based on real VRAM headroom.
+     // Cuts weight dequant passes by 4x-8x on 16-128 GB GPUs while keeping 8-12 GB cards at chunk=256.
+@@ -647,7 +664,7 @@ inline GlimmerPlacementPlan plan_glimmer_placement(const GlimmerPlacementRequest
+         // Multi-request paged KV batching (C2..C64): keep ALL FFN weights 100% GPU-resident whenever possible.
+         // If full 13-layer global KV doesn't fit alongside weights, automatically spill excess global NoPE
+         // layers to zero-copy host-mapped RAM (kv_resident_layers 0..13) BEFORE spilling FFN weights to CPU!
+-        const int min_shared_tokens = std::max(plan.ctx, plan.parallel * 4096);
++        const int min_shared_tokens = pool_tokens ? pool_tokens : std::max(plan.ctx, plan.parallel * 4096);
+         const uint64_t min_shared_global_kv =
+             estimate_global_kv_bytes(min_shared_tokens, 1, plan.global_kv_format);
+         if (!has_kv_res_override && vram_after_fixed >= sum_ffn + min_shared_global_kv) {

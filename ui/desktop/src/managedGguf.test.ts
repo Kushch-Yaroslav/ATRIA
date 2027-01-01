@@ -220,6 +220,19 @@ describe('profile registry', () => {
   });
 });
 describe('owned lazy process', () => {
+  it('does not retry an unavailable explicit Strata pool as a fixed serial window', async () => {
+    const start = vi.spyOn(service as unknown as { start: ManagedGguf['start'] }, 'start');
+    try {
+      await expect(service['start']({
+        ...base, engine: 'strata', model: dir + '/missing-strata.json',
+        parallel: 2, context: 524288, strataPool: 524288,
+      }, new AbortController().signal)).rejects.toThrow();
+      expect(start).toHaveBeenCalledTimes(1);
+      expect(service.state.phase).toBe('failed');
+    } finally {
+      start.mockRestore();
+    }
+  });
   it('leases the one shared runtime, rejects active work and queues new local requests until release', async () => {
     const p = await service.save(base);
     const endpoint = await service.prepare(p.id!);

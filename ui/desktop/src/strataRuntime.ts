@@ -4,6 +4,7 @@ import { inspectGguf } from './ggufMetadata';
 import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { poolPlan, poolEnv, poolVersion } from './strataPool';
 import { fields } from './strataTuning';
 import path from 'node:path';
 import { homedir } from 'node:os';
@@ -50,6 +51,9 @@ async function ggufFile(file: string) {
 }
 
 const windows = process.platform === 'win32';
+const pooledControl = () =>
+  path.join(strataRoot(), 'aurvetra-kv', poolVersion, 'control/strata.py');
+const pooledGlimmer = () => path.join(strataRoot(), 'aurvetra-kv', poolVersion, 'strata-glimmer');
 const windowsRuntime = path.join(process.resourcesPath ?? '.', 'strata');
 export const bundledStrataConfig = windows ? path.join(windowsRuntime, 'qwen4-q6.json') : undefined;
 export const bundledStrataId = 'strata-windows-qwen4-q6';
@@ -217,6 +221,15 @@ export async function readStrataConfig(file: string) {
     .then((s) => JSON.parse(s).version)
     .catch(() => undefined);
   const options: StrataOptions = {
+    pagedPool:
+      process.platform === 'linux' &&
+      version === poolVersion &&
+      (muse
+        ? await Promise.all([fs.access(pooledGlimmer(), 1), fs.access(pooledControl(), 4)]).then(
+            () => true,
+            () => false
+          )
+        : qwen),
     version,
     projector,
     controls: controls.map(([key]) => key),
@@ -363,7 +376,20 @@ export async function createStrataLaunch(
   for (const option of ['--batch', '--slots', '--parallel']) remove(option);
   const { muse } = source;
   const mode = validateStrata(profile, source.options);
+  const pool = poolPlan(profile, source.options);
+  const env = pool ? poolEnv(pool.cells, muse, mode) : undefined;
   const projector = await resolveProjector(profile, source.options);
+  if (pool && muse) {
+    const hardware = await getHardwareStats();
+    // Allow room for the weights, host-mapped global layers and staging.
+    if (
+      (hardware.vramAvailableBytes ?? 0) < 21 * 1024 ** 3 ||
+      hardware.ramTotalBytes - hardware.ramUsedBytes < 26 * 1024 ** 3 + pool.cells * 7072
+    )
+      throw new Error('Insufficient free RAM/VRAM for the Glimmer pool.');
+    remove('--elastic');
+    remove('--kv-init');
+  }
   if (muse) {
     remove('--draft');
     if (mode !== 'dflash2') remove('--draft-k');
@@ -384,7 +410,11 @@ export async function createStrataLaunch(
       '--spec-min-p',
     ])
       remove(option);
-    if (mode === 'off' && source.options.qwen) set('--suffix-draft', 0);
+    if (mode === 'off' && source.options.qwen) {
+      // Native packs need at least two verify rows even with no drafter.
+      set('--spec', 2);
+      set('--suffix-draft', 0);
+    }
     if (mode === 'mtp') {
       set('--mtp', source.mtp);
       set('--spec', flag(source.args, '--spec') ?? 3);
@@ -405,6 +435,7 @@ export async function createStrataLaunch(
     const value = profile.strataTuning?.[key];
     if (value === undefined || (field.mode && field.mode !== mode)) continue;
     if (key === 'kvInit') {
+      if (pool) continue;
       set('--elastic', 1);
       set(field.flag, Math.min(value, profile.context));
     } else set(field.flag, value);
@@ -438,26 +469,42 @@ export async function createStrataLaunch(
     const bytesPerCell = kv === 'fp16' ? 20_480 : 10_560;
     const runtimeReserve = Math.min(18 * 1024 ** 3, (hardware.vramTotalBytes ?? 0) * 0.8);
     const available = (hardware.vramAvailableBytes ?? 0) - runtimeReserve;
-    // QSA keeps the solo session as well as one full state per batch lane.
-    const copies = parallel > 1 ? parallel + 1 : 1;
-    const resident = Math.min(
-      configuredResident > 0 ? configuredResident : Infinity,
-      Math.max(20_480, Math.floor(available / copies / bytesPerCell / 1024) * 1024)
-    );
-    if (
-      parallel > 1 &&
-      (!source._qwen4_split || available < Math.min(20480, profile.context) * bytesPerCell * copies)
-    )
-      throw new Error('STRATA: unverified batch layout or insufficient VRAM');
-    const hostAvailable = hardware.ramTotalBytes - hardware.ramUsedBytes;
-    if (
-      source._qwen4_split &&
-      (parallel > 1 || profile.context > resident) &&
-      hostAvailable < 34 * 1024 ** 3 + copies * profile.context * bytesPerCell
-    )
-      throw new Error('Insufficient available RAM for the STRATA model and streamed KV cache.');
-    if (profile.context > resident) {
-      set('--kv-resident', resident);
+    if (pool) {
+      // Paged QSA requires all cells resident. Never silently fall back to
+      // streaming, or override a user's explicit lower device limit.
+      if (profile.strataResident !== undefined && profile.strataResident < pool.cells)
+        throw new Error('Strata: explicit VRAM KV cap is below the shared pool');
+      const arena = pool.cells * (bytesPerCell + (mode === 'mtp' ? 1056 : 0));
+      const floor = (16 * 1024 + parallel * 256) * 1024 ** 2;
+      if (
+        (hardware.vramAvailableBytes ?? 0) < floor + arena ||
+        hardware.ramTotalBytes - hardware.ramUsedBytes < 34 * 1024 ** 3
+      )
+        throw new Error('Insufficient free RAM/VRAM for resident QSA pool.');
+      set('--kv-resident', 0);
+    } else {
+      // QSA keeps the solo session as well as one full state per batch lane.
+      const copies = parallel > 1 ? parallel + 1 : 1;
+      const resident = Math.min(
+        configuredResident > 0 ? configuredResident : Infinity,
+        Math.max(20_480, Math.floor(available / copies / bytesPerCell / 1024) * 1024)
+      );
+      if (
+        parallel > 1 &&
+        (!source._qwen4_split ||
+          available < Math.min(20480, profile.context) * bytesPerCell * copies)
+      )
+        throw new Error('STRATA: unverified batch layout or insufficient VRAM');
+      const hostAvailable = hardware.ramTotalBytes - hardware.ramUsedBytes;
+      if (
+        source._qwen4_split &&
+        (parallel > 1 || profile.context > resident) &&
+        hostAvailable < 34 * 1024 ** 3 + copies * profile.context * bytesPerCell
+      )
+        throw new Error('Insufficient available RAM for the STRATA model and streamed KV cache.');
+      if (profile.context > resident) {
+        set('--kv-resident', resident);
+      }
     }
     if (source._qwen4_split) {
       if (profile.context > 262_144) {
@@ -496,7 +543,8 @@ export async function createStrataLaunch(
     await fs.writeFile(
       configPath,
       JSON.stringify({
-        exe: source.runtime.engine,
+        exe: pool && muse ? pooledGlimmer() : source.runtime.engine,
+        env,
         lib_dirs: source.runtime.libDirs,
         parallel,
         args,
@@ -514,6 +562,8 @@ export async function createStrataLaunch(
         gpu: 0,
         gpus_asked: true,
         allowed_hosts: ['127.0.0.1', 'localhost'],
+        qwen4_mtp_mode: source.options.qwen && mode === 'off' ? 'off' : undefined,
+        mtp: source.options.qwen && mode === 'off' ? false : undefined,
         drafting: muse || profile.acceleration || source.options.qwen ? mode : source.drafting,
         glimmer_draft: muse ? flag(args, '--draft') : undefined,
         ui_vision_enabled: muse && profile.visionEnabled === false ? false : undefined,
@@ -526,8 +576,9 @@ export async function createStrataLaunch(
     );
     return {
       executable: source.runtime.python,
-      env: source.runtime.env,
-      args: [source.runtime.cli, 'serve', '--config', configPath],
+      env: { ...source.runtime.env, ...env },
+      pool,
+      args: [pool && muse ? pooledControl() : source.runtime.cli, 'serve', '--config', configPath],
       cleanup: () => fs.rm(directory, { recursive: true, force: true }),
       version: source.options.version,
       trainContext: await inspectGguf(flag(args, muse ? '--model' : '--native-dense-gguf') ?? '')

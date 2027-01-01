@@ -31,6 +31,8 @@ export default function StrataProfileControls({
   const mode = draft.acceleration ?? options.mode;
   const [context, setContext] = useState(options.effectiveContext ?? profile.context);
   const [kv, setKv] = useState(options.effectiveKv ?? 'q8_0');
+  const parallel = draft.parallel ?? 1;
+  const pooled = parallel > 1 && draft.strataPool !== undefined;
   const [saved, notify] = useState(false);
   const contextChanged =
     context !== (options.effectiveContext ?? profile.context) ||
@@ -42,7 +44,16 @@ export default function StrataProfileControls({
     const token = await window.electron.ggufDiscoveryAcquire();
     let updated: GgufProfile | undefined;
     try {
-      updated = await window.electron.ggufSave(draft);
+      updated = await window.electron.ggufSave(
+        pooled
+          ? {
+              ...draft,
+              context,
+              cacheK: kv === 'f16' ? 'f16' : 'q8_0',
+              cacheV: kv === 'f16' ? 'f16' : 'q8_0',
+            }
+          : draft
+      );
       if (contextChanged || loaded)
         await window.electron.ggufApplyContext(
           profile.id!,
@@ -108,7 +119,9 @@ export default function StrataProfileControls({
             </select>
           </label>
           <label>
-            {t('Context per slot', 'Контекст на слот')}
+            {pooled
+              ? t('Session window', 'Окно сессии')
+              : t('Context per slot', 'Контекст на слот')}
             <input
               className={input}
               type="number"
@@ -139,6 +152,81 @@ export default function StrataProfileControls({
             </label>
           )}
         </div>
+        {parallel > 1 && (options.pagedPool || draft.strataPool !== undefined) && (
+          <div className="grid grid-cols-2 gap-3">
+            <label className="col-span-full flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={pooled}
+                disabled={!pooled && (!options.pagedPool || kv === 'f16')}
+                onChange={(e) =>
+                  patch(
+                    e.target.checked
+                      ? { strataPool: context }
+                      : {
+                          strataPool: undefined,
+                          strataMinimum: undefined,
+                          strataDefaultOutput: undefined,
+                        }
+                  )
+                }
+              />
+              {t('Shared physical KV pool · INT8 / Q8', 'Общий физический пул KV · INT8 / Q8')}
+            </label>
+            {pooled && (
+              <>
+                {number(
+                  t('Total budget, tokens', 'Общий бюджет, токены'),
+                  draft.strataPool,
+                  (v) => patch({ strataPool: v ?? 0 }),
+                  context,
+                  Math.min(1048576, context * parallel),
+                  t(
+                    'At least one session window, multiples of 64.',
+                    'Не меньше окна сессии, кратно 64.'
+                  ),
+                  undefined,
+                  64
+                )}
+                {number(
+                  t('Minimum reservation', 'Минимальная бронь'),
+                  draft.strataMinimum,
+                  (v) => patch({ strataMinimum: v }),
+                  0,
+                  context,
+                  t(
+                    'Per active chat. Empty for automatic.',
+                    'На активный чат. Пусто для автоматической брони.'
+                  ),
+                  '0',
+                  64
+                )}
+                {number(
+                  t('Default output limit', 'Лимит ответа по умолчанию'),
+                  draft.strataDefaultOutput,
+                  (v) => patch({ strataDefaultOutput: v }),
+                  1,
+                  context - 8,
+                  t(
+                    'Only when the client omits the limit. Leave blank to reserve a full window.',
+                    'Только для запросов без лимита. Пустое поле сохраняет полное окно.'
+                  )
+                )}
+                <p className="col-span-full text-text-secondary">
+                  {options.muse
+                    ? t(
+                        'Global pages are shared. SWA rings are private. Elastic start applies only to one slot.',
+                        'Общие глобальные страницы и отдельные кольца SWA. Эластичный старт действует только с одним слотом.'
+                      )
+                    : t(
+                        'QSA pool stays on GPU. An explicit VRAM cap must cover it.',
+                        'Пул QSA остаётся в VRAM. Явный лимит KV в VRAM должен вмещать весь пул.'
+                      )}{' '}
+                </p>
+              </>
+            )}
+          </div>
+        )}
         <ConcurrencySettings profile={{ ...draft, context }} disabled={busy} change={patch} />
         <details>
           <summary className="cursor-pointer py-1 font-medium">
@@ -265,6 +353,7 @@ export default function StrataProfileControls({
               if (
                 !options.controls?.includes(key) ||
                 (f.mode && f.mode !== mode) ||
+                (key === 'kvInit' && parallel > 1) ||
                 (key === 'reserve' && draft.strataTuning?.experts !== undefined)
               )
                 return null;

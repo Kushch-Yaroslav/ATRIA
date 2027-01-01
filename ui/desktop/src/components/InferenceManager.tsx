@@ -104,12 +104,18 @@ export function InferenceManager({ compact = false }: { compact?: boolean }) {
         ['RAM · ' + t('система', 'system'), memory(ram?.ram)],
         ['VRAM · ' + t('система', 'system'), ram?.gpus.map(memory).join(' · ') || '—'],
         [
-          v.allocation?.pinnedGiB ? 'KV · pinned RAM' : t('Буферы KV', 'KV buffers'),
-          v.allocation?.pinnedGiB
-            ? v.allocation.pinnedGiB + ' GiB'
-            : v.allocation?.buffersMiB
-              ? fmt(v.allocation.buffersMiB) + ' MiB'
-              : t('Нет данных', 'Unavailable'),
+          v.allocation?.globalCells
+            ? t('Глобальный KV', 'Global KV')
+            : v.allocation?.pinnedGiB
+              ? 'KV · pinned RAM'
+              : t('Буферы KV', 'KV buffers'),
+          v.allocation?.globalCells
+            ? fmt((v.allocation.globalVramMiB ?? 0) + (v.allocation.globalRamMiB ?? 0)) + ' MiB'
+            : v.allocation?.pinnedGiB
+              ? v.allocation.pinnedGiB + ' GiB'
+              : v.allocation?.buffersMiB
+                ? fmt(v.allocation.buffersMiB) + ' MiB'
+                : t('Нет данных', 'Unavailable'),
         ],
         [t('В очереди', 'Queued'), fmt(v.waiting)],
       ]
@@ -174,12 +180,30 @@ export function InferenceManager({ compact = false }: { compact?: boolean }) {
               <section className="space-y-2 text-xs">
                 <div className="flex justify-between">
                   <strong>
-                    {t('Логический бюджет', 'Logical budget')} · {fmt(v.poolTokens)}
+                    {v.pooled
+                      ? t('Бюджет пула', 'Pool budget')
+                      : t('Логический бюджет', 'Logical budget')}{' '}
+                    · {fmt(v.poolTokens)}
                   </strong>
                   <span>
-                    {t('Резерв', 'Free')} {fmt(v.poolTokens - v.reservedTokens)}
+                    {t('Свободно', 'Free')} {fmt(v.poolTokens - v.reservedTokens)}
                   </span>
                 </div>
+                {v.pooled && (
+                  <div className="flex flex-wrap justify-between gap-2 text-text-secondary">
+                    <span>
+                      {t('Учтено в активных запросах', 'Reported in active requests')} ·{' '}
+                      {reserved.some((r) => r.prompt === undefined)
+                        ? '—'
+                        : fmt(
+                            reserved.reduce((sum, r) => sum + (r.prompt ?? 0) + (r.output ?? 0), 0)
+                          )}
+                    </span>
+                    <span>
+                      {t('Забронировано', 'Reserved')} · {fmt(v.reservedTokens)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex h-3 gap-px overflow-hidden rounded-full bg-background-secondary ring-1 ring-border-primary">
                   {reserved.map((row, i) => (
                     <div
@@ -207,16 +231,61 @@ export function InferenceManager({ compact = false }: { compact?: boolean }) {
                   )}
                 </p>
                 <p>
-                  {v.unified
-                    ? t('Общий KV · полное окно защищено', 'Unified KV · protected primary window')
-                    : t(
-                        'Фиксированные окна · слоты назначает движок',
-                        'Fixed windows · engine assigns slots'
-                      )}
+                  {v.pooled
+                    ? t('Общие страницы KV', 'Shared KV pages')
+                    : v.unified
+                      ? t(
+                          'Общий KV · полное окно защищено',
+                          'Unified KV · protected primary window'
+                        )
+                      : t(
+                          'Фиксированные окна · слоты назначает движок',
+                          'Fixed windows · engine assigns slots'
+                        )}
                   {' · '}
                   {v.active}/{v.capacity} {t('броней', 'reservations')}
                 </p>
                 <div className="flex flex-wrap gap-x-3 text-text-secondary">
+                  {v.allocation?.globalCells !== undefined && (
+                    <>
+                      <span>
+                        {t('Пул', 'Pool')} · {fmt(v.allocation.globalCells)} {t('ячеек', 'cells')}
+                      </span>
+                      <span>KV VRAM · {fmt(v.allocation.globalVramMiB)} MiB</span>
+                      <span>KV RAM · {fmt(v.allocation.globalRamMiB)} MiB</span>
+                      {v.allocation.mtpMiB !== undefined && (
+                        <span>MTP · {fmt(v.allocation.mtpMiB)} MiB</span>
+                      )}
+                      {v.pages ? (
+                        <span>
+                          {t('Последний замер страниц', 'Last page sample')} · {v.pages.event} ·{' '}
+                          {fmt(v.pages.used)} / {fmt(v.allocation.glimmerPages)}
+                          {' · '}
+                          {t('Отложено', 'Pending')} {fmt(v.pages.pending)} · {t('Пик', 'Peak')}{' '}
+                          {fmt(v.pages.peak)}
+                          {' · '}
+                          {t(
+                            'Выделено / возвращено за запуск',
+                            'Allocated / returned since load'
+                          )}{' '}
+                          {fmt(v.pages.alloc)} / {fmt(v.pages.freed)}
+                        </span>
+                      ) : (
+                        <span>
+                          {t(
+                            'Занято физических страниц · нет данных',
+                            'Physical pages in use · unavailable'
+                          )}
+                        </span>
+                      )}
+                    </>
+                  )}
+                  {!v.pooled && v.allocation?.glimmerPages && (
+                    <span>
+                      {t('Глобальные страницы', 'Global pages')} · {fmt(v.allocation.glimmerPages)}{' '}
+                      × 64
+                    </span>
+                  )}
                   {v.allocation?.perSlotMiB && (
                     <span>
                       {t('Состояние одного слота', 'Per-slot state')} ·{' '}
@@ -229,7 +298,7 @@ export function InferenceManager({ compact = false }: { compact?: boolean }) {
                       {t('ячеек на слой в VRAM', 'cells per layer in VRAM')}
                     </span>
                   )}
-                  {v.allocation?.hostGlobalMiB !== undefined && (
+                  {!v.pooled && v.allocation?.hostGlobalMiB !== undefined && (
                     <span>
                       {t('Глобальный KV в RAM', 'Global KV in RAM')} ·{' '}
                       {fmt(v.allocation.hostGlobalMiB)} MiB

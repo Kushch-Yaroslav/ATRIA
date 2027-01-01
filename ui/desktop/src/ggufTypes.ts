@@ -14,6 +14,7 @@ export type StrataOptions = {
   visionReader?: boolean;
   visionPath?: boolean;
   kvSwa?: boolean;
+  pagedPool?: boolean;
   version?: string;
   effectiveContext?: number;
   effectiveKv?: string;
@@ -27,6 +28,9 @@ export interface GgufProfile {
   engine?: 'strata';
   acceleration?: StrataMode;
   strataResident?: number;
+  strataPool?: number;
+  strataMinimum?: number;
+  strataDefaultOutput?: number;
   strataTuning?: import('./strataTuning').TuningValues;
   strataVisionDevice?: 'cpu' | 'gpu' | 'auto';
   strataProjector?: string;
